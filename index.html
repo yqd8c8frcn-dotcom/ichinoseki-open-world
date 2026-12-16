@@ -2230,7 +2230,7 @@ try{
 var _savedQualityMode="";try{_savedQualityMode=localStorage.getItem("ichinoseki-days-quality")||""}catch(e){}
 var renderer=new THREE.WebGLRenderer({antialias:!_softwareGLPre&&_savedQualityMode!=="saver",
   powerPreference:_savedQualityMode==="saver"?"low-power":"high-performance"});
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 $("game").appendChild(renderer.domElement);
@@ -2250,7 +2250,8 @@ renderer.shadowMap.autoUpdate=false;
 if(IS_SOFTWARE_GL)renderer.shadowMap.enabled=false;
 var scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0xcfe4f2,120,430);
-var camera=new THREE.PerspectiveCamera(58,1,0.35,760);
+/* nearを少し離して深度精度を上げ、遠くの地面・壁の重なりちらつき（Zファイティング）を減らす */
+var camera=new THREE.PerspectiveCamera(58,1,0.55,760);
 if(!IS_SOFTWARE_GL&&THREE.RoomEnvironment&&THREE.PMREMGenerator){
   var pmrem=new THREE.PMREMGenerator(renderer);
   scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
@@ -2259,7 +2260,7 @@ var hemi=new THREE.HemisphereLight(0xbfd9ee,0x5d7a4a,0.85);scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xfff2d8,2.6);
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 sun.shadow.camera.left=-70;sun.shadow.camera.right=70;sun.shadow.camera.top=70;sun.shadow.camera.bottom=-70;
-sun.shadow.camera.near=10;sun.shadow.camera.far=320;sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.35;
+sun.shadow.camera.near=10;sun.shadow.camera.far=320;sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.12;
 scene.add(sun);scene.add(sun.target);
 var worldGroup=null,player=null;
 var colliders=[],circles=[],npcs=[],police=[],props=[],applePickups=[],cars=[],traffic=[],landmarks=[],mapRects=[],gasStations=[];
@@ -2657,6 +2658,7 @@ function getFacade(base,cols,rows,band){
 function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
   opts=opts||{};
   var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotY||0;worldGroup.add(g);
+  g.userData.cullGroup=true;   /* 建物は部品ごとではなく全体で遠距離カリングする */
   var side=new THREE.MeshStandardMaterial({map:getFacade(base,Math.max(2,Math.round(cols*d/w)),rows,band),roughness:0.88});
   var front=new THREE.MeshStandardMaterial({map:getFacade(base,cols,rows,band),roughness:0.88});
   var topM=mat(0x8a8d90,1);
@@ -2897,6 +2899,7 @@ function benchSet(x,z,ry){
   var he=rotatedHalfExtents(2.7,0.8,ry||0);
   var pos=placeProp("bench",x,z,he.hw,he.hd);x=pos.x;z=pos.z;
   var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;worldGroup.add(g);
+  g.userData.cullGroup=true;
   box(2.6,0.12,0.62,mat(0x9a7a54,0.9),0,0.52,0,g);
   box(2.6,0.55,0.1,mat(0x9a7a54,0.9),0,0.92,-0.3,g);
   [-1.1,1.1].forEach(function(dx){box(0.12,0.52,0.55,mat(0x4c565e,0.5,0.6),dx,0.26,0,g)});
@@ -3142,6 +3145,7 @@ function vendingMachine(x,z,rotY,color){
   var pos=placeProp("vending",x,z,he.hw,he.hd);x=pos.x;z=pos.z;
   vendingMachines.push({x:x,z:z,rotY:rotY||0});
   var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotY;worldGroup.add(g);
+  g.userData.cullGroup=true;
   box(1.15,1.9,0.75,mat(color,0.35,0.25),0,0.95,0,g);
   var win=box(0.78,1.15,0.05,new THREE.MeshStandardMaterial({color:0xbfe4f2,roughness:0.12,metalness:0.4,emissive:0x9fd4ee,emissiveIntensity:0.55}),-0.1,1.22,0.4,g);
   win.castShadow=false;
@@ -3154,6 +3158,7 @@ function vendingMachine(x,z,rotY,color){
 function streetLamp(x,z){
   var pos=placeProp("lamp",x,z,0.38,0.38);x=pos.x;z=pos.z;
   var g=new THREE.Group();g.position.set(x,0,z);worldGroup.add(g);
+  g.userData.cullGroup=true;   /* 柱・電球・光の輪を一緒に表示・非表示する */
   cyl(0.09,0.12,5.6,mat(0x4c565e,0.45,0.7),0,2.8,0,g,8);
   var arm=box(1.5,0.1,0.1,mat(0x4c565e,0.45,0.7),x<0?0.7:-0.7,5.55,0,g);
   if(!lampBulbMat)lampBulbMat=new THREE.MeshStandardMaterial({color:0xfff6da,emissive:0xffedb8,emissiveIntensity:0.25,roughness:0.3});
@@ -3870,22 +3875,27 @@ buildGasStations(); /* ガソリンスタンド2か所（住宅より先に敷�
   registerFootprint("sign",-46,-71.2,0.3,0.3);
   for(var lz=-150;lz<=160;lz+=34){lampBulbs.push(streetLamp(-7.2,lz));lampBulbs.push(streetLamp(7.2,lz+13))}
   for(var lx=-140;lx<=150;lx+=30)if(Math.abs(lx)>12)lampBulbs.push(streetLamp(lx,10.6));
-  var wirePts=[];
+  /* 電線は電柱と電柱の区間ごとに分ける。全体で1本だと遠距離カリングの対象外になり、
+     電柱だけ消えて電線が浮いて見えていた。区間ごとなら柱と同じ距離で一緒に消える。 */
+  var wireMat=new THREE.LineBasicMaterial({color:0x2c343a,transparent:true,opacity:0.75});
   for(var pz=-160;pz<=165;pz+=24){
     cyl(0.16,0.2,9.5,mat(0x7a7268,0.9),-8.6,4.75,pz,worldGroup,8);
     box(2.6,0.14,0.14,mat(0x7a7268,0.9),-8.6,8.9,pz);
-    if(pz<165)for(var wi=-1;wi<=1;wi++){
-      for(var seg=0;seg<6;seg++){
-        var t1=seg/6,t2=(seg+1)/6;
-        wirePts.push(-8.6+wi*1.1,8.9-Math.sin(t1*Math.PI)*0.85,pz+t1*24,
-                     -8.6+wi*1.1,8.9-Math.sin(t2*Math.PI)*0.85,pz+t2*24);
+    if(pz<165){
+      var wirePts=[];
+      for(var wi=-1;wi<=1;wi++){
+        for(var seg=0;seg<6;seg++){
+          var t1=seg/6,t2=(seg+1)/6;
+          wirePts.push(-8.6+wi*1.1,8.9-Math.sin(t1*Math.PI)*0.85,pz+t1*24,
+                       -8.6+wi*1.1,8.9-Math.sin(t2*Math.PI)*0.85,pz+t2*24);
+        }
       }
+      var wireGeo=new THREE.BufferGeometry();
+      wireGeo.setAttribute("position",new THREE.Float32BufferAttribute(wirePts,3));
+      worldGroup.add(new THREE.LineSegments(wireGeo,wireMat));
     }
     circles.push({x:-8.6,z:pz,r:0.4});
   }
-  var wireGeo=new THREE.BufferGeometry();
-  wireGeo.setAttribute("position",new THREE.Float32BufferAttribute(wirePts,3));
-  worldGroup.add(new THREE.LineSegments(wireGeo,new THREE.LineBasicMaterial({color:0x2c343a,transparent:true,opacity:0.75})));
   [[-12,-76],[10,26],[-12,8],[40,-30]].forEach(function(p){benchSet(p[0],p[1],0)});
   cyl(0.07,0.07,3.1,mat(0x8a949c,0.4,0.8),8.8,1.55,-44,worldGroup,8);
   signPlane("バスのりば",2.3,0.85,"#2e6a4a","#ffffff",8.8,3.15,-44,Math.PI);
@@ -3894,6 +3904,7 @@ buildGasStations(); /* ガソリンスタンド2か所（住宅より先に敷�
 function addProp(x,z,kind){
   var pos=placeProp(kind,x,z,0.68,0.68);x=pos.x;z=pos.z;
   var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rng()*0.8;worldGroup.add(g);
+  g.userData.cullGroup=true;
   if(kind==="crate"){
     var c=box(1.05,1.05,1.05,new THREE.MeshStandardMaterial({map:TEX.wood,roughness:0.95}),0,0.53,0,g);
     box(1.12,0.14,1.12,mat(0x6d5436,0.95),0,1.02,0,g);
@@ -5443,6 +5454,7 @@ function createCar(color,opts){
   var g=new THREE.Group();
   var inner=new THREE.Group();g.add(inner);g=inner; // 車体の傾きは inner に付ける
   var outer=inner.parent;
+  outer.userData.cullGroup=true;   /* 車は全体で遠距離カリングする */
   var paint=new THREE.MeshStandardMaterial({color:color,roughness:modelKey==="kei"?0.55:0.36,metalness:modelKey==="kei"?0.2:0.35});
   var bodyY=model.wheelR+0.27;
   var body=roundedBox(model.bodyW,model.bodyH,model.bodyL,0.16,paint);body.position.y=bodyY;body.castShadow=true;g.add(body);
@@ -5770,7 +5782,7 @@ pc.fuel=Math.round(pc.fuelMax*0.8*10)/10;
   }
   // 電車（2編成。カーブに合わせて1両ずつ向きを変える）
   function makeTrain(){
-    var train=new THREE.Group();var cars=[];
+    var train=new THREE.Group();train.userData.cullGroup=true;var cars=[];
     for(var car=0;car<3;car++){
       var cg=new THREE.Group();train.add(cg);cars.push(cg);
       var bodyMat=new THREE.MeshStandardMaterial({color:0xe8edf0,roughness:0.32,metalness:0.55});
@@ -5851,6 +5863,7 @@ pc.fuel=Math.round(pc.fuelMax*0.8*10)/10;
 function createPerson(opts){
   opts=opts||{};
   var g=new THREE.Group();g.rotation.order="YXZ";
+  g.userData.cullGroup=true;   /* 体と名前ラベルを一緒に表示・非表示する */
   var skin=mat(opts.skin||0xf0c8a0,0.62);
   var topM=mat(opts.top||0x3a6ea8,0.82),bottomM=mat(opts.bottom||0x33404e,0.88);
   var hairM=mat(opts.hair||0x2c2118,0.9);
@@ -7666,13 +7679,19 @@ function spawnApples(){
   }
 }
 function spawnMarkers(){
-  var beacon=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,17,24,1,true),
-    new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:0.20,side:THREE.DoubleSide,depthWrite:false}));
-  beacon.position.y=8.5;worldGroup.add(beacon);anim.marker=beacon;
-  var ring=new THREE.Mesh(new THREE.RingGeometry(1.15,1.5,36),
-    new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:0.9,side:THREE.DoubleSide,depthWrite:false}));
-  ring.rotation.x=-Math.PI/2;ring.position.y=0.26;ring.renderOrder=10;worldGroup.add(ring);anim.markerRing=ring;
-  var bang=labelSprite("！","#ffd23f",1.5);worldGroup.add(bang);anim.markerBang=bang;
+  /* ミッション案内マーカー。開始前と到着後は出さず、遠くからだけ薄く見える柱にする
+     （駅前で黄色い柱と「！」が出っぱなしで不具合に見えていたため）。
+     位置・濃さは updateMarkerVisuals が毎ステップ更新する。最初は全部隠しておく
+     （原点 0,0 に一瞬出るのも防ぐ）。 */
+  var beacon=new THREE.Mesh(new THREE.CylinderGeometry(0.8,1.05,13,20,1,true),
+    new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:0.14,side:THREE.DoubleSide,depthWrite:false}));
+  beacon.position.y=6.5;beacon.renderOrder=9;beacon.visible=false;
+  worldGroup.add(beacon);anim.marker=beacon;
+  var ring=new THREE.Mesh(new THREE.RingGeometry(1.0,1.35,36),
+    new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:0.85,side:THREE.DoubleSide,depthWrite:false}));
+  ring.rotation.x=-Math.PI/2;ring.position.y=0.26;ring.renderOrder=10;ring.visible=false;
+  worldGroup.add(ring);anim.markerRing=ring;
+  var bang=labelSprite("！","#ffd23f",1.3);bang.visible=false;worldGroup.add(bang);anim.markerBang=bang;
   var jobRing=new THREE.Mesh(new THREE.RingGeometry(1.6,2.0,36),
     new THREE.MeshBasicMaterial({color:0x4fd2e8,transparent:true,opacity:0.9,side:THREE.DoubleSide,depthWrite:false}));
   jobRing.rotation.x=-Math.PI/2;jobRing.position.y=0.26;jobRing.renderOrder=10;jobRing.visible=false;
@@ -13925,6 +13944,23 @@ if(e.target&&(e.target.id==="fbCategory"||e.target.id==="fbInclude"))saveGame(fa
 id は一度使ったら変えない・再利用しないこと（配信済み判定に使うため）。
 新しいお知らせはゲーム開始後に未読で1回だけ届き、既読状態はセーブに残る。 */
 var DEVELOPER_NOTICES=[
+{id:"2026-12-17-flicker-marker-fix",date:"2026年12月17日",
+title:"画面の点滅と、駅の黄色いマーク、人の姿・道路・電柱の表示を直しました",
+body:"ゲーム画面全体が点滅して見える問題と、駅に変な黄色いマークが出ていた問題を直しました。あわせて、名前だけ表示されて人の姿が消える、道路の表示がおかしい、電柱がないのに電線や明かりだけ出る、という表示の壊れ方も直しました。\n\n"+
+"【画面の点滅】\n"+
+"・描画解像度が短い間隔で上下して、そのたびに画面全体が一瞬光っていたのを直しました。解像度の調整はゆっくり・小さく行います。\n"+
+"・遠くの物を表示・非表示する仕組みが、NPCの名前ラベルや傘などを勝手に一瞬だけ再表示していたのを直しました。\n"+
+"・影の更新を毎フレーム寄りにして柔らかくし、影がちらつくのを減らしました。地面や壁の重なりでちらつくところも減らしています。\n"+
+"・フレームの間隔を均して、カクつき・点滅っぽさを減らしました。\n\n"+
+"【駅の黄色いマーク】\n"+
+"・あれはミッションの案内マーカーでした。駅員・佐藤さんの場所を示す黄色い柱と「！」が、近づいても出っぱなしで不具合のように見えていました。\n"+
+"・柱は細く薄くして、近づくほど薄くなり、到着すると足元の輪と「！」も一緒に消えるようにしました。\n"+
+"・ゲーム開始前の画面にも出なくなりました。\n\n"+
+"【人の姿・道路・電柱】\n"+
+"・遠くの物を表示・非表示する仕組みが、部品ごとに消していたのが原因でした。人・建物・車・街灯などは全体でまとめて表示・非表示するよう直したので、名前だけ浮いたり、電柱だけ消えて電線や明かりが残ったりしません。\n"+
+"・道路・横断歩道・中央線は常に道路と一緒に表示されるようにしました。短い道路や横断歩道だけ消えて壊れて見えることはなくなります。\n"+
+"・電線は電柱と電柱の区間ごとに分けて、電柱と同じ距離で一緒に表示・非表示されます。\n\n"+
+"まだ点滅が気になる場合は、スマホの設定で画質を「低画質」か「省電力」にすると安定します。"},
 {id:"2026-12-16-english",date:"2026年12月16日",
 title:"英語表記（English）を追加しました",
 body:"スマホの「設定・セーブ」に「言語 / Language」を追加しました。日本語とEnglishを切り替えられます。タイトル画面の「English」ボタンからも切り替えられます。\n\n"+
@@ -22701,7 +22737,7 @@ function buildSignals(){
       circles.push({x:px,z:pz,r:0.42});
     }
     function vehicleHead(axis,face,hx,hz){
-      var head=new THREE.Group();
+      var head=new THREE.Group();head.userData.cullGroup=true;
       head.position.set(hx,5.6,hz);
       head.rotation.y=face;
       box(2.42,0.88,0.16,mat(0xf2f2ea,0.55,0.1),0,0,-0.14,head);
@@ -22720,7 +22756,7 @@ function buildSignals(){
     }
     function pedHead(axis,face,px,pz){
       signalPole(px,pz,3.1);
-      var head=new THREE.Group();
+      var head=new THREE.Group();head.userData.cullGroup=true;
       head.position.set(px+Math.sin(face)*0.2,2.75,pz+Math.cos(face)*0.2);
       head.rotation.y=face;
       box(1.04,1.58,0.14,mat(0xf2f2ea,0.55,0.1),0,0,-0.13,head);
@@ -25721,32 +25757,54 @@ function updateInside(){
     if(found&&S.started&&!S.driving)toast(found.home?"自宅に帰った。ベッドで寝たり、机でセーブできる":found.name+"に入った",found.home?"#ff9ecb":"#9be7ff");
   }
 }
-function updateMarkersAndPrompt(){
-  var q=questInfo();
-  if(q.target&&anim.marker){
-    anim.marker.visible=anim.markerRing.visible=anim.markerBang.visible=true;
-    anim.marker.position.x=q.target.x;anim.marker.position.z=q.target.z;
-    anim.markerRing.position.x=q.target.x;anim.markerRing.position.z=q.target.z;
+/* マーカーの位置・濃さは毎ステップ更新する（0.07〜0.14秒ごとの間引き更新だと
+   相手NPCの移動に段差が付いてちらついて見えた）。柱は近づくほど薄くなり、
+   5m以内では消える（到着後に黄色い柱が視界を塞がない）。輪と「！」は残る。 */
+function updateMarkerVisuals(){
+  if(!anim.marker)return;
+  var q=S.started?questInfo():null;
+  if(q&&q.target){
+    var gy=groundHeightAt(q.target.x,q.target.z);
+    var pp=S.driving?S.driving.group.position:(player?player.group.position:camera.position);
+    var dist=Math.hypot(pp.x-q.target.x,pp.z-q.target.z);
+    var fade=clamp((dist-5)/9,0,1);
+    anim.marker.visible=fade>0.02;
+    anim.marker.material.opacity=0.14*fade;
+    anim.marker.position.set(q.target.x,gy+6.5,q.target.z);
+    /* 輪と「！」も到着（話しかけられる距離）で消える。残ると駅前で黄色い
+       マークが出っぱなしに見えるため。 */
+    var nearFade=clamp((dist-2.4)/2.6,0,1);
+    anim.markerRing.visible=nearFade>0.02;
+    anim.markerRing.material.opacity=0.85*nearFade;
+    anim.markerRing.position.set(q.target.x,gy+0.26,q.target.z);
     var s=1+Math.sin(elapsed*3.4)*0.14;anim.markerRing.scale.set(s,s,1);
-    anim.markerBang.position.set(q.target.x,3.6+Math.sin(elapsed*2.6)*0.22,q.target.z);
-  }else if(anim.marker){
+    anim.markerBang.visible=nearFade>0.02;
+    anim.markerBang.material.opacity=nearFade;
+    anim.markerBang.position.set(q.target.x,gy+3.3+Math.sin(elapsed*2.6)*0.18,q.target.z);
+  }else{
     anim.marker.visible=anim.markerRing.visible=anim.markerBang.visible=false;
   }
-  if(S.job&&anim.jobRing){
+  if(S.started&&S.job&&anim.jobRing){
     var jx=null,jz=null;
     if(S.job.type==="delivery"&&S.job.targetNpc){jx=S.job.targetNpc.group.position.x;jz=S.job.targetNpc.group.position.z}
-    else if(S.job.type==="farm"){jx=S.job.count>=3?npcByRole("farmer").group.position.x:-80;
-      jz=S.job.count>=3?npcByRole("farmer").group.position.z:90}
+    else if(S.job.type==="farm"){
+      var fa=S.job.count>=3?npcByRole("farmer"):null;
+      jx=fa?fa.group.position.x:-80;jz=fa?fa.group.position.z:90;
+    }
     else if(S.job.type==="luggage"){jx=S.job.x;jz=S.job.z}
     else if(S.job.type==="news"){
       var jt2=typeof jobTargetPos==="function"?jobTargetPos():null;
       if(jt2){jx=jt2.x;jz=jt2.z}
     }
     if(jx!==null){
-      anim.jobRing.visible=true;anim.jobRing.position.x=jx;anim.jobRing.position.z=jz;
+      anim.jobRing.visible=true;
+      anim.jobRing.position.set(jx,groundHeightAt(jx,jz)+0.26,jz);
       var js=1+Math.sin(elapsed*3.4+1)*0.14;anim.jobRing.scale.set(js,js,1);
     }else anim.jobRing.visible=false;
   }else if(anim.jobRing)anim.jobRing.visible=false;
+}
+function updateMarkersAndPrompt(){
+  updateMarkerVisuals();
   // プロンプト
   var prompt=$("prompt");
   if(S.started&&!S.driving&&!S.riding&&!S.dialogue&&!S.panelOpen&&!S.interrogating){
@@ -25820,7 +25878,7 @@ function updateEnvironment(dt){
   var moonAz=lerp(-1.05,1.05,moonT);
   var moonDir=_envMoonDir.set(Math.sin(moonAz)*0.8,0.75,-0.35).normalize();
   var lightDir=dark>0.62?moonDir:sunDir;
-  var _fx=Math.round(focus.x*2)/2,_fz=Math.round(focus.z*2)/2;
+  var _fx=Math.round(focus.x*4)/4,_fz=Math.round(focus.z*4)/4;
   sun.position.set(_fx,focus.y,_fz).addScaledVector(lightDir,190);
   sun.target.position.set(_fx,focus.y,_fz);
   sun.intensity=(1-dark)*(0.5+clamp(elev,0,1)*2.15)+dark*0.36;
@@ -26732,10 +26790,12 @@ function drawMinimap(){
 
 /* ============================== 画質（手動選択・Wi-Fiでないときだけ自動で低） ============================== */
 var QUALITY=[
-  {label:"高画質",pr:1.6,shadow:2048,grass:1,fog:430,fps:60,shadowEvery:2,cullSmall:115,cullMed:175,fx:1},
-  {label:"中画質",pr:1.35,shadow:1024,grass:0.6,fog:340,fps:60,shadowEvery:3,cullSmall:95,cullMed:150,fx:0.7},
-  {label:"低画質",pr:1.15,shadow:1024,grass:0.35,fog:275,fps:45,shadowEvery:3,cullSmall:85,cullMed:140,fx:0.5},
-  {label:"省電力",pr:0.85,shadow:512,grass:0.2,fog:235,fps:30,shadowEvery:6,cullSmall:70,cullMed:125,fx:0.3}
+  /* cullSmall/cullMed は同じ値にする。部品ごとに消える距離が違うと、電柱だけ消えて
+     電線・明かりが残る、人の体だけ消えて名前が浮く、といった壊れ方をしていた。 */
+  {label:"高画質",pr:1.6,shadow:2048,grass:1,fog:430,fps:60,shadowEvery:1,cullSmall:235,cullMed:235,fx:1},
+  {label:"中画質",pr:1.35,shadow:1024,grass:0.6,fog:340,fps:60,shadowEvery:2,cullSmall:205,cullMed:205,fx:0.7},
+  {label:"低画質",pr:1.15,shadow:1024,grass:0.35,fog:275,fps:45,shadowEvery:2,cullSmall:180,cullMed:180,fx:0.5},
+  {label:"省電力",pr:0.85,shadow:512,grass:0.2,fog:235,fps:30,shadowEvery:4,cullSmall:155,cullMed:155,fx:0.3}
 ];
 /* 電池残量が少ないときは自動で省電力（設定で選び直すとその選択を優先） */
 var _batteryLow=false,_batteryOverride=false;
@@ -26777,12 +26837,19 @@ function qualityStatusText(){
   if(kind==="wifi")return "Wi-Fi接続中です。設定どおり"+manual+"で表示しています。";
   return "設定どおり"+manual+"で表示しています。";
 }
+var _appliedQualityKey="";
 function applyQuality(){
   S.quality=effectiveQualityIndex();
   var q=QUALITY[S.quality];
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,q.pr)*
-    (typeof dynPr!=="undefined"?dynPr:1));
+  var pr=Math.min(window.devicePixelRatio||1,q.pr)*
+    (typeof dynPr!=="undefined"?dynPr:1);
   var ls=logicalSize();
+  /* 同じ画質・同じサイズ・同じ解像度なら何もしない。setPixelRatio/setSize は
+     描画バッファを作り直すので、resize のたびに呼ぶと画面全体が一瞬点滅する。 */
+  var key=S.quality+"|"+ls.w+"x"+ls.h+"|"+pr.toFixed(3);
+  if(key===_appliedQualityKey)return;
+  _appliedQualityKey=key;
+  renderer.setPixelRatio(pr);
   renderer.setSize(ls.w,ls.h);
   camera.aspect=ls.w/ls.h;
   camera.far=q.fog+260;camera.updateProjectionMatrix();
@@ -26815,7 +26882,7 @@ try{
 }catch(e){}
 var _resizeT=null;
 function applyQualitySoon(){
-  clearTimeout(_resizeT);_resizeT=setTimeout(applyQuality,90);
+  clearTimeout(_resizeT);_resizeT=setTimeout(applyQuality,220);
 }
 window.addEventListener("resize",applyQualitySoon);
 window.addEventListener("orientationchange",function(){setTimeout(applyQuality,60)});
@@ -27058,7 +27125,7 @@ $("startIchinoseki").addEventListener("click",function(){
    になっていた）。描画は1フレームに1回だけ行う。 */
 var mmTimer=0,hudTimer=0,saveTimer=0,lastFrameTime=performance.now(),frameCount=0;
 var simAcc=0,promptTimer=0,ambientAcc=0,preStartAcc=0,cullList=null,cullTimer=0;
-var dynPr=1,dynEmaMs=16,dynTimer=0;
+var dynPr=1,dynWorkEmaMs=8,dynTimer=0,nextRenderAt=0;
 function stepSimulation(dt){
 if(!S.started){
   preStartAcc+=dt;
@@ -27098,6 +27165,7 @@ elapsed+=dt;
     }
     promptTimer-=dt;
     if(promptTimer<=0){promptTimer=S.quality>=3?0.14:S.quality===2?0.1:0.07;updateMarkersAndPrompt()}
+    else updateMarkerVisuals();
     updateEnvironment(dt);
     updateCamera(dt);
     mmTimer-=dt;
@@ -27147,7 +27215,11 @@ function frame(){
   var _fpsCap=_q.fps||60;
   if(!S.started)_fpsCap=Math.min(_fpsCap,30);
   else if(S.panelOpen&&S.quality>=2)_fpsCap=Math.min(_fpsCap,20);
-  if(now-lastFrameTime<1000/_fpsCap-1)return;
+  /* 次回描画時刻をスケジュールして間隔を均す（前回からの経過だけで判定すると
+     わずかなジッタで1フレーム飛んで、点滅・カクつきに見えた） */
+  var _interval=1000/_fpsCap;
+  if(now<nextRenderAt-1)return;
+  nextRenderAt=(now-nextRenderAt>_interval)?now+_interval:nextRenderAt+_interval;
   updatePlayTime();
   frameCount++;
   var frameDt=(now-lastFrameTime)/1000;lastFrameTime=now;
@@ -27168,16 +27240,23 @@ function frame(){
     handleCrash(err,"frame");
   }
   if(steps===0&&frameCount>2)return;
-  if(dynEmaMs>140&&frameCount%3!==0)return;
-  if(dynEmaMs>70&&frameCount%2!==0)return;
+  /* 重いときに描画だけ間引くと、シミュレーションは進むのに絵が止まって
+     点滅して見えるので間引かない。負荷は動的解像度側で下げる。 */
   cullTimer-=frameDt;
   if(cullList&&cullTimer<=0){
     cullTimer=S.quality>=3?1.0:0.6;
     var cx=camera.position.x,cz=camera.position.z;
     for(var ci=0;ci<cullList.length;ci++){
       var ce=cullList[ci],mw=ce.o.matrixWorld.elements;
-      var dx=mw[12]-cx,dz=mw[14]-cz;
-      ce.o.visible=(dx*dx+dz*dz)<ce.d2;
+      var dx=mw[12]+(ce.ox||0)-cx,dz=mw[14]+(ce.oz||0)-cz,dd=dx*dx+dz*dz;
+      /* 自分が隠したものだけを戻す。他の処理が消したもの（NPCの名前ラベル・傘・
+         価格表示など）を勝手に再表示すると、0.6秒ごとに1フレームだけ光って
+         画面全体が点滅して見えていた。境界では20%のヒステリシスで出入りを防ぐ。 */
+      if(ce.culled){
+        if(dd<ce.d2){ce.culled=false;ce.o.visible=true}
+      }else if(dd>ce.d2*1.44&&ce.o.visible){
+        ce.culled=true;ce.o.visible=false;
+      }
     }
   }   /* 120Hz等で状態が進んでいない描画は省く */
   if(frameCount%((QUALITY[S.quality]||QUALITY[0]).shadowEvery||2)===0)
@@ -27188,20 +27267,28 @@ function frame(){
   }catch(err){
     handleCrash(err,"render");
   }
-  /* 動的解像度：重い端末では描画解像度だけを下げて速度を保つ（設定は変えない） */
+  /* 動的解像度：重い端末では描画解像度だけを下げて速度を保つ（設定は変えない）。
+     判定はフレーム間隔ではなく実際の処理時間（シミュレーション＋描画）で行う。
+     間隔で判定すると fps 上限に張り付いて下がり続け、setPixelRatio のたびに
+     描画バッファが作り直されて画面全体が点滅していた。変更は2.5秒に1回まで、
+     1回の変化も小さくして、上下に振れないよう判定に幅を持たせる。 */
   if(frameDt>0){
-    dynEmaMs=dynEmaMs*0.92+frameDt*1000*0.08;
+    var workMs=performance.now()-frameStart;
+    dynWorkEmaMs=dynWorkEmaMs*0.94+workMs*0.06;
     dynTimer+=frameDt;
-    if(dynTimer>0.8){
+    if(dynTimer>2.5){
       dynTimer=0;
       var q=QUALITY[S.quality]||QUALITY[0];
       var _targetMs=1000/(q.fps||60);
-      if(dynEmaMs>_targetMs*1.3&&dynPr>0.5){
-        dynPr=Math.max(0.5,dynPr-0.14);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,q.pr)*dynPr);
-      }else if(dynEmaMs<_targetMs*0.78&&dynPr<1){
-        dynPr=Math.min(1,dynPr+0.1);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,q.pr)*dynPr);
+      var nextPr=dynPr;
+      if(dynWorkEmaMs>_targetMs*1.12&&dynPr>0.55)nextPr=Math.max(0.55,dynPr-0.1);
+      else if(dynWorkEmaMs<_targetMs*0.5&&dynPr<1)nextPr=Math.min(1,dynPr+0.08);
+      if(Math.abs(nextPr-dynPr)>0.01){
+        dynPr=nextPr;
+        var _pr=Math.min(window.devicePixelRatio||1,q.pr)*dynPr;
+        renderer.setPixelRatio(_pr);
+        var _ls=logicalSize();
+        _appliedQualityKey=S.quality+"|"+_ls.w+"x"+_ls.h+"|"+_pr.toFixed(3);
       }
     }
   }
@@ -27223,22 +27310,50 @@ setTimeout(function(){
     if(hint)hint.textContent=origHint;
     var ls=$("locStatus");
     if(ls)ls.textContent="岩手県一関市の町で遊べます（マップ固定・位置情報は使いません）";
-    applyQuality();
+    _appliedQualityKey="";applyQuality();   /* 世界構築後に草・カリング距離まで確実に反映する */
     try{
       cullList=[];
+      var _cq=QUALITY[S.quality]||QUALITY[0];
+      /* 遠距離カリングの対象は「まとまり」単位だけにする。
+         以前は部品ごとに消していたため、人の体だけ消えて名前が浮く、電柱だけ
+         消えて電線・明かりが残る、横断歩道だけ消えて道路が壊れて見える、と
+         いった表示の壊れ方が起きていた。
+         対象: userData.cullGroup のグループ（人・建物・車・街灯など全体）、
+               worldGroup 直下の単体メッシュ／電線（電柱・看板・木など）。
+         除外: スプライト（名前ラベル・光の輪は親グループと一緒に消える）、
+               地面レイヤー（renderOrder>0 の道路・横断歩道・区画は道路と一緒に
+               常に見せる）、案内マーカー、巨大な面（地面・山・川）。 */
+      scene.updateMatrixWorld(true);
       scene.traverse(function(o){
-        if(!o.isMesh&&!o.isSprite)return;
-        var r=3;
-        if(o.isSprite)r=Math.max(o.scale.x,o.scale.y);
-        else if(o.geometry){
-          if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();
-          r=o.geometry.boundingSphere?o.geometry.boundingSphere.radius:3;
-          var ms=Math.max(o.scale.x,o.scale.y,o.scale.z);
-          if(ms>0)r*=ms;
+        if(o===anim.marker||o===anim.markerRing||o===anim.markerBang||o===anim.jobRing)return;
+        var isGroup=!!(o.userData&&o.userData.cullGroup);
+        if(!isGroup){
+          if(o.isSprite||o.isInstancedMesh)return;
+          if(!o.isMesh&&!o.isLineSegments)return;
+          if(o.parent!==worldGroup)return;      /* 部品は親グループ側で扱う */
+          if(o.renderOrder>0)return;            /* 道路・横断歩道などの地面レイヤー */
         }
-        if(r>16)return;
-        var lim=r<4?115:175;
-        cullList.push({o:o,d2:lim*lim,r:r});
+        var center=new THREE.Vector3(),r=3;
+        if(isGroup){
+          var bb=new THREE.Box3().setFromObject(o);
+          if(bb.isEmpty())return;
+          bb.getCenter(center);
+          r=bb.getSize(new THREE.Vector3()).length()/2;
+          if(r>60)return;                       /* 大きすぎる建物群は消さない */
+        }else if(o.geometry){
+          if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();
+          var bs=o.geometry.boundingSphere;
+          if(!bs)return;
+          center.copy(bs.center).applyMatrix4(o.matrixWorld);
+          var ms=Math.max(o.scale.x,o.scale.y,o.scale.z);
+          r=bs.radius*(ms>0?ms:1);
+          if(r>16)return;
+        }else return;
+        var lim=_cq.cullMed;
+        /* 中心のずれ（電線のように原点が中心でない物）を覚えて距離判定に使う */
+        cullList.push({o:o,d2:lim*lim,r:r,culled:false,
+          ox:center.x-o.matrixWorld.elements[12],
+          oz:center.z-o.matrixWorld.elements[14]});
       });
     }catch(e){cullList=null}
     lastFrameTime=performance.now();
