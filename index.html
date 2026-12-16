@@ -966,7 +966,7 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
 </div>
 
 <div class="panel" id="gunPanel">
-  <h2>銃砲店 いちのせきアームズ</h2>
+  <h2>銃砲店 磐井アームズ</h2>
   <div class="sub" id="gunSub"></div>
   <div class="sub">所持金 <b id="gunMoney" style="color:#7ee787"></b></div>
   <div id="gunRows"></div>
@@ -1248,45 +1248,45 @@ function closedDaysLabel(days){
 }
 var SHOP_HOURS={
   "商店街・鈴木さんの店":[9,19],
-  "パン工房こむぎ":[7,18],
-  "らーめん一関亭":[11,21],
-  "本と文具 さくら堂":[9,19],
-  "カフェ川辺":[8,20],
-  "青果まるや":[8,19],
-  "電器のタカハシ":[9,19],
-  "スーパーまるや東岸店":[9,22],
-  "食堂 さくら":[11,21],
-  "本屋 ブックガーデン":[10,20],
-  "服屋 モード一関":[10,19],
-  "ゲームショップ ピクセル":[10,21],
-  "銃砲店 いちのせきアームズ":[10,18],
+  "パン工房こむぎ畑":[7,18],
+  "らーめん磐井亭":[11,21],
+  "本と文具 さくら屋":[9,19],
+  "カフェ川辺テラス":[8,20],
+  "青果まるか":[8,19],
+  "電器のタカハラ":[9,19],
+  "スーパーまるか東岸店":[9,22],
+  "食堂 はなさくら":[11,21],
+  "本屋 ブックの庭":[10,20],
+  "服屋 モード磐井":[10,19],
+  "ゲームショップ ピクセル屋":[10,21],
+  "銃砲店 磐井アームズ":[10,18],
   "市立図書館":[9,20],
   "カーディーラー":[10,18],
   "ジム":[7,22],
   "フィットネスジム":[7,22],
-  "高橋リンゴ園":[6,17],
+  "高橋リンゴ農園":[6,17],
   "リンゴ直売所":[6,17]
 };
 /* 店ごとの定休日（0=日曜〜6=土曜）。載っていない店・空配列は年中無休 */
 var SHOP_CLOSED_DAYS={
   "商店街・鈴木さんの店":[0],
-  "パン工房こむぎ":[1],
-  "らーめん一関亭":[2],
-  "本と文具 さくら堂":[0],
-  "カフェ川辺":[3],
-  "青果まるや":[0],
-  "電器のタカハシ":[4],
-  "スーパーまるや東岸店":[],
-  "食堂 さくら":[1],
-  "本屋 ブックガーデン":[2],
-  "服屋 モード一関":[3],
-  "ゲームショップ ピクセル":[],
-  "銃砲店 いちのせきアームズ":[0,1],
+  "パン工房こむぎ畑":[1],
+  "らーめん磐井亭":[2],
+  "本と文具 さくら屋":[0],
+  "カフェ川辺テラス":[3],
+  "青果まるか":[0],
+  "電器のタカハラ":[4],
+  "スーパーまるか東岸店":[],
+  "食堂 はなさくら":[1],
+  "本屋 ブックの庭":[2],
+  "服屋 モード磐井":[3],
+  "ゲームショップ ピクセル屋":[],
+  "銃砲店 磐井アームズ":[0,1],
   "市立図書館":[1],
   "カーディーラー":[3],
   "ジム":[],
   "フィットネスジム":[],
-  "高橋リンゴ園":[],
+  "高橋リンゴ農園":[],
   "リンゴ直売所":[]
 };
 function shopHoursFor(name){
@@ -2576,7 +2576,7 @@ function buildKonbiniStores(){
 function buildGasStations(){
 gasStations=[];
 var defs=[
-{name:"ガソリンスタンド いちのせき中央",x:88,z:39,w:20,d:22,
+{name:"ガソリンスタンド 磐井中央",x:88,z:39,w:20,d:22,
 shopZ:46,pumpZ:34,signX:80,signZ:29.5,signRot:Math.PI},
 {name:"ガソリンスタンド 南町",x:62,z:80,w:22,d:20,
 shopZ:86,pumpZ:78,signX:54,signZ:88.5,signRot:0}
@@ -2897,9 +2897,9 @@ function buildTown(){
   landmarks.push({name:place.school,x:72,z:-52,type:"school",color:"#ffb03a"});
   /* ---- 商店街（メインストリート東側） ---- */
   var shops=[
-    {n:"パン工房こむぎ",c:"#f2e3c8",a:0xd98a3a},{n:"らーめん一関亭",c:"#e8d8c8",a:0xc1272d},
-    {n:"本と文具 さくら堂",c:"#dde6dd",a:0x3f7a5c},{n:"カフェ川辺",c:"#e6ddce",a:0x6a4a7a},
-    {n:"青果まるや",c:"#e2ecd4",a:0x5c9a3a},{n:"電器のタカハシ",c:"#d8e2ea",a:0x2b6cb0}
+    {n:"パン工房こむぎ畑",c:"#f2e3c8",a:0xd98a3a},{n:"らーめん磐井亭",c:"#e8d8c8",a:0xc1272d},
+    {n:"本と文具 さくら屋",c:"#dde6dd",a:0x3f7a5c},{n:"カフェ川辺テラス",c:"#e6ddce",a:0x6a4a7a},
+    {n:"青果まるか",c:"#e2ecd4",a:0x5c9a3a},{n:"電器のタカハラ",c:"#d8e2ea",a:0x2b6cb0}
   ];
   var order=shops.slice();for(var si=order.length-1;si>0;si--){var sj=Math.floor(rng()*(si+1));var tmp=order[si];order[si]=order[sj];order[sj]=tmp}
   order.forEach(function(s,i){
@@ -3038,13 +3038,13 @@ function buildExpansion(){
   /* 東岸の店並み。東西の道路（大通り z=18・南通り z=96）を塞がないよう、
      道路と道路の間の区画に収まる z に置く（建物の奥行きは13）。 */
   var shops=[
-    {n:"コンビニ いちのせき",c:"#e8f2e8",a:0x2e8b57,z:-40,clerk:"店員・あおいさん"},
-    {n:"スーパーまるや東岸店",c:"#f2e8d8",a:0xe07a1e,z:-16,clerk:"店員・けんさん"},
-    {n:"食堂 さくら",c:"#f2e2e2",a:0xc1272d,z:2,clerk:"店員・はなさん"},
-    {n:"本屋 ブックガーデン",c:"#e2e8f2",a:0x2b6cb0,z:36,clerk:"店員・しおりさん"},
-    {n:"服屋 モード一関",c:"#efe2f2",a:0x7a4a9a,z:60,clerk:"店員・ゆめさん"},
-    {n:"ゲームショップ ピクセル",c:"#e2f2ee",a:0x1d9e8f,z:80,clerk:"店員・れおさん"},
-    {n:"銃砲店 いちのせきアームズ",c:"#e8e2d8",a:0x5c4030,z:116,clerk:"店員・黒田さん"}
+    {n:"コンビニ いわい東岸店",c:"#e8f2e8",a:0x2e8b57,z:-40,clerk:"店員・あおいさん"},
+    {n:"スーパーまるか東岸店",c:"#f2e8d8",a:0xe07a1e,z:-16,clerk:"店員・けんさん"},
+    {n:"食堂 はなさくら",c:"#f2e2e2",a:0xc1272d,z:2,clerk:"店員・はなさん"},
+    {n:"本屋 ブックの庭",c:"#e2e8f2",a:0x2b6cb0,z:36,clerk:"店員・しおりさん"},
+    {n:"服屋 モード磐井",c:"#efe2f2",a:0x7a4a9a,z:60,clerk:"店員・ゆめさん"},
+    {n:"ゲームショップ ピクセル屋",c:"#e2f2ee",a:0x1d9e8f,z:80,clerk:"店員・れおさん"},
+    {n:"銃砲店 磐井アームズ",c:"#e8e2d8",a:0x5c4030,z:116,clerk:"店員・黒田さん"}
   ];
   shops.forEach(function(shop){
     var x=158,z=shop.z;
@@ -3072,7 +3072,7 @@ function buildExpansion(){
     addProp(pt[0],pt[1],i%2?"barrel":"crate");
   });
   /* キャンプ場（南西） */
-  signPlane("一関キャンプ場",9,1.6,"#2e5f43","#ffffff",-132,3.2,84,0);
+  signPlane("磐井川キャンプ場",9,1.6,"#2e5f43","#ffffff",-132,3.2,84,0);
   [[-140,92],[-128,96],[-136,106],[-122,88]].forEach(function(pt,i){
     var tent=new THREE.Mesh(new THREE.ConeGeometry(2.6,2.4,4),
       mat([0xe07a1e,0x2b6cb0,0x2e8b57,0xc1272d][i],0.9));
@@ -4173,7 +4173,7 @@ var PERSON_PROFILES={
   "店員・千葉さん":{topic:"南町のスイーツ",fav:"プリン",spot:"南町のコンビニ",phrase:"甘いものは正義です",worry:"カフェ系の在庫"},
   "店員・あおいさん":{topic:"東岸の新商品",fav:"弁当",spot:"東岸のコンビニ",phrase:"品ぞろえ自慢です",worry:"弁当の入荷時間"},
   "店員・けんさん":{topic:"まとめ買いのコツ",fav:"焼きたてのパン",spot:"スーパーの入口",phrase:"お得ですよ",worry:"特売の在庫"},
-  "店員・はなさん":{topic:"食堂の今日の献立",fav:"焼きそばパン",spot:"食堂さくらの前",phrase:"今日も美味しいですよ",worry:"仕込みの時間"},
+  "店員・はなさん":{topic:"食堂の今日の献立",fav:"焼きそばパン",spot:"食堂はなさくらの前",phrase:"今日も美味しいですよ",worry:"仕込みの時間"},
   "店員・しおりさん":{topic:"新刊の入荷",fav:"小説",spot:"本屋の棚の前",phrase:"新刊、入りました",worry:"取り寄せの本"},
   "店員・ゆめさん":{topic:"季節の服",fav:"スカーフ",spot:"服屋の鏡の前",phrase:"似合ってますよ",worry:"季節の入れ替え"},
   "店員・れおさん":{topic:"新作ゲーム",fav:"エナジーバー",spot:"ゲームショップの棚",phrase:"新作、熱いですよ",worry:"予約の受付"}
@@ -6092,8 +6092,8 @@ if(anim.myCar){anim.myCar.group.visible=true;anim.myCar.fuel=anim.myCar.fuelMax}
         ]));
       }
       else if(npc.role==="gunshop"){
-        showDialogue([{name:npc.name,text:bondLine(npc,"いらっしゃいませ、銃砲店いちのせきアームズです（"+shopHoursLabel("銃砲店 いちのせきアームズ")+"）。銃の所持は許可制で、年齢・信頼・犯罪歴の審査があります。南には射撃場もありますよ。",
-          "銃の所持は許可制で、年齢・信頼・犯罪歴の審査があります（"+shopHoursLabel("銃砲店 いちのせきアームズ")+"）。南には射撃場もありますよ。")}],null,[
+        showDialogue([{name:npc.name,text:bondLine(npc,"いらっしゃいませ、銃砲店磐井アームズです（"+shopHoursLabel("銃砲店 磐井アームズ")+"）。銃の所持は許可制で、年齢・信頼・犯罪歴の審査があります。南には射撃場もありますよ。",
+          "銃の所持は許可制で、年齢・信頼・犯罪歴の審査があります（"+shopHoursLabel("銃砲店 磐井アームズ")+"）。南には射撃場もありますよ。")}],null,[
           {label:"銃と弾薬を見る",action:function(){openGunShop()}},
           {label:"ルールを聞く",action:function(){
             showDialogue([
@@ -6143,7 +6143,7 @@ function startJob(type,payBase,listingId){
   var directHours={
     delivery:{win:[9,19],dur:0,place:"商店街・鈴木さんの店",days:[1,2,3,4,5,6]},
     clerk:{win:[9,19],dur:30,place:"商店街・鈴木さんの店",days:[1,2,3,4,5,6]},
-    farm:{win:[6,17],dur:0,place:"高橋リンゴ園",days:[1,2,3,4,5,6]},
+    farm:{win:[6,17],dur:0,place:"高橋リンゴ農園",days:[1,2,3,4,5,6]},
     luggage:{win:[8,18],dur:0,place:"駅の窓口",days:[0,1,2,3,4,5,6]},
     news:{win:[4,9],dur:0,place:"新聞配達",days:[0,1,2,3,4,5,6]}
   }[type];
@@ -6223,20 +6223,20 @@ var STORE_PROFILES={
     items:["apple","cider","applepie","onigiri","tea","water","coffee","bread"]},
   "コンビニ南町店":{catch:"スイーツとカフェ系が充実",mult:1.05,
     items:["pudding","ichigo","matcha","coffee","bento","bread","juice","tea"]},
-  "コンビニ いちのせき":{catch:"東岸の新市街。品揃え豊富だが少し高め",mult:1.08,
+  "コンビニ いわい東岸店":{catch:"東岸の新市街。品揃え豊富だが少し高め",mult:1.08,
     items:["onigiri","tunamayo","bento","pudding","coffee","cider","amazake","sports","bar","water"]},
   "商店街・鈴木さんの店":{catch:"商店街の老舗。常連価格でお得",mult:0.92,
     items:["onigiri","bread","melonpan","apple","applepie","matcha","tea","juice","water"]},
-  "スーパーまるや東岸店":{catch:"スーパー価格で一番安い。まとめ買い向け",mult:0.88,
+  "スーパーまるか東岸店":{catch:"スーパー価格で一番安い。まとめ買い向け",mult:0.88,
     items:["onigiri","bread","apple","juice","water","tea","bento","amazake","ichigo","melonpan"]},
-  "食堂 さくら":{catch:"食堂のテイクアウト。弁当と焼きそばパンが人気",mult:1.0,
+  "食堂 はなさくら":{catch:"食堂のテイクアウト。弁当と焼きそばパンが人気",mult:1.0,
     adj:{bento:0.9,yakisoba:0.9},
     items:["bento","yakisoba","onigiri","amazake","tea"]},
-  "本屋 ブックガーデン":{catch:"本屋。読むと勉強経験値が上がる本がそろう",mult:1.0,
+  "本屋 ブックの庭":{catch:"本屋。読むと勉強経験値が上がる本がそろう",mult:1.0,
     items:["manga","novel","reference"]},
-  "服屋 モード一関":{catch:"服屋。おしゃれアイテムがそろう",mult:1.0,
+  "服屋 モード磐井":{catch:"服屋。おしゃれアイテムがそろう",mult:1.0,
     items:["cap","scarf"]},
-  "ゲームショップ ピクセル":{catch:"ゲームショップ。遊ぶと元気になるソフト",mult:1.0,
+  "ゲームショップ ピクセル屋":{catch:"ゲームショップ。遊ぶと元気になるソフト",mult:1.0,
     items:["game","bar","juice"]}
 };
 function storeProfile(name){
@@ -6725,7 +6725,7 @@ function licenseCheck(){
   return{ok:true};
 }
 var LICENSE_FEE=5000;
-function openGunShop(){if(!requireShopOpen("銃砲店 いちのせきアームズ"))return;renderGunShop();openPanel("gunPanel")}
+function openGunShop(){if(!requireShopOpen("銃砲店 磐井アームズ"))return;renderGunShop();openPanel("gunPanel")}
 function statBar(label,val,max,display,color1,color2){
   var pct=Math.round(clamp((Number(val)||0)/max,0,1)*100);
   return '<div class="stat"><span class="lb">'+label+'</span>'+
@@ -6912,7 +6912,7 @@ function gunRow(g,title,descHtml,priceText,btns){
   btns.forEach(function(b){
     var btn=document.createElement("button");btn.className=b.cls;btn.textContent=b.label;
     btn.addEventListener("click",function(){
-      if(!requireShopOpen("銃砲店 いちのせきアームズ")){closePanels();return}
+      if(!requireShopOpen("銃砲店 磐井アームズ")){closePanels();return}
       b.action();
     });box.appendChild(btn);
   });
@@ -6922,7 +6922,7 @@ function renderGunShop(){
   var gs=gunsState();
   $("gunMoney").textContent=fmtMoney(S.money);
   var lc=licenseCheck();
-  $("gunSub").innerHTML=shopHoursLabel("銃砲店 いちのせきアームズ")+"。銃の所持は許可制です。所持許可証：<b>"+(gs.license?"あり":"なし")+"</b>"+
+  $("gunSub").innerHTML=shopHoursLabel("銃砲店 磐井アームズ")+"。銃の所持は許可制です。所持許可証：<b>"+(gs.license?"あり":"なし")+"</b>"+
     "／年齢 "+S.age+"歳／信頼度 "+trustScore()+
     "／犯罪プロファイル「"+crimeLevelName()+"」<br>"+
     "<span style='opacity:.85'>市街地での発砲や人への発砲は犯罪です。撃つなら東岸の射撃場（銃砲店の南）か、正当防衛のときだけ。</span>";
@@ -6932,7 +6932,7 @@ function renderGunShop(){
       lc.ok?"安全講習を受けて許可証を取得する（手数料"+fmtMoney(LICENSE_FEE)+"）":lc.reason,
       fmtMoney(LICENSE_FEE),[
       {label:"申請",cls:"buy",action:function(){
-        if(!requireShopOpen("銃砲店 いちのせきアームズ")){closePanels();return}
+        if(!requireShopOpen("銃砲店 磐井アームズ")){closePanels();return}
         var c=licenseCheck();
         if(!c.ok){toast(c.reason,"#ffb03a");return}
         if(S.money<LICENSE_FEE){toast("お金が足りない","#ff8a7a");return}
@@ -11477,6 +11477,21 @@ if(e.target&&(e.target.id==="fbCategory"||e.target.id==="fbInclude"))saveGame(fa
 id は一度使ったら変えない・再利用しないこと（配信済み判定に使うため）。
 新しいお知らせはゲーム開始後に未読で1回だけ届き、既読状態はセーブに残る。 */
 var DEVELOPER_NOTICES=[
+{id:"2026-12-16-feedback-ingame-send",date:"2026年12月16日",
+title:"開発者へ、ゲーム内でそのまま送れるようにしました",
+body:"「開発者へ」の送信を、メールアプリに飛ぶ形ではなく、ゲーム内でそのまま送れる形に戻しました。\n\n"+
+"・「ゲーム内で開発者へ送信する」を押すと、この画面のまま開発者へ送れます。\n"+
+"・送信中・送信完了・送信失敗は必ず画面に表示されます。返事が無くても15秒で失敗表示になり、もう一度送れます。失敗したときは理由も出て、下書きは残ります。\n"+
+"・失敗したときは、本文をコピーして宛先 ichinoseki-open-world@muse.ai へ送ることもできます。"},
+{id:"2026-12-16-shop-names-feedback-fix",date:"2026年12月16日",
+title:"お店の名前を少し変え、開発者への送信を直しました",
+body:"公開に備えて、実在のお店と紛らわしくないよう、固有名のお店の名前を少しずつ変えました。\n\n"+
+"・パン工房こむぎ畑、らーめん磐井亭、本と文具 さくら屋、カフェ川辺テラス、青果まるか、電器のタカハラ\n"+
+"・コンビニ いわい東岸店、スーパーまるか東岸店、食堂 はなさくら、本屋 ブックの庭、服屋 モード磐井、ゲームショップ ピクセル屋、銃砲店 磐井アームズ\n"+
+"・高橋リンゴ農園、いちのせきかわら版販売店、磐井川キャンプ場、ガソリンスタンド 磐井中央なども合わせました。お店の場所・営業時間・品ぞろえは今までどおりです。\n\n"+
+"あわせて、スマホの「開発者へ」で送信ボタンを押しても何も起こらなかった問題を直しました。ボタン側と処理側の名前が食い違っていたのが原因です。\n\n"+
+"・「ゲーム内で開発者へ送信する」を押すと、この画面のまま開発者へ送れます。送信中・送信完了・送信失敗は必ず表示されます。\n"+
+"・送信に失敗したときは、本文をコピーして宛先へ送ることもできます。下書きと作成履歴はセーブに残ります。"},
 {id:"2026-12-16-chat-scroll-fix2",date:"2026年12月16日",
 title:"メッセージが勝手に下へ動く問題を根本から直しました",
 body:"前回の修正でも直らなかったので、仕組み自体を変えました。\n\n"+
@@ -11522,7 +11537,7 @@ body:"仕事と電話の仕組みを変えました。\n\n"+
 "・出なかったら留守電にメッセージを残せます。相手によっては、授業や仕事が終わったころに折り返し電話やメッセージが来ます。短時間に何度もかけ直すと、かえって出にくくなります。\n"+
 "・相手からかかってくる電話も、社交的な人や恋人が中心になりました。お店の人から私用電話は来ません。\n\n"+
 "【建物と道路】\n"+
-"・ゲームショップ ピクセルが南通りの真上にあって道路を塞いでいたので、道路と道路の間の区画へ移しました。同じ東岸の店並みで大通りの上にあった食堂さくらも移し、店並み全体を道路にかからない配置に直しました。\n"+
+"・ゲームショップ ピクセル屋が南通りの真上にあって道路を塞いでいたので、道路と道路の間の区画へ移しました。同じ東岸の店並みで大通りの上にあった食堂はなさくらも移し、店並み全体を道路にかからない配置に直しました。\n"+
 "・他の建物も全部調べ、東岸駅の建物とホームが大通りにかかっていた点と、コンビニリンゴ畑店の端がリンゴ畑通りにかかっていた点を直しました。\n\n"+
 "\n"+
 "・電話がかかってくると着信音が鳴るようになりました。折り返しの電話でも鳴ります。出る・出ない・期限切れで止まります。\n"+
@@ -11660,13 +11675,13 @@ body:"スマホに「求人」アプリを追加しました。\n\n"+
 title:"店ごとに品揃えと価格が変わりました",
 body:"お店の個性を付けました。\n\n"+
 "・コンビニは店ごとに品揃えと価格が違います。駅前店は弁当が充実して少し高め、学校前店はパンとエナジー系が安く、リンゴ畑店はリンゴ製品が産地価格、南町店はスイーツとカフェ系、住宅街店は和スイーツと安さが自慢です。\n"+
-"・商店街の鈴木さんの店、スーパーまるや、食堂さくらでも買い物ができます。東岸の本屋・服屋・ゲームショップでも、本や服、ゲームソフトが買えるようになりました。\n"+
+"・商店街の鈴木さんの店、スーパーまるか、食堂はなさくらでも買い物ができます。東岸の本屋・服屋・ゲームショップでも、本や服、ゲームソフトが買えるようになりました。\n"+
 "・各店で毎日1品が「今日の特売」で2割引になります。店員さんに聞くと教えてくれます。\n"+
 "・自動販売機も場所によって品揃えと価格が変わります。駅前は高め、学校近くや住宅街は安めです。\n\n"+
 "安い店を探して回るのも楽しいですよ。"},
 {id:"2026-12-16-guns",date:"2026年12月16日",
 title:"銃社会になりました（銃砲店オープン）",
-body:"東岸に銃砲店「いちのせきアームズ」がオープンしました。銃の所持は許可制です。\n\n"+
+body:"東岸に銃砲店「磐井アームズ」がオープンしました。銃の所持は許可制です。\n\n"+
 "・エアガンは16歳から許可証なしで買えます。散弾銃・猟銃は18歳以上で所持許可証が必要、拳銃・短機関銃・アサルトライフル・狙撃銃などは20歳以上で信頼度も必要です。\n"+
 "・許可証は銃砲店で安全講習を受けて申請できます。犯罪プロファイルが高いと許可されず、銃も買えません。許可証なしで持ち歩くと警察に没収され、罰金がかかります。\n"+
 "・銃は全10種。威力・連射・射程・価格がそれぞれ違います。スコープ付きの銃は「構える」ボタンでスコープを覗けます。装備中はクロスヘア（照準）が表示されます。\n"+
@@ -12846,7 +12861,7 @@ var STAFF_COMMERCIAL={
   morita:[["train","お知らせ：環状線は通常運行です。車窓から磐井川とリンゴ畑が見えますよ。"],
         ["train","ご案内：東岸駅からは商店街や銃砲店へ歩いて行けます。"],
         ["train","お知らせ：忘れ物のお問い合わせは駅の窓口までお願いいたします。"]],
-  takahashi:[["apple","お知らせ：高橋リンゴ園のリンゴが旬です。商店街の鈴木さんの店で販売中です。"],
+  takahashi:[["apple","お知らせ：高橋リンゴ農園のリンゴが旬です。商店街の鈴木さんの店で販売中です。"],
         ["work","求人のお知らせ：リンゴ畑の農作業スタッフを募集しています。詳しくはスマホの求人アプリをご覧ください。"],
         ["apple","ご案内：リンゴ畑店ではりんごサイダーとアップルパイがおすすめです。産地価格で販売中です。"],
         ["apple","お知らせ：今年のリンゴは甘くて出来がいいです。ぜひ味見にいらしてください。"]],
@@ -12872,7 +12887,7 @@ var STAFF_CONTEXT={
         festival:["お知らせ：お祭りの日は駅もにぎわいます。お帰りの電車の時刻をご確認ください。"]},
   takahashi:{rain:["お知らせ：雨の日は畑の足元がぬかるみます。直売のご利用はお気をつけてお越しください。"],
         snow:["お知らせ：雪の季節はリンゴの木も休眠中です。直売は通常通り行っています。"],
-        festival:["お知らせ：お祭りの屋台で、高橋リンゴ園のリンゴ飴を販売します。ぜひお立ち寄りください。"]},
+        festival:["お知らせ：お祭りの屋台で、高橋リンゴ農園のリンゴ飴を販売します。ぜひお立ち寄りください。"]},
   suzuki:{rain:["お知らせ：雨の日は温かいお茶と焼きたてパンがおすすめです。商店街でお待ちしています。"],
         snow:["お知らせ：雪の日は店先が滑りやすくなっています。お気をつけてお越しください。"],
         festival:["お知らせ：お祭りの日は商店街がにぎわいます。屋台とあわせてお店にもお立ち寄りください。"]},
@@ -14347,7 +14362,7 @@ var JOB_LISTINGS=[
    desc:"レジ打ちと品出し、店内清掃のお仕事です。24時間営業なので、夜のシフトは夜間手当が付きます。未経験歓迎。",
    req:"明るく挨拶できる方。犯罪歴のある方はお断りする場合があります。"},
   {id:"farm-hand",kind:"visit",work:"farm",workDays:[1,2,3,4,5,6],title:"リンゴ畑の農作業スタッフ",
-   employer:"高橋リンゴ園",npcName:"農家・高橋さん",role:"farmer",
+   employer:"高橋リンゴ農園",npcName:"農家・高橋さん",role:"farmer",
    place:"リンゴ畑",x:-80,z:88,pay:800,minutes:0,
    workHours:[6,17],applyHours:[6,17],
    desc:"リンゴの収穫と運搬を手伝ってもらいます。リンゴを3個集めて高橋さんへ届ける仕事です。農業に興味のある方歓迎。",
@@ -14359,7 +14374,7 @@ var JOB_LISTINGS=[
    desc:"商店街のお店から町のみなさんへ荷物を届ける仕事です。町の地理に詳しくなれます。",
    req:"方向感覚のある方。車があればなお可（徒歩でも可）。"},
   {id:"news-delivery",kind:"visit",work:"news",workDays:[0,1,2,3,4,5,6],title:"新聞配達スタッフ",
-   employer:"一関タイムズ販売店",npcName:"駅員・佐藤さん",role:"station",
+   employer:"いちのせきかわら版販売店",npcName:"駅員・佐藤さん",role:"station",
    place:place.station,x:-34,z:-88,pay:1100,minutes:0,
    workHours:[4,9],applyHours:[8,18],
    desc:"住宅街の3軒へ新聞を配達する仕事です。朝の町を回るので、健康にもいいですよ。",
@@ -14383,7 +14398,7 @@ var JOB_LISTINGS=[
    desc:"販売車の洗車と店内清掃の仕事です。車が好きな方にはたまらない環境です。",
    req:"車を丁寧に扱える方。"},
   {id:"data-entry",kind:"online",work:"timed",workDays:[0,1,2,3,4,5,6],title:"データ入力（在宅）",
-   employer:"いちのせき事務サポート",npcName:null,role:null,
+   employer:"磐井事務サポート",npcName:null,role:null,
    place:"オンライン（どこでも）",x:0,z:0,pay:800,minutes:20,
    workHours:[0,24],applyHours:[0,24],
    desc:"スマホやパソコンで数字や文字を入力する在宅ワークです。空いた時間にコツコツできます。",
@@ -14413,7 +14428,7 @@ var JOB_LISTINGS=[
    desc:"市役所の窓口・事務のお仕事です。正規雇用で、出勤日ごとに日当が支払われます。有給休暇は月3回まで。地域のために働きたい方歓迎。",
    req:"社会人の方（学校を中退・卒業した方）。"},
   {id:"ja-staff",kind:"visit",work:"timed",socialOnly:true,empType:"regular",paidLeave:2,workDays:[1,2,3,4,5,6],title:"農協の営農スタッフ（正規雇用）",
-   employer:"高橋リンゴ園・農協連携",npcName:"農家・高橋さん",role:"farmer",
+   employer:"高橋リンゴ農園・農協連携",npcName:"農家・高橋さん",role:"farmer",
    place:"リンゴ畑",x:-80,z:88,pay:4800,minutes:240,
    workHours:[6,17],applyHours:[6,17],
    desc:"農協と連携して、リンゴの生産・出荷・品種管理を担う正規雇用の仕事です。土曜も出勤日で、有給休暇は月2回まで。農業と国際をつなぐ第一歩にも。",
@@ -14431,7 +14446,7 @@ var JOB_LISTINGS=[
    desc:"店舗運営を任される店長候補の正規雇用の仕事です。店は24時間・年中無休で土日も出勤日、月曜が休みです。有給休暇は月1回まで。発注・シフト管理・接客まで幅広く担当します。",
    req:"社会人の方。接客が好きな方。"},
   {id:"sales-job",kind:"online",work:"timed",socialOnly:true,empType:"regular",paidLeave:3,workDays:[1,2,3,4,5],title:"営業職（正規雇用・在宅可）",
-   employer:"いちのせき商事",npcName:null,role:null,
+   employer:"磐井商事",npcName:null,role:null,
    place:"オンライン・市内営業",x:0,z:0,pay:6000,minutes:240,
    workHours:[9,17],applyHours:[0,24],
    desc:"地元企業の商品を売り込む営業の正規雇用の仕事です。出勤日ごとに日当が支払われ、有給休暇は月3回まで。",
@@ -16399,7 +16414,7 @@ function callPick(arr){return arr[Math.floor(Math.random()*arr.length)]}
    授業中・仕事中・深夜は出にくく、出ても手短な通話になる。
    出なかった場合は留守電になり、相手によっては折り返し電話や
    メッセージが来る。短時間に何度もかけ直すと、かえって出にくくなる。 */
-var STAFF_CALL_NAME={sato:"駅の窓口",morita:"駅の窓口",takahashi:"高橋リンゴ園",
+var STAFF_CALL_NAME={sato:"駅の窓口",morita:"駅の窓口",takahashi:"高橋リンゴ農園",
   suzuki:"商店街・鈴木さんの店",aoki:"カーディーラー"};
 function callStyle(th){
   var pers=threadPersonality(th),aff=threadAffinity(th);
@@ -17601,7 +17616,7 @@ var d=normalizeFeedbackDraft(S.feedbackDraft);
 var cats=["感想","要望","バグ報告","その他"];
 var hist=normalizeFeedbackHistory(S.feedbackHistory);
 return '<div class="ph-page"><div class="ph-card"><p class="ph-h">開発者へのメッセージ</p>'+
-'<p style="font-size:13px;line-height:1.65;margin:0">感想・要望・バグ報告を書けます。「メールで送信する」を押すと、開発者宛てのメールが件名と本文入りで開きます。下書きは自動でセーブされます。</p>'+
+'<p style="font-size:13px;line-height:1.65;margin:0">感想・要望・バグ報告を書けます。「ゲーム内で開発者へ送信する」を押すと、メールアプリを開かず、この画面のまま開発者へ送れます。送信中・送信完了・送信失敗は必ず下に表示されます。失敗したときは、本文をコピーして表示される宛先へ送ることもできます。下書きは自動でセーブされます。</p>'+
 '<label class="fb-label" for="fbCategory">種類</label>'+
 '<select class="fb-select" id="fbCategory">'+cats.map(function(c){
 return '<option value="'+c+'"'+(d.category===c?" selected":"")+'>'+c+'</option>'}).join("")+'</select>'+
@@ -17613,8 +17628,16 @@ return '<option value="'+c+'"'+(d.category===c?" selected":"")+'>'+c+'</option>'
 '<select class="fb-select" id="fbInclude">'+
 '<option value="yes"'+(d.includeInfo==="yes"?" selected":"")+'>付ける（プレイ総時間・日数・所持金）</option>'+
 '<option value="no"'+(d.includeInfo==="no"?" selected":"")+'>付けない</option></select>'+
-'<div id="fbStatus" style="font-size:12.5px;color:#1d7a48;font-weight:800;margin-top:10px"></div></div>'+
-'<button class="ph-btn" data-act="feedback-mail">メールで送信する</button>'+
+'<div id="fbStatus" aria-live="polite" style="font-size:12.5px;color:#1d7a48;font-weight:800;margin-top:10px;min-height:18px;line-height:1.5"></div>'+
+'<div style="margin-top:10px;padding:10px;border:1px solid #d8e2ea;border-radius:10px;background:#f6f9fb">'+
+'<div style="font-size:12px;color:#7a8794;font-weight:800">開発者の宛先（送信に失敗したときは、ここへ送ってください）</div>'+
+'<div id="fbAddress" style="font-size:15px;font-weight:800;word-break:break-all;user-select:text;-webkit-user-select:text;margin:3px 0 8px">ichinoseki-open-world@muse.ai</div>'+
+'<button class="ph-btn plain" data-act="feedback-copy-address" style="margin:0">宛先をコピーする</button></div>'+
+'<div id="fbFallback" style="display:none;margin-top:10px;padding:10px;border:1px solid #f0c36d;border-radius:10px;background:#fff8e8">'+
+'<div style="font-size:13px;font-weight:800;line-height:1.65">送信に失敗した場合は、この本文をコピーして、上の宛先へメールで送ってください。</div>'+
+'<textarea id="fbFallbackText" class="fb-textarea" readonly rows="8" style="margin-top:8px;min-height:0;font-size:13px"></textarea>'+
+'<button class="ph-btn plain" data-act="feedback-copy" style="margin:8px 0 0">宛先・件名・本文をコピーする</button></div></div>'+
+'<button class="ph-btn" id="fbSendBtn" data-act="feedback-send">ゲーム内で開発者へ送信する</button>'+
 '<button class="ph-btn plain" data-act="feedback-copy">内容をコピーする</button>'+
 '<button class="ph-btn plain" data-act="feedback-save">メッセージを作成して履歴に残す</button>'+
 '<button class="ph-btn plain" data-app="messages">開発者からのお知らせを見る</button>'+
@@ -17626,7 +17649,7 @@ return '<div style="padding:10px 0;border-top:1px solid #e6ebef">'+
 '<div class="fb-history">'+esc(h.text)+'</div>'+
 '<button class="ph-btn plain" data-act="feedback-copy-history" data-arg="'+i+'">この内容をコピー</button></div>';
 }).join("")+'</div>':"")+
-'<p class="ph-note">送信先は開発者のメールアドレスです。メールアプリが開いたら、内容を確認して送信してください。作成履歴は最大20件までセーブに残ります。</p></div>';
+'<p class="ph-note">送信に失敗したときは、宛先 ichinoseki-open-world@muse.ai へ、コピーした本文を貼って送ってください。作成した内容は履歴に最大20件までセーブに残ります。</p></div>';
 }
 if(app==="health"){
     var c=conditionValue(),fat=fatigueValue(),awake=awakeMinutes();
@@ -18123,7 +18146,16 @@ function phoneAction(act,arg){
   saveGame(false);showPhoneApp("calendar");return;
  }
 if(act==="rank-cat"){showPhoneApp("ranking",arg);return}
-if(act==="feedback-send"||act==="feedback-copy"||act==="feedback-save"||act==="feedback-copy-history"){
+if(act==="feedback-copy-address"){
+copyTextToClipboard("ichinoseki-open-world@muse.ai",function(ok){
+var st=$("fbStatus");
+if(st){st.style.color=ok?"#1d7a48":"#e0261c";
+st.textContent=ok?"宛先をコピーしました。メールアプリの宛先欄に貼ってください。":"コピーできませんでした。宛先を長押しで選択してコピーしてください。";}
+toast(ok?"宛先をコピーした":"コピーできなかった",ok?"#7ee787":"#ff8a7a");
+});
+return;
+}
+if(act==="feedback-mail"||act==="feedback-send"||act==="feedback-copy"||act==="feedback-save"||act==="feedback-copy-history"){
 if(act!=="feedback-copy-history"){
 S.feedbackDraft=normalizeFeedbackDraft({
 category:($("fbCategory")||{}).value||S.feedbackDraft.category,
@@ -18134,6 +18166,7 @@ if(!S.feedbackDraft.message.trim()){
 var st0=$("fbStatus");
 if(st0){st0.style.color="#e0261c";st0.textContent="メッセージを入力してください。"}
 var ta=$("fbMessage");if(ta)ta.focus();
+toast("メッセージを入力してから送信してね","#ffb03a");
 return;
 }
 }
@@ -18147,15 +18180,21 @@ at:Date.now(),category:S.feedbackDraft.category,text:text}]
 .concat(normalizeFeedbackHistory(S.feedbackHistory)));
 saveGame(false);
 }
-if(act==="feedback-send"){
-if(feedbackSending)return;
+if(act==="feedback-mail"||act==="feedback-send"){
+if(feedbackSending){
+var stBusy=$("fbStatus");
+if(stBusy){stBusy.style.color="#7a8794";stBusy.textContent="送信中です。そのままお待ちください…"}
+return;
+}
 feedbackSending=true;
 saveGame(false);
+var subject="【一関オープンワールド】"+S.feedbackDraft.category;
+var copyBlock="宛先：ichinoseki-open-world@muse.ai\n件名："+subject+"\n\n"+text;
 var sendBtn=$("fbSendBtn");
 if(sendBtn){sendBtn.disabled=true;sendBtn.textContent="送信中…"}
 var stm=$("fbStatus");
-if(stm){stm.style.color="#7a8794";stm.textContent="送信中です。そのままお待ちください…"}
-var subject="【一関オープンワールド】"+S.feedbackDraft.category;
+if(stm){stm.style.color="#7a8794";stm.textContent="送信中です。そのままお待ちください（最大15秒で結果が出ます）…"}
+toast("開発者へ送信中…","#7a8794");
 var psSend=playStats();
 var payload={_subject:subject,subject:subject,
 category:S.feedbackDraft.category,
@@ -18165,30 +18204,56 @@ play_info:S.feedbackDraft.includeInfo==="yes"
 ?("プレイ総時間："+fmtPlayTime(psSend.totalSec)+"／ゲーム内："+S.dayCount+"日目 "+clockText()+"／所持金："+fmtMoney(S.money))
 :"（付けない）",
 _template:"table"};
-var sendFail=function(){
+var fbSettled=false;
+var fbTimer=null;
+var sendFail=function(reason){
+if(fbSettled)return;
+fbSettled=true;
+if(fbTimer)clearTimeout(fbTimer);
 feedbackSending=false;
 var b=$("fbSendBtn");
-if(b){b.disabled=false;b.textContent="開発者へ送信する"}
+if(b){b.disabled=false;b.textContent="ゲーム内で開発者へ送信する"}
+var fbBox=$("fbFallback"),fbText=$("fbFallbackText");
+if(fbText)fbText.value=copyBlock;
+if(fbBox){fbBox.style.display="block";
+if(fbBox.scrollIntoView)fbBox.scrollIntoView({block:"nearest"});}
 var st=$("fbStatus");
 if(st){st.style.color="#e0261c";
-st.textContent="送信に失敗しました。通信環境を確認して、もう一度お試しください。下書きは残っています。"}
+st.textContent="送信に失敗しました。"+(reason?"（"+reason+"）":"")+
+"通信環境を確認して、もう一度お試しください。初めての送信では、開発者側で有効化が必要な場合があります。下書きは残っています。下の本文をコピーして宛先へ送ることもできます。"}
 toast("送信に失敗した。下書きは残っている","#ff8a7a");
 };
-fetch("https://formsubmit.co/ajax/max-verstappen-daichi@muse.ai",{
+var fbCtrl=(typeof AbortController!=="undefined")?new AbortController():null;
+/* 応答が返らなくても15秒で必ず失敗表示にして再試行できるようにする。
+   AbortControllerが効かない環境でも、fbSettledで遅れて来た応答を無視する。 */
+fbTimer=setTimeout(function(){
+if(fbCtrl){try{fbCtrl.abort()}catch(e){}}
+sendFail("15秒たっても返事がありませんでした。届いている場合もあります");
+},15000);
+fetch("https://formsubmit.co/ajax/ichinoseki-open-world@muse.ai",{
 method:"POST",
 headers:{"Content-Type":"application/json","Accept":"application/json"},
+signal:fbCtrl?fbCtrl.signal:undefined,
 body:JSON.stringify(payload)})
 .then(function(r){
 return r.json().catch(function(){return{}}).then(function(data){
-return{ok:r.ok,data:data}});
+return{ok:r.ok,status:r.status,data:data}});
 })
 .then(function(res){
+if(fbSettled)return;
 var success=res.ok&&(res.data.success===true||res.data.success==="true");
-if(!success){sendFail();return}
+if(!success){
+var msg=(res.data&&res.data.message)?String(res.data.message).slice(0,160):"";
+sendFail(msg||("サーバー応答 "+res.status));return}
+fbSettled=true;
+if(fbTimer)clearTimeout(fbTimer);
 feedbackSending=false;
+var histNow=normalizeFeedbackHistory(S.feedbackHistory);
+if(!histNow.length||histNow[0].text!==text){
 S.feedbackHistory=normalizeFeedbackHistory([{
 at:Date.now(),category:S.feedbackDraft.category,text:text}]
-.concat(normalizeFeedbackHistory(S.feedbackHistory)));
+.concat(histNow));
+}
 S.feedbackDraft.message="";
 saveGame(false);
 if($("phoneWrap").style.display==="flex"&&phoneApp==="feedback")showPhoneApp("feedback");
@@ -18197,17 +18262,22 @@ if(st2){st2.style.color="#1d7a48";
 st2.textContent="送信完了しました。ありがとうございます！　開発者が確認します。"}
 toast("開発者へ送信した","#7ee787");sfx("quest");
 })
-.catch(sendFail);
+.catch(function(err){
+sendFail(err&&err.name==="AbortError"?"15秒たっても返事がありませんでした。届いている場合もあります":"通信できませんでした");
+});
 return;
 }
-copyTextToClipboard(text,function(ok){
+var copyCat=act==="feedback-copy-history"
+?((normalizeFeedbackHistory(S.feedbackHistory)[parseInt(arg,10)||0]||{}).category||S.feedbackDraft.category)
+:S.feedbackDraft.category;
+copyTextToClipboard("宛先：ichinoseki-open-world@muse.ai\n件名：【一関オープンワールド】"+copyCat+"\n\n"+text,function(ok){
 if(act==="feedback-save")showPhoneApp("feedback");
 var st=$("fbStatus");
 if(st){st.style.color=ok?"#1d7a48":"#e0261c";
 st.textContent=ok?(act==="feedback-save"
-?"履歴に残し、内容をコピーしました。開発者へ貼って送れます。"
-:"コピーしました。開発者へ貼って送れます。")
-:"コピーできませんでした。本文を選択して手動でコピーしてください。";}
+?"履歴に残し、宛先・件名・本文をコピーしました。メールに貼って送れます。"
+:"宛先・件名・本文をコピーしました。メールに貼って送れます。")
+:"コピーできませんでした。宛先と本文を選択して手動でコピーしてください。";}
 toast(ok?"開発者へのメッセージをコピーした":"コピーできなかった",ok?"#7ee787":"#ff8a7a");
 });
 return;
