@@ -473,6 +473,31 @@ details p{color:var(--muted);padding:0 0 18px;font-size:.95rem}
 
 footer{padding:36px 0 110px;color:var(--muted);font-size:.82rem}
 footer .wrap{display:grid;gap:8px}
+.dev-info{margin-top:16px;padding:18px 0 0;border-top:1px solid var(--line)}
+.dev-info h2{font-size:.9rem;font-weight:900;color:var(--ink);margin-bottom:6px}
+.dev-info ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px}
+.dev-info li{display:flex;flex-wrap:wrap;gap:4px 8px}
+.dev-info .dev-label{font-weight:700;color:var(--ink)}
+
+/* latest updates, next to the developer info */
+.updates{margin-top:20px;padding:20px 0 0;border-top:1px solid var(--line)}
+.updates h2{font-size:1rem;font-weight:900;color:var(--ink);margin-bottom:12px}
+.updates ul{
+  list-style:none;margin:0;padding:6px 20px;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+}
+.updates li{
+  display:grid;grid-template-columns:8.5em 1fr;gap:4px 18px;
+  padding:13px 0;border-top:1px solid var(--line);font-size:.92rem;
+}
+.updates li:first-child{border-top:none}
+.updates time{font-weight:700;color:var(--green-dark);white-space:nowrap;padding-top:1px}
+.updates b{display:block;color:var(--ink);font-size:.96rem}
+.updates span{color:var(--muted)}
+@media (max-width:520px){
+  .updates ul{padding:4px 16px}
+  .updates li{grid-template-columns:1fr;gap:2px;padding:12px 0}
+}
 
 /* sticky mobile cta */
 .sticky-cta{
@@ -931,6 +956,35 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
   <div class="wrap">
     <p>ICHINOSEKI DAYS（イチノセキデイズ）— 岩手県一関市をイメージした町を舞台にした、無料のブラウザ3Dオープンワールドゲーム。スマホ・PCでインストール不要、今すぐ遊べます。</p>
     <p>本ページはゲームの紹介ページです。GTAは各権利者の商標であり、本ゲームおよび本ページはその権利者とは関係ありません。掲載画像はイメージイラストです。</p>
+    <section class="updates" aria-labelledby="updates-h">
+      <h2 id="updates-h">最新アップデート</h2>
+      <ul>
+        <li>
+          <time datetime="2026-12-17">2026年12月17日</time>
+          <div><b>称号システムを追加</b><span>プラス12分野・マイナス6分野、各5段階。称号によって、街の人の対応が変わります。</span></div>
+        </li>
+        <li>
+          <time datetime="2026-12-17">2026年12月17日</time>
+          <div><b>英語切り替えに対応</b><span>ゲーム内のスマホ、音声、吹き出し、メッセージも英語になります。</span></div>
+        </li>
+        <li>
+          <time datetime="2026-12-17">2026年12月17日</time>
+          <div><b>駅前公園を追加</b><span>町の新しい場所として、駅前公園が加わりました。</span></div>
+        </li>
+        <li>
+          <time datetime="2026-12-17">2026年12月17日</time>
+          <div><b>省電力モードを追加</b><span>必要なときに使える省電力モードが加わりました。</span></div>
+        </li>
+      </ul>
+    </section>
+    <section class="dev-info" aria-labelledby="dev-info-h">
+      <h2 id="dev-info-h">開発者情報</h2>
+      <ul>
+        <li><span class="dev-label">制作</span><span>ICHINOSEKI DAYS制作チーム</span></li>
+        <li>プレイヤーの意見で不定期に更新中</li>
+        <li>連絡先はゲーム内の「開発者へ」から。</li>
+      </ul>
+    </section>
   </div>
 </footer>
 
@@ -1271,7 +1325,22 @@ var EN_TEXT = {
   "アドバイスも送ってみてください": "try sending feedback, too",
   "。ゲーム内のスマホ「開発者へ」からでもOKです。町が変わるかもしれません。": ". You can also use “To the Developer” on the in-game phone. The town might change.",
   "ICHINOSEKI DAYS（イチノセキデイズ）— 岩手県一関市をイメージした町を舞台にした、無料のブラウザ3Dオープンワールドゲーム。スマホ・PCでインストール不要、今すぐ遊べます。": "ICHINOSEKI DAYS — a free browser 3D open-world game set in a town inspired by Ichinoseki, Iwate. No installation needed on phone or PC — play right now.",
-  "本ページはゲームの紹介ページです。GTAは各権利者の商標であり、本ゲームおよび本ページはその権利者とは関係ありません。掲載画像はイメージイラストです。": "This page introduces the game. GTA is a trademark of its respective owner, and neither this game nor this page is affiliated with that owner. The image shown is an illustration."
+  "本ページはゲームの紹介ページです。GTAは各権利者の商標であり、本ゲームおよび本ページはその権利者とは関係ありません。掲載画像はイメージイラストです。": "This page introduces the game. GTA is a trademark of its respective owner, and neither this game nor this page is affiliated with that owner. The image shown is an illustration.",
+  "最新アップデート": "Latest updates",
+  "2026年12月17日": "Dec 17, 2026",
+  "称号システムを追加": "Title system added",
+  "プラス12分野・マイナス6分野、各5段階。称号によって、街の人の対応が変わります。": "12 positive and 6 negative categories, each with five ranks. Townspeople now react differently depending on your title.",
+  "英語切り替えに対応": "English language support",
+  "ゲーム内のスマホ、音声、吹き出し、メッセージも英語になります。": "The in-game phone, voices, speech bubbles, and messages now switch to English, too.",
+  "駅前公園を追加": "Station-front park added",
+  "町の新しい場所として、駅前公園が加わりました。": "A new park in front of the station has been added to the town.",
+  "省電力モードを追加": "Power-saving mode added",
+  "必要なときに使える省電力モードが加わりました。": "A power-saving mode is now available when you need it.",
+  "開発者情報": "Developer information",
+  "制作": "Developed by",
+  "ICHINOSEKI DAYS制作チーム": "the ICHINOSEKI DAYS development team",
+  "プレイヤーの意見で不定期に更新中": "Updated irregularly based on player feedback",
+  "連絡先はゲーム内の「開発者へ」から。": "Contact us via “To the Developer” in the game."
 };
 var META_TEXT = {
   ja: {
