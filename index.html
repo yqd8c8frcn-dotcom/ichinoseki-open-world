@@ -75,18 +75,23 @@
   .abtn{width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.65);background:rgba(10,20,30,.55);color:#fff;font-weight:800;font-size:13px;backdrop-filter:blur(5px);touch-action:none;cursor:pointer}
   .abtn:active,.abtn.held{background:rgba(255,210,63,.75);color:#201a00}
   #btnTalk{background:rgba(255,210,63,.88);color:#201a00;border-color:#fff3c4;font-size:14px}
-  #speedo{right:calc(var(--safe-r) + 152px);bottom:calc(var(--edge-bottom) + 168px);text-align:right;display:none}
+  /* 箱で囲わず、文字の影とバー自体の縁取りだけで読めるようにして視界を空ける */
+  #speedo{right:calc(var(--safe-r) + 152px);bottom:calc(var(--edge-bottom) + 168px);text-align:right;display:none;
+    text-shadow:0 1px 3px #000,0 0 9px rgba(0,0,0,.9),0 0 2px #000}
   #speedNum{font-size:34px;font-weight:800;font-style:italic;text-shadow:0 3px 10px #000;font-variant-numeric:tabular-nums}
   #speedo small{font-size:11px;letter-spacing:.15em}
   #gear{display:inline-block;min-width:30px;text-align:center;font-size:19px;font-weight:900;font-style:italic;color:#201a00;background:#ffd23f;border-radius:7px;padding:1px 6px;margin-right:7px;vertical-align:4px;box-shadow:0 3px 10px rgba(0,0,0,.5)}
   #carInfo{margin-top:5px;text-align:right}
   #carName{font-size:12px;font-weight:800;text-shadow:0 2px 6px #000}
- #carHpBar{width:150px;margin-left:auto}
+ #carHpBar{width:150px;margin-left:auto;box-shadow:0 1px 5px rgba(0,0,0,.75)}
 #carHpFill{background:linear-gradient(90deg,#37d67a,#a6f06a);width:100%}
 #carFuelText{font-size:12px;font-weight:800;text-shadow:0 2px 6px #000;margin-top:4px}
-#carFuelBar{width:150px;margin-left:auto}
+#carFuelBar{width:150px;margin-left:auto;box-shadow:0 1px 5px rgba(0,0,0,.75)}
 #carFuelFill{background:linear-gradient(90deg,#e07a1e,#ffb03a);width:100%}
 #btnRepair,#btnHorn,#btnFuel{pointer-events:auto;margin-top:6px;background:#ffd23f;color:#201a00;border:none;border-radius:999px;padding:8px 16px;font-weight:900;font-size:13px;min-height:38px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+/* 常時出ているクラクションだけ半透明にして視界を塞がない（給油・修理は気づけるよう黄色のまま） */
+#btnHorn{background:rgba(8,18,28,.45);color:#ffd23f;border:1.5px solid rgba(255,210,63,.85);
+  box-shadow:0 2px 8px rgba(0,0,0,.45);text-shadow:0 1px 3px #000}
 #btnRepair:disabled,#btnFuel:disabled{background:#44525e;color:#aeb9c2}
   /* driving controls : 左下=ハンドル、右下=アクセル/ブレーキ/降りる（運転中のみ表示） */
   #steerBtns{left:calc(var(--safe-l) + 18px);bottom:calc(var(--edge-bottom) + 22px);display:none;gap:12px;pointer-events:auto}
@@ -681,16 +686,17 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
       padding:6px 13px;font-size:12px;min-height:34px}
     #btnSound{bottom:calc(var(--edge-bottom) + 174px);right:calc(var(--safe-r) + 14px);
       padding:6px 13px;font-size:12px;min-height:34px}
-    /* 運転中：速度・耐久・燃料は左下ハンドルの上にコンパクトにまとめ、
-       左上のHP・スタミナ・体調バーとは重ならない高さに置く */
-    #speedo{left:calc(var(--safe-l) + 14px);right:auto;bottom:calc(var(--edge-bottom) + 80px);
-      text-align:left;background:rgba(8,18,28,.62);border:1px solid rgba(255,255,255,.28);
-      border-radius:12px;padding:5px 10px 7px;max-width:228px;backdrop-filter:blur(5px)}
+    /* 運転中：速度・耐久・燃料は左下ハンドルの上、画面の左端に寄せる。
+       半透明の黒い箱では囲わない。バーは小さくせず（150px×8pxのまま）、
+       文字の影とバーの縁取りだけで明るい景色の上でも読めるようにする */
+    #speedo{left:calc(var(--safe-l) + 10px);right:auto;bottom:calc(var(--edge-bottom) + 82px);
+      text-align:left;background:none;border:none;border-radius:0;padding:0;max-width:196px;
+      backdrop-filter:none;-webkit-backdrop-filter:none}
     #speedNum{font-size:21px}
     #gear{font-size:13px;min-width:22px;vertical-align:2px}
     #carInfo{text-align:left;margin-top:2px}
     #carName{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    #carHpBar,#carFuelBar{width:132px;margin-left:0;height:6px}
+    #carHpBar,#carFuelBar{width:150px;margin-left:0;height:8px}
     #carFuelText{font-size:11px;margin-top:3px}
     #btnRepair,#btnHorn,#btnFuel{margin-top:5px;padding:5px 11px;font-size:12px;min-height:30px}
     #rideText{font-size:12px}
@@ -716,6 +722,9 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
     body.flip #btnView{right:calc(var(--safe-t) + 14px)}
     body:not(.flip) #btnSound{right:calc(min(var(--phys-bottom),96px) + 14px)}
     body.flip #btnSound{right:calc(var(--safe-t) + 14px)}
+    /* 回転表示でも速度・耐久・燃料は左端に寄せ、右端指定を打ち消す */
+    body:not(.flip) #speedo{left:calc(var(--safe-t) + 10px);right:auto}
+    body.flip #speedo{left:calc(min(var(--phys-bottom),96px) + 10px);right:auto}
   }
   /* 乗車中（電車・タクシー）の案内バー */
   #rideHud{left:50%;transform:translateX(-50%);bottom:calc(var(--edge-bottom) + 16px);display:none;
@@ -1610,8 +1619,11 @@ function buildSky(){
       var m=new THREE.Mesh(new THREE.ConeGeometry(w,h,7),new THREE.MeshBasicMaterial({color:col,fog:false,toneMapped:false}));
       m.position.set(Math.cos(a)*rad,h/2-4,Math.sin(a)*rad);m.rotation.y=rng()*3;worldGroup.add(m);
       anim.mtnMats.push({mat:m.material,base:col.clone()});
-      if(h>L.hMax*0.90){var cap=new THREE.Mesh(new THREE.ConeGeometry(w*0.215,h*0.215,7),new THREE.MeshBasicMaterial({color:0xe8f0f2,fog:false}));
-        cap.position.set(m.position.x,h-4-h*0.1075,m.position.z);cap.rotation.y=m.rotation.y;worldGroup.add(cap);
+      /* 雪冠は山体と面がぴったり重なると深度競合で点滅するので、少し大きく・少し浮かせ、
+         polygonOffsetでも手前に寄せる */
+      if(h>L.hMax*0.90){var cap=new THREE.Mesh(new THREE.ConeGeometry(w*0.23,h*0.224,7),
+          new THREE.MeshBasicMaterial({color:0xe8f0f2,fog:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+        cap.position.set(m.position.x,h-4-h*0.112+0.25,m.position.z);cap.rotation.y=m.rotation.y;worldGroup.add(cap);
         anim.mtnMats.push({mat:cap.material,base:new THREE.Color(0xe8f0f2)})}
     }
   });
@@ -1648,7 +1660,10 @@ function buildTerrain(){
     {x:-148,z:-30,w:8.5,d:96},         /* 西の連絡路（踏切を渡る） */
     {x:176,z:36,w:8.5,d:228},          /* 東岸通り（南環状通りまで） */
     {x:38,z:-30,w:8.5,d:96},           /* 学校通り */
-    {x:-46,z:36,w:8.5,d:228}           /* リンゴ畑通り */
+    {x:-46,z:36,w:8.5,d:228},          /* リンゴ畑通り */
+    {x:-34.4,z:60,w:23.2,d:4.6},       /* 自宅駐車場への進入路（リンゴ畑通りから家の南側を回る） */
+    {x:-22.8,z:54.8,w:4.6,d:10.4},     /* 進入路から自宅駐車場へ北上する部分 */
+    {x:-2.5,z:76,w:9,d:5.2}            /* 市営駐車場の出入口（メインストリートから） */
   ];
   roadRects.forEach(function(r,ri){
     /* 交差点で同じ高さの面同士が重なってちらつかないよう、道路ごとに描画優先度をずらす */
@@ -2331,7 +2346,8 @@ function buildTrack(){
   pts.forEach(function(p,i){
     var q=trackPointAt(cum[i]);
     var lx=q.tz,lz=-q.tx;   // 左方向
-    posArr.push(p.x+lx*2.5,GROUND_LAYERS.track.y,p.z+lz*2.5,p.x-lx*2.5,GROUND_LAYERS.track.y,p.z-lz*2.5);
+    /* 路盤は地面パッチ・広場より少し浮かせて深度競合を避ける（道路面よりは下） */
+    posArr.push(p.x+lx*2.5,GROUND_LAYERS.track.y+0.02,p.z+lz*2.5,p.x-lx*2.5,GROUND_LAYERS.track.y+0.02,p.z-lz*2.5);
     uvArr.push(0,cum[i]/6,1,cum[i]/6);
     if(i>0){var a=(i-1)*2;idxArr.push(a,a+1,a+2,a+1,a+3,a+2)}
   });
@@ -2340,14 +2356,14 @@ function buildTrack(){
   balGeo.setAttribute("uv",new THREE.Float32BufferAttribute(uvArr,2));
   balGeo.setIndex(idxArr);balGeo.computeVertexNormals();
   var ballast=new THREE.Mesh(balGeo,new THREE.MeshStandardMaterial({map:TEX.dirt,color:0xa89880,roughness:1}));
-  ballast.receiveShadow=true;applyGroundLayer(ballast,"track",true);worldGroup.add(ballast);
+  ballast.receiveShadow=true;applyGroundLayer(ballast,"track",true,0.5);worldGroup.add(ballast);
   /* 枕木 */
   var nSleep=Math.floor(total/2);
   var sleepers=new THREE.InstancedMesh(new THREE.BoxGeometry(0.5,0.12,2.6),mat(0x5c4a36,1),nSleep);
   var dummy=new THREE.Object3D();
   for(var si=0;si<nSleep;si++){
     var sp=trackPointAt(si*2+1);
-    dummy.position.set(sp.x,0.20,sp.z);
+    dummy.position.set(sp.x,0.23,sp.z);
     dummy.rotation.set(0,Math.atan2(-sp.tz,sp.tx),0);
     dummy.updateMatrix();sleepers.setMatrixAt(si,dummy.matrix);
   }
@@ -2400,8 +2416,9 @@ function buildTrack(){
     var bestS=nearestS(cp0[0],cp0[1]);
     var cp=trackPointAt(bestS);
     anim.crossings.push({s:bestS,x:cp.x,z:cp.z});
-    var deck=box(6.4,0.1,7.5,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),cp.x,0.12,cp.z);
-    deck.rotation.y=Math.atan2(-cp.tz,cp.tx);deck.castShadow=false;applyGroundLayer(deck,"road",true);
+    /* 踏切板は路盤・道路面のどちらとも面が近づきすぎない高さにし、深度優先も強める */
+    var deck=box(6.4,0.1,7.5,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),cp.x,0.17,cp.z);
+    deck.rotation.y=Math.atan2(-cp.tz,cp.tx);deck.castShadow=false;applyGroundLayer(deck,"road",true,2);
     [-1,1].forEach(function(side){
       var sx=cp.x+cp.tx*5.2*side+cp.tz*3.4,sz=cp.z+cp.tz*5.2*side-cp.tx*3.4;
       cyl(0.08,0.08,3.4,mat(0xf2c94c,0.6,0.3),sx,1.7,sz,worldGroup,8);
@@ -2603,6 +2620,46 @@ label.position.set(def.x,8.2,def.pumpZ);worldGroup.add(label);
 landmarks.push({name:def.name,x:def.x,z:def.z,type:"gas",color:"#e07a1e"});
 gasStations.push({name:def.name,x:def.x,z:def.z,pumps:pumps});
 });
+}
+/* 市営駐車場（メインストリート西側・自宅の南）。住宅より先に建てて敷地を
+   登録するので、家・木・小物が重なって置かれることはない。
+   出入口は東側で、メインストリートから入れる（進入路は roadRects 側）。 */
+function buildMunicipalParking(){
+  var px=-16,pz=76;   /* 敷地 24×17（x:-28〜-4 / z:67.5〜84.5） */
+  layeredPlane(24,17,new THREE.MeshStandardMaterial({map:TEX.concrete,color:0xc4c9cc,roughness:0.95}),
+    px,"plaza",pz);
+  /* 駐車枠：北列・南列の2列、中央が通路（東の出入口へつながる） */
+  var lineMat=new THREE.MeshBasicMaterial({color:0xf2f2ea});
+  var bayXs=[-25.5,-22.5,-19.5,-16.5,-13.5,-10.5];
+  [70.5,81.5].forEach(function(rowZ){
+    for(var i=0;i<=bayXs.length;i++)
+      layeredPlane(0.18,5.5,lineMat,-27+i*3,"marking",rowZ);
+    layeredPlane(18,0.18,lineMat,-18,"marking",rowZ+(rowZ<pz?-2.65:2.65));
+    bayXs.forEach(function(bx){
+      box(1.7,0.16,0.28,mat(0x8a949c,0.9),bx,0.08,rowZ+(rowZ<pz?-2.2:2.2));
+    });
+  });
+  /* 生垣（出入口のある東側中央だけ開ける） */
+  function hedge(x,z,w,d){
+    var h=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),mat(0x3f7038,1));
+    h.scale.set(w/2,0.62,d/2);h.position.set(x,0.55,z);h.castShadow=true;worldGroup.add(h);
+    addCollider(x,z,w,d,0.7);
+  }
+  hedge(px-12.4,pz,0.8,17);
+  hedge(px,pz-8.9,24.8,0.8);
+  hedge(px,pz+8.9,24.8,0.8);
+  hedge(px+12.2,pz-5.5,0.8,6);
+  hedge(px+12.2,pz+5.5,0.8,6);
+  /* 看板と街灯 */
+  cyl(0.07,0.07,3.0,mat(0x8a949c,0.4,0.8),-5.5,1.5,70,worldGroup,8);
+  signPlane("市営駐車場",4.6,1.1,"#1d4e79","#ffffff",-5.5,3.2,70,Math.PI/2);
+  signPlane("P",1.3,1.3,"#1d6fd1","#ffffff",-5.5,1.9,70,Math.PI/2);
+  registerFootprint("sign",-5.5,70,0.35,0.35);
+  lampBulbs.push(streetLamp(-26.5,69));
+  lampBulbs.push(streetLamp(-26.5,83));
+  var label=labelSprite("市営駐車場","#4a90d9",3.4);label.position.set(px,6.4,pz);worldGroup.add(label);
+  mapRects.push({x:px,z:pz,w:24,d:17,color:"#9fb4c0"});
+  landmarks.push({name:"市営駐車場",x:-6,z:pz,type:"parking",color:"#4a90d9"});
 }
 function buildTown(){
   lampBulbs=[];
@@ -2879,6 +2936,7 @@ function buildTown(){
   for(var hx2=30;hx2<=76;hx2+=15.5)for(var hz2=38;hz2<=56;hz2+=15)houseSpots.push([hx2+rr(-1.4,1.4),hz2,0]);
   for(var hx3=-70;hx3<=-24;hx3+=15.5)houseSpots.push([hx3,-122+rr(-2,2),0]);
  buildHome(); /* 自分の持ち家（住宅街の南） */
+buildMunicipalParking(); /* 市営駐車場（路駐を減らしてここに停める） */
 buildGym(); /* ジム（トレーニングで最大スタミナ成長） */
 buildGasStations(); /* ガソリンスタンド2か所（住宅より先に敷地を確保） */
   houseSpots.forEach(function(p){
@@ -3318,6 +3376,9 @@ function updateCarDamageVisual(car){
 }
 function damageCar(car,amount){
   if(amount<=0||car.hp<=0||car.taxi)return;   // タクシーは壊れない（営業車）
+  /* 税金で道路が補修されると車が傷みにくくなる */
+  if(typeof cityProjectLevel==="function")
+    amount*=1-cityProjectLevel("road")*0.08;
   car.hp=Math.max(0,car.hp-amount);
   updateCarDamageVisual(car);
   if(car===anim.myCar)S.carHpRatio=car.hp/car.maxHp;
@@ -3459,10 +3520,14 @@ function refreshPassengers(list){
   list.forEach(function(f){f.visible=rng()<occ});
 }
 function buildCarsAndTrain(){
-  // 駐車中の車（無断で乗ると犯罪）。車種ごとに価値と耐久が違う
+  // 駐車中の車（無断で乗ると犯罪）。車種ごとに価値と耐久が違う。
+  // 路上駐車は減らし、駅前・病院前以外は市営駐車場の枠内に停める
   var parked=[[-18,-72,Math.PI/2,0xe8e8e8,"kei"],[-11,-72,Math.PI/2,0x3a6ea8,"compact"],
-    [24,32,0,0x9aa4a8,"sedan"],[24,44,0,0x5c7a4a,"kei"],[-14,34,0,0x7a4a6b,"compact"],
-    [52,-30,Math.PI/2,0xd8d2c4,"suv"],[-56,44,0,0x44586b,"sedan"],[-64,-66,0,0xb23a2e,"compact"]];
+    [-64,-66,0,0xb23a2e,"compact"],
+    /* 市営駐車場（北列は北向き、南列は南向き。空き枠も残す） */
+    [-25.5,70.5,Math.PI,0x9aa4a8,"sedan"],[-19.5,70.5,Math.PI,0x7a4a6b,"compact"],
+    [-13.5,70.5,Math.PI,0x5c7a4a,"kei"],
+    [-22.5,81.5,0,0xd8d2c4,"suv"],[-16.5,81.5,0,0x44586b,"sedan"]];
  parked.forEach(function(p){
 var c=createCar(p[3],{model:p[4],name:"駐車中の"+CAR_MODELS[p[4]].name});
 c.fuel=Math.round(c.fuelMax*(0.35+rng()*0.5)*10)/10;
@@ -6118,11 +6183,11 @@ function startJob(type,payBase,listingId){
     advanceGameTime(30);
     toast("店員バイトをした。レジと品出しを手伝った","#4fd2e8");
   }else if(type==="news"){
-    var targets=[{x:-24,z:34},{x:-36,z:52},{x:18,z:70}];
+    var targets=[{x:-24,z:34,done:false},{x:-36,z:52,done:false},{x:18,z:70,done:false}];
     var newsPay=adjustedJobPay(payBase||1000);
     S.job={type:"news",empType:"day",startDay:S.dayCount,pay:newsPay,targets:targets,idx:0,listingId:listingId||null,x:targets[0].x,z:targets[0].z,
-      text:"新聞を配達しよう（0 / 3軒・報酬"+fmtMoney(newsPay)+"）"};
-    toast("新聞配達を受けた：地図のマーカーの家へ届けよう","#4fd2e8");
+      text:"新聞を配達しよう（0 / 3軒・地図の①②③の家へ・順番は自由・報酬"+fmtMoney(newsPay)+"）"};
+    toast("新聞配達を受けた：ミニマップと地図に①②③で届け先が出るよ。順番は自由","#4fd2e8");
   }
   sfx("talk");updateHUD();
 }
@@ -6135,7 +6200,11 @@ function closePanels(){
 document.querySelectorAll("[data-close]").forEach(function(b){
   b.addEventListener("click",closePanels);
 });
-function shopPriceMult(){return[1,1.05,1.18,1.35][crimeLevel()]}
+function shopPriceMult(){
+  /* 税金で商店街が整備されると、にぎわいで料金が少し下がる */
+  var city=typeof cityProjectLevel==="function"?1-cityProjectLevel("shopping")*0.02:1;
+  return[1,1.05,1.18,1.35][crimeLevel()]*city;
+}
 
 /* 店ごとの個性：品揃え・価格帯・特売 */
 var STORE_PROFILES={
@@ -7537,6 +7606,8 @@ function recordTx(label,amount){
   if(amount>0&&S.started){var isCarSale=/を売却$/.test(label)&&!/^(フナ|コイ|アユ|ウナギ|金色の魚)を売却$/.test(label);if(!isCarSale)records().totalEarned+=amount}
   S.tx.unshift({label:label,amount:amount,day:S.dayCount,time:clockText()});
   if(S.tx.length>40)S.tx.length=40;
+  /* 買い物・料金の支払いには市税（支払い分）が付く */
+  if(typeof applyPaymentTax==="function")applyPaymentTax(label,amount);
 }
 /* 査定額：無傷で価値の約70%、壊れかけでも約22% */
 function sellPrice(car){
@@ -8923,7 +8994,8 @@ function onNewDay(){
     var attToday=attendanceState();
     if(attToday.lastWorkDay!==S.dayCount&&attToday.paidLeaveDay!==S.dayCount&&
        attToday.noticeDay!==S.dayCount)
-      toast("今日は"+regToday.employer+"の出勤日（日当"+fmtMoney(dailyAllowance(regToday))+
+      toast("今日は"+regToday.employer+"の出勤日（シフト"+jobShiftText(regToday)+
+        "・日当"+fmtMoney(dailyAllowance(regToday))+
         "）。休むなら仕事の欠席連絡か有給申請を"+
         (bonusTodayList.length?"。今日出勤を完了すると"+
           bonusTodayList.map(function(l){var nb=nextBonusInfo(l);
@@ -8948,6 +9020,7 @@ function onNewDay(){
     }
   }
   updateElectionDaily();
+  cityDailyUpdate();   /* 市民税の徴収・資産分の週次徴収・NPC市長の判断 */
   if(isFestivalDay())toast("今日はお祭りの日！　夕方から商店街に屋台と花火が出る","#ffd23f");
   Object.keys(S.affinity||{}).forEach(function(name){
     if(S.affinity[name]>=20&&isNpcBirthday({name:name}))
@@ -8976,6 +9049,7 @@ function updateLife(dt){
   lifeTimer-=dt;
   if(lifeTimer>0)return;
   lifeTimer=2;
+  cityDailyUpdate();   /* 寝て日をまたいだ場合の税金・市長の判断を取りこぼさない */
   if(S.pet.owned&&!S.pet.escaped){
     S.pet.hunger=clamp(S.pet.hunger-1.2,0,100);
     if(S.pet.hunger<25&&Math.random()<0.3)
@@ -9087,17 +9161,24 @@ n.away=true;n.group.visible=false;n.sitting=false;
       if(S.panelOpen)closePanels();
     }
   }
-  /* 新聞配達・店員バイトの進行 */
+  /* 新聞配達・店員バイトの進行（届け先は①②③の順番自由） */
   if(S.job&&S.job.type==="news"&&player){
-    var t=S.job.targets[S.job.idx];
-    if(t&&Math.hypot(player.group.position.x-t.x,player.group.position.z-t.z)<3.4){
-      S.job.idx++;
+    var pp=player.group.position,hit=null,hitNo=0;
+    S.job.targets.forEach(function(t,i){
+      if(!t.done&&Math.hypot(pp.x-t.x,pp.z-t.z)<3.4){hit=t;hitNo=i+1}
+    });
+    if(hit){
+      hit.done=true;S.job.idx++;
       if(S.job.idx>=S.job.targets.length){
         completeJob(S.job.pay,"新聞配達の仕事完了",true);
       }else{
-        S.job.x=S.job.targets[S.job.idx].x;S.job.z=S.job.targets[S.job.idx].z;
-        S.job.text="新聞を配達しよう（"+S.job.idx+" / "+S.job.targets.length+"軒）";
-        toast("新聞を配達した（"+S.job.idx+"/"+S.job.targets.length+"）","#7ee787");
+        var rest=S.job.targets.filter(function(t){return !t.done});
+        S.job.x=rest[0].x;S.job.z=rest[0].z;
+        S.job.text="新聞を配達しよう（"+S.job.idx+" / "+S.job.targets.length+
+          "軒・残りは地図の"+
+          S.job.targets.map(function(t,i){return t.done?"":"①②③"[i]}).join("")+"）";
+        toast("新聞を"+("①②③"[hitNo-1])+"の家へ配達した（"+S.job.idx+"/"+
+          S.job.targets.length+"）","#7ee787");
       }
       updateHUD();
     }
@@ -9217,7 +9298,9 @@ function fmtDurationMin(min){
 }
 function staminaRegenFactor(){
   var c=conditionValue();
-  return c>=80?1:c>=65?0.82:c>=45?0.58:c>=25?0.38:0.25;
+  var base=c>=80?1:c>=65?0.82:c>=45?0.58:c>=25?0.38:0.25;
+  /* 税金で公園・花壇が整備されると回復が少し速くなる */
+  return base*(typeof cityProjectLevel==="function"?1+cityProjectLevel("park")*0.04:1);
 }
 function conditionSpeedFactor(){
   var c=conditionValue();
@@ -9304,7 +9387,9 @@ function updateHealth(dt){
 function hospitalTreatmentFee(){
   var missing=Math.max(0,100-conditionValue());
   var hpMissing=Math.max(0,100-S.hp);
-  return Math.round((700+missing*22+hpMissing*6)/100)*100;
+  /* 税金の子育て・福祉支援で治療費が少し安くなる */
+  var city=typeof cityProjectLevel==="function"?1-cityProjectLevel("welfare")*0.1:1;
+  return Math.round((700+missing*22+hpMissing*6)*city/100)*100;
 }
 function nurseChoices(){
   var c=conditionValue(),fee=hospitalTreatmentFee();
@@ -9499,7 +9584,7 @@ function collectSave(){
     carOwned:S.carOwned,carColor:S.carColor,quest:S.quest,apples:S.apples,questDone:S.questDone,
     captures:S.captures,escapes:S.escapes,gameMin:S.gameMin,dayCount:S.dayCount,firstPerson:S.firstPerson,
     soundVol:S.soundVol,muted:S.muted,qualityMode:S.qualityMode,homeMealAt:S.homeMealAt,homeBathAt:S.homeBathAt,studyCount:S.studyCount,
-    photos:S.photos.slice(0,12),photoOffenses:S.photoOffenses,studyXp:S.studyXp,crimeProfile:S.crimeProfile,affinity:S.affinity,lover:S.lover,spouse:S.spouse,age:S.age,gender:S.gender,election:S.election,droppedOut:!!S.droppedOut,ttsOn:S.ttsOn,bond:S.bond,meetSync:normalizeMeetSync(S.meetSync),call:normalizeCallState(S.call),
+    photos:S.photos.slice(0,12),photoOffenses:S.photoOffenses,studyXp:S.studyXp,crimeProfile:S.crimeProfile,affinity:S.affinity,lover:S.lover,spouse:S.spouse,age:S.age,gender:S.gender,election:S.election,city:cityState(),droppedOut:!!S.droppedOut,ttsOn:S.ttsOn,bond:S.bond,meetSync:normalizeMeetSync(S.meetSync),call:normalizeCallState(S.call),
     academic:S.academic,lastSchoolDay:S.lastSchoolDay,schoolStreak:S.schoolStreak,
     absenceNoticeDay:S.absenceNoticeDay,absenceMsgDay:S.absenceMsgDay||0,schoolMsg:S.schoolMsg||null,orders:S.orders,pet:S.pet,furniture:S.furniture,fish:S.fish,rod:S.rod,festivalCount:S.festivalCount,
     subFound:S.sub.found,subCleared:S.sub.cleared,tx:S.tx.slice(0,40),
@@ -9564,7 +9649,10 @@ function applySave(d){
     return ph&&typeof ph.img==="string"&&ph.img.length<=900000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/]+={0,2}$/.test(ph.img)}).slice(0,12):[];
   S.photoOffenses=d.photoOffenses||0;S.studyXp=d.studyXp||0;
   if(d.crimeProfile&&d.crimeProfile.counts)S.crimeProfile=d.crimeProfile;
-  S.affinity=d.affinity||{};S.lover=d.lover||null;S.spouse=d.spouse||null;S.age=d.age||17;S.gender=d.gender||null;S.election=d.election||null;electionState();S.droppedOut=!!d.droppedOut;
+  S.affinity=d.affinity||{};S.lover=d.lover||null;S.spouse=d.spouse||null;S.age=d.age||17;S.gender=d.gender||null;S.election=d.election||null;electionState();
+  S.city=(d.city&&typeof d.city==="object")?d.city:null;cityState();
+  if(typeof refreshCityProjectVisuals==="function")refreshCityProjectVisuals();
+  S.droppedOut=!!d.droppedOut;
   S.ttsOn=d.ttsOn!==false;S.bond=normalizeBond(d.bond);S.meetSync=normalizeMeetSync(d.meetSync);S.call=normalizeCallState(d.call);
   if(d.academic)S.academic=d.academic;
   S.lastSchoolDay=d.lastSchoolDay||0;S.schoolStreak=d.schoolStreak||0;
@@ -9919,6 +10007,7 @@ boughtDay:num(c.boughtDay,0,0,100000),
       return x&&typeof x.id==="string"&&/^[a-z0-9-]{1,40}$/.test(x.id);
     }).map(function(x){return{id:x.id,resultAt:num(x.resultAt,0,0,1e12)}}):[],
     shifts:numMap(jobsIn.shifts,100000),
+    shiftPlan:numMap(jobsIn.shiftPlan,1440),
     eval:numMap(jobsIn.eval,1000000),
     earned:Math.floor(num(jobsIn.earned,0,0,1e12)),
     guideId:typeof jobsIn.guideId==="string"&&/^[a-z0-9-]{1,40}$/.test(jobsIn.guideId)?jobsIn.guideId:null,
@@ -10010,6 +10099,22 @@ boughtDay:num(c.boughtDay,0,0,100000),
       lastResolved:Math.floor(num(d.election.lastResolved,0,0,100000)),
       lastResult:typeof d.election.lastResult==="string"?d.election.lastResult.slice(0,160):"",
       campaignAnnouncedFor:Math.floor(num(d.election.campaignAnnouncedFor,0,0,100000))}:null,
+    city:(d.city&&typeof d.city==="object")?{
+      initialized:!!d.city.initialized,
+      treasury:num(d.city.treasury,0,0,1e12),
+      totalCitizen:num(d.city.totalCitizen,0,0,1e12),
+      totalWealth:num(d.city.totalWealth,0,0,1e12),
+      totalPayment:num(d.city.totalPayment,0,0,1e12),
+      totalSpent:num(d.city.totalSpent,0,0,1e12),
+      playerPaid:num(d.city.playerPaid,0,0,1e12),
+      lastDay:Math.floor(num(d.city.lastDay,0,0,100000)),
+      lastDecisionDay:Math.floor(num(d.city.lastDecisionDay,0,0,100000)),
+      lastDecision:typeof d.city.lastDecision==="string"?d.city.lastDecision.slice(0,200):"",
+      projects:numMap(d.city.projects,3),
+      history:Array.isArray(d.city.history)?d.city.history.slice(0,12)
+        .filter(function(h){return h&&typeof h.label==="string"})
+        .map(function(h){return{day:Math.floor(num(h.day,0,0,100000)),
+          label:h.label.slice(0,120),amount:num(h.amount,0,-1e12,1e12)}}):[]}:null,
     academic:numMap(d.academic,1e9),
     lastSchoolDay:num(d.lastSchoolDay,0,0,100000),
     schoolStreak:Math.floor(num(d.schoolStreak,0,0,100000)),
@@ -10556,6 +10661,365 @@ function voteDialogue(){
       }};
     }).concat([{label:"やめる",action:null}]));
 }
+/* ============================== 市の税金・財政・市長の支出 ==============================
+   徴収は3種類。どれも「お金がない人からは取らない・困らない程度」が原則。
+   1) 市民税（毎日）：市民1,000人から。所得の多い人ほど多く、非課税の人もいる想定の合計。
+   2) 資産分（週1回）：所持金¥20,000までは非課税。超えた分に累進で
+      0.4%→0.8%→1.2%（週あたり）。¥100,000で週¥320、¥1,000,000で週¥9,520程度。
+   3) 支払い分（買い物・料金の支払い時）：所持金が少ない人は0%、多い人ほど
+      2%→3%→4%→5%。支払い後に¥1,000を切る分は取らず、1回上限¥25,000。
+      罰金・被害・示談・弁償・延滞料金には付けない。
+   集まった税金は市の金庫（treasury）に入る。使うかどうか・何に使うかは市長の判断で、
+   判断がなければ何も起こらない（自動では支出しない）。
+   プレイヤーが市長ならスマホの「市政」アプリから自分で決める。
+   NPC市長は週1回、支出するか温存するかを判断し、決めたときだけ町が変わる。
+   使い道は市民の支持率（electionState().reputation）に影響し、選挙にも響く。 */
+var CITY_PROJECTS=[
+  {id:"lights",name:"街灯の増設",costs:[40000,60000,90000],approval:4,
+   desc:"住宅街・市営駐車場・大通り沿いに街灯を増やす。夜道が明るくなり、夜の犯罪が起きにくくなる"},
+  {id:"park",name:"公園・花壇の整備",costs:[35000,55000,85000],approval:5,
+   desc:"駅前と川辺公園、商店街に花壇・ベンチ・木を増やす。緑が増えてスタミナの回復が少し速くなる"},
+  {id:"road",name:"道路の補修",costs:[45000,70000,100000],approval:3,
+   desc:"メインストリートと大通り、南通りの路面と横断歩道を直す。車が傷みにくくなる"},
+  {id:"shopping",name:"商店街の飾り付け",costs:[30000,50000,80000],approval:4,
+   desc:"商店街に旗とプランター、アーチ看板を付ける。にぎわいで店の料金が少し下がる"},
+  {id:"safety",name:"防犯カメラと巡回支援",costs:[40000,65000,95000],approval:2,
+   desc:"駅前・商店街・市営駐車場に防犯カメラを付ける。夜の犯罪が減るが、監視を嫌う声もある"},
+  {id:"welfare",name:"子育て・福祉支援",costs:[35000,60000,90000],approval:6,
+   desc:"病院・学校・駅前に支援の看板とベンチを置く。病院の治療費が少し安くなる"}
+];
+function cityProjectById(id){
+  for(var i=0;i<CITY_PROJECTS.length;i++)if(CITY_PROJECTS[i].id===id)return CITY_PROJECTS[i];
+  return null;
+}
+function cityState(){
+  if(!S.city||typeof S.city!=="object")S.city={};
+  var c=S.city;
+  ["treasury","totalCitizen","totalWealth","totalPayment","totalSpent","playerPaid",
+   "lastDay","lastDecisionDay"].forEach(function(k){
+    if(typeof c[k]!=="number"||!isFinite(c[k]))c[k]=0;
+  });
+  if(!c.initialized){c.initialized=true;c.treasury+=80000;
+    if(!c.lastDay)c.lastDay=S.dayCount;}
+  c.treasury=Math.max(0,Math.round(c.treasury));
+  if(!c.projects||typeof c.projects!=="object")c.projects={};
+  CITY_PROJECTS.forEach(function(p){
+    var v=Math.floor(c.projects[p.id]||0);
+    c.projects[p.id]=clamp(isFinite(v)?v:0,0,3);
+  });
+  if(!Array.isArray(c.history))c.history=[];
+  c.history=c.history.filter(function(h){return h&&typeof h.label==="string"}).slice(0,12);
+  if(typeof c.lastDecision!=="string")c.lastDecision="";
+  return c;
+}
+function cityProjectLevel(id){return cityState().projects[id]||0}
+function cityProjectTotalLevel(){
+  var c=cityState(),n=0;
+  CITY_PROJECTS.forEach(function(p){n+=c.projects[p.id]||0});
+  return n;
+}
+function cityHistory(label,amount){
+  var c=cityState();
+  c.history.unshift({day:S.dayCount,label:label,amount:amount||0});
+  if(c.history.length>12)c.history.length=12;
+}
+/* 資産分の税額（週1回）。¥20,000までは非課税、超えた分だけ累進 */
+function wealthTaxFor(money){
+  if(money<=20000)return 0;
+  var over=money-20000,tax=0;
+  tax+=Math.min(over,80000)*0.004;
+  if(over>80000)tax+=Math.min(over-80000,400000)*0.008;
+  if(over>480000)tax+=(over-480000)*0.012;
+  return Math.floor(tax/10)*10;
+}
+/* 支払い分の税率。所持金（支払い前の目安）が少ない人は0% */
+function paymentTaxRate(wealth){
+  if(wealth<5000)return 0;
+  if(wealth<30000)return 0.02;
+  if(wealth<100000)return 0.03;
+  if(wealth<300000)return 0.04;
+  return 0.05;
+}
+var cityTaxApplying=false;
+/* recordTx から呼ばれる。支払いが記録された直後に税分だけ追加で引く */
+function applyPaymentTax(label,amount){
+  if(cityTaxApplying||!S.started||amount>=-100)return;
+  if(/罰金|被害|示談|弁償|延滞|市税|税金|渡した|盗/.test(label))return;
+  var spent=-amount,wealth=S.money+spent;
+  var rate=paymentTaxRate(wealth);
+  if(rate<=0)return;
+  var tax=Math.round(spent*rate);
+  tax=Math.min(tax,25000,Math.max(0,S.money-1000));   /* 生活費¥1,000は残す */
+  if(tax<1)return;
+  cityTaxApplying=true;
+  S.money-=tax;
+  var c=cityState();
+  c.treasury+=tax;c.totalPayment+=tax;c.playerPaid+=tax;
+  S.tx.unshift({label:"市税（支払い分・"+Math.round(rate*100)+"%）",
+    amount:-tax,day:S.dayCount,time:clockText()});
+  if(S.tx.length>40)S.tx.length=40;
+  cityTaxApplying=false;
+}
+/* 市民税（1日分）。支持率・店の料金・イベントで少し変わる */
+function citizenTaxForDay(day){
+  var e=electionState();
+  var r=mulberry((day*2654435761)>>>0)();
+  var base=2400+e.reputation*7+(e.pricePolicy-1)*6000+
+    activeTownEvents(day).length*350+cityProjectTotalLevel()*60;
+  return Math.max(800,Math.round(base*(0.88+r*0.24)/10)*10);
+}
+function collectWealthTax(){
+  var tax=wealthTaxFor(S.money);
+  if(tax<10)return 0;
+  tax=Math.min(tax,Math.max(0,S.money-10000));
+  if(tax<10)return 0;
+  S.money-=tax;
+  var c=cityState();
+  c.treasury+=tax;c.totalWealth+=tax;c.playerPaid+=tax;
+  recordTx("市税（資産分）",-tax);
+  cityHistory("資産分の市税を徴収",tax);
+  toast("市税（資産分）"+fmtMoney(tax)+"を納めた。所持金が多い人ほど多く、"+
+    "¥20,000までは非課税。市の財政はスマホのウィジェットで見られる","#9be7ff");
+  return tax;
+}
+/* 市長が税金を使う判断。ここを通らない限り町は変わらない */
+function spendCityProject(id,byPlayer){
+  var p=cityProjectById(id),c=cityState(),e=electionState();
+  if(!p)return false;
+  var lv=c.projects[p.id]||0;
+  if(lv>=3){if(byPlayer)toast(p.name+"はもう最大まで整備されている","#ffd23f");return false}
+  var cost=p.costs[lv];
+  if(c.treasury<cost){
+    if(byPlayer)toast("市の金庫に"+fmtMoney(cost)+"ない（現在"+fmtMoney(c.treasury)+
+      "）。税金が集まるまで待とう","#ffb03a");
+    return false;
+  }
+  c.treasury-=cost;c.totalSpent+=cost;c.projects[p.id]=lv+1;
+  var delta=p.approval-(lv);   /* 同じ事業を重ねるほど支持の伸びは鈍る */
+  if(c.treasury<10000)delta-=2;   /* 金庫を空にすると財政不安の声 */
+  e.reputation=clamp(e.reputation+delta,0,100);
+  c.lastDecisionDay=S.dayCount;
+  c.lastDecision=(e.mayorIsPlayer?"あなた（市長）":e.mayorName+"市長")+"が税金"+
+    fmtMoney(cost)+"で「"+p.name+"」"+(lv+1)+"段階目を決めた";
+  cityHistory(p.name+"（"+(lv+1)+"段階目）",-cost);
+  refreshCityProjectVisuals();
+  toast("市長の判断で税金が使われた：「"+p.name+"」"+(lv+1)+"段階目（"+
+    fmtMoney(cost)+"）。町が変わった。市民の支持率"+
+    (delta>=0?"+":"")+delta+"（現在"+Math.round(e.reputation)+"/100）","#7ee787");
+  sfx("quest");saveGame(false);updateHUD();
+  return true;
+}
+/* NPC市長の週1回の判断。支出しないと決めたら何も起こらない */
+function npcMayorDecision(day){
+  var c=cityState(),e=electionState();
+  if(e.mayorIsPlayer)return;
+  var r=mulberry((day*97+13)>>>0);
+  var affordable=CITY_PROJECTS.filter(function(p){
+    var lv=c.projects[p.id]||0;
+    return lv<3&&c.treasury>=p.costs[lv]*1.25;   /* 予備費を残せる場合だけ */
+  });
+  if(!affordable.length||r()<0.3){
+    c.lastDecisionDay=day;
+    c.lastDecision=e.mayorName+"市長は今週、支出を見送って財政を温存すると決めた";
+    if(c.treasury>250000){
+      e.reputation=clamp(e.reputation-1.5,0,100);
+      c.lastDecision+="（税金を使わないことへの不満で支持率が少し下がった）";
+    }
+    cityHistory("市長は支出を見送った（温存）",0);
+    return;
+  }
+  /* 支持率が低いときは人気の事業、高いときは幅広く選ぶ */
+  affordable.sort(function(a,b){
+    var wa=(e.reputation<50?a.approval*2:0)-(c.projects[a.id]||0)*3+r()*4;
+    var wb=(e.reputation<50?b.approval*2:0)-(c.projects[b.id]||0)*3+r()*4;
+    return wb-wa;
+  });
+  spendCityProject(affordable[0].id,false);
+}
+/* 日替わり処理。寝て日をまたいでも取りこぼさないよう、経過日数分をまとめて処理する */
+function cityDailyUpdate(){
+  if(!S.started)return;
+  var c=cityState();
+  if(!c.lastDay)c.lastDay=S.dayCount;
+  if(c.lastDay>=S.dayCount)return;
+  var guard=0;
+  while(c.lastDay<S.dayCount&&guard<60){
+    c.lastDay++;guard++;
+    var day=c.lastDay;
+    var rev=citizenTaxForDay(day);
+    c.treasury+=rev;c.totalCitizen+=rev;
+    if(day%7===0)collectWealthTax();
+    if(day%7===3)npcMayorDecision(day);
+    if(day%7===0&&cityProjectTotalLevel()>0){
+      var e=electionState();
+      e.reputation=clamp(e.reputation+cityProjectTotalLevel()*0.08,0,100);
+    }
+  }
+  if(guard)saveGame(false);
+}
+/* 税金で整備された町の見た目。レベルに応じて累積で付く。
+   世界を作り直したとき・セーブを読み込んだとき・支出したときに付け直す */
+function refreshCityProjectVisuals(){
+  if(typeof worldGroup==="undefined"||!worldGroup)return;
+  if(anim.cityGroup){worldGroup.remove(anim.cityGroup);anim.cityGroup=null}
+  if(anim.cityBlockers){
+    circles=circles.filter(function(c){return anim.cityBlockers.indexOf(c)<0});
+    anim.cityBlockers=[];
+  }
+  var g=new THREE.Group();worldGroup.add(g);anim.cityGroup=g;anim.cityBlockers=[];
+  function circle(x,z,r){var c={x:x,z:z,r:r};circles.push(c);anim.cityBlockers.push(c)}
+  function lamp(x,z){
+    cyl(0.08,0.11,4.6,mat(0x4c565e,0.45,0.7),x,2.3,z,g,8);
+    var bulb=new THREE.Mesh(new THREE.SphereGeometry(0.22,10,8),
+      new THREE.MeshStandardMaterial({color:0xfff6da,emissive:0xffedb8,emissiveIntensity:0.9}));
+    bulb.position.set(x,4.65,z);g.add(bulb);
+    if(!anim.lampGlowMat)anim.lampGlowMat=new THREE.SpriteMaterial(
+      {map:TEX.soft,color:0xffd98a,transparent:true,opacity:0,depthWrite:false});
+    var glow=new THREE.Sprite(anim.lampGlowMat);
+    glow.scale.set(4.2,4.2,1);glow.position.set(x,4.65,z);g.add(glow);
+    circle(x,z,0.32);
+  }
+  function planter(x,z,color){
+    box(1.7,0.55,0.8,mat(0x9a7a54,0.9),x,0.28,z,g);
+    for(var i=0;i<5;i++){
+      var f=new THREE.Mesh(new THREE.IcosahedronGeometry(0.24,1),
+        mat([color,0xe85a7a,0xf2f2ea,0x5c9a3a][i%4],0.9));
+      f.position.set(x-0.62+i*0.31,0.72,z+(i%2?0.16:-0.16));f.castShadow=true;g.add(f);
+    }
+    circle(x,z,0.75);
+  }
+  function bench(x,z,ry){
+    var bg=new THREE.Group();bg.position.set(x,0,z);bg.rotation.y=ry||0;g.add(bg);
+    box(2.4,0.12,0.6,mat(0x9a7a54,0.9),0,0.5,0,bg);
+    box(2.4,0.5,0.1,mat(0x9a7a54,0.9),0,0.88,-0.28,bg);
+    [-1,1].forEach(function(dx){box(0.12,0.5,0.55,mat(0x4c565e,0.5,0.6),dx,0.25,0,bg)});
+    circle(x,z,1.0);
+  }
+  function tree(x,z){
+    cyl(0.16,0.24,2.4,mat(0x5d4630,1),x,1.2,z,g,8);
+    var crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.8,1),mat(0x4e8f3a,1));
+    crown.position.set(x,3.4,z);crown.castShadow=true;g.add(crown);
+    circle(x,z,0.5);
+  }
+  function cameraPole(x,z){
+    cyl(0.07,0.1,4.2,mat(0x6a747c,0.45,0.7),x,2.1,z,g,8);
+    box(0.55,0.24,0.24,mat(0x26313c,0.5,0.5),x,4.25,z,g);
+    var dot=new THREE.Mesh(new THREE.SphereGeometry(0.07,8,8),
+      new THREE.MeshStandardMaterial({color:0xff5040,emissive:0xff2a1a,emissiveIntensity:1.2}));
+    dot.position.set(x,4.05,z);g.add(dot);
+    circle(x,z,0.3);
+  }
+  function board(text,x,z,ry){
+    cyl(0.06,0.06,2.2,mat(0x8a949c,0.4,0.8),x,1.1,z,g,8);
+    signPlane(text,4.4,0.95,"#2e5f43","#ffffff",x,2.5,z,ry||0,g);
+    circle(x,z,0.32);
+  }
+  function patch(x,z,w,d){
+    var m=plane(w,d,new THREE.MeshStandardMaterial({color:0x3c4248,roughness:0.9}),x,0,z,g);
+    applyGroundLayer(m,"road",true,3);
+  }
+  var lv=function(id){return cityProjectLevel(id)};
+  if(lv("lights")>=1){lamp(-36,57.2);lamp(-6,80.5);lamp(-20,-70);lamp(8.5,30)}
+  if(lv("lights")>=2){lamp(-8.3,44);lamp(8.3,44);lamp(-8.3,74);lamp(8.3,74)}
+  if(lv("lights")>=3){lamp(-40.8,24);lamp(-51.2,44);lamp(-40.8,64);lamp(8.3,-40)}
+  if(lv("park")>=1){planter(-28,-74,0xe85a7a);planter(-40,-74,0xf2b03a);
+    planter(riverX(58)-13,62,0x7a4a9a)}
+  if(lv("park")>=2){bench(riverX(58)-14,66,Math.PI/2);planter(8.8,-24,0xe85a7a);
+    planter(8.8,0,0xf2b03a);bench(-16,-68,0)}
+  if(lv("park")>=3){tree(-30,76);tree(riverX(64)-16,68);tree(-18,-64);planter(8.8,56,0x4fd2e8)}
+  if(lv("road")>=1){patch(0,-40,9,14);patch(0,55,9,14)}
+  if(lv("road")>=2){patch(-30,18,16,9);patch(45,18,16,9)}
+  if(lv("road")>=3){patch(-20,96,16,7);patch(40,96,16,7);patch(-34,-78,16,7)}
+  if(lv("shopping")>=1){
+    [-36,-20,-4,32,48,64].forEach(function(z,i){
+      cyl(0.06,0.08,4.4,mat(0x5d4630,1),8.6,2.2,z,g,8);
+      box(0.08,1.3,0.85,mat([0xc1272d,0x2b6cb0,0x2e8b57,0xf2b03a][i%4],0.7),8.6,3.7,z,g);
+      circle(8.6,z,0.3);
+    });
+  }
+  if(lv("shopping")>=2){planter(8.8,-28,0xc1272d);planter(8.8,40,0x2b6cb0);
+    planter(8.8,64,0x2e8b57)}
+  if(lv("shopping")>=3){
+    [-7.6,7.6].forEach(function(x){
+      cyl(0.14,0.18,6.4,mat(0x7a3b2e,0.7),x,3.2,-40,g,10);circle(x,-40,0.4);
+    });
+    box(15.6,1.15,0.3,mat(0x7a3b2e,0.7),0,6.3,-40,g);
+    signPlane("商店街",7,1.15,"#7a3b2e","#ffe9c9",0,6.3,-39.8,0,g);
+    signPlane("商店街",7,1.15,"#7a3b2e","#ffe9c9",0,6.3,-40.2,Math.PI,g);
+  }
+  if(lv("safety")>=1){cameraPole(-14,-74);cameraPole(8.6,-12)}
+  if(lv("safety")>=2){cameraPole(-6,71.5);cameraPole(44,-28)}
+  if(lv("safety")>=3){cameraPole(150,60);cameraPole(-42,52);board("防犯カメラ作動中",-10,-86,0)}
+  if(lv("welfare")>=1){board("子育て・福祉支援",-58,-84,0);board("子育て・福祉支援",58,-24,0);
+    bench(-56,-82,0)}
+  if(lv("welfare")>=2){board("子育て・福祉支援",20,-83,0);bench(24,-82,0);planter(14,-83,0x5c9a3a)}
+  if(lv("welfare")>=3){board("子育て・福祉支援センター",-24,-74,0);bench(-22,-72,0);
+    planter(-26,-72,0xe85a7a)}
+}
+/* スマホ「市政」アプリ：財政の内訳と、市長なら支出の判断 */
+function cityHTML(){
+  var c=cityState(),e=electionState();
+  var nextWealth=wealthTaxFor(S.money);
+  var rate=paymentTaxRate(S.money);
+  var rows=CITY_PROJECTS.map(function(p){
+    var lv=c.projects[p.id]||0;
+    var cost=lv<3?p.costs[lv]:0;
+    var btn="";
+    if(e.mayorIsPlayer){
+      btn=lv>=3?'<span class="ta">整備完了</span>'
+        :'<button class="ph-btn plain" style="width:auto;margin:0;padding:7px 13px;min-height:36px" '+
+          'data-act="city-project" data-arg="'+p.id+'"'+(c.treasury<cost?" disabled":"")+">"+
+          fmtMoney(cost)+"で進める</button>";
+    }
+    return '<div class="tx-row"><span><b>'+esc(p.name)+"</b>（"+lv+"/3段階）"+
+      '<small style="display:block;color:#7a8794;line-height:1.55">'+esc(p.desc)+
+      (lv<3?"<br>次は"+fmtMoney(cost):"")+"</small></span>"+btn+"</div>";
+  }).join("");
+  var hist=c.history.length?c.history.map(function(h){
+    return '<div class="tx-row"><span>'+esc(h.label)+
+      '<div class="tt">'+h.day+'日目</div></span><span class="ta '+
+      (h.amount>=0?"plus":"minus")+'">'+(h.amount?(h.amount>0?"+":"−")+
+      fmtMoney(Math.abs(h.amount)):"—")+"</span></div>";
+  }).join(""):'<div class="tx-row"><span>まだ記録がない</span></div>';
+  return '<div class="ph-page">'+
+    '<div class="tt-hero" style="background:linear-gradient(160deg,#1d4e79,#2e7d6b)">'+
+    '<div class="tl">市の財政（税金の金庫）</div>'+
+    '<div class="tv">'+fmtMoney(c.treasury)+"</div>"+
+    '<div class="tl">市長：'+esc(e.mayorName)+(e.mayorIsPlayer?"（あなた）":"")+
+    " ・ 市民の支持率 "+Math.round(e.reputation)+"/100"+
+    " ・ 整備した事業 "+cityProjectTotalLevel()+"/"+(CITY_PROJECTS.length*3)+"段階</div></div>"+
+    '<div class="ph-card"><p class="ph-h">税金の内訳（累計）</p>'+
+    '<div class="tx-row"><span>市民税（市民'+CITIZEN_POPULATION+'人・毎日）</span><span class="ta plus">'+
+    fmtMoney(c.totalCitizen)+"</span></div>"+
+    '<div class="tx-row"><span>資産分（あなたの所持金から・週1回）</span><span class="ta plus">'+
+    fmtMoney(c.totalWealth)+"</span></div>"+
+    '<div class="tx-row"><span>支払い分（買い物・料金から）</span><span class="ta plus">'+
+    fmtMoney(c.totalPayment)+"</span></div>"+
+    '<div class="tx-row"><span>市長が使った税金</span><span class="ta minus">−'+
+    fmtMoney(c.totalSpent)+"</span></div>"+
+    '<div class="tx-row"><span>あなたが納めた税金の合計</span><span class="ta">'+
+    fmtMoney(c.playerPaid)+"</span></div></div>"+
+    '<div class="ph-card"><p class="ph-h">あなたの税金</p>'+
+    '<div style="font-size:13.5px;line-height:1.75">'+
+    "資産分：所持金¥20,000までは非課税。超えた分に週1回、累進で0.4%→0.8%→1.2%。"+
+    (nextWealth>=10?"今の所持金だと次回は約"+fmtMoney(nextWealth)+"です。"
+      :"今の所持金では非課税です。")+"<br>"+
+    "支払い分：買い物や料金の支払いに、今の所持金では"+Math.round(rate*100)+
+    "%付きます（所持金¥5,000未満は0%、多いほど最大5%。支払い後に¥1,000を切る分は取りません）。"+
+    "罰金・被害・示談・弁償・延滞料金には付きません。</div></div>"+
+    '<div class="ph-card"><p class="ph-h">税金の使い道（市長の判断）</p>'+rows+
+    '<p style="font-size:11.5px;color:#7a8794;margin:8px 0 0">'+
+    (e.mayorIsPlayer
+      ?"あなたが市長です。ボタンを押して決めたときだけ税金が使われ、町が変わります。決めなければ何も起こりません。使い道で市民の支持率が変わります。"
+      :esc(e.mayorName)+"市長が週1回、支出するか温存するかを判断します。判断がなければ何も起こりません。使い道で市民の支持率が変わり、次の選挙にも影響します。")+
+    "</p></div>"+
+    '<div class="ph-card"><p class="ph-h">市長の最近の判断</p>'+
+    '<div style="font-size:13.5px;line-height:1.7">'+
+    (c.lastDecision?esc(c.lastDecision)+"（"+c.lastDecisionDay+"日目）"
+      :"まだ判断はありません。税金は金庫に貯まっています。")+"</div></div>"+
+    '<div class="ph-card"><p class="ph-h">財政の記録</p>'+hist+"</div></div>";
+}
+
 /* ============================== スマホ ============================== */
 /* 実在のWebページ（ニュースサイト・天気・SNS・チャット等）の見た目に基づくゲーム内ページ。
    外部サイトは読み込まず、町の状況から内容を生成する。 */
@@ -10799,7 +11263,7 @@ phoneApp=app;phoneParam=param||null;
     chat:(app==="chat"&&threadById(param)?threadById(param).name:"メッセージ"),call:"電話",
     sns:"つぶやき",bank:"銀行アプリ",
     car:"マイカー",jobs:"求人情報",jobdetail:"求人の詳細",settings:"設定・セーブ",camera:"カメラ",photos:"写真",photo:"写真",profile:"犯罪プロファイル",school:(typeof regularListing==="function"&&regularListing()?"仕事の連絡":S.droppedOut?"社会人":"学校"),onlineshop:"オンラインショップ",health:"健康",
-ranking:"プレイ時間ランキング",feedback:"開発者へ",help:"遊び方ガイド",calendar:"カレンダー"};
+ranking:"プレイ時間ランキング",feedback:"開発者へ",help:"遊び方ガイド",calendar:"カレンダー",city:"市の財政・市政"};
   $("phoneTitle").innerHTML=appIconSvg(app)+esc(titles[app]||"ホーム");
  var body=$("phoneBody");
 body.innerHTML=phoneHTML(app,param);
@@ -10878,6 +11342,30 @@ if(e.target&&(e.target.id==="fbCategory"||e.target.id==="fbInclude"))saveGame(fa
 id は一度使ったら変えない・再利用しないこと（配信済み判定に使うため）。
 新しいお知らせはゲーム開始後に未読で1回だけ届き、既読状態はセーブに残る。 */
 var DEVELOPER_NOTICES=[
+{id:"2026-12-16-car-hud-no-box",date:"2026年12月16日",
+title:"運転表示・駐車場・市の税金・シフトを入れました",
+body:"いくつかまとめて直しました。\n\n"+
+"【運転中の表示】\n"+
+"・速度・耐久・燃料のバーを囲っていた半透明の黒い箱を無くし、画面の左端に寄せました。バー自体は小さくしていません。\n"+
+"・箱が無くても読めるよう、文字に影を付け、バーの縁取りを強くしました。クラクションのボタンも半透明にしました。\n\n"+
+"【自宅への道と市営駐車場】\n"+
+"・自宅駐車場まで、リンゴ畑通りから家の南を通る道を引きました。車でそのまま入って停められます。\n"+
+"・自宅の南、メイン通りの西側に市営駐車場を作りました。入口はメイン通り側です。地図とミニマップにも出ます。\n"+
+"・路上に散らばっていた車の多くを市営駐車場へ移しました。路駐が減って、空き区画に自分の車も停められます。\n\n"+
+"【市の税金制度】\n"+
+"・市民から毎日市税が集まり、市の金庫に入ります。スマホのホーム画面に「市の財政」ウィジェットが出て、「市政」アプリで内訳が見られます。\n"+
+"・所持金が多い人ほど多く払います。週1回の資産分（2万円までは非課税）と、買い物などの支払いに付く税金（0〜5%）です。お金が少ない人からは徴収せず、生活に困らない程度に抑えています。罰金や被害額には付きません。\n"+
+"・集まった税金を使うのは市長の判断だけです。判断しなければ何も起こりません。街灯・公園・道路補修・商店街の飾り付け・防犯・子育て福祉に使うと、実際に町が変わり、市民の支持率も上がります。溜め込んで使わないと支持率は下がります。あなたが市長なら「市政」アプリから使い道を決められます。\n\n"+
+"【シフト】\n"+
+"・正規雇用も日雇いも、勤務できる範囲の中でシフトの開始時刻を自分で決められるようになりました（求人の詳細から）。\n"+
+"・正規雇用と日雇いなど、同じ曜日に時間が被るシフトは選べません。決めたシフトはカレンダーの「出」「勤」の印にも表示されます。\n"+
+"・勤務はシフト開始30分前から開始できます。\n\n"+
+"【新聞配達・仕事の連絡・アプリの並び】\n"+
+"・新聞配達の届け先3軒が、ミニマップと地図に「新1」「新2」「新3」で全部出るようになりました。順番は自由で、届けた家は消えます。一番近い家へは水色の案内線も出ます。\n"+
+"・「仕事の連絡」アプリに、日雇いバイトをやっていればその情報（勤務日・シフト・報酬・今日の回数）も出るようになりました。\n"+
+"・スマホのアプリを似たもの同士でまとめました（連絡・情報／移動・予定／仕事・お金・市政／自分・記録／設定・ヘルプ）。\n\n"+
+"【点滅の修正】\n"+
+"・山頂の雪と山体、線路の面が重なって点滅していたところを直しました。"},
 {id:"2026-12-16-job-calendar-bonus-phone",date:"2026年12月16日",
 title:"仕事の印・ボーナスと日雇い3回、電話、車の燃料、夜の人出を直しました",
 body:"仕事と電話の仕組みを変えました。\n\n"+
@@ -13772,13 +14260,15 @@ function jobCalendarEntriesForDay(day){
         out.push({label:"欠席連絡済み："+l.employer,kind:"absence"});
       else if(isJobWorkDay(l,day)){
         if(day>=S.dayCount)
-          out.push({label:"出勤日："+l.employer+"（日当"+fmtMoney(dailyAllowance(l))+extra+"）",
+          out.push({label:"出勤日："+l.employer+"（シフト"+jobShiftText(l)+
+            "・日当"+fmtMoney(dailyAllowance(l))+extra+"）",
             kind:"work-regular"});
       }else if(day>=S.dayCount-31)
         out.push({label:"休日："+l.employer,kind:"holiday"});
     }else if(!regular&&!logged&&day>=S.dayCount&&isJobWorkDay(l,day)&&
         !(day===S.dayCount&&(jobDoneToday()||jobWorkWindowEndedToday(l)))){
-      out.push({label:"バイト勤務日："+l.title+"（報酬"+fmtMoney(adjustedJobPay(l.pay))+extra+"）",
+      out.push({label:"バイト勤務日："+l.title+"（シフト"+jobShiftText(l)+
+        "・報酬"+fmtMoney(adjustedJobPay(l.pay))+extra+"）",
         kind:"work-day"});
     }
     var nb=nextBonusInfo(l);
@@ -13789,6 +14279,28 @@ function jobCalendarEntriesForDay(day){
   return out;
 }
 /* カレンダーの「仕事の予定・ボーナス」カード */
+/* 仕事の連絡アプリ用：日雇いバイトをやっていれば、その情報もここに出す */
+function dayJobsContactHTML(){
+  var dayJobs=hiredJobListings().filter(function(l){return !isRegularListing(l)});
+  if(!dayJobs.length)return "";
+  var js=jobsState();
+  var rows=dayJobs.map(function(l){
+    var today=isJobWorkDay(l,S.dayCount)
+      ?"今日は勤務日（シフト"+jobShiftText(l)+"）":"今日は勤務日ではありません";
+    return '<div class="tx-row"><span>'+esc(l.title)+'<br>'+
+      '<span style="font-size:12px;color:#667">'+esc(l.employer)+"・"+
+      workDaysLabel(l)+"・報酬"+fmtMoney(adjustedJobPay(l.pay))+"/回"+
+      (js.shifts[l.id]?"・勤務"+js.shifts[l.id]+"回":"")+"<br>"+today+"</span></span>"+
+      '<span class="ta"><button class="ph-btn plain" style="width:auto;margin:0;'+
+      'padding:7px 12px;min-height:36px" data-act="job-open" data-arg="'+l.id+
+      '">詳細・勤務</button></span></div>';
+  }).join("");
+  return '<div class="ph-card"><p class="ph-h">日雇いバイト（'+dayJobs.length+
+    '件・合わせて1日3回まで）</p>'+rows+
+    '<p style="font-size:12.5px;color:#667;line-height:1.6;margin:8px 0 0">'+
+    "今日は日雇いを"+jobsDoneTodayCount()+"回しました。シフトの変更や勤務開始は、各仕事の詳細からできます。"+
+    "カレンダーの勤務日には「勤」の印が付きます。</p></div>";
+}
 function jobScheduleHTML(){
   var hired=hiredJobListings();
   if(!hired.length)
@@ -13801,6 +14313,7 @@ function jobScheduleHTML(){
     return '<div class="tx-row"><span>'+esc(l.title)+
       '<small style="display:block;color:#7a8794">'+
       (isRegularListing(l)?"出勤日 ":"勤務日 ")+workDaysLabel(l)+
+      "・シフト"+jobShiftText(l)+
       (nw?"・次回 "+gameDateText(nw-S.dayCount)+"（"+WEEKDAY_NAMES[weekdayOfDay(nw)]+"）":"")+
       (perk&&perk.allowance?"・"+esc(perk.allowanceName)+" "+fmtMoney(perk.allowance)+"／回":"")+
       '</small></span><span class="ta">'+
@@ -13840,6 +14353,126 @@ function canWorkJobNow(l){
   return isJobWorkDay(l)&&
     inWorkWindow(listingWorkHours(l),l.work==="timed"?l.minutes:0);
 }
+/* ===== シフト：与えられた範囲の中で自分で決める =====
+   各仕事には勤務曜日と勤務時間帯（範囲）が決まっている。その範囲の中で、
+   勤務開始時刻を自分で選べる（正規雇用も日雇いも）。
+   採用中の仕事同士で、同じ曜日にシフト時間が重なる組み合わせは選べない。
+   正規雇用と日雇いが被らないようにするための仕組みで、日雇い同士も同じ。
+   勤務はシフト開始30分前から、開始+（60分と勤務時間の半分の大きい方）まで
+   開始できる。過ぎたらその日のその仕事はできない（シフトを遅い時間へ
+   変更すれば、その日から新しいシフトで働ける）。 */
+function jobShiftDuration(l){return l.minutes||60}   /* タスク型は60分の枠 */
+function jobShiftRange(l){
+  var wh=listingWorkHours(l),dur=jobShiftDuration(l);
+  var lo=wh[0]*60,hi=Math.max(lo,wh[1]*60-dur);
+  return{lo:lo,hi:hi,dur:dur};
+}
+function jobShiftOptions(l){
+  var r=jobShiftRange(l),step=(r.hi-r.lo>12*60)?120:60,out=[];
+  for(var t=r.lo;t<=r.hi;t+=step)out.push(t);
+  if(out[out.length-1]!==r.hi&&r.hi-r.lo<=12*60)out.push(r.hi);
+  return out;
+}
+function fmtShiftMin(min){
+  min=((Math.round(min)%1440)+1440)%1440;
+  return Math.floor(min/60)+":"+pad2(min%60);
+}
+function jobShiftText(l,startMin){
+  var s=startMin==null?jobShiftStart(l):startMin;
+  return fmtShiftMin(s)+"〜"+fmtShiftMin(s+jobShiftDuration(l));
+}
+function shiftsOverlap(aStart,aDur,bStart,bDur){
+  return aStart<bStart+bDur&&bStart<aStart+aDur;
+}
+function jobShiftConflict(l,startMin){
+  var dur=jobShiftDuration(l),days=listingWorkDays(l),js=jobsState();
+  var others=hiredJobListings().filter(function(o){return o.id!==l.id});
+  for(var i=0;i<others.length;i++){
+    var o=others[i];
+    /* まだシフトを決めていない日雇いは、後から空き枠へ自動で入るので被り扱いにしない。
+       正規雇用は優先するので、未設定でも既定の枠と被らないようにする */
+    var saved=js.shiftPlan&&typeof js.shiftPlan[o.id]==="number";
+    if(!saved&&!isRegularListing(o))continue;
+    var shared=listingWorkDays(o).some(function(d){return days.indexOf(d)>=0});
+    if(!shared)continue;
+    var os=jobShiftStart(o,true);
+    if(shiftsOverlap(startMin,dur,os,jobShiftDuration(o)))return o;
+  }
+  return null;
+}
+/* 決めたシフト開始時刻（分）。未設定なら、他の仕事と被らない最初の枠を自動で置く */
+function jobShiftStart(l,rawOnly){
+  var js=jobsState();
+  if(!js.shiftPlan||typeof js.shiftPlan!=="object")js.shiftPlan={};
+  var r=jobShiftRange(l),saved=js.shiftPlan[l.id];
+  if(typeof saved==="number"&&isFinite(saved))
+    return clamp(Math.round(saved),r.lo,r.hi);
+  if(rawOnly){
+    /* 他の仕事の既定値を求めるときは再帰しない */
+    var wh=listingWorkHours(l);
+    return clamp((wh[0]<=0&&wh[1]>=24?9:wh[0])*60,r.lo,r.hi);
+  }
+  /* 正規雇用のシフトを先に確定させ、日雇いはその空き枠に入れる */
+  if(!isRegularListing(l)){
+    var reg=regularListing();
+    if(reg&&!(js.shiftPlan&&typeof js.shiftPlan[reg.id]==="number"))
+      jobShiftStart(reg);
+  }
+  var opts=jobShiftOptions(l),chosen=opts[0];
+  for(var i=0;i<opts.length;i++){
+    if(!jobShiftConflict(l,opts[i])){chosen=opts[i];break}
+  }
+  js.shiftPlan[l.id]=chosen;
+  return chosen;
+}
+function setJobShift(l,startMin){
+  var r=jobShiftRange(l);
+  startMin=clamp(Math.round(startMin),r.lo,r.hi);
+  var conflict=jobShiftConflict(l,startMin);
+  if(conflict){
+    toast("そのシフトは「"+conflict.title+"」（"+jobShiftText(conflict)+
+      "）と被るよ。被らない時間を選んでね","#ffb03a");
+    return false;
+  }
+  var js=jobsState();
+  if(!js.shiftPlan||typeof js.shiftPlan!=="object")js.shiftPlan={};
+  js.shiftPlan[l.id]=startMin;
+  saveGame(false);
+  toast("「"+l.title+"」のシフトを"+jobShiftText(l,startMin)+
+    "に決めた。カレンダーの印にも反映されるよ","#7ee787");
+  sfx("talk");
+  return true;
+}
+/* 今この仕事のシフトで勤務を開始できるか。理由も返す */
+function jobShiftWindowState(l){
+  var start=jobShiftStart(l),dur=jobShiftDuration(l);
+  var open=start-30,deadline=start+Math.max(60,Math.round(dur/2));
+  if(S.gameMin<open)return{ok:false,reason:"early",start:start,open:open,deadline:deadline};
+  if(S.gameMin>deadline)return{ok:false,reason:"late",start:start,open:open,deadline:deadline};
+  return{ok:true,start:start,open:open,deadline:deadline};
+}
+function jobShiftHTML(l){
+  if(jobStatus(l.id)!=="hired")return "";
+  var r=jobShiftRange(l),cur=jobShiftStart(l);
+  var btns=jobShiftOptions(l).map(function(t){
+    var conflict=jobShiftConflict(l,t);
+    var on=t===cur;
+    return '<button class="ph-btn '+(on?"":"plain")+'" style="width:auto;margin:0;'+
+      'padding:7px 11px;min-height:36px'+(conflict&&!on?";opacity:.45":"")+'" '+
+      'data-act="job-shiftplan" data-arg="'+l.id+":"+t+'"'+
+      (conflict&&!on?' title="'+esc(conflict.title)+'と被る"':"")+">"+
+      fmtShiftMin(t)+(conflict&&!on?"（被る）":"")+"</button>";
+  }).join("");
+  return '<div class="ph-card"><p class="ph-h">シフトを決める（'+
+    (isRegularListing(l)?"正規雇用":"日雇いバイト")+'）</p>'+
+    '<div style="font-size:13.5px;line-height:1.7">勤務できる範囲は '+
+    workDaysLabel(l)+"・"+workWindowLabel(listingWorkHours(l))+
+    "。その中で開始時刻を選べます。<br>今のシフト：<b>"+jobShiftText(l,cur)+
+    "</b>（開始は"+fmtShiftMin(cur-30)+"〜"+
+    fmtShiftMin(cur+Math.max(60,Math.round(r.dur/2)))+"に来てください）<br>"+
+    "正規雇用と日雇いなど、採用中の仕事同士で同じ曜日に時間が被るシフトは選べません。</div>"+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'+btns+"</div></div>";
+}
 function jobHoursText(l){
   var work=workWindowLabel(listingWorkHours(l));
   var apply=l.kind==="online"?"オンラインでいつでも応募可"
@@ -13877,6 +14510,7 @@ function jobsState(){
   if(!js.appliedDay||typeof js.appliedDay!=="object")js.appliedDay={};
   if(!Array.isArray(js.pending))js.pending=[];
   if(!js.shifts||typeof js.shifts!=="object")js.shifts={};
+  if(!js.shiftPlan||typeof js.shiftPlan!=="object")js.shiftPlan={};
   if(!js.eval||typeof js.eval!=="object")js.eval={};
   if(typeof js.earned!=="number"||!isFinite(js.earned))js.earned=0;
   if(!js.hiredDay||typeof js.hiredDay!=="object")js.hiredDay={};
@@ -14172,6 +14806,19 @@ function startShift(l,fromPhone){
 toast("今日はもう日雇いバイトを"+DAY_JOB_LIMIT+"回したよ。日雇いバイトは1日"+DAY_JOB_LIMIT+"回まで。また明日！","#ffb03a");return;
   }
   if(!canWorkJobNow(l)){toast(jobClosedMessage(l,true),"#ffb03a");return}
+  /* シフト時間内だけ勤務開始できる（正規雇用と日雇いが被らないため） */
+  var shiftWin=jobShiftWindowState(l);
+  if(!shiftWin.ok){
+    toast(shiftWin.reason==="early"
+      ?"「"+l.title+"」のシフトは"+jobShiftText(l)+"だよ。開始は"+
+        fmtShiftMin(shiftWin.open)+"から（現在"+clockText()+"）。"+
+        "シフトは求人アプリの詳細で変更できるよ"
+      :"「"+l.title+"」の今日のシフト（"+jobShiftText(l)+"）は開始時刻を過ぎたよ。"+
+        "求人アプリで遅いシフトへ変更するか、"+
+        (regular?"欠席連絡か有給申請をしてね":"今日は別の仕事をしてね"),
+      "#ffb03a");
+    return;
+  }
   if(l.kind==="visit"&&fromPhone&&player){
     var p=player.group.position;
     if(Math.hypot(p.x-l.x,p.z-l.z)>16){
@@ -14371,11 +15018,12 @@ function jobsHTML(filter){
 :"日雇いバイト ・ 報酬 "+fmtMoney(adjustedJobPay(l.pay))+"／回（1日3回まで）・ "+workDaysLabel(l))+
       (l.minutes?" ・ 約"+l.minutes+"分":"")+
       " ・ 勤務 "+workWindowLabel(listingWorkHours(l))+
+      (st==="hired"?" ・ シフト"+jobShiftText(l):"")+
       (js.shifts[l.id]?" ・ 勤務"+js.shifts[l.id]+"回":"")+"</div>"+
       (jobPerkText(l)?'<div class="mp">特典：'+esc(jobPerkText(l))+"</div>":"")+"</div>"+
       '<div class="msg-right"><div class="mt">'+(regular?"正規雇用":l.kind==="online"?"オンライン":"現地")+"</div></div></div>";
   });
-  return html+'<p class="ph-note">採用されるとカレンダーに勤務日の印（正規雇用は「出」、バイトは「勤」）が付き、ボーナスの支給見込み日には「賞」の印が付きます。ボーナスは勤務回数が一定数に達した勤務の完了時に、手当は勤務1回ごとに支給されます。勤務曜日は職場ごとに違います。コンビニ・駅など年中無休の職場は毎日勤務でき、定休日のある店はその曜日は申し込みも勤務もできません。現地の求人は、勤務先の営業時間内に勤務地へ行って担当者に「求人について聞く」から申し込めます。勤務も営業時間（勤務時間帯）の中で終わる場合だけ開始できます。オンラインの求人はこの画面からいつでも応募できますが、勤務は勤務曜日・時間帯の中で行います。コンビニの仕事は24時間営業なので夜勤もできます。日雇いバイトと正規雇用は別枠で、同じ日に両方できます（日雇いは合わせて1日3回まで）。</p></div>';
+  return html+'<p class="ph-note">採用されるとカレンダーに勤務日の印（正規雇用は「出」、バイトは「勤」）が付き、ボーナスの支給見込み日には「賞」の印が付きます。ボーナスは勤務回数が一定数に達した勤務の完了時に、手当は勤務1回ごとに支給されます。勤務曜日は職場ごとに違います。コンビニ・駅など年中無休の職場は毎日勤務でき、定休日のある店はその曜日は申し込みも勤務もできません。現地の求人は、勤務先の営業時間内に勤務地へ行って担当者に「求人について聞く」から申し込めます。勤務も営業時間（勤務時間帯）の中で終わる場合だけ開始できます。オンラインの求人はこの画面からいつでも応募できますが、勤務は勤務曜日・時間帯の中で行います。コンビニの仕事は24時間営業なので夜勤もできます。日雇いバイトと正規雇用は別枠で、同じ日に両方できます（日雇いは合わせて1日3回まで）。シフトは各仕事の詳細で、勤務できる範囲の中で開始時刻を自分で決められます。正規雇用と日雇いなど、同じ曜日に時間が被るシフトは選べません。決めたシフトはカレンダーの出勤印にも表示されます。</p></div>';
 }
 function jobDetailHTML(id){
   var l=listingById(id);
@@ -14429,6 +15077,7 @@ function jobDetailHTML(id){
       :"採用されると、カレンダーに"+(regular?"出勤日":"勤務日")+"の印が付きます<br>")+
     (regular&&st==="hired"?"今日の状態："+regularTodayStatus(l)+"<br>":"")+
     "</div></div>";
+  if(st==="hired")html+=jobShiftHTML(l);
   if(st==="hired"&&regular){
     html+='<button class="ph-btn" data-act="job-shift" data-arg="'+l.id+'">出勤する'+
       (l.kind==="visit"?"（勤務地の近くで）":"（オンライン）")+"</button>"+
@@ -14542,7 +15191,10 @@ body:"・スマホの「求人」アプリに求人が並びます。\n"+
 "・オンライン求人（データ入力、家庭教師など）はスマホから応募でき、審査結果は後で届きます。\n"+
 "・採用されると勤務開始。給料は勤務完了時に支払われます。勤務回数と給料合計は求人アプリで確認できます。日雇いバイトは、どの仕事でも合わせて1日3回まで働けます（正規雇用は別枠）。\n"+
 "・採用されると、スマホのカレンダーに勤務日の印が付きます。正規雇用は出勤日に「出」、休日に「休」、バイトは勤務日に「勤」、働いた日は「済」、有給は「有」、欠勤は「欠」です。\n"+
-"・仕事によってボーナスや手当もあります。ボーナスは勤務回数が一定数に達した勤務の完了時に支給され、支給見込み日にはカレンダーに「賞」の印が付きます。交通費・早朝手当などの手当は勤務1回ごとに付きます（有給の日は手当なし）。金額と条件は求人の詳細で確認できます。"},
+"・仕事によってボーナスや手当もあります。ボーナスは勤務回数が一定数に達した勤務の完了時に支給され、支給見込み日にはカレンダーに「賞」の印が付きます。交通費・早朝手当などの手当は勤務1回ごとに付きます（有給の日は手当なし）。金額と条件は求人の詳細で確認できます。\n"+
+"・シフトは各仕事の詳細で自分で決められます。勤務できる範囲（曜日・時間帯）の中で開始時刻を選び、正規雇用と日雇いなど同じ曜日に時間が被るシフトは選べません。勤務はシフト開始30分前から開始できます。決めたシフトはカレンダーの「出」「勤」の印にも表示されます。\n"+
+"・新聞配達の届け先3軒は、ミニマップと地図に「新1」「新2」「新3」で全部表示されます。順番は自由です。\n"+
+"・日雇いバイトをやっていれば、「仕事の連絡」（学校）アプリの中にも日雇いの情報が出ます。"},
 {id:"move",icon:"車",color:"#b01e1e",title:"車と移動手段",sub:"車の購入・呼び出し・電車・タクシー・バス",
 body:"・車はカーディーラーで買えます。軽自動車からスーパーカーまで。\n"+
 "・車には燃料があります。走ると減り、残量は運転画面の燃料ゲージとスマホの「マイカー」で確認できます。車種でタンク容量と燃費が違います。\n"+
@@ -14629,7 +15281,10 @@ body:"Q. お金がなくなった\n"+
  "・候補はNPCも含めて複数人。市民1,000人の多数決で決まります。落ちても市民として活動は続けられます。\n"+
  "・市長になると、カレンダーからイベント追加（夏祭り・花火大会・リンゴ祭り・雪まつり・フリーマーケット・スポーツ大会・音楽フェス・イルミネーション・ハロウィン、期間も選べます）、祭りの時期、店の料金を決められます。市民からの評判も付きます。\n"+
  "・イベントの日は、町にそのイベントの飾り付けが出ます。\n"+
-"・仕事に採用されると、カレンダーに出勤日・バイト勤務日・休日・有給・欠勤の印が付きます。ボーナスの支給見込み日には「賞」の印が付き、「仕事の予定・ボーナス」で次回勤務日と支給見込みを確認できます。"},
+"・仕事に採用されると、カレンダーに出勤日・バイト勤務日・休日・有給・欠勤の印が付きます。ボーナスの支給見込み日には「賞」の印が付き、「仕事の予定・ボーナス」で次回勤務日と支給見込みを確認できます。\n"+
+"・市の税金制度があります。市民から毎日、市税が集まります。あなたの所持金が多いほど、週1回の資産分の税金と、買い物などの支払いに付く税金（0〜5%）も多くなります。所持金が少ない人からは徴収せず、生活に困らない程度に抑えています。罰金や被害額には税金は付きません。\n"+
+"・集まった税金は市の金庫に入ります。スマホのホーム画面の「市の財政」ウィジェットと「市政」アプリで残高・支持率・使い道を確認できます。\n"+
+"・税金を使うのは市長の判断だけです。市長が判断しなければ何も起こりません。街灯・公園・道路補修・商店街の飾り付け・防犯・子育て福祉などに使うと、実際に町が変わり、市民の支持率も上がります。お金を溜め込んで使わないと支持率は下がります。あなたが市長なら「市政」アプリから使い道を決められます。"},
 {id:"save",icon:"存",color:"#5c6a76",title:"セーブについて",sub:"自動セーブとセーブコード",
 body:"・進行は15秒ごとと、画面を閉じるときに自動でセーブされます。次に開いたとき「つづきから」で再開できます。\n"+
 "・セーブデータはこの端末のブラウザ内に保存されます。\n"+
@@ -14821,35 +15476,46 @@ function phoneHTML(app,param){
       '<div class="ph-widget" role="button" tabindex="0" data-app="bank"><div><div class="w1">所持金</div>'+
       '<div class="w2">'+fmtMoney(S.money)+'</div></div><div class="w3">¥</div></div>'+
       '<div class="ph-widget" role="button" tabindex="0" data-app="health"><div><div class="w1">体調・睡眠・疲労</div>'+
-      '<div class="w2">'+conditionLabel()+' '+Math.round(conditionValue())+' / 100</div></div><div class="w3">🤒</div></div></div>'+
+      '<div class="w2">'+conditionLabel()+' '+Math.round(conditionValue())+' / 100</div></div><div class="w3">🤒</div></div>'+
+      /* 市の財政ウィジェット：税金の金庫・市長・支持率 */
+      '<div class="ph-widget" role="button" tabindex="0" data-app="city"><div><div class="w1">市の財政（税金の金庫）</div>'+
+      '<div class="w2">'+fmtMoney(cityState().treasury)+'</div>'+
+      '<div class="w1">市長 '+esc(electionState().mayorName)+(electionState().mayorIsPlayer?"（あなた）":"")+
+      ' ・ 支持率 '+Math.round(electionState().reputation)+'/100</div></div><div class="w3">市</div></div></div>'+
       (crimeLevel()>=2?'<div class="ph-widget" role="button" tabindex="0" data-app="profile" style="background:rgba(176,30,30,.55);border-color:rgba(255,140,120,.7)"><div><div class="w1">犯罪プロファイル</div>'+
       '<div class="w2">'+crimeLevelName()+'</div></div><div class="w3">★</div></div>':"")+
       (unread?'<div class="ph-unread-banner" role="button" tabindex="0" data-app="messages">✉ 未読メッセージ '+unread+'件　タップして読む</div>':"")+
       '<div class="ph-apps">'+
-      appIcon("news","ニュース","新","linear-gradient(150deg,#26313b,#101418)")+
-      appIcon("weather","天気","☀","linear-gradient(150deg,#2b6cb0,#5aa3d8)")+
-      appIcon("map","地図","図","linear-gradient(150deg,#2e8b57,#7fae4e)")+
-      appIcon("transport","交通","交","linear-gradient(150deg,#173f57,#2e7d6b)")+
-appIcon("calendar","カレンダー","暦","linear-gradient(150deg,#b01e1e,#e07a1e)")+
-      appIcon("help","遊び方","？","linear-gradient(150deg,#1d6fd1,#2e7d6b)")+
+      /* 連絡・情報 */
       appIcon("messages","メッセージ","話","linear-gradient(150deg,#37c978,#1d9e5f)",unread||0)+
       appIcon("call","電話","電","linear-gradient(150deg,#1d9e5f,#37c978)",
         (S.call&&S.call.incoming)?"!":0)+
       appIcon("sns","つぶやき","言","linear-gradient(150deg,#e0245e,#f2709c)")+
-      appIcon("bank","銀行","¥","linear-gradient(150deg,#c9930a,#f2b03a)")+
+      appIcon("news","ニュース","新","linear-gradient(150deg,#26313b,#101418)")+
+      appIcon("feedback","開発者へ","送","linear-gradient(150deg,#173f57,#1d6fd1)")+
+      /* 移動・予定 */
+      appIcon("map","地図","図","linear-gradient(150deg,#2e8b57,#7fae4e)")+
+      appIcon("transport","交通","交","linear-gradient(150deg,#173f57,#2e7d6b)")+
+      appIcon("weather","天気","☀","linear-gradient(150deg,#2b6cb0,#5aa3d8)")+
+      appIcon("calendar","カレンダー","暦","linear-gradient(150deg,#b01e1e,#e07a1e)")+
       appIcon("car","マイカー","車","linear-gradient(150deg,#b01e1e,#e05252)")+
-      appIcon("camera","カメラ","写","linear-gradient(150deg,#26313b,#5c6a76)")+
-      appIcon("photos","写真","画","linear-gradient(150deg,#e8a13a,#f2c94c)",S.photos.length||0)+
-      appIcon("school",regularListing()?"仕事の連絡":S.droppedOut?"社会人":"学校","学","linear-gradient(150deg,#7a3b2e,#c46a4a)")+
-      appIcon("onlineshop","通販","買","linear-gradient(150deg,#e07a1e,#f2b03a)")+
+      /* 仕事・お金・市政 */
       appIcon("jobs","求人","職","linear-gradient(150deg,#2e8b57,#37c978)")+
-      appIcon("settings","設定","⚙","linear-gradient(150deg,#5c6a76,#39434c)")+
+      appIcon("school",regularListing()?"仕事の連絡":S.droppedOut?"社会人":"学校","学","linear-gradient(150deg,#7a3b2e,#c46a4a)")+
+      appIcon("city","市政","市","linear-gradient(150deg,#1d4e79,#2e7d6b)")+
+      appIcon("bank","銀行","¥","linear-gradient(150deg,#c9930a,#f2b03a)")+
+      appIcon("onlineshop","通販","買","linear-gradient(150deg,#e07a1e,#f2b03a)")+
+      /* 自分・記録 */
+      appIcon("health","健康","健","linear-gradient(150deg,#2e8b6a,#37d67a)",
+conditionValue()<65?"!":0)+
       appIcon("profile","記録","記","linear-gradient(150deg,#7a2e22,#b01e1e)",
         crimeLevel()>=2?"!":0)+
-       appIcon("health","健康","健","linear-gradient(150deg,#2e8b6a,#37d67a)",
-conditionValue()<65?"!":0)+
-appIcon("ranking","ランキング","順","linear-gradient(150deg,#c9930a,#f2b03a)")+
-appIcon("feedback","開発者へ","送","linear-gradient(150deg,#173f57,#1d6fd1)")+
+      appIcon("ranking","ランキング","順","linear-gradient(150deg,#c9930a,#f2b03a)")+
+      appIcon("camera","カメラ","写","linear-gradient(150deg,#26313b,#5c6a76)")+
+      appIcon("photos","写真","画","linear-gradient(150deg,#e8a13a,#f2c94c)",S.photos.length||0)+
+      /* 設定・ヘルプ */
+      appIcon("help","遊び方","？","linear-gradient(150deg,#1d6fd1,#2e7d6b)")+
+      appIcon("settings","設定","⚙","linear-gradient(150deg,#5c6a76,#39434c)")+
       "</div></div>";
   }
   if(app==="news"){
@@ -14984,6 +15650,7 @@ appIcon("feedback","開発者へ","送","linear-gradient(150deg,#173f57,#1d6fd1)
    if(app==="call")return callHTML(param);
    if(app==="help")return helpHTML(param);
    if(app==="calendar")return calendarHTML();
+   if(app==="city")return cityHTML();
  return phoneHTML2(app,param);
 }
 
@@ -16699,7 +17366,7 @@ if(app==="health"){
             paidLeaveRemaining(reg)+'回）</button>'
           :"")+
         '<button class="ph-btn plain" data-act="job-open" data-arg="'+reg.id+'">勤務先の詳細・出勤する</button>'+
-        "</div>"+
+        "</div>"+dayJobsContactHTML()+
         '<p class="ph-note">無断欠勤が続くと、注意 → 減給（10%→20%→30%）→ 解雇になります。休む日は必ず欠勤連絡か有給申請をしてください。</p></div>';
     }
     if(S.droppedOut){
@@ -16707,6 +17374,7 @@ if(app==="health"){
         '<p style="font-size:13.5px;line-height:1.7;margin:0">学校は中退済みです。正規雇用先はまだありません。'+
         '求人アプリで正規雇用の仕事（市役所・農協・駅員・コンビニ店長候補・営業）に応募できます。'+
         '正規雇用になると、ここが「仕事の連絡」に変わり、欠勤連絡や有給申請のボタンが押せるようになります。</p></div>'+
+        dayJobsContactHTML()+
         '<button class="ph-btn" data-app="jobs">求人アプリを開く</button></div>';
     }
     var attended=S.lastSchoolDay===S.dayCount;
@@ -16734,7 +17402,7 @@ if(app==="health"){
           '<button class="ph-btn warn" data-act="school-quit-confirm">本当に学校を辞める</button>'+
           '<button class="ph-btn plain" data-act="school-quit-cancel">やっぱり学生を続ける</button>'
         :'<button class="ph-btn plain" data-act="school-quit">学校を辞める</button>')+
-      "</div></div>";
+      "</div>"+dayJobsContactHTML()+"</div>";
   }
   if(app==="onlineshop"){
     var catalog=[
@@ -17118,6 +17786,10 @@ function phoneAction(act,arg){
   showPhoneApp("call");return;
  }
  if(act==="help-topic"){showPhoneApp("help",arg);return}
+ if(act==="city-project"){
+  if(!electionState().mayorIsPlayer){toast("税金の使い道を決めるのは市長だけだよ","#ffb03a");return}
+  spendCityProject(arg,true);showPhoneApp("city");return;
+ }
  if(act==="cal-run"){
   var e1=electionState();
   if(S.age<20){toast("立候補は20歳からだよ（現在"+S.age+"歳）","#ffb03a");return}
@@ -17395,6 +18067,11 @@ if(act==="ignore-msg"){
   if(act==="job-back"){showPhoneApp("jobs");return}
   if(act==="job-apply"){var jl=listingById(arg);if(jl)applyOnlineJob(jl);return}
   if(act==="job-shift"){var jl2=listingById(arg);if(jl2)startShift(jl2,true);return}
+  if(act==="job-shiftplan"){
+    var parts=String(arg||"").split(":"),jl4=listingById(parts[0]);
+    if(jl4){setJobShift(jl4,parseInt(parts[1],10)||0);showPhoneApp("jobdetail",jl4.id)}
+    return;
+  }
   if(act==="job-quit"){var jl3=listingById(arg);if(jl3)quitJob(jl3);return}
   if(act==="job-guide"){
     var jl4=listingById(arg);
@@ -19779,7 +20456,10 @@ function updateNightCrime(dt){
   if(S.dialogue||S.panelOpen||S.interrogating||S.transporting||S.riding||S.inside||S.driving)return;
   S.nightTimer-=dt;
   if(S.nightTimer>0)return;
-  S.nightTimer=isDeepNight()?rr(48,85):rr(70,115);
+  /* 税金の街灯増設・防犯カメラで夜の犯罪が起きにくくなる */
+  S.nightTimer=(isDeepNight()?rr(48,85):rr(70,115))*
+    (typeof cityProjectLevel==="function"
+      ?1+cityProjectLevel("lights")*0.25+cityProjectLevel("safety")*0.35:1);
   if(nearestPoliceDist()<20)return;   // 警察の近くは安全
   var awayCar=null;
   ownedCarsList().forEach(function(c){
@@ -19817,6 +20497,7 @@ function buildWorld(seed){
   closeDialogue();closePanels();
   worldGroup=new THREE.Group();scene.add(worldGroup);
   buildSky();buildTerrain();buildTown();buildExpansion();buildVegetation();buildCarsAndTrain();buildBusSystem();buildSignals();buildFestival();buildEventDecorations();buildWeatherFx();
+  refreshCityProjectVisuals();   /* 税金で整備済みの事業を町に反映する */
   spawnNPCs();spawnInteriorNPCs();spawnPlayer();spawnApples();spawnMarkers();
   buildRouteGrid();routePts=[];jobRoutePts=[];routeTimer=0;
   player.heading=1.05;player.group.rotation.y=1.05;camYaw=1.05;camPitch=0.34;fpPitch=0;
@@ -21858,6 +22539,10 @@ function updateMarkersAndPrompt(){
     else if(S.job.type==="farm"){jx=S.job.count>=3?npcByRole("farmer").group.position.x:-80;
       jz=S.job.count>=3?npcByRole("farmer").group.position.z:90}
     else if(S.job.type==="luggage"){jx=S.job.x;jz=S.job.z}
+    else if(S.job.type==="news"){
+      var jt2=typeof jobTargetPos==="function"?jobTargetPos():null;
+      if(jt2){jx=jt2.x;jz=jt2.z}
+    }
     if(jx!==null){
       anim.jobRing.visible=true;anim.jobRing.position.x=jx;anim.jobRing.position.z=jz;
       var js=1+Math.sin(elapsed*3.4+1)*0.14;anim.jobRing.scale.set(js,js,1);
@@ -22183,6 +22868,13 @@ function findRoute(sx,sz,tx,tz){
   pts.push({x:tx,z:tz});
   return pts;
 }
+/* 新聞配達の届け先（未配達の家と番号）。地図・ミニマップに全部出す */
+function newsDeliveryTargets(){
+  if(!S.job||S.job.type!=="news"||!Array.isArray(S.job.targets))return [];
+  return S.job.targets.map(function(t,i){
+    return{x:t.x,z:t.z,no:i+1,done:!!t.done};
+  }).filter(function(t){return !t.done});
+}
 function jobTargetPos(){
   if(!S.job){
     var gid=S.jobs&&S.jobs.guideId;
@@ -22196,6 +22888,15 @@ function jobTargetPos(){
     return S.job.count>=3&&fa?{x:fa.group.position.x,z:fa.group.position.z}:{x:-80,z:90};
   }
   if(S.job.type==="luggage")return{x:S.job.x,z:S.job.z};
+  if(S.job.type==="news"){
+    /* 一番近い未配達の家へ水色の案内線を引く */
+    var rest=newsDeliveryTargets();
+    if(!rest.length)return null;
+    var p=player?player.group.position:{x:0,z:0};
+    rest.sort(function(a,b){
+      return Math.hypot(p.x-a.x,p.z-a.z)-Math.hypot(p.x-b.x,p.z-b.z)});
+    return{x:rest[0].x,z:rest[0].z};
+  }
   return null;
 }
 function updateRoute(dt){
@@ -22486,6 +23187,20 @@ function drawBigMap(cv){
     ctx.fillText(l.name,X(l.x),Y(l.z)-20);
     ctx.shadowBlur=0;
   });
+  /* 新聞配達の届け先（未配達の家を全部、番号付きで） */
+  newsDeliveryTargets().forEach(function(t){
+    var tx=X(t.x),ty=Y(t.z);
+    ctx.fillStyle="#4fd2e8";ctx.strokeStyle="#0c2c38";ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(tx,ty-10,13,0,7);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(tx-8,ty-2);ctx.lineTo(tx+8,ty-2);ctx.lineTo(tx,ty+9);
+    ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle="#0c2c38";ctx.font="900 13px sans-serif";
+    ctx.fillText("新"+t.no,tx,ty-9.5);
+    ctx.fillStyle="#aee9f7";ctx.font="800 15px 'Hiragino Sans','Noto Sans JP',sans-serif";
+    ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=4;
+    ctx.fillText("新聞配達"+("①②③"[t.no-1]),tx,ty-34);
+    ctx.shadowBlur=0;
+  });
   var q=questInfo();
   if(q.target){
     ctx.fillStyle="#ffd23f";ctx.strokeStyle="#5c4a00";ctx.lineWidth=2.5;
@@ -22648,7 +23363,7 @@ function drawMinimap(){
     mm.fillStyle=l.color;
     mm.beginPath();mm.arc(lx,ly,8,0,7);mm.fill();
     mm.strokeStyle="rgba(0,0,0,.55)";mm.lineWidth=2;mm.stroke();
-    var glyph={station:"駅",school:"校",shop:"店",police:"警",farm:"畑",river:"川",shrine:"社",hospital:"病",dealer:"車",home:"家",park:"公",bus:"バ",gym:"力"}[l.type]||"・";
+    var glyph={station:"駅",school:"校",shop:"店",police:"警",farm:"畑",river:"川",shrine:"社",hospital:"病",dealer:"車",home:"家",park:"公",bus:"バ",gym:"力",parking:"P"}[l.type]||"・";
     mm.fillStyle="#14202c";mm.fillText(glyph,lx,ly+0.5);
   });
   // 自分の車（マイカー）
@@ -22691,7 +23406,17 @@ function drawMinimap(){
     mm.strokeStyle="rgba(0,0,0,.5)";mm.lineWidth=1.4;mm.stroke();
   });
   // 仕事マーカー
-  if(S.job){
+  if(S.job&&S.job.type==="news"){
+    /* 新聞配達：未配達の3軒を全部、番号付きで出す（画面外は端に寄せる） */
+    newsDeliveryTargets().forEach(function(t){
+      var tx=clamp(X(t.x),17,W-17),ty=clamp(Y(t.z),17,H-17);
+      mm.fillStyle="#4fd2e8";mm.strokeStyle="#0c2c38";mm.lineWidth=2.2;
+      mm.beginPath();mm.arc(tx,ty,11+Math.sin(elapsed*4+t.no)*1.4,0,7);mm.fill();mm.stroke();
+      mm.fillStyle="#0c2c38";mm.font="900 12px sans-serif";
+      mm.fillText("新"+t.no,tx,ty+0.5);
+      mm.font="700 15px 'Hiragino Sans','Noto Sans JP',sans-serif";
+    });
+  }else if(S.job){
     var jx=null,jz=null;
     if(S.job.type==="delivery"&&S.job.targetNpc){jx=S.job.targetNpc.group.position.x;jz=S.job.targetNpc.group.position.z}
     else if(S.job.type==="farm"){jx=-80;jz=90}
