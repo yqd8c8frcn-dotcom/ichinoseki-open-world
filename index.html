@@ -1135,10 +1135,18 @@ function advanceGameTime(minutes){
   S.dayCount+=Math.floor(total/1440);
   S.gameMin=((total%1440)+1440)%1440;
 }
-/* ============================== 店ごとの営業時間 ==============================
-   コンビニ・病院・交番・自動販売機は24時間。それ以外の店は営業時間外は
-   閉店し、ドアから入れず、店員もいなくなり、買い物・求人の申し込み・
-   勤務もできない（求人の勤務時間帯もこの営業時間に合わせる）。 */
+/* ============================== 店ごとの営業時間・定休日 ==============================
+   コンビニ・病院・交番・自動販売機は24時間・年中無休、駅も年中無休。
+   学校は土日休校（体育館は選挙日だけ開く）。それ以外の店は店ごとに
+   定休日があり、営業時間外・定休日は閉店し、ドアから入れず、店員も
+   いなくなり、買い物・求人の申し込み・勤務もできない
+   （求人の勤務曜日・時間帯もこの営業日・営業時間に合わせる）。 */
+var WEEKDAY_NAMES=["日","月","火","水","木","金","土"];
+function weekdayOfDay(day){return gameDateForDay(day==null?S.dayCount:day).getDay()}
+function closedDaysLabel(days){
+  if(!days||!days.length)return"年中無休";
+  return days.map(function(d){return WEEKDAY_NAMES[d]}).join("・")+"曜定休";
+}
 var SHOP_HOURS={
   "商店街・鈴木さんの店":[9,19],
   "パン工房こむぎ":[7,18],
@@ -1160,18 +1168,50 @@ var SHOP_HOURS={
   "高橋リンゴ園":[6,17],
   "リンゴ直売所":[6,17]
 };
+/* 店ごとの定休日（0=日曜〜6=土曜）。載っていない店・空配列は年中無休 */
+var SHOP_CLOSED_DAYS={
+  "商店街・鈴木さんの店":[0],
+  "パン工房こむぎ":[1],
+  "らーめん一関亭":[2],
+  "本と文具 さくら堂":[0],
+  "カフェ川辺":[3],
+  "青果まるや":[0],
+  "電器のタカハシ":[4],
+  "スーパーまるや東岸店":[],
+  "食堂 さくら":[1],
+  "本屋 ブックガーデン":[2],
+  "服屋 モード一関":[3],
+  "ゲームショップ ピクセル":[],
+  "銃砲店 いちのせきアームズ":[0,1],
+  "市立図書館":[1],
+  "カーディーラー":[3],
+  "ジム":[],
+  "フィットネスジム":[],
+  "高橋リンゴ園":[],
+  "リンゴ直売所":[]
+};
 function shopHoursFor(name){
   if(!name)return null;
   var n=String(name).replace(/の中$/,"");
-  if(n.indexOf("コンビニ")===0)return{name:n,open:0,close:24,always:true};
-  if(n==="病院"||n==="交番")return{name:n,open:0,close:24,always:true};
+  if(n.indexOf("コンビニ")===0)return{name:n,open:0,close:24,always:true,closedDays:[]};
+  if(n==="病院"||n==="交番")return{name:n,open:0,close:24,always:true,closedDays:[]};
+  if(/駅$/.test(n))return{name:n,open:0,close:24,always:true,station:true,closedDays:[]};
+  if(n===place.school||n==="体育館")
+    return{name:n,open:0,close:24,always:false,school:true,closedDays:[0,6]};
   var h=SHOP_HOURS[n];
-  if(h)return{name:n,open:h[0],close:h[1],always:false};
-  if(/図書館/.test(n))return{name:n,open:9,close:20,always:false};
-  if(/銃砲店/.test(n))return{name:n,open:10,close:18,always:false};
-  if(/カーディーラー/.test(n))return{name:n,open:10,close:18,always:false};
-  if(/ジム/.test(n))return{name:n,open:7,close:22,always:false};
+  if(h)return{name:n,open:h[0],close:h[1],always:false,
+    closedDays:SHOP_CLOSED_DAYS[n]||[]};
+  if(/図書館/.test(n))return{name:n,open:9,close:20,always:false,closedDays:[1]};
+  if(/銃砲店/.test(n))return{name:n,open:10,close:18,always:false,closedDays:[0,1]};
+  if(/カーディーラー/.test(n))return{name:n,open:10,close:18,always:false,closedDays:[3]};
+  if(/ジム/.test(n))return{name:n,open:7,close:22,always:false,closedDays:[]};
   return null;
+}
+function isShopClosedDay(name,day){
+  var h=shopHoursFor(name);
+  if(!h||h.always)return false;
+  if(h.name==="体育館"&&typeof isElectionDay==="function"&&isElectionDay(day))return false;
+  return (h.closedDays||[]).indexOf(weekdayOfDay(day))>=0;
 }
 function fmtHourNum(h){
   var hh=Math.floor(h),mm=Math.round((h-hh)*60);
@@ -1180,16 +1220,27 @@ function fmtHourNum(h){
 function shopHoursLabel(name){
   var h=shopHoursFor(name);
   if(!h)return"";
-  return h.always?"24時間営業":"営業時間 "+fmtHourNum(h.open)+"〜"+fmtHourNum(h.close);
+  if(h.school)return"平日開校・土日休み";
+  if(h.station)return"年中無休";
+  if(h.always)return"24時間営業・年中無休";
+  return"営業時間 "+fmtHourNum(h.open)+"〜"+fmtHourNum(h.close)+
+    "・"+closedDaysLabel(h.closedDays);
 }
 function isShopOpen(name){
   var h=shopHoursFor(name);
   if(!h||h.always)return true;
+  if(isShopClosedDay(name))return false;
   return S.gameMin>=h.open*60&&S.gameMin<h.close*60;
 }
 function shopClosedMessage(name){
   var h=shopHoursFor(name);
   if(!h)return name+"は閉まっています。";
+  if(h.school)
+    return h.name+"は今日は休校日です（土日休み）。授業は平日9:00〜16:00です。";
+  if(isShopClosedDay(name))
+    return h.name+"は今日は定休日です（"+shopHoursLabel(name)+"）。今日は"+
+      WEEKDAY_NAMES[weekdayOfDay()]+"曜日です。"+
+      "24時間営業・年中無休のコンビニは開いています。";
   return h.name+"は閉店中です（"+shopHoursLabel(name)+"）。現在 "+clockText()+
     "。開店してから来てください。24時間営業のコンビニは開いています。";
 }
@@ -4901,10 +4952,14 @@ function routineSpot(npc){
     case "nurse": case "trainer": case "passenger":
       spot={x:npc.baseX,z:npc.baseZ,r:Math.max(1.2,npc.wander),kind:"work"};break;
     case "farmer":
-      spot=h>=6&&h<17?{x:npc.baseX,z:npc.baseZ,r:9,kind:"work"}:
+      /* 日曜は農作業も休み（直売所は年中無休） */
+      spot=weekdayOfDay()===0?(h>=9&&h<17?{x:8,z:12,r:7,kind:"leisure"}:base):
+        h>=6&&h<17?{x:npc.baseX,z:npc.baseZ,r:9,kind:"work"}:
         h>=17&&h<19.5?{x:8,z:12,r:7,kind:"leisure"}:base;break;
     case "shop":
-      spot=h>=8&&h<19?{x:npc.baseX,z:npc.baseZ,r:5,kind:"work"}:
+      /* 鈴木さんの店は日曜定休 */
+      spot=weekdayOfDay()===0?(h>=9&&h<17?{x:-12,z:8,r:4,kind:"leisure"}:base):
+        h>=8&&h<19?{x:npc.baseX,z:npc.baseZ,r:5,kind:"work"}:
         h>=19&&h<21?{x:-12,z:8,r:2.5,kind:"rest"}:base;break;
     case "student": case "student2":
       if(isSchoolDay()){
@@ -5568,10 +5623,10 @@ function talkTo(npc){
         showDialogue([{name:"鈴木さん",text:isShopOpen("商店街・鈴木さんの店")
           ?bondLine(npc,"いらっしゃい！　今日は何にする？（"+shopHoursLabel("商店街・鈴木さんの店")+"）",
               "今日は何にする？（"+shopHoursLabel("商店街・鈴木さんの店")+"）")
-          :bondLine(npc,"ごめんね、今日はもう閉店したんだ（"+shopHoursLabel("商店街・鈴木さんの店")+
-            "）。買い物や仕事の申し込みは営業時間内に来てね。話すだけならどうぞ。",
-              "今日はもう閉店したんだ（"+shopHoursLabel("商店街・鈴木さんの店")+
-            "）。買い物や仕事は営業時間内に来てね。話すだけならどうぞ。")}],null,jobChoices(npc));
+          :bondLine(npc,"ごめんね、今日は"+(isShopClosedDay("商店街・鈴木さんの店")?"定休日なんだ":"もう閉店したんだ")+"（"+shopHoursLabel("商店街・鈴木さんの店")+
+            "）。買い物や仕事の申し込みは営業日・営業時間内に来てね。話すだけならどうぞ。",
+              "今日は"+(isShopClosedDay("商店街・鈴木さんの店")?"定休日なんだ":"もう閉店したんだ")+"（"+shopHoursLabel("商店街・鈴木さんの店")+
+            "）。買い物や仕事は営業日・営業時間内に来てね。話すだけならどうぞ。")}],null,jobChoices(npc));
       }
       break;
     case "student":
@@ -5722,12 +5777,18 @@ function talkTo(npc){
 }
 function startJob(type,payBase,listingId){
   var directHours={
-    delivery:{win:[9,19],dur:0,place:"商店街・鈴木さんの店"},
-    clerk:{win:[9,19],dur:30,place:"商店街・鈴木さんの店"},
-    farm:{win:[6,17],dur:0,place:"高橋リンゴ園"},
-    luggage:{win:[8,18],dur:0,place:"駅の窓口"},
-    news:{win:[4,9],dur:0,place:"新聞配達"}
+    delivery:{win:[9,19],dur:0,place:"商店街・鈴木さんの店",days:[1,2,3,4,5,6]},
+    clerk:{win:[9,19],dur:30,place:"商店街・鈴木さんの店",days:[1,2,3,4,5,6]},
+    farm:{win:[6,17],dur:0,place:"高橋リンゴ園",days:[1,2,3,4,5,6]},
+    luggage:{win:[8,18],dur:0,place:"駅の窓口",days:[0,1,2,3,4,5,6]},
+    news:{win:[4,9],dur:0,place:"新聞配達",days:[0,1,2,3,4,5,6]}
   }[type];
+  if(directHours&&directHours.days.indexOf(weekdayOfDay())<0){
+    toast(directHours.place+"の仕事は今日は休みです（今日は"+
+      WEEKDAY_NAMES[weekdayOfDay()]+"曜日・勤務曜日 "+
+      workDaysLabel({workDays:directHours.days})+"）。","#ffb03a");
+    return;
+  }
   if(directHours&&!inWorkWindow(directHours.win,directHours.dur)){
     toast(directHours.place+"の仕事は今は受けられません（勤務時間帯 "+
       workWindowLabel(directHours.win)+
@@ -8151,8 +8212,13 @@ function propose(npc){
   ]);
   toast(npc.name+"と結婚した！　自宅で一緒に暮らす","#ff9ecb");
 }
-/* 学校 */
-function isSchoolDay(day){var d=gameDate((day||S.dayCount)-S.dayCount).getDay();return d>=1&&d<=5}
+/* 学校（土日休校） */
+function isSchoolDay(day){var d=weekdayOfDay(day);return d>=1&&d<=5}
+function prevSchoolDay(day){
+  var d=(day==null?S.dayCount:day)-1;
+  while(d>=1&&!isSchoolDay(d))d--;
+  return d;
+}
 function schoolSubject(){
   return["地理","倫理","国語","英語","地理"][(S.dayCount-1)%5];
 }
@@ -8212,7 +8278,7 @@ function attendSchool(){
     return;
   }
   if(!isSchoolDay()){
-    showDialogue([{name:"先生",text:"今日は休日だよ。ゆっくり休んでね。"}]);return;
+    showDialogue([{name:"先生",text:"今日は土日で休校だよ。授業は平日9:00〜16:00。ゆっくり休んでね。"}]);return;
   }
   var h=hourNow();
   if(h<9||h>16){
@@ -8229,7 +8295,8 @@ function attendSchool(){
     askQuizQuestion(subject,questions,0,0,function(correct){
       S.academic[subject]+=correct*2+(late?0:1);
       if(S.lastSchoolDay!==S.dayCount){
-        S.schoolStreak=(S.lastSchoolDay===S.dayCount-1)?S.schoolStreak+1:1;
+        /* 土日を挟んでも連続出席は切れない（金曜→月曜も連続） */
+        S.schoolStreak=(S.lastSchoolDay===prevSchoolDay(S.dayCount))?S.schoolStreak+1:1;
         S.lastSchoolDay=S.dayCount;
       }
       advanceGameTime(60);
@@ -8684,8 +8751,10 @@ function updateLife(dt){
     var warnKey=S.dayCount+":"+S.inside.name;
     if(S._closedWarnKey!==warnKey){
       S._closedWarnKey=warnKey;
-      toast(S.inside.name.replace(/の中$/,"")+"は閉店時間です（"+
-        shopHoursLabel(S.inside.name)+"）。買い物はできません。ドアから外に出てください","#ffb03a");
+      var insideName=S.inside.name.replace(/の中$/,"");
+      toast(insideName+"は"+(shopHoursFor(insideName)&&shopHoursFor(insideName).school
+          ?"休校日です":isShopClosedDay(insideName)?"定休日です":"閉店時間です")+"（"+
+        shopHoursLabel(S.inside.name)+"）。ドアから外に出てください","#ffb03a");
       if(S.panelOpen)closePanels();
     }
   }
@@ -10404,6 +10473,14 @@ if(e.target&&(e.target.id==="fbCategory"||e.target.id==="fbInclude"))saveGame(fa
 id は一度使ったら変えない・再利用しないこと（配信済み判定に使うため）。
 新しいお知らせはゲーム開始後に未読で1回だけ届き、既読状態はセーブに残る。 */
 var DEVELOPER_NOTICES=[
+{id:"2026-12-16-koban-busstop-weekend-fix",date:"2026年12月16日",
+title:"バス停の位置と、土日・定休日のルールを直しました",
+body:"交番前バス停が歩行者信号と重なって見える問題と、土日・休みの日のルールを直しました。\n\n"+
+"・交番前バス停の標識とベンチを、交差点から少し西へ移しました。歩行者信号や横断歩道とは重なりません。バスの停まる位置も一緒に移したので、乗るときは新しい標識の前で待ってください。\n\n"+
+"・学校は土日休校になりました。授業・部活・学級メールは平日だけで、土日は校舎にも入れません（選挙日だけ体育館が投票所として開きます）。金曜から月曜へ出席しても連続出席は切れません。\n"+
+"・お店ごとに定休日が付きました。定休日は閉店して入れず、店員もいません。定休日は看板・ドアの案内・スマホの地図で確認できます。\n"+
+"・コンビニ・病院・交番は24時間・年中無休、駅も年中無休です。スーパー・ゲームショップ・ジム・リンゴ直売所も年中無休です。\n"+
+"・仕事の勤務曜日も職場ごとに合わせました。年中無休の職場は毎日勤務でき、定休日のある店はその曜日は申し込みも勤務もできません。正規雇用も出勤曜日が職場ごとに違い、駅員は土曜休み、コンビニ店長候補は月曜休みになりました。求人アプリに勤務曜日を表示します。"},
 {id:"2026-12-16-bond-lines-photo-fix",date:"2026年12月16日",
 title:"絆でセリフが変わるようになりました",
 body:"話しかけたときのセリフを直しました。\n\n"+
@@ -12922,67 +12999,67 @@ saveGame(false);
 
 /* ============================== 求人サイト（スマホ） ============================== */
 var JOB_LISTINGS=[
-  {id:"konbini-clerk",kind:"visit",work:"timed",title:"コンビニ店員（駅前店）",
+  {id:"konbini-clerk",kind:"visit",work:"timed",workDays:[0,1,2,3,4,5,6],title:"コンビニ店員（駅前店）",
    employer:"コンビニ駅前店",npcName:"店員・佐々木さん",role:"konbini",
    place:"コンビニ駅前店",x:16,z:-64,pay:1100,minutes:30,
    workHours:[0,24],applyHours:[0,24],
    desc:"レジ打ちと品出し、店内清掃のお仕事です。24時間営業なので、夜のシフトは夜間手当が付きます。未経験歓迎。",
    req:"明るく挨拶できる方。犯罪歴のある方はお断りする場合があります。"},
-  {id:"farm-hand",kind:"visit",work:"farm",title:"リンゴ畑の農作業スタッフ",
+  {id:"farm-hand",kind:"visit",work:"farm",workDays:[1,2,3,4,5,6],title:"リンゴ畑の農作業スタッフ",
    employer:"高橋リンゴ園",npcName:"農家・高橋さん",role:"farmer",
    place:"リンゴ畑",x:-80,z:88,pay:800,minutes:0,
    workHours:[6,17],applyHours:[6,17],
    desc:"リンゴの収穫と運搬を手伝ってもらいます。リンゴを3個集めて高橋さんへ届ける仕事です。農業に興味のある方歓迎。",
    req:"体力に自信のある方。屋外作業です。"},
-  {id:"delivery-staff",kind:"visit",work:"delivery",title:"商店街の配達スタッフ",
+  {id:"delivery-staff",kind:"visit",work:"delivery",workDays:[1,2,3,4,5,6],title:"商店街の配達スタッフ",
    employer:"商店街・鈴木さんの店",npcName:"店主・鈴木さん",role:"shop",
    place:"商店街",x:12,z:0,pay:1000,minutes:0,
    workHours:[9,19],applyHours:[9,19],
    desc:"商店街のお店から町のみなさんへ荷物を届ける仕事です。町の地理に詳しくなれます。",
    req:"方向感覚のある方。車があればなお可（徒歩でも可）。"},
-  {id:"news-delivery",kind:"visit",work:"news",title:"新聞配達スタッフ",
+  {id:"news-delivery",kind:"visit",work:"news",workDays:[0,1,2,3,4,5,6],title:"新聞配達スタッフ",
    employer:"一関タイムズ販売店",npcName:"駅員・佐藤さん",role:"station",
    place:place.station,x:-34,z:-88,pay:1100,minutes:0,
    workHours:[4,9],applyHours:[8,18],
    desc:"住宅街の3軒へ新聞を配達する仕事です。朝の町を回るので、健康にもいいですよ。",
    req:"早起きが得意な方。"},
-  {id:"library-helper",kind:"visit",work:"timed",title:"図書館の書架整理スタッフ",
+  {id:"library-helper",kind:"visit",work:"timed",workDays:[0,2,3,4,5,6],title:"図書館の書架整理スタッフ",
    employer:"市立図書館",npcName:"司書・栞さん",role:"librarian",
    place:"市立図書館",x:20,z:-84,pay:900,minutes:30,
    workHours:[9,20],applyHours:[9,20],
    desc:"返却された本を書架に戻したり、館内を整えたりする仕事です。本が好きな方にぴったり。学力も少し上がります。",
    req:"本を丁寧に扱える方。延滞料金の未払いがない方。"},
-  {id:"station-guide",kind:"visit",work:"timed",title:"駅の案内係",
+  {id:"station-guide",kind:"visit",work:"timed",workDays:[0,1,2,3,4,5,6],title:"駅の案内係",
    employer:place.station,npcName:"駅員・佐藤さん",role:"station",
    place:place.station,x:-34,z:-88,pay:1000,minutes:30,
    workHours:[8,18],applyHours:[8,18],
    desc:"環状線の案内や、旅行客への道案内をする仕事です。人と話すのが好きな方歓迎。",
    req:"笑顔で対応できる方。"},
-  {id:"carwash",kind:"visit",work:"timed",title:"カーディーラーの洗車・清掃",
+  {id:"carwash",kind:"visit",work:"timed",workDays:[0,1,2,4,5,6],title:"カーディーラーの洗車・清掃",
    employer:"カーディーラー",npcName:"販売員・青木さん",role:"dealer",
    place:"カーディーラー",x:84,z:-16,pay:1200,minutes:30,
    workHours:[10,18],applyHours:[10,18],
    desc:"販売車の洗車と店内清掃の仕事です。車が好きな方にはたまらない環境です。",
    req:"車を丁寧に扱える方。"},
-  {id:"data-entry",kind:"online",work:"timed",title:"データ入力（在宅）",
+  {id:"data-entry",kind:"online",work:"timed",workDays:[0,1,2,3,4,5,6],title:"データ入力（在宅）",
    employer:"いちのせき事務サポート",npcName:null,role:null,
    place:"オンライン（どこでも）",x:0,z:0,pay:800,minutes:20,
    workHours:[0,24],applyHours:[0,24],
    desc:"スマホやパソコンで数字や文字を入力する在宅ワークです。空いた時間にコツコツできます。",
    req:"正確に入力できる方。"},
-  {id:"online-tutor",kind:"online",work:"timed",title:"オンライン家庭教師",
+  {id:"online-tutor",kind:"online",work:"timed",workDays:[1,2,3,4,5,6],title:"オンライン家庭教師",
    employer:"まなびオンライン",npcName:null,role:null,
    place:"オンライン（どこでも）",x:0,z:0,pay:1300,minutes:40,
    workHours:[9,21],applyHours:[0,24],
    desc:"画面越しに小中学生へ勉強を教える仕事です。教えることで自分の学力も上がります。",
    req:"勉強が得意な方。国語・英語・地理歓迎。"},
-  {id:"review-writer",kind:"online",work:"timed",title:"商品レビュー作成",
+  {id:"review-writer",kind:"online",work:"timed",workDays:[0,1,2,3,4,5,6],title:"商品レビュー作成",
    employer:"レビュー工房",npcName:null,role:null,
    place:"オンライン（どこでも）",x:0,z:0,pay:600,minutes:15,
    workHours:[0,24],applyHours:[0,24],
    desc:"商品を使った感想を文章にまとめる仕事です。短時間で終わるので、隙間時間にどうぞ。",
    req:"文章を書くのが好きな方。"},
-  {id:"translate-check",kind:"online",work:"timed",title:"翻訳チェック（英日）",
+  {id:"translate-check",kind:"online",work:"timed",workDays:[0,1,2,3,4,5,6],title:"翻訳チェック（英日）",
    employer:"グローバル農業翻訳",npcName:null,role:null,
    place:"オンライン（どこでも）",x:0,z:0,pay:1000,minutes:25,
    workHours:[0,24],applyHours:[0,24],
@@ -13000,17 +13077,17 @@ var JOB_LISTINGS=[
    workHours:[6,17],applyHours:[6,17],
    desc:"農協と連携して、リンゴの生産・出荷・品種管理を担う正規雇用の仕事です。土曜も出勤日で、有給休暇は月2回まで。農業と国際をつなぐ第一歩にも。",
    req:"社会人の方。農業に興味のある方歓迎。"},
-  {id:"station-staff",kind:"visit",work:"timed",socialOnly:true,empType:"regular",paidLeave:2,workDays:[1,2,3,4,5,6],title:"駅員（正規雇用・正社員）",
+  {id:"station-staff",kind:"visit",work:"timed",socialOnly:true,empType:"regular",paidLeave:2,workDays:[0,1,2,3,4,5],title:"駅員（正規雇用・正社員）",
    employer:place.station,npcName:"駅員・佐藤さん",role:"station",
    place:place.station,x:-34,z:-88,pay:5500,minutes:240,
    workHours:[8,18],applyHours:[8,18],
-   desc:"環状線の運行案内と駅業務を担う正規雇用（正社員）の仕事です。土曜も出勤日で、有給休暇は月2回まで。制服を着て、町の玄関口を守ります。",
+   desc:"環状線の運行案内と駅業務を担う正規雇用（正社員）の仕事です。駅は年中無休で日曜も出勤日、土曜が休みです。有給休暇は月2回まで。制服を着て、町の玄関口を守ります。",
    req:"社会人の方。責任感のある方。"},
-  {id:"konbini-manager",kind:"visit",work:"timed",socialOnly:true,empType:"regular",paidLeave:1,workDays:[1,2,3,4,5,6],title:"コンビニ店長候補（正規雇用）",
+  {id:"konbini-manager",kind:"visit",work:"timed",socialOnly:true,empType:"regular",paidLeave:1,workDays:[0,2,3,4,5,6],title:"コンビニ店長候補（正規雇用）",
    employer:"コンビニ駅前店",npcName:"店員・佐々木さん",role:"konbini",
    place:"コンビニ駅前店",x:16,z:-64,pay:5000,minutes:240,
    workHours:[0,24],applyHours:[0,24],
-   desc:"店舗運営を任される店長候補の正規雇用の仕事です。土曜も出勤日で、有給休暇は月1回まで。発注・シフト管理・接客まで幅広く担当します。",
+   desc:"店舗運営を任される店長候補の正規雇用の仕事です。店は24時間・年中無休で土日も出勤日、月曜が休みです。有給休暇は月1回まで。発注・シフト管理・接客まで幅広く担当します。",
    req:"社会人の方。接客が好きな方。"},
   {id:"sales-job",kind:"online",work:"timed",socialOnly:true,empType:"regular",paidLeave:3,workDays:[1,2,3,4,5],title:"営業職（正規雇用・在宅可）",
    employer:"いちのせき商事",npcName:null,role:null,
@@ -13018,7 +13095,7 @@ var JOB_LISTINGS=[
    workHours:[9,17],applyHours:[0,24],
    desc:"地元企業の商品を売り込む営業の正規雇用の仕事です。出勤日ごとに日当が支払われ、有給休暇は月3回まで。",
    req:"社会人の方。話すのが得意な方。"},
-  {id:"sns-ops",kind:"online",work:"timed",title:"SNS運用代行",
+  {id:"sns-ops",kind:"online",work:"timed",workDays:[0,1,2,3,4,5,6],title:"SNS運用代行",
    employer:"町おこしSNSチーム",npcName:null,role:null,
    place:"オンライン（どこでも）",x:0,z:0,pay:900,minutes:25,
    workHours:[0,24],applyHours:[0,24],
@@ -13032,16 +13109,26 @@ var JOB_LISTINGS=[
    有給を使う。無断欠勤が続くと警告→減給（10%→20%→30%）→解雇。 */
 function isRegularListing(l){return !!(l&&(l.empType==="regular"||l.socialOnly))}
 function empTypeLabel(l){return isRegularListing(l)?"正規雇用":"日雇いバイト"}
-/* 求人の時間帯は勤務先の営業時間に合わせる。現地の求人は営業時間内だけ
-   申し込め、勤務は時間帯の中で終わる場合だけ開始できる。オンライン応募は
-   いつでもできるが、勤務そのものは勤務時間帯の中で行う。 */
+/* 求人の勤務曜日・時間帯は勤務先の営業日・営業時間に合わせる。
+   コンビニ・駅など年中無休の職場は毎日勤務でき、定休日のある店は
+   その曜日は申し込みも勤務もできない。現地の求人は営業時間内だけ
+   申し込め、勤務は時間帯の中で終わる場合だけ開始できる。オンライン
+   応募はいつでもできるが、勤務そのものは勤務曜日・時間帯の中で行う。 */
 function listingWorkHours(l){return l.workHours||[0,24]}
 function listingApplyHours(l){return l.applyHours||listingWorkHours(l)}
+function listingWorkDays(l){
+  return l.workDays||(isRegularListing(l)?[1,2,3,4,5]:[0,1,2,3,4,5,6]);
+}
+function isJobWorkDay(l,day){
+  return listingWorkDays(l).indexOf(weekdayOfDay(day))>=0;
+}
 function canApplyJobNow(l){
-  return l.kind==="online"||inWorkWindow(listingApplyHours(l),0);
+  if(l.kind==="online")return true;
+  return isJobWorkDay(l)&&inWorkWindow(listingApplyHours(l),0);
 }
 function canWorkJobNow(l){
-  return inWorkWindow(listingWorkHours(l),l.work==="timed"?l.minutes:0);
+  return isJobWorkDay(l)&&
+    inWorkWindow(listingWorkHours(l),l.work==="timed"?l.minutes:0);
 }
 function jobHoursText(l){
   var work=workWindowLabel(listingWorkHours(l));
@@ -13050,9 +13137,13 @@ function jobHoursText(l){
   var startBy="";
   if(l.work==="timed"&&l.minutes&&listingWorkHours(l)[1]<24)
     startBy="（勤務開始は"+fmtHourNum(listingWorkHours(l)[1]-l.minutes/60)+"まで）";
-  return"勤務時間帯 "+work+startBy+"／申し込み "+apply;
+  return"勤務曜日 "+workDaysLabel(l)+"／勤務時間帯 "+work+startBy+"／申し込み "+apply;
 }
 function jobClosedMessage(l,forWork){
+  if(!isJobWorkDay(l))
+    return"今日は"+WEEKDAY_NAMES[weekdayOfDay()]+"曜日で、「"+l.title+"」の"+
+      (forWork?"勤務日ではありません":"申し込みはできません")+
+      "（勤務曜日 "+workDaysLabel(l)+"）。勤務曜日に来てください。";
   if(forWork)return"「"+l.title+"」は今は勤務できません（勤務時間帯 "+
     workWindowLabel(listingWorkHours(l))+
     (l.work==="timed"&&l.minutes&&listingWorkHours(l)[1]<24
@@ -13123,15 +13214,16 @@ function monthKeyForDay(day){
   return d.getFullYear()+"-"+(d.getMonth()+1);
 }
 function isRegularWorkDay(l,day){
-  var days=l.workDays||[1,2,3,4,5];
-  return days.indexOf(gameDate((day||S.dayCount)-S.dayCount).getDay())>=0;
+  return listingWorkDays(l).indexOf(weekdayOfDay(day))>=0;
 }
 function workDaysLabel(l){
-  var days=l.workDays||[1,2,3,4,5];
-  if(days.length===5&&days.indexOf(6)<0)return"月〜金";
-  if(days.length===6&&days.indexOf(0)<0)return"月〜土";
-  var names=["日","月","火","水","木","金","土"];
-  return days.map(function(d){return names[d]}).join("・");
+  var days=listingWorkDays(l);
+  if(days.length>=7)return"毎日（年中無休）";
+  if(days.length===5&&days.indexOf(0)<0&&days.indexOf(6)<0)return"月〜金（土日休み）";
+  if(days.length===6){
+    for(var d=0;d<7;d++)if(days.indexOf(d)<0)return WEEKDAY_NAMES[d]+"曜休み";
+  }
+  return days.map(function(d){return WEEKDAY_NAMES[d]}).join("・")+"曜";
 }
 function paidLeaveCap(l){return l.paidLeave||0}
 function paidLeaveRemaining(l){
@@ -13435,9 +13527,11 @@ function listingChoicesFor(npc){
             :"日雇い報酬は1回"+fmtMoney(adjustedJobPay(l.pay))+
               (l.minutes?"、勤務は約"+l.minutes+"分":"")+"。日雇いバイトは1日1回までだよ。どうする？"},
           {name:npc.name,text:jobHoursText(l)+"。"+
-            (canApplyJobNow(l)?"今なら申し込めるよ。":"今は営業時間外で申し込めないんだ。営業時間内にまた来てね。")}
+            (canApplyJobNow(l)?"今なら申し込めるよ。"
+              :!isJobWorkDay(l)?"今日は休みで申し込めないんだ。勤務曜日（"+workDaysLabel(l)+"）にまた来てね。"
+              :"今は営業時間外で申し込めないんだ。営業時間内にまた来てね。")}
         ],null,[
-          {label:canApplyJobNow(l)?"申し込む":"今は申し込めない（営業時間外）",action:function(){
+          {label:canApplyJobNow(l)?"申し込む":!isJobWorkDay(l)?"今日は休みで申し込めない":"今は申し込めない（営業時間外）",action:function(){
             if(!canApplyJobNow(l)){
               showDialogue([{name:npc.name,text:jobClosedMessage(l,false)}]);
               return;
@@ -13529,13 +13623,13 @@ function jobsHTML(filter){
       '<div class="mp">'+(regular
         ?"正規雇用 ・ 日当 "+fmtMoney(adjustedJobPay(l.pay))+"／出勤日 ・ "+workDaysLabel(l)+
           " ・ 有給 月"+paidLeaveCap(l)+"回まで"
-        :"日雇いバイト ・ 報酬 "+fmtMoney(adjustedJobPay(l.pay))+"／回（1日1回まで）")+
+        :"日雇いバイト ・ 報酬 "+fmtMoney(adjustedJobPay(l.pay))+"／回（1日1回まで）・ "+workDaysLabel(l))+
       (l.minutes?" ・ 約"+l.minutes+"分":"")+
       " ・ 勤務 "+workWindowLabel(listingWorkHours(l))+
       (js.shifts[l.id]?" ・ 勤務"+js.shifts[l.id]+"回":"")+"</div></div>"+
       '<div class="msg-right"><div class="mt">'+(regular?"正規雇用":l.kind==="online"?"オンライン":"現地")+"</div></div></div>";
   });
-  return html+'<p class="ph-note">現地の求人は、勤務先の営業時間内に勤務地へ行って担当者に「求人について聞く」から申し込めます。勤務も営業時間（勤務時間帯）の中で終わる場合だけ開始できます。オンラインの求人はこの画面からいつでも応募できますが、勤務は勤務時間帯の中で行います。コンビニの仕事は24時間営業なので夜勤もできます。日雇いバイトと正規雇用は別枠で、同じ日に両方できます（日雇いは1日1回まで）。</p></div>';
+  return html+'<p class="ph-note">勤務曜日は職場ごとに違います。コンビニ・駅など年中無休の職場は毎日勤務でき、定休日のある店はその曜日は申し込みも勤務もできません。現地の求人は、勤務先の営業時間内に勤務地へ行って担当者に「求人について聞く」から申し込めます。勤務も営業時間（勤務時間帯）の中で終わる場合だけ開始できます。オンラインの求人はこの画面からいつでも応募できますが、勤務は勤務曜日・時間帯の中で行います。コンビニの仕事は24時間営業なので夜勤もできます。日雇いバイトと正規雇用は別枠で、同じ日に両方できます（日雇いは1日1回まで）。</p></div>';
 }
 function jobDetailHTML(id){
   var l=listingById(id);
@@ -13569,8 +13663,10 @@ function jobDetailHTML(id){
   }
   html+="勤務地："+esc(l.place)+"<br>"+
     esc(jobHoursText(l))+"<br>"+
-    (canWorkJobNow(l)?"今は勤務できる時間帯です<br>"
-      :"<span style=\"color:#c2181c\">今は勤務時間外です（現在 "+clockText()+"）</span><br>")+
+    (canWorkJobNow(l)?"今は勤務できる曜日・時間帯です<br>"
+      :"<span style=\"color:#c2181c\">"+(!isJobWorkDay(l)
+        ?"今日は"+WEEKDAY_NAMES[weekdayOfDay()]+"曜日で勤務日ではありません（勤務曜日 "+workDaysLabel(l)+"）"
+        :"今は勤務時間外です（現在 "+clockText()+"）")+"</span><br>")+
     "応募条件："+esc(l.req)+"<br>"+
     (js.shifts[l.id]?"勤務回数："+js.shifts[l.id]+"回<br>":"")+
     (function(){var t=jobTitle(l);return "この仕事の称号："+t.current.name+
@@ -13669,8 +13765,8 @@ body:"\n"+
 {id:"time",icon:"時",color:"#c9930a",title:"時間と一日の流れ",sub:"現実3分＝ゲーム内1時間。お店には営業時間がある",
 body:"・時間は現実3分でゲーム内1時間進みます。日付と天気は現実に合わせています。\n"+
 "・夜は暗くなり、犯罪も増えます。深夜の外出は注意。\n"+
-"・お店には営業時間があります。時間外は閉店して入れません（コンビニ・病院・交番・自販機は24時間）。\n"+
-"・営業時間は看板やドアの案内、スマホの地図で確認できます。\n"+
+"・お店には営業時間と定休日があります。時間外や定休日は閉店して入れません（コンビニ・病院・交番・自販機は24時間・年中無休、駅も年中無休）。\n"+
+"・営業時間と定休日は看板やドアの案内、スマホの地図で確認できます。学校は土日休校です。\n"+
 "・自宅のベッドで寝ると朝まで時間が進み、体調も回復します。早めに寝ると回復しやすいです。"},
 {id:"money",icon:"金",color:"#b8860b",title:"お金の稼ぎ方",sub:"バイト・クエスト・釣り・車の売却",
 body:"・バイトは1日1回まで。スマホの「求人」アプリで探せます。\n"+
@@ -13679,14 +13775,15 @@ body:"・バイトは1日1回まで。スマホの「求人」アプリで探せ
 "・車はカーディーラーで売れます。無傷なら価値の約7割、傷んでいると査定が下がります。修理してから売ると高くなることも。\n"+
 "・所持金と取引の記録はスマホの「銀行」アプリで確認できます。"},
 {id:"school",icon:"学",color:"#7a3b2e",title:"学校生活",sub:"登校・学級メール・欠席連絡・辞めるボタン",
-body:"・平日の朝は学校へ。授業中はメッセージの返信も連絡も来ません。\n"+
+body:"・学校は月〜金で土日休校です。平日の朝は学校へ（授業9:00〜16:00）。授業中はメッセージの返信も連絡も来ません。土日は校舎にも入れません（選挙日だけ体育館が投票所として開きます）。\n"+
 "・スマホのメッセージに「3年A組 学級メール」が届きます。提出課題や連絡事項をチェック。\n"+
 "・休みたい日は、スマホの「学校」アプリから欠席連絡ができます。休むと放課後に友達から心配の連絡が来ることも。\n"+
 "・学校を辞めたいときは、「学校」アプリの欠席連絡の下にある「学校を辞める」ボタンから。辞めると社会人になります。\n"+
 "・市立図書館では本が読めます。3冊まで3日間借りられ、延滞は1日100円。未払いがあると新しく借りられません。"},
 {id:"jobs",icon:"職",color:"#2e8b57",title:"仕事・求人の探し方",sub:"現地の求人とオンライン求人",
 body:"・スマホの「求人」アプリに求人が並びます。\n"+
-"・現地の求人（コンビニ店員、リンゴ畑、配達、図書館など）は、勤務地へ行って担当者に話しかけ、その場で申し込みます。営業時間内に行きましょう。\n"+
+"・勤務曜日は職場ごとに違います。コンビニ・駅など年中無休の職場は毎日、定休日のある店はその曜日は申し込みも勤務もできません。正規雇用も出勤曜日が職場ごとに決まっています。\n"+
+"・現地の求人（コンビニ店員、リンゴ畑、配達、図書館など）は、勤務地へ行って担当者に話しかけ、その場で申し込みます。営業日・営業時間内に行きましょう。\n"+
 "・オンライン求人（データ入力、家庭教師など）はスマホから応募でき、審査結果は後で届きます。\n"+
 "・採用されると勤務開始。給料は勤務完了時に支払われます。勤務回数と給料合計は求人アプリで確認できます。"},
 {id:"move",icon:"車",color:"#b01e1e",title:"車と移動手段",sub:"車の購入・呼び出し・電車・タクシー・バス",
@@ -13741,7 +13838,7 @@ body:"Q. お金がなくなった\n"+
 "Q. 車を遠くに置いてきた／壊れた\n"+
 "A. スマホの「マイカー」から呼び出せます（200円〜1,500円）。壊れているときは呼べないので、現地で修理を。\n\n"+
 "Q. お店に入れない\n"+
-"A. 営業時間外かもしれません。看板や地図で営業時間を確認。コンビニは24時間です。\n\n"+
+"A. 営業時間外か定休日かもしれません。看板や地図で営業時間と定休日を確認。コンビニは24時間・年中無休、駅も年中無休です。学校は土日休校です。\n\n"+
 "Q. 体調が悪い\n"+
 "A. 自宅で寝るか病院で治療を。雨の日は傘、夜は早めの睡眠が予防になります。\n\n"+
 "Q. 画面の向きが逆\n"+
@@ -13812,8 +13909,10 @@ return en.kind==="election"?"選":en.kind==="campaign"?"期":
 en.kind==="festival"?"祭":en.kind==="birthday"?"誕":"イ";
 }).join("");
 var isToday=day===S.dayCount;
+var wdCell=gameDateForDay(Math.max(1,day)).getDay();
 cells+='<div style="text-align:center;padding:5px 0 4px;border-radius:9px;'+
-(isToday?"background:#1d6fd1;color:#fff;font-weight:900":"")+'">'+
+(isToday?"background:#1d6fd1;color:#fff;font-weight:900"
+:wdCell===0?"color:#c2181c":wdCell===6?"color:#1d6fd1":"")+'">'+
 '<div style="font-size:13px;line-height:1.1">'+d+"</div>"+
 '<div style="font-size:9.5px;line-height:1.2;color:'+(isToday?"#ffe9a8":"#b01e1e")+
 ';font-weight:800;min-height:11px">'+marks+"</div></div>";
@@ -13825,7 +13924,7 @@ var ents=calendarEntriesForDay(day2);
 if(!ents.length)continue;
 var dt=gameDateForDay(day2);
 upcoming+='<div class="tx-row"><span>'+(k===0?"今日":k===1?"明日":k+"日後")+" "+
-(dt.getMonth()+1)+"月"+dt.getDate()+'日</span><span class="ta">'+
+(dt.getMonth()+1)+"月"+dt.getDate()+"日（"+WEEKDAY_NAMES[dt.getDay()]+'）</span><span class="ta">'+
 ents.map(function(en){return esc(en.label)}).join("／")+"</span></div>";
 }
 var ed=nextElectionDay();
@@ -13837,13 +13936,18 @@ Math.round(c.support)+"</span></div>";
 var html='<div class="ph-page">'+
 '<div class="help-hero" style="background:linear-gradient(160deg,#b01e1e,#e07a1e)">'+
 '<div class="ht">'+gameYearOfDay(S.dayCount)+"年目 "+(today.getMonth()+1)+"月</div>"+
-'<div class="hs">今日は'+gameDateText()+"（"+S.dayCount+"日目）・"+S.age+"歳・"+
+'<div class="hs">今日は'+gameDateText()+"（"+WEEKDAY_NAMES[today.getDay()]+"曜日・"+S.dayCount+"日目）・"+S.age+"歳・"+
 (S.gender==="female"?"女性":S.gender==="male"?"男性":"性別未設定")+
-"。市民"+CITIZEN_POPULATION+"人、市長は"+esc(e.mayorName)+
+"。"+(S.droppedOut
+?(typeof regularListing==="function"&&regularListing()
+?"今日は勤務先の"+(isRegularWorkDay(regularListing(),S.dayCount)?"出勤日":"休日")+"です。"
+:"学校は中退済みです。")
+:isSchoolDay()?"今日は登校日です（授業9:00〜16:00）。":"今日は土日で学校は休みです。")+
+"市民"+CITIZEN_POPULATION+"人、市長は"+esc(e.mayorName)+
 (e.mayorIsPlayer?"（あなた）":"")+"、評判"+Math.round(e.reputation)+"/100。</div></div>"+
 '<div class="ph-card"><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">'+
 cells+"</div>"+
-'<p style="font-size:11.5px;color:#7a8794;margin:8px 0 0">選＝投票日　期＝選挙期間　祭＝お祭り　イ＝イベント　誕＝誕生日</p></div>'+
+'<p style="font-size:11.5px;color:#7a8794;margin:8px 0 0">選＝投票日　期＝選挙期間　祭＝お祭り　イ＝イベント　誕＝誕生日。学校は土日休み、仕事の休みは職場ごとに違います（コンビニ・駅は年中無休）。</p></div>'+
 '<div class="ph-card"><p class="ph-h">これからの予定</p>'+
 (upcoming||'<p style="font-size:13px;margin:0">予定はありません。</p>')+"</div>"+
 '<div class="ph-card"><p class="ph-h">市長選挙</p>'+
@@ -14005,9 +14109,10 @@ appIcon("feedback","開発者へ","送","linear-gradient(150deg,#173f57,#1d6fd1)
       var dx=l.x-p.x,dz=l.z-p.z,dist=Math.hypot(dx,dz);
       var dirs=["北","北東","東","南東","南","南西","西","北西"];
       var bearing=(Math.atan2(dx,-dz)*180/Math.PI+360)%360;
+      var sh=shopHoursFor(l.name);
       return{name:l.name,dist:dist,dir:dirs[Math.round(bearing/45)%8],
-        hours:shopHoursLabel(l.name),
-        open:shopHoursFor(l.name)?isShopOpen(l.name):null};
+        hours:shopHoursLabel(l.name),school:!!(sh&&sh.school),
+        open:sh?isShopOpen(l.name):null};
     }).sort(function(a,b){return a.dist-b.dist});
     var rows="";
     list.forEach(function(l){
@@ -14015,7 +14120,7 @@ appIcon("feedback","開発者へ","送","linear-gradient(150deg,#173f57,#1d6fd1)
         '" style="cursor:pointer"><span>'+esc(l.name)+
         (S.navDest&&S.navDest.name===l.name?' <b style="color:#9d4edd">（目的地）</b>':"")+
         (l.hours?' <span style="color:'+(l.open?"#1d9e5f":"#c2181c")+'">'+
-          (l.open?"営業中":"閉店中")+"・"+esc(l.hours)+"</span>":"")+
+          (l.school?(l.open?"開校中":"休校日"):l.open?"営業中":"閉店中")+"・"+esc(l.hours)+"</span>":"")+
         '</span><span class="md">'+l.dir+"へ 約"+Math.round(l.dist)+"m・タップでナビ</span></div>";
     });
     return '<div class="ph-page"><div class="ph-card" style="padding:8px">'+
@@ -15248,8 +15353,8 @@ if(app==="health"){
     var attended=S.lastSchoolDay===S.dayCount;
     var noticed=S.absenceNoticeDay===S.dayCount;
     return '<div class="ph-page"><div class="ph-card"><p class="ph-h">'+esc(place.school)+'</p>'+
-      '<div class="tx-row"><span>授業時間</span><span class="ta">平日 9:00〜16:00</span></div>'+
-      '<div class="tx-row"><span>今日の科目</span><span class="ta">'+schoolSubject()+'</span></div>'+
+      '<div class="tx-row"><span>授業時間</span><span class="ta">平日 9:00〜16:00（土日休校）</span></div>'+
+      '<div class="tx-row"><span>今日の科目</span><span class="ta">'+(isSchoolDay()?schoolSubject():"休校日")+'</span></div>'+
       '<div class="tx-row"><span>今日の出席</span><span class="ta">'+
         (attended?"出席済み":noticed?"欠席連絡済み":isSchoolDay()?"未出席":"休日")+'</span></div>'+
       '<div class="tx-row"><span>連続出席</span><span class="ta">'+S.schoolStreak+'日</span></div>'+
@@ -15257,8 +15362,11 @@ if(app==="health"){
         return '<div class="tx-row"><span>学力・'+k+'</span><span class="ta">'+S.academic[k]+'</span></div>';
       }).join("")+"</div>"+
       '<div class="ph-card"><p class="ph-h">欠席連絡</p>'+
-      '<p style="font-size:13px;line-height:1.6;margin:0 0 10px">今日学校へ行けない場合は、ここから欠席連絡ができます。連絡すれば無断欠席にはならず、学力も下がりません。</p>'+
-      (noticed?'<p style="font-size:13px;margin:0">今日の欠席連絡は送信済みです。</p>'
+      '<p style="font-size:13px;line-height:1.6;margin:0 0 10px">'+
+      (isSchoolDay()?"今日学校へ行けない場合は、ここから欠席連絡ができます。連絡すれば無断欠席にはならず、学力も下がりません。"
+        :"今日は土日で休校です。欠席連絡は不要です。")+'</p>'+
+      (!isSchoolDay()?""
+        :noticed?'<p style="font-size:13px;margin:0">今日の欠席連絡は送信済みです。</p>'
         :'<button class="ph-btn" data-act="absence-notice">今日は欠席しますと連絡する</button>')+
       (schoolQuitArm
         ?'<p style="font-size:13px;line-height:1.65;margin:14px 0 0">本当に学校を辞めますか？'+
@@ -16015,6 +16123,7 @@ if(act==="ignore-msg"){
     quitSchool(true);return;
   }
   if(act==="absence-notice"){
+    if(!isSchoolDay()){toast("今日は土日で休校です。欠席連絡は不要です","#9be7ff");showPhoneApp("school");return}
     S.absenceNoticeDay=S.dayCount;saveGame(false);sfx("talk");
     scheduleAbsenceWorry(true);
     toast("学校へ欠席連絡を送った。無断欠席にはならない","#9be7ff");
@@ -17062,7 +17171,7 @@ var BUS_STOPS=[
   {name:"東岸・スーパー前",x:176,z:72,sx:171.4,sz:72},
   {name:"学校前",x:38,z:-30,sx:42.6,sz:-30},
   {name:"商店街",x:0,z:-6,sx:5.6,sz:-6},
-  {name:"交番前",x:-8,z:-78,sx:-8,sz:-73.4}
+  {name:"交番前",x:-18,z:-78,sx:-18,sz:-73.4}  /* 交差点(0,-78)の歩行者信号・横断歩道と重ならないよう西へ寄せた */
 ];
 var BUS={route:[],cum:[],total:0,stopS:[],buses:[]};
 function busPointAt(sv){
@@ -20273,7 +20382,8 @@ function updateMarkersAndPrompt(){
           var shopName=dr.name.replace(/の中$/,""),hoursLabel=shopHoursLabel(shopName);
           if(S.inside)doorMsg="ドアから外に出られる";
           else if(hoursLabel&&!isShopOpen(shopName))
-            doorMsg=shopName+"は閉店中（"+hoursLabel+"）";
+            doorMsg=shopName+"は"+(shopHoursFor(shopName)&&shopHoursFor(shopName).school
+              ?"休校日":isShopClosedDay(shopName)?"定休日":"閉店中")+"（"+hoursLabel+"）";
           else doorMsg="ドアから"+shopName+"に入れる"+(hoursLabel?"（"+hoursLabel+"）":"");
           break;
         }
