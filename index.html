@@ -400,7 +400,7 @@ body:not(.started) #dialogue{display:none!important}
   #phoneHead{display:flex;align-items:center;gap:6px;padding:5px 10px;background:#101418;color:#fff}
   #phoneBack,#phoneClose{background:rgba(255,255,255,.13);color:#fff;border:none;border-radius:999px;min-height:34px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
   #phoneClose{padding:6px 12px}
-  #phoneTitle{flex:1;min-width:0;text-align:center;font-size:14.5px;font-weight:800;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #phoneTitle{flex:1;min-width:0;text-align:center;font-size:13.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:keep-all}
   #phoneBack,#phoneClose,#phoneUnreadBadge{flex:0 0 auto;white-space:nowrap}
   #phoneBody{flex:1;overflow-y:auto;background:#eef1f4;overscroll-behavior:contain;overflow-anchor:none}
   .chat,.chat *{overflow-anchor:none}
@@ -420,7 +420,7 @@ body:not(.started) #dialogue{display:none!important}
   .ph-app .ic{width:clamp(44px,calc(var(--sh)*0.13),54px);height:clamp(44px,calc(var(--sh)*0.13),54px);margin:0 auto;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900;box-shadow:0 5px 14px rgba(0,0,0,.35);position:relative}
   .ph-app .bdg{position:absolute;top:-5px;right:-5px;background:#e0261c;color:#fff;font-size:10.5px;font-weight:800;min-width:19px;height:19px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid rgba(255,255,255,.85)}
   .ph-app{min-width:0}
-  .ph-app .lb{display:block;margin-top:5px;font-size:10.5px;font-weight:700;text-shadow:0 1px 5px rgba(0,0,0,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+  .ph-app .lb{display:block;margin-top:5px;font-size:10.5px;font-weight:700;text-shadow:0 1px 5px rgba(0,0,0,.55);white-space:normal;overflow:visible;line-height:1.15;min-height:24px;word-break:keep-all}
   .ph-app .ic{color:#fff}
   .ph-app .ic svg{width:60%;height:60%;display:block}
   #phoneTitle svg{width:17px;height:17px;vertical-align:-3px;margin-right:6px}
@@ -473,8 +473,8 @@ body:not(.started) #dialogue{display:none!important}
   /* メッセージ */
   .msg-thread{display:flex;gap:11px;align-items:center;background:#fff;margin:10px 12px 0;border-radius:14px;padding:12px 14px;box-shadow:0 1px 4px rgba(20,35,50,.10);cursor:pointer}
   .avatar{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:17px}
-  .msg-thread .mn{font-weight:800;font-size:14px}
-  .msg-thread .mp{font-size:12px;color:#7a8794;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px;margin-top:2px}
+  .msg-thread .mn{font-weight:800;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+  .msg-thread .mp{font-size:12px;color:#7a8794;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.45;margin-top:2px}
   .msg-thread .mt{margin-left:auto;font-size:10.5px;color:#93a2ad;white-space:nowrap}
   #chipPhone{padding-right:15px}
   .chip-badge{position:absolute;top:-6px;right:-3px;background:#e0261c;color:#fff;font-size:10.5px;
@@ -653,9 +653,9 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
   .tx-row .tt{font-size:10.5px;color:#93a2ad}
   .cond-bar{height:8px;background:#e6ebef;border-radius:5px;overflow:hidden;margin-top:6px}
   .cond-bar i{display:block;height:100%;background:linear-gradient(90deg,#37d67a,#a6f06a)}
-  .map-list .ml{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #e6ebef;font-size:13px}
+  .map-list .ml{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #e6ebef;font-size:13px;line-height:1.45}
   .map-list .ml:first-of-type{border-top:none}
-  .map-list .md{color:#7a8794;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .map-list .md{color:#7a8794;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;flex:0 0 auto}
   #saveInfo{font-size:12px;color:#9be7ff;margin-top:10px;text-shadow:0 1px 6px #000;line-height:1.6}
   .sellBtn{background:#2e8b57;color:#fff;border:none;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;min-height:40px;cursor:pointer;white-space:nowrap}
   .sellBtn.confirm{background:#e0261c}
@@ -1099,17 +1099,297 @@ Object.assign(I18N_EXTRA,{
 "雨":"Rain","雪":"Snow","雲":"Clouds","風":"Wind","空":"Sky","海":"Sea","山":"Mountain",
 "田":"Field","森":"Forest","島":"Island","港":"Port","本":"Book","約":"about","例":"Example","周辺":"area"
 });
+/* ---- 英語表記の総点検（スマホ内を中心に用語統一・誤訳修正） ---- */
+Object.assign(I18N_EXTRA,{
+/* アプリ名・タイトル（短く統一。タイトルの途中改行も防ぐ） */
+"ホーム":"Home","メッセージ":"Messages","電話":"Phone","つぶやき":"Posts",
+"ニュース":"News","開発者へ":"Developer","地図":"Map","交通":"Transport",
+"時刻表・タクシー":"Transport","天気":"Weather","カレンダー":"Calendar",
+"マイカー":"My Car","求人":"Jobs","求人情報":"Job Listings","求人の詳細":"Job Details",
+"仕事の連絡":"Work Updates","社会人":"Working Adult","学校":"School","市政":"City",
+"市の財政・市政":"City Finances","市の財政（税金の金庫）":"City Treasury",
+"銀行":"Bank","銀行アプリ":"Bank","通販":"Shopping","オンラインショップ":"Online Shop",
+"オンラインストア":"Online Shop","健康":"Health","記録":"Records",
+"犯罪プロファイル":"Crime Profile","ランキング":"Rankings",
+"プレイ時間ランキング":"Rankings","カメラ":"Camera","写真":"Photos",
+"遊び方":"Guide","遊び方ガイド":"How to Play","遊び方の一覧に戻る":"Back to How to Play",
+"設定":"Settings","設定・セーブ":"Settings","言語 / Language":"Language",
+"戻る":"Back","閉じる":"Close","未読":"Unread","公式":"Official","学級":"Class",
+"3年A組 学級メール":"Class 3-A Chat","学級メール":"Class Chat",
+"一関":"Ichinoseki","一関市":"Ichinoseki City","岩手県":"Iwate",
+"岩手県一関市":"Ichinoseki, Iwate","磐井川":"Iwai River","環状線":"Loop Line",
+"ジム":"Gym","駅前":"Station-front","駅前公園":"Station-front Park",
+"コンビニ駅前店":"Station-front Convenience Store","商店街":"Shopping Street",
+"市立図書館":"City Library","交番":"Police Box","病院":"Hospital",
+"カーディーラー":"Car Dealership","リンゴ畑":"Apple Orchard","自宅":"Home",
+"自宅前":"In front of home","病院前":"In front of the hospital",
+"交番前":"In front of the police box","カーディーラー前":"In front of the car dealership",
+"リンゴ畑前":"In front of the apple orchard","ジム前":"In front of the gym",
+"市立図書館前":"In front of the city library","駅前公園前":"In front of Station-front Park",
+"南町駅前":"In front of Minamimachi Station","東岸駅前":"In front of Higashigishi Station",
+"いちのせき求人ナビ":"Ichinoseki Job Guide",
+/* 天気・ホーム */
+"最高":"High","最低":"Low","最高気温":"High","最低気温":"Low","晴れ":"Sunny",
+"晴れ時々曇り":"Partly cloudy","曇り":"Cloudy","降水確率":"Precipitation",
+"風速":"Wind","体調・睡眠・疲労":"Condition, sleep & fatigue","体調":"Condition",
+"所持金":"Cash","所持金（残高）":"Cash balance","支持率":"Approval","市長":"Mayor",
+"春":"Spring","夏":"Summer","秋":"Autumn","冬":"Winter",
+"朝":"Morning","昼":"Midday","夕方":"Evening","夜":"Night","深夜":"Late night",
+"明け方":"Dawn","早朝":"Early morning","良好":"Good","少し疲れている":"A bit tired",
+"体調不良":"Unwell","かなり悪い":"Very unwell","危険":"Critical",
+"軽い":"Light","普通":"Moderate","疲れている":"Tired","かなり疲れている":"Very tired",
+/* 連絡・電話 */
+"連絡先（タップで電話）":"Contacts (tap to call)","好感度":"Affinity","信頼度":"Trust",
+"お店の人":"Staff","常連さん":"Regular","大常連さん":"Loyal regular",
+"知り合い":"Acquaintance","友達":"Friend","親友":"Close friend",
+"恋人":"Partner","配偶者":"Spouse","オンライン":"Online","オンライン（夜）":"Online (evening)",
+"仕事中（お店）":"At work (shop)","仕事中かも":"Probably at work",
+"授業中かも":"Probably in class","寝てるかも":"Probably asleep",
+"深夜・寝てるかも":"Late night — probably asleep","昼休みかも":"Probably on lunch break",
+"休憩中かも":"Probably on a break","営業時間外":"Outside business hours",
+"夜遅い":"Late evening","出やすい":"Likely to answer","出にくい":"Unlikely to answer",
+"ほぼ出ない":"Very unlikely to answer","ふつう":"Fair chance",
+"電話に出る":"Answer","出ない":"Decline","電話を切る":"Hang up",
+"送信":"Send","注文":"Order","注文する":"Order","返信":"Replies","投稿する":"New post",
+"今日もいい天気":"Nice weather today","車がほしい…":"I want a car…",
+"ドライブ最高！":"Driving is the best!","誕生日":"Birthday","年齢":"Age",
+"話す内容を選ぶ":"Choose what to say","呼び出し中…":"Calling…","通話中":"On a call",
+"通話中（手短に）":"On a call (keeping it brief)","出なかった（留守電）":"No answer (voicemail)",
+"待ち合わせの約束":"Meet-up plan","一緒に遊んでいる":"Hanging out together",
+"相手":"With","場所":"Place","時間":"Time",
+/* 仕事 */
+"日雇いバイト":"Day jobs","正規雇用":"Full-time","日雇いバイト・正規雇用":"Day Jobs & Full-time Work",
+"あなたの雇用状況":"Your employment","正規雇用先：なし":"Full-time job: none",
+"登録なし":"Not registered","すべて":"All","現地":"On-site","現地勤務":"On-site",
+"オンライン応募":"Apply online","募集中":"Hiring","特典":"Perks",
+"勤務":"Hours","勤務時間":"Work hours","勤務曜日":"Workdays","勤務地":"Workplace",
+"仕事内容":"About the job","条件":"Details","応募条件":"Requirements",
+"雇用形態":"Job type","報酬":"Pay","日当":"Daily wage","手当":"Allowance",
+"ボーナス・手当":"Bonuses & allowances","有給休暇":"Paid leave","有給":"Paid leave",
+"欠席連絡":"Absence notice","無断欠勤":"Unexcused absence","解雇":"Dismissal",
+"減給中":"Pay cut in effect","称号":"Title","評価":"Rating","見習い":"Apprentice",
+"一人前":"Skilled","ベテラン":"Veteran","エース":"Ace","伝説":"Legend",
+"交通費":"Travel allowance","早朝手当":"Early-morning allowance",
+"勤務回数":"Shifts worked","今は勤務時間外です":"Outside work hours right now",
+"今は勤務できる曜日・時間帯です":"You can work now (right day and time)",
+/* お金・市政・銀行 */
+"取引履歴":"Transactions","まだ取引がない":"No transactions yet",
+"車の査定総額":"Car value","総資産":"Total assets","税金の内訳（累計）":"Tax breakdown (total)",
+"あなたの税金":"Your taxes","税金の使い道（市長の判断）":"How taxes are spent (mayor's call)",
+"市長の最近の判断":"Mayor's latest decision","財政の記録":"Finance history",
+"まだ記録がない":"No records yet","整備完了":"Completed","段階":"levels",
+"市民税":"Resident tax","資産分":"Asset tax","支払い分":"Spending tax",
+"市長が使った税金":"Spent by the mayor","あなたが納めた税金の合計":"Total tax you have paid",
+"非課税":"tax-free","累進":"progressive rates",
+/* 健康・記録・学校 */
+"健康スコア":"Health score","睡眠":"Sleep","疲労":"Fatigue","疲労度":"Fatigue level",
+"起きてからの時間":"Time since waking","昨夜の睡眠":"Last night's sleep",
+"記録なし":"No record","現在時刻":"Current time","回復方法":"Ways to recover",
+"病院で治療":"Treatment at the hospital","自宅で寝る":"Sleep at home",
+"現在の評価":"Current status","危険度スコア":"Crime score","犯罪の記録":"Crime record",
+"万引き":"Shoplifting","暴行":"Assault","車の無断使用":"Taking a car without permission",
+"信号無視":"Running a red light","無断撮影":"Taking photos without permission",
+"器物損壊・衝突":"Property damage / collisions","その他":"Other",
+"善行（サブイベントの手伝いなど）":"Good deeds (sub-events, etc.)",
+"学力と生活":"Study & daily life","学力":"Academic level","地理":"Geography",
+"倫理":"Ethics","国語":"Japanese","英語":"English","プレイ総時間":"Total play time",
+"年齢":"Age","身分":"Status","学生":"Student","最大スタミナ":"Max stamina",
+"連続出席":"Attendance streak","友達と好感度":"Friends & affinity",
+"授業時間":"Class hours","今日の授業":"Today's classes","今日の出席":"Today's attendance",
+"未登校":"Not yet","出席":"Present","欠席":"Absent","連絡済み欠席":"Excused absence",
+"学校を辞める":"Drop out of school","今日は欠席を連絡する":"Report today's absence",
+/* ランキング */
+"総合スコア":"Overall score","次の称号":"Next title","最高ランクです":"Top rank",
+"総所得":"Total income","市民ランク":"Citizen rank","仕事ごとの称号":"Job titles",
+"過去の自分との比較":"Compared with your past self","自分の記録":"Your records",
+"今回のプレイ":"This session","最長プレイ":"Longest session",
+"サブイベントクリア":"Sub-events cleared","慈善活動":"Good deeds",
+"勉強クイズ":"Study quiz","釣った魚":"Fish caught","最大の魚":"Biggest fish",
+"車の走行距離":"Driving distance","バイト":"Day-job shifts","プレイ回数":"Sessions",
+"初めて遊んだ日":"First played","最後に遊んだ日":"Last played",
+"全体":"Overall","総合":"Overall","最大の魚":"Biggest fish",
+/* 設定・その他 */
+"セーブデータ":"Save data","最終セーブ":"Last saved","まだセーブしていない":"Not saved yet",
+"画質":"Graphics","高画質":"High","低画質":"Low","省電力":"Power saver",
+"サウンド":"Sound","音量":"Volume","ミュート中":"Muted","ミュートする":"Mute",
+"ミュートを解除する":"Unmute","今すぐセーブする":"Save now",
+"セーブコードを書き出す（別の場所へ移す）":"Export save code (move to another device)",
+"セーブコードを読み込む":"Import save code","画面の向きを反転":"Flip screen orientation",
+"セーブデータを削除する":"Delete save data","準備中":"Coming soon",
+"所有車":"Your cars","価値":"Value","売却査定":"Trade-in value","耐久":"Condition",
+"燃料切れ":"Out of fuel","少なめ":"Low","カーディーラーで車を売る":"Sell a car at the dealership",
+"種類":"Category","感想":"Feedback","要望":"Request","バグ報告":"Bug report",
+"名前（任意）":"Name (optional)","メッセージ":"Messages",
+"プレイ情報を付ける":"Include play info","付けない":"Don't include",
+"開発者へのメッセージ":"Message to the developer",
+"宛先をコピーする":"Copy address","内容をコピーする":"Copy text",
+"ゲーム内で開発者へ送信する":"Send to the developer",
+"メッセージを作成して履歴に残す":"Save to message history",
+"開発者からのお知らせを見る":"View developer notices","作成したメッセージ":"Saved messages",
+"カメラを構える":"Open camera","写真アルバムを見る":"View photo album",
+"写真アルバム":"Photo album","カメラを開く":"Open camera","アルバムに戻る":"Back to album",
+"拡大":"Zoom in","縮小":"Zoom out","全体表示":"Show all",
+"近くの場所（タップで目的地に設定）":"Nearby places (tap to set destination)",
+"営業中":"Open","休業中":"Closed","営業時間":"Hours","定休日":"Closed",
+"年中無休":"Open daily","24時間営業":"Open 24 hours","24時間":"24 hours",
+"次の電車":"Next trains","バスの次の到着（各バス停）":"Next bus at each stop",
+"タクシーを呼ぶ":"Call a taxi","時刻表（これから）":"Upcoming departures",
+"現在地からのタクシー料金の目安":"Estimated taxi fares from here",
+"出＝正規雇用の出勤日　勤＝バイト勤務日　済＝勤務済み　賞＝ボーナス支給／支給見込み　有＝有給　欠＝欠勤　休＝勤務先の休日。選＝投票日　期＝選挙期間　祭＝お祭り　イ＝イベント　誕＝誕生日。仕事に採用されると勤務日の印が付きます。学校は土日休み、仕事の休みは職場ごとに違います（コンビニ・駅は年中無休）。":"W = full-time workday · D = day-job shift · ✓ = worked · $ = bonus due · P = paid leave · A = absence · – = workplace day off. 🗳 = election day · 📣 = campaign · 🎆 = festival · ⭐ = event · 🎂 = birthday. Workdays are marked once you are hired. School is closed on weekends; workplace days off vary (convenience stores and the station are open daily).",
+"これからの予定":"Upcoming","予定はありません。":"No upcoming plans.",
+"学校の体育館":"School gymnasium","市長の仕事":"Mayor's duties",
+"市民からの評判":"Public approval","店の料金":"Shop prices","安め":"Lower",
+"高め":"Higher","標準":"Standard","料金を安く":"Lower prices","料金は標準":"Standard prices",
+"料金を高く":"Raise prices","次のお祭りまでの日数":"Days until the next festival",
+"祭りの時期を決める":"Set festival timing","イベントを追加する（市長専用）":"Add an event (mayor only)",
+"イベントの種類":"Event type","開始日":"Start","イベント期間":"Duration",
+"カレンダーにイベントを追加":"Add event to calendar","取消":"Cancel",
+"明日から":"Tomorrow","今日は投票日です。学校の体育館へ行って投票してください。":"Today is election day. Head to the school gymnasium to vote.",
+"市長選挙に立候補する":"Run for mayor","駅前で演説する（1日1回・支持アップ）":"Give a speech at the station (once a day, boosts support)",
+"今日は登校日です":"School day today","今日は土日で学校は休みです。":"No school today (weekend).",
+"学校は中退済みです。":"You have left school.","性別未設定":"Gender not set",
+"省電力は30fps上限で、描画解像度・影・遠くの人や車の更新を減らして電池の減りを抑えます。電池が25%以下で充電していないときは自動で省電力になります。Wi-Fi環境下にないときは自動で低画質になります。":"Power saver caps the frame rate at 30 fps and reduces resolution, shadows, and updates for distant people and cars to save battery. It turns on automatically at 25% battery or below while not charging. Graphics also drop to Low when you are not on Wi-Fi.",
+"電池残量が少ないため、省電力モードで表示しています（設定は高画質）。充電するか、ここで画質を選び直すと設定どおりになります。":"Battery is low, so Power saver is on (your setting is High). Charge your device or choose a graphics mode here to use your setting.",
+"電池残量が少ないため、省電力モードで表示しています（設定は低画質）。充電するか、ここで画質を選び直すと設定どおりになります。":"Battery is low, so Power saver is on (your setting is Low). Charge your device or choose a graphics mode here to use your setting.",
+"Wi-Fi接続中です。設定どおり高画質で表示しています。":"On Wi-Fi. Using your High graphics setting.",
+"Wi-Fi接続中です。設定どおり低画質で表示しています。":"On Wi-Fi. Using your Low graphics setting.",
+"Wi-Fi接続中です。設定どおり省電力で表示しています。":"On Wi-Fi. Using your Power saver setting.",
+"設定どおり高画質で表示しています。":"Using your High graphics setting.",
+"設定どおり低画質で表示しています。":"Using your Low graphics setting.",
+"設定どおり省電力で表示しています。":"Using your Power saver setting.",
+"Wi-Fiではないため、低画質に自動で切り替え中です（設定は高画質。Wi-Fiに戻ると設定どおりになります）。":"Not on Wi-Fi, so graphics are set to Low automatically (your setting is High; it will return when you are back on Wi-Fi).",
+"発":"dep.","着":"arr.","約束":"promise","まだ車を持っていない。":"You don't have a car yet.",
+"まだ車を持っていない":"You don't have a car yet",
+"町の新人":"New in Town","散歩上手":"Seasoned Walker","町の常連":"Town Regular",
+"一関の顔":"Face of Ichinoseki","町の人気者":"Town Favorite","一関マイスター":"Ichinoseki Meister",
+"町のレジェンド":"Town Legend","伝説の住人":"Legendary Resident","一般市民":"Ordinary Citizen",
+"町の顔見知り":"Familiar Face in Town","頼れる市民":"Reliable Citizen","模範市民":"Model Citizen",
+"町の名士":"Town Notable","一関の誇り":"Pride of Ichinoseki","頃":"around","運賃":"Fare","バス停":"Bus stop",
+"時間ごとの予報":"Hourly forecast","週間予報":"7-day forecast","今日":"Today",
+"明日":"Tomorrow","昨日":"Yesterday","たった今":"Just now",
+"トップ":"Top","地域":"Local","経済":"Economy","農業":"Farming","話題":"Trending",
+"速報":"Breaking","防犯":"Safety","更新":"Updated","ニュース一覧に戻る":"Back to news",
+"カレンダーの印":"Calendar marks","今後の予定":"Upcoming","選挙":"Election",
+"投票日":"Election day","選挙期間":"Campaign period","祭り":"Festival",
+"イベント":"Event","支持":"Support","現職":"Incumbent","市長選挙":"Mayoral election",
+"通常モード":"Normal mode","ストーリーモード":"Story mode","職業モード":"Career mode",
+"ゲームスタート":"Start game","つづきから":"Continue","セーブコード":"Save code",
+"セーブ削除":"Delete save","男性":"Male","女性":"Female","選択中":"Selected",
+"お楽しみに":"Coming soon","モード選択":"Mode","性別選択":"Gender",
+"スキップ":"Skip","タップで音楽が流れます":"Tap to play music",
+"犯罪件数":"Crime record","学力・生活":"Study & daily life","友達・好感度":"Friends & affinity",
+"体調スコア":"Health score","前回の睡眠":"Last sleep","現在の時刻":"Current time",
+"雨・雪に当たった蓄積":"Chill from rain & snow","体調・HP全回復（有料）":"Fully restores health & HP (paid)",
+"体調が少し回復":"Restores some health","お風呂・温かい食事":"Bath & a warm meal",
+"少し回復":"Restores a little","暖かい室内で休む":"Rest somewhere warm",
+"ゆっくり回復":"Slow recovery","スタミナ回復":"Stamina recovery rate",
+"HP・スタミナ回復":"Restores HP & stamina","スタミナ全回復":"Fully restores stamina",
+"川辺で釣りができる":"Fish by the river","自宅に飾れる":"For your home",
+"猫が喜ぶ":"Cats love it","配達待ち":"Awaiting delivery","配達中":"Out for delivery",
+"学校出席":"School attendance","飼い猫":"Pet cat","満腹":"Fullness",
+"写っている人":"People in photo","風景の写真":"Scenery photo",
+"つぶやきに写真を投稿する":"Post this photo","この写真を削除":"Delete this photo",
+"本当に削除する":"Yes, delete it","写真が見つかりません。":"Photo not found.",
+"最新の写真":"Latest photo","写真を選んで投稿（タップで投稿）":"Choose a photo to post (tap to post)",
+"仕事の連絡（正規雇用）":"Work updates (full-time)","勤務先":"Employer","職種":"Job",
+"出勤日":"Workdays","休むとき":"If you need a day off","今日の状態":"Today",
+"雇用形態：正規雇用（1社のみ）":"Job type: Full-time (one employer only)",
+"雇用形態：日雇いバイト":"Job type: Day job","勤務形態：タスク完了型":"Work type: Task-based",
+"オンライン":"Online","現地":"On-site","通常":"Normal","安定":"Stable",
+"発":"dep.","着":"arr.","今日は休日":"Day off today","今日は有給休暇":"On paid leave today",
+"今日は出勤済み":"Already worked today","今日は欠席連絡済み":"Absence reported today",
+"今日は未出勤":"Not yet at work today","バス停":"bus stop","運賃":"Fare"
+});
+
+/* ---- 活動・マイナス称号と残りのスマホ表記 ---- */
+Object.assign(I18N_EXTRA,{
+"活動ごとの称号":"Activity Titles","マイナスの称号":"Negative Titles","未獲得":"Not earned yet","最高称号":"Highest title",
+"夜の見回り":"Night Watch","町の見回り":"Night Watch","自警団":"Neighborhood Watch","夜の守護者":"Guardian of the Night",
+"夜警の英雄":"Hero of the Night Watch","一関の夜明け":"Dawn of Ichinoseki",
+"駆け出しワーカー":"Rookie Worker","働き者":"Hard Worker","仕事の達人":"Work Master","町の柱":"Pillar of the Town","伝説の働き者":"Legendary Worker",
+"本の虫":"Bookworm","優等生":"Honor Student","学問の探求者":"Seeker of Knowledge","町の知識人":"Town Scholar","歩く図書館":"Walking Library",
+"釣り好き":"Fishing Fan","川の釣り師":"River Angler","磐井川の名人":"Master of the Iwai River","釣りの達人":"Fishing Master","伝説の釣り師":"Legendary Angler",
+"親切な隣人":"Kind Neighbor","善行の人":"Good Samaritan","町のボランティア":"Town Volunteer","慈善の心":"Charitable Heart","一関の良心":"Conscience of Ichinoseki",
+"町のドライバー":"Town Driver","ドライブ好き":"Driving Enthusiast","ベテランドライバー":"Veteran Driver","街道の達人":"Master of the Roads","伝説のドライバー":"Legendary Driver",
+"友達の輪":"Circle of Friends","交友上手":"Social Butterfly","みんなの友達":"Everyone's Friend","人脈の達人":"Master Connector","一関の顔役":"Well-Known Face of Ichinoseki",
+"祭り好き":"Festival Fan","祭りの常連":"Festival Regular","イベントの顔":"Face of Town Events","祭りの達人":"Festival Master","伝説の祭り人":"Legendary Festival-Goer",
+"写真好き":"Photo Fan","町のカメラマン":"Town Photographer","フォトグラファー":"Photographer","写真の達人":"Photo Master","一関の記録者":"Chronicler of Ichinoseki",
+"食いしん坊":"Foodie","グルメ":"Gourmet","町の美食家":"Town Gourmet","食の達人":"Food Master","伝説のグルメ":"Legendary Gourmet",
+"運動好き":"Fitness Fan","トレーニー":"Trainee","筋トレの達人":"Strength Master","アスリート":"Athlete","町の鉄人":"Iron Person of the Town",
+"町歩き好き":"Town Walker","探索者":"Explorer","町の探検家":"Town Adventurer","発見の達人":"Master of Discovery","一関を知り尽くした者":"One Who Knows Ichinoseki Inside Out",
+"要注意人物":"Person of Interest","町の厄介者":"Town Troublemaker","危険人物":"Dangerous Person","指名手配級":"Most-Wanted Level","町の恐怖":"Terror of the Town",
+"迷惑な人":"Nuisance","町の迷惑者":"Town Nuisance","トラブルメーカー":"Troublemaker","厄介者筆頭":"Chief Troublemaker","町の災難":"Town Disaster",
+"支払い遅れ気味":"Slow Payer","延滞常習者":"Habitual Late Payer","借金まみれ":"Deep in Debt","取り立て注意":"Collections Risk","町の借金王":"Debt King of the Town",
+"サボり気味":"Occasional Skipper","サボり魔":"Serial Skipper","欠席常習者":"Habitual Absentee","姿を見せない人":"The No-Show","伝説のサボり屋":"Legendary Skipper",
+"荒い運転":"Rough Driver","危険ドライバー":"Dangerous Driver","暴走気味":"Reckless Driver","街道の恐怖":"Terror of the Roads","指名手配ドライバー":"Most-Wanted Driver",
+"仕事が続かない人":"Job Hopper","転職魔":"Serial Job-Changer","辞め癖の人":"Habitual Quitter","仕事放棄常習者":"Habitual Job Abandoner","伝説の辞め屋":"Legendary Quitter",
+"夜の犯罪者を撃退":"Criminals repelled at night","写真を撮った":"Photos taken","食事":"Meals","運動（ジム）":"Workouts (gym)","夜の撃退":"Night repels",
+"仕事":"Work","勉強":"Study","釣り":"Fishing","慈善":"Charity","運転":"Driving","友達作り":"Making friends",
+"イベント参加":"Events","写真":"Photos","料理・食事":"Food & meals","運動":"Exercise","探索":"Exploration",
+"犯罪":"Crime","迷惑行為":"Nuisance behavior","借金・延滞":"Debt & late fees","サボり":"Skipping","危険運転":"Reckless driving","仕事放棄":"Quitting jobs",
+"称号は街の人の対応に反映されます。良い称号が多いと挨拶が丁寧になり、好感度が上がりやすく、店の値段も少し安くなります。悪い称号が付くと警戒され、好感度が上がりにくく、店の値段も高くなります。":
+"Titles affect how townspeople treat you. Good titles bring politer greetings, faster affinity gains, and slightly lower shop prices. Bad titles make people wary, slow affinity gains, and raise shop prices.",
+"悪い称号は付いていません。犯罪・迷惑行為・延滞・無断欠席・危険運転・仕事の辞め癖で付きます。":
+"You have no bad titles. They come from crime, nuisance behavior, late fees, unexcused absences, reckless driving, and quitting jobs.",
+"いつも町のためにありがとうございます":"Thank you for everything you do for the town",
+"あなたの活躍、うわさになってますよ":"Word of what you've done is going around town",
+"あまり近づかないでください":"Please don't come any closer","警戒してますからね":"I'm keeping an eye on you",
+"ごめんなさい、関わりたくないんです":"Sorry, I'd rather not get involved",
+"（目をそらして足早に去っていく）":"(looks away and hurries off)","（少し警戒している）":"(a little wary)",
+"オンラインで応募する":"Apply online","勤務地へ案内する（地図に表示）":"Show the workplace on the map",
+"病院は駅の西側です。受付の看護師・白石さんに話しかけると治療を受けられます。":
+"The hospital is west of the station. Talk to Nurse Shiraishi at reception to get treated.",
+"放課後は図書コーナーで勉強してます。":"After school, I study at the book corner.",
+"部活帰りに商店街のパン買うのが楽しみなんだ。":"I look forward to buying bread at the shopping street after club activities.",
+"3年A組の学級メールです。連絡事項と提出課題をここでお知らせします。":
+"This is the Class 3-A chat. Announcements and assignments will be posted here.",
+"みんな、よろしくね。放課後の連絡もここで流れるよ。":"Hi everyone. After-school updates will be posted here too.",
+"担任・山本先生":"Ms. Yamamoto (homeroom teacher)","学級委員・あかり":"Akari (class rep)",
+"藤原さん":"Mr. Fujiwara","藤原":"Fujiwara","拡大":"Zoom in","縮小":"Zoom out","＋ 拡大":"＋ Zoom in","− 縮小":"− Zoom out","+ 拡大":"+ Zoom in","- 縮小":"- Zoom out","資産分":"Asset tax","栞さん":"Shiori","栞":"Shiori","メッセージの吹き出しをタップするとリアクションできる。3年A組は36人クラスで、自分のメッセージには既読の人数と生徒のリアクション数が付く。":"Tap a message bubble to react. Class 3-A has 36 students, and your messages show how many classmates have read them and reacted.","称号を獲得した！":"Title earned! ","悪い称号が付いた…":"You picked up a bad title… "
+});
+
+
+Object.assign(I18N_EXTRA,{
+"市民ランクと仕事ごとの称号、2つの軸":"Citizen rank, job titles, activity titles, and negative titles",
+"称号はスマホの「ランキング」で確認できます。市民ランク・仕事ごとの称号に加え、活動ごとの称号とマイナスの称号があります。どれも5段階で、条件は重めです。":
+"Titles are shown under Rankings on your phone. Besides citizen rank and per-job titles, there are activity titles and negative titles. Each has five tiers with demanding requirements.",
+"【活動ごとの称号】夜の犯罪者撃退（町の見回り→自警団→夜の守護者→夜警の英雄→一関の夜明け）、仕事、勉強、釣り、慈善、運転、友達作り、イベント参加、写真、食事、運動、探索の12分野。":
+"[Activity titles] Twelve fields: repelling criminals at night (Night Watch → Neighborhood Watch → Guardian of the Night → Hero of the Night Watch → Dawn of Ichinoseki), work, study, fishing, charity, driving, making friends, events, photos, meals, exercise, and exploration.",
+"・良い称号が多いと、街の人の挨拶が丁寧になり、好感度が上がりやすく、店の値段も少し安くなります。":
+"· With many good titles, townspeople greet you more politely, affinity rises faster, and shop prices drop slightly.",
+"【マイナスの称号】犯罪（要注意人物→町の厄介者→危険人物→指名手配級→町の恐怖）、迷惑行為、借金・延滞、サボり、危険運転、仕事放棄の6分野。":
+"[Negative titles] Six fields: crime (Person of Interest → Town Troublemaker → Dangerous Person → Most-Wanted Level → Terror of the Town), nuisance behavior, debt and late fees, skipping, reckless driving, and quitting jobs.",
+"・悪い称号が付くと街の人に警戒され、好感度が上がりにくく、店の値段も高くなります。善行や真面目な暮らしで信頼を取り戻しましょう。":
+"· Bad titles make townspeople wary, slow affinity gains, and raise shop prices. Earn trust back through good deeds and an honest life."
+});
+
 for(var _ek in I18N_EXTRA)I18N_DICT[_ek]=I18N_EXTRA[_ek];
-var JP_RE=/[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+var JP_RE=/[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f\u2103]/;
 var MONTH_EN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var _trCache={},_trCacheN=0,_fragRe=null;
 function _buildFragRe(){
   var keys=[];
-  var single="はがをにのへともでやねよかし朝昼夕夜車駅市町村川店家校公山橋館屋前後上下左右東西南北男女猫犬金力健写交警畑社病目新仕出勤済賞有欠休選期祭誕冬夏春秋雨雪雲風空海山田森島港本約例";
+  /* 部分一致で単語を壊すキーは使わない（完全一致では今までどおり使える）。
+     例:「しょう」→Sho で「やりましょう」が「やりまSho」になる、
+     「のあ」→Noa で「のあかり」が「Noakari」になる、単漢字で
+     「約束」→about+束、「選挙」→Election+挙 など。 */
+  var block={"しょう":1,"のあ":1,"はる":1,"そら":1,"さら":1,"けい":1,"あり":1,
+    "そう":1,"あと":1,"から":1,"まで":1,"さんと":1,"はあと":1,"なう":1,"なし":1,
+    "はい":1,"した":1,"して":1,"する":1,"です":1,"ます":1,"ない":1,"だった":1,
+    "ください":1,"さん":1,"くん":1,"ちゃん":1,"まであと":1,"このあと":1,"あと約":1,
+    "のうち":1,"にした":1,"もらった":1,"をもらった":1,"がなくなっていた":1,
+    "けがをした":1,"かわいいね":1,"がんばってるよ":1,"ぎゅってしたい":1,
+    "のんびりいこう":1,"やっぱりやめる":1,"ゆっくりどうぞ":1,"いいつぶやきだね":1,
+    "いつもありがとう":1,"うれい":1,"わび":1,"さび":1};
   for(var k in I18N_DICT){
     if(k.length>64)continue;
-    if(k.length<2&&single.indexOf(k)<0)continue;
+    if(k.length<2)continue;               /* 単漢字・単仮名は部分一致しない */
+    if(block[k])continue;
     if(/[<>{};\\|]/.test(k))continue;
+    if(/^[はがをにへとものやで]/.test(k)&&k.length<5)continue; /* 助詞始まりの断片 */
+    if(/[はがをにへともで]$/.test(k)&&k.length<6)continue;     /* 助詞終わりの断片 */
+    if(/^[\u3040-\u309fー]{2}$/.test(k)&&
+       !/^(ゆい|みお|りく|りん|れん|なな|めい|ひな)$/.test(k))continue; /* 2文字ひらがなは名前だけ */
     keys.push(k);
   }
   keys.sort(function(a,b){return b.length-a.length});
@@ -1119,6 +1399,243 @@ function _buildFragRe(){
 }
 function _trPre(s){
 return s
+.replace(/次「(.+?)」まであと(\d+)(回|問正解|匹|km|人|枚|種発見|点|円|fish|photos|kinds discovered)/g,function(m,name,n,u){return "Next: “"+name+"” in "+n+" "+({回:"more",問正解:"more correct",匹:"more fish",km:"km",人:"more people",枚:"more photos",種発見:"more discoveries",点:"pts",円:"yen",fish:"more fish",photos:"more photos","kinds discovered":"more discoveries"})[u]})
+.replace(/町の「サブイベント」発見ノートが話題　現在(\d+)\/(\d+)種を発見/g,"The town's “Sub-Event” Discovery Notebook is trending — $1/$2 kinds discovered so far")
+
+
+.replace(/(.+?)市民の皆さん、(こんにちは|こんばんは|おはようございます)。開発者です。/g,function(m,city,g){return ({こんにちは:"Hello",こんばんは:"Good evening",おはようございます:"Good morning"})[g]+", people of "+city+". This is the developer."})
+.replace(/営業日・営業時間内に行きましょう。/g,"Please come on a business day during business hours.")
+.replace(/営業日・営業時間内に行ましょう。/g,"Please come on a business day during business hours.")
+
+.replace(/部活帰りに商店街のパン買うのが楽しみ。(.+?)の夕方はきれいだなあ。/g,"I look forward to buying bread at the shopping street after club activities. Evenings in $1 are beautiful.")
+.replace(/(.+?)沿いの景色、今日も最高でした。今日は(.+?)で気持ちいい。#(.+?)$/g,"The scenery along the $1 was amazing again today. It's $2 and feels great. #$3")
+.replace(/(.+?)は水がきれいでな。今日は小さいのが2匹。猫が狙ってくるんだよ。/g,"The water in the $1 is clear. Caught two small ones today, and a cat keeps eyeing them.")
+.replace(/現在(\d+)\/(\d+)種を発見/g,"$1/$2 kinds discovered so far")
+.replace(/発見\s*(\d+)\s*\/\s*(\d+)\s*種類/g,"Discovered $1 / $2 kinds")
+.replace(/クリア\s*(\d+)\s*\/\s*(\d+)\s*種類/g,"Cleared $1 / $2 kinds")
+
+.replace(/(\d+)匹/g,"$1 fish").replace(/(\d+)枚/g,"$1 photos")
+.replace(/(\d+)種発見/g,"$1 kinds discovered")
+
+.replace(/(\d+:\d+)（(朝|昼|夕方|夜|深夜)）/g,function(m,time,x){return time+" ("+({朝:"Morning",昼:"Midday",夕方:"Evening",夜:"Night",深夜:"Late night"})[x]+")"})
+.replace(/([月火水木金土日])・([月火水木金土日])曜定休/g,function(m,a,b){var w={月:"Mondays",火:"Tuesdays",水:"Wednesdays",木:"Thursdays",金:"Fridays",土:"Saturdays",日:"Sundays"};return "Closed "+w[a]+" & "+w[b]})
+
+.replace(/ (朝|昼|夕方|夜|深夜)(?=$|[\s・])/g,function(m,x){return " "+({朝:"Morning",昼:"Midday",夕方:"Evening",夜:"Night",深夜:"Late night"})[x]})
+
+.replace(/メッセージの吹き出しをタップするとリアクションできる。3年A組は36人クラスで、自分のメッセージには既読の人数と生徒のリアクション数が付く。/g,"Tap a message bubble to react. Class 3-A has 36 students, and your messages show how many classmates have read them and reacted.")
+.replace(/次の「(.+?)」まであと(\d+)点/g,"Next: “$1” in $2 pts")
+.replace(/次の称号「(.+?)」まであと\s*(\d+)点/g,"Next title: “$1” in $2 pts")
+.replace(/🌸春/g,"🌸 Spring").replace(/🌻夏/g,"🌻 Summer").replace(/🍁秋/g,"🍁 Autumn").replace(/❄️冬/g,"❄️ Winter").replace(/⛄冬/g,"⛄ Winter")
+.replace(/・(朝|昼|夕方|夜|深夜)(?=$|[\s・])/g,function(m,x){return " · "+({朝:"Morning",昼:"Midday",夕方:"Evening",夜:"Night",深夜:"Late night"})[x]})
+.replace(/時間帯ごとの予報（(春|夏|秋|冬)）/g,function(m,x){return "Hour-by-hour forecast ("+({春:"Spring",夏:"Summer",秋:"Autumn",冬:"Winter"})[x]+")"})
+.replace(/なう。/g," now. ").replace(/なう$/g," now")
+.replace(/(.+?)に電話する/g,"Call $1")
+.replace(/着\s*(\d+:\d+)/g,"arr. $1").replace(/発\s*(\d+:\d+)/g,"dep. $1")
+.replace(/([^\s・]+駅)前(?=$|[\s・])/g,"In front of $1")
+.replace(/([^\s・]+学校)前(?=$|[\s・])/g,"In front of $1")
+.replace(/選挙権：18歳から（現在(\d+)歳）／立候補：20歳から/g,"Voting age: 18 (you are $1) / Candidacy: 20")
+.replace(/市民税（市民([\d,]+)人・毎日）/g,"Resident tax (population $1, daily)")
+.replace(/(.+?)市長が週1回、支出するか温存するかを判断します。判断がなければ何も起こりません。使い道で市民の支持率が変わり、次の選挙にも影響します。/g,"Mayor $1 decides once a week whether to spend or save. If no decision is made, nothing happens. How the money is used changes public approval and affects the next election.")
+.replace(/誕生日は(\d+)月(\d+)日/g,function(m,mo,d){return "Birthday: "+MONTH_EN[+mo-1]+" "+(+d)})
+.replace(/(\d+)歳・/g,"$1 years old · ")
+.replace(/次の順位まであと\s*(\d+)問正解/g,"$1 more correct answers to the next rank")
+.replace(/(\d+)問正解/g,"$1 correct").replace(/(\d+)問/g,"$1 questions")
+.replace(/勤務(\d+)回・評価(\d+)点から/g,"$1 shifts · $2 pts")
+.replace(/勤務(\d+)回・評価(\d+)点/g,"$1 shifts · $2 pts")
+.replace(/次の称号「(.+?)」は/g,"Next title “$1” at ").replace(/次「(.+?)」は/g,"Next: “$1” at ")
+.replace(/現地へ行って、担当者（(.+?)）に話しかけ、「求人について聞く（(.+?)）」から申し込んでください。/g,"Go to the workplace, speak with $1, and apply via “Ask about jobs ($2)”.")
+.replace(/今日は(月|火|水|木|金|土|日)曜日で勤務日ではありません（勤務曜日\s*(.+?)）/g,function(m,d,w){return "Today is "+({月:"Monday",火:"Tuesday",水:"Wednesday",木:"Thursday",金:"Friday",土:"Saturday",日:"Sunday"})[d]+", not a workday (workdays: "+w+")"})
+.replace(/運賃は一律¥([\d,]+)。バス停でバスが止まったら近づいて乗れます。降りたいバス停で「降りる」を押してください。/g,"Flat fare ¥$1. When the bus stops at a bus stop, walk up to board. Press “Get Off” at the stop where you want to get off.")
+.replace(/気象台によると、(.+?)は今日(.+?)で、最高気温は(\d+)℃、最低気温は(\d+)℃の見込み。降水確率は(\d+)%。/g,"According to the weather station, $1 will be $2 today, with a high of $3°C and a low of $4°C. Chance of rain: $5%.")
+.replace(/(.+?)、今日は(.+?)　最高(\d+)℃の予想/g,"$1 today: $2, high $3°C")
+.replace(/明日は(.+?)で、最高気温は(\d+)℃の予想。/g,"Tomorrow will be $1, with a high of $2°C.")
+.replace(/列車は(.+?)→(.+?)→南町駅→東岸駅→(.+?)と町を一周する環状線になった。10分間隔・一周30分で、車窓からは田んぼや桜並木、リンゴ畑、川の鉄橋、東岸の店並みが見える。時刻表はスマホの交通アプリで確認できる。/g,"The train now runs a loop around town: $1 → $2 → Minamimachi Station → Higashigishi Station → $3. Trains run every 10 minutes and take 30 minutes per loop, passing rice fields, cherry trees, the apple orchard, the river rail bridge, and the shops of Higashigishi. Check the timetable in the Transport app.")
+.replace(/(.+?)市民の皆さん、/g,"Hello, people of $1. ")
+.replace(/「(.+?)」さん、こんにちは/g,"Hello, “$1”")
+.replace(/「(.+?)」のうわさ、聞いてますよ…/g,"I've heard the rumors about “$1”…")
+.replace(/今は「(.+?)」として警戒されています。善行や真面目な暮らしで犯罪指数を下げ、延滞料金を払い、無断欠席をなくすと、少しずつ信頼を取り戻せます。/g,"People are wary of you as “$1”. Lower your crime score with good deeds and an honest life, pay late fees, and stop skipping, and trust will slowly return.")
+.replace(/称号を獲得した！「(.+?)」/g,"Title earned! “$1”")
+.replace(/悪い称号が付いた…「(.+?)」/g,"You picked up a bad title… “$1”")
+.replace(/(\d+)年目\s*(\d+)月/g,function(m,y,mo){return MONTH_EN[+mo-1]+" · Year "+y})
+.replace(/今日は(?=\d+月)/g,"Today is ")
+.replace(/（([月火水木金土日])）/g,function(m,d){return " ("+{月:"Mon",火:"Tue",水:"Wed",木:"Thu",金:"Fri",土:"Sat",日:"Sun"}[d]+")"})
+.replace(/市長は/g,"Mayor: ").replace(/評判(\d+)\/100/g,"Approval $1/100")
+.replace(/支持\s*(\d+)/g,"Support: $1")
+.replace(/次の投票日：/g,"Next election: ")
+.replace(/(\d+)日後から/g,"in $1 days")
+.replace(/お祭り：7日ごと（次は/g,"Festival: every 7 days (next: ")
+.replace(/(北東|北西|南東|南西|北|南|東|西)へ\s*約(\d+)m/g,function(m,d,n){return n+" m "+({北:"north",南:"south",東:"east",西:"west",北東:"northeast",北西:"northwest",南東:"southeast",南西:"southwest"})[d]})
+.replace(/次の順位まであと\s*(\d+)点/g,"$1 pts to the next rank")
+.replace(/車\s*(\d+)台/g,"Cars $1")
+.replace(/営業時間内/g,"during business hours")
+.replace(/営業日/g,"business days")
+.replace(/(行き|行|残し|見て|探し|寝|話し|遊び|やり|頑張り|気をつけ|待ち|買い|食べ|飲み|歩き|走り|泳ぎ|働き|勉強し|練習し|確認し|相談し|連絡し|予約し|注文し|参加し|協力し|応援し|楽しみ|休み|起き|帰り|出かけ|集まり|座り|入り|乗り|降り|渡り|曲がり|止まり|進み|戻り|向かい|届け|渡し|貯め|稼ぎ|売り|作り|直し|掃除し|洗い|準備し|始め|続け|やめ|決め|選び|考え|調べ|聞き|教え|手伝い|助け|守り|約束し|申し込み|応募し|受け取り|支払い|着替え|並び|立ち|出|終わり)ましょう/g,function(m,v){var map={行き:"go",行:"go",残し:"leave",見て:"take a look",探し:"look for it",寝:"go to bed",話し:"talk",遊び:"hang out",やり:"do it",頑張り:"do our best",気をつけ:"be careful",待ち:"wait",買い:"buy it",食べ:"eat",飲み:"have a drink",歩き:"walk",走り:"run",泳ぎ:"swim",働き:"work",勉強し:"study",練習し:"practice",確認し:"check",相談し:"talk it over",連絡し:"get in touch",予約し:"book it",注文し:"order",参加し:"join in",協力し:"work together",応援し:"cheer them on",楽しみ:"enjoy it",休み:"take a break",起き:"get up",帰り:"head home",出かけ:"head out",集まり:"meet up",座り:"sit down",入り:"go in",乗り:"get on",降り:"get off",渡り:"cross",曲がり:"turn",止まり:"stop",進み:"keep going",戻り:"head back",向かい:"head there",届け:"deliver it",渡し:"hand it over",貯め:"save up",稼ぎ:"earn some money",売り:"sell it",作り:"make it",直し:"fix it",掃除し:"clean up",洗い:"wash it",準備し:"get ready",始め:"get started",続け:"keep going",やめ:"stop",決め:"decide",選び:"choose",考え:"think about it",調べ:"look into it",聞き:"ask",教え:"tell them",手伝い:"help out",助け:"help them",守り:"keep it",約束し:"make a promise",申し込み:"apply",応募し:"apply",受け取り:"pick it up",支払い:"pay",着替え:"get changed",並び:"line up",立ち:"stand up",出:"head out",終わり:"wrap up"};return "Let's "+(map[v]||v)})
+.replace(/約束を守ろう/g,"Let's keep our promise")
+.replace(/約束しよう/g,"Let's make a promise")
+.replace(/営業中・24時間営業・年中無休/g,"Open 24 hours, every day")
+.replace(/営業中・年中無休/g,"Open daily")
+.replace(/平日開校・土日休み/g,"Weekdays, closed weekends")
+.replace(/開校中/g,"Open").replace(/休校日/g,"Closed today").replace(/閉店中/g,"Closed")
+.replace(/毎日（年中無休）/g,"Every day")
+.replace(/月〜金（土日休み）/g,"Mon–Fri (weekends off)")
+.replace(/([月火水木金土日])曜休み/g,function(m,d){return {月:"Mon",火:"Tue",水:"Wed",木:"Thu",金:"Fri",土:"Sat",日:"Sun"}[d]+" off"})
+.replace(/([月火水木金土日](?:・[月火水木金土日])*)曜(?![日定休])/g,function(m,list){var w={月:"Mon",火:"Tue",水:"Wed",木:"Thu",金:"Fri",土:"Sat",日:"Sun"};return list.split("・").map(function(d){return w[d]}).join(", ")})
+.replace(/に停車中（環状線・次は/g," stopped here (Loop Line · next: ")
+.replace(/発車まであと約(\d+)分／実時間約(\d+)秒/g,"departs in about $1 min ($2 sec real time)")
+.replace(/走行中（到着まであと約(\d+)分／実時間約(\d+)秒）/g,"en route (arrives in about $1 min, $2 sec real time)")
+.replace(/あと約(\d+)分（実時間約(\d+)秒）/g,"in about $1 min ($2 sec real time)")
+.replace(/実時間約(\d+)秒/g,"about $1 sec real time")
+.replace(/(\d+)分間隔/g,"every $1 min")
+.replace(/一周(\d+)分/g,"$1 min per loop")
+.replace(/→\s*一周/g,"→ full loop")
+.replace(/バス（町内循環・(\d+)台運行）/g,"Bus (town loop · $1 buses)")
+.replace(/運賃は一律¥([\d,]+)。/g,"Flat fare ¥$1. ")
+.replace(/(\d+:\d+)頃（あと約(\d+)分）/g,"$1 (in about $2 min)")
+.replace(/電車・現在\s*/g,"Train · Now ")
+.replace(/へ走行中/g," — en route")
+.replace(/下のボタンを押すと、現在地の近くの道路まで迎えに来ます。乗ってから目的地（自宅前・リンゴ畑駅前など）を選ぶと、そこまで運んでくれます。料金は初乗り¥400＋¥4\/m（深夜2割増中）。/g,"Tap the button below and a taxi will pick you up on a nearby road. Once inside, choose a destination (home, Apple Orchard Station, etc.). Fare: ¥400 base + ¥4/m (late-night surcharge +20% now).")
+.replace(/下のボタンを押すと、現在地の近くの道路まで迎えに来ます。乗ってから目的地（自宅前・リンゴ畑駅前など）を選ぶと、そこまで運んでくれます。料金は初乗り¥400＋¥4\/m。/g,"Tap the button below and a taxi will pick you up on a nearby road. Once inside, choose a destination (home, Apple Orchard Station, etc.). Fare: ¥400 base + ¥4/m.")
+.replace(/「近くに呼び出す」を押すと、自分の車が自動運転で近くの道路まで来ます（手配料は距離で変わります。自動運転でも燃料を使います）。燃料は走ると減り、ガソリンスタンド（大通り東側と南町・24時間セルフ、レギュラー¥(\d+)\/L）で給油できます。売却はカーディーラー店内の青木さんに話しかけるとできる。査定額は車の価値と傷み具合で決まり、無傷なら価値の約7割。/g,"Tap \"Summon car\" and your car will drive itself to a nearby road (the fee depends on distance, and self-driving uses fuel). Fuel drops as you drive; refuel at a gas station (east side of the main street or Minamimachi, 24-hour self-service, regular ¥$1/L). To sell, talk to Mr. Aoki inside the car dealership. The offer depends on the car's value and condition — about 70% of value if undamaged.")
+.replace(/注文すると約3時間後に自宅へ配達されます。所持金\s*/g,"Orders are delivered to your home in about 3 hours. Cash: ")
+.replace(/写真アルバムを見る（(\d+)枚）/g,"View photo album ($1 photos)")
+.replace(/(\d+)枚保存中（最大12枚）。タップで拡大表示できます。/g,"$1 photos saved (max 12). Tap to enlarge.")
+.replace(/治療費の目安は現在\s*¥([\d,]+)\s*です。/g,"Treatment currently costs about ¥$1.")
+.replace(/危険度スコア\s*(\d+)\s*\/\s*100/g,"Crime score $1 / 100")
+/* ---- 動的生成文（名前・金額・日付・件数・状態）を自然な英語に ---- */
+.replace(/未読メッセージ\s*(\d+)件\s*タップして読む/g,"$1 unread messages · Tap to read")
+.replace(/未読メッセージが(\d+)件あります/g,"$1 unread messages")
+.replace(/未読\s*(\d+)件/g,"$1 unread")
+.replace(/（未読(\d+)件）/g," ($1 unread)")
+.replace(/スマホ（未読メッセージ(\d+)件）/g,"Phone ($1 unread messages)")
+.replace(/新着メッセージ\s*(\d+)件/g,"$1 new messages")
+.replace(/(?:一関さくら高等学校|一関第一高等学校|一関第一高校)の(あかり|ゆい|そうた|はるか|ひなた|ももか|たくみ|だいき|はやと|ほのか|あやか|しおり|つむぎ|かいと|けんた|いつき|ゆうき|ゆうた|りょう|あおい|ゆうが|たいが)(?:です|だよ|だね|です！|だよ！)/g,function(m,n){return "I'm "+({あかり:"Akari",ゆい:"Yui",そうた:"Sota",はるか:"Haruka",ひなた:"Hinata",ももか:"Momoka",たくみ:"Takumi",だいき:"Daiki",はやと:"Hayato",ほのか:"Honoka",あやか:"Ayaka",しおり:"Shiori",つむぎ:"Tsumugi",かいと:"Kaito",けんた:"Kenta",いつき:"Itsuki",ゆうき:"Yuki",ゆうた:"Yuta",りょう:"Ryo",あおい:"Aoi",ゆうが:"Yuga",たいが:"Taiga"})[n]+" from Ichinoseki Sakura High School"})
+.replace(/こんにちは、/g,"Hi, ")
+.replace(/([月火水木金土日])曜日/g,function(m,d){return {月:"Monday",火:"Tuesday",水:"Wednesday",木:"Thursday",金:"Friday",土:"Saturday",日:"Sunday"}[d]})
+.replace(/([月火水木金土日])曜定休/g,function(m,d){return "Closed "+{月:"Mondays",火:"Tuesdays",水:"Wednesdays",木:"Thursdays",金:"Fridays",土:"Saturdays",日:"Sundays"}[d]})
+.replace(/定休日は?([月火水木金土日])(?:・([月火水木金土日]))?/g,function(m,a,b){var w={月:"Mon",火:"Tue",水:"Wed",木:"Thu",金:"Fri",土:"Sat",日:"Sun"};return "Closed "+w[a]+(b?" & "+w[b]:"")})
+.replace(/([月火水木金土日])・([月火水木金土日])休み/g,function(m,a,b){var w={月:"Mon",火:"Tue",水:"Wed",木:"Thu",金:"Fri",土:"Sat",日:"Sun"};return w[a]+" & "+w[b]+" off"})
+.replace(/([月火水木金土日])休み/g,function(m,d){return {月:"Mon",火:"Tue",水:"Wed",木:"Thu",金:"Fri",土:"Sat",日:"Sun"}[d]+" off"})
+.replace(/月〜金/g,"Mon–Fri").replace(/土日休校/g,"closed Sat & Sun")
+.replace(/土日は休み/g,"Sat & Sun off").replace(/土日休み/g,"Sat & Sun off")
+.replace(/平日/g,"Weekdays")
+.replace(/(\d+)時間前/g,"$1 h ago").replace(/(\d+)分前/g,"$1 min ago")
+.replace(/(\d+)日前/g,"$1 days ago").replace(/(\d+)秒前/g,"$1 sec ago")
+.replace(/(\d+)日後/g,"in $1 days").replace(/(\d+)時間後/g,"in $1 h")
+.replace(/(\d+)分後/g,"in $1 min").replace(/(\d+)秒後/g,"in $1 sec")
+.replace(/あと約(\d+)分/g,"in about $1 min").replace(/あと約(\d+)時間/g,"in about $1 h")
+.replace(/約(\d+)分/g,"about $1 min").replace(/約(\d+)時間/g,"about $1 h")
+.replace(/約(\d+)m/g,"about $1 m").replace(/約¥/g,"about ¥")
+.replace(/最高(\d+)℃\s*\/\s*最低(\d+)℃/g,"High $1°C / Low $2°C")
+.replace(/最高(\d+)℃/g,"High $1°C").replace(/最低(\d+)℃/g,"Low $1°C")
+.replace(/(\d+)℃\s*〜\s*(\d+)℃/g,"$1–$2°C").replace(/(\d+)℃/g,"$1°C")
+.replace(/降水確率\s*(\d+)%/g,"Precipitation $1%")
+.replace(/風速\s*(\d+)m\/s/g,"Wind $1 m/s")
+.replace(/24時間営業/g,"Open 24 hours").replace(/24時間セルフ/g,"24-hour self-service")
+.replace(/24時間（夜勤あり）/g,"24 hours (night shifts available)")
+.replace(/営業時間\s*(\d+:\d+)〜(\d+:\d+)/g,"Hours $1–$2")
+.replace(/営業中/g,"Open").replace(/休業中/g,"Closed").replace(/年中無休/g,"Open daily")
+.replace(/タップで案内/g,"Tap for directions")
+.replace(/タップでナビ/g,"Tap for directions")
+.replace(/市民\s*([\d,]+)人/g,"Population $1")
+.replace(/住民\s*([\d,]+)人/g,"$1 residents")
+.replace(/整備した事業\s*(\d+)\/(\d+)段階/g,"Projects completed $1/$2")
+.replace(/\((\d+)\/3段階\)/g," (level $1/3)").replace(/（(\d+)\/3段階）/g," (level $1/3)")
+.replace(/次は¥([\d,]+)/g,"Next level: ¥$1")
+.replace(/市民の支持率\s*(\d+)\/100/g,"Approval $1/100")
+.replace(/支持率\s*(\d+)\/100/g,"Approval $1/100")
+.replace(/市長：/g,"Mayor: ")
+.replace(/資産分：所持金¥20,000までは非課税。超えた分に週1回、累進で0\.4%→0\.8%→1\.2%。/g,"Asset tax: cash up to ¥20,000 is tax-free. Anything above that is taxed once a week at progressive rates of 0.4% → 0.8% → 1.2%. ")
+.replace(/今の所持金だと次回は約¥([\d,]+)です。/g,"With your current cash, the next charge will be about ¥$1.")
+.replace(/今の所持金では非課税です。/g,"With your current cash, you pay no asset tax.")
+.replace(/支払い分：買い物や料金の支払いに、今の所持金では(\d+)%付きます（所持金¥5,000未満は0%、多いほど最大5%。支払い後に¥1,000を切る分は取りません）。罰金・被害・示談・弁償・延滞料金には付きません。/g,"Spending tax: at your current cash level, $1% is added to purchases and fees (0% under ¥5,000, up to 5% with more cash; nothing is taken if it would leave you under ¥1,000). Fines, damages, settlements, compensation, and late fees are exempt.")
+.replace(/市民税（市民([\d,]+)人・毎日）/g,"Resident tax ($1 residents, daily)")
+.replace(/資産分（あなたの所持金から・週1回）/g,"Asset tax (from your cash, weekly)")
+.replace(/支払い分（買い物・料金から）/g,"Spending tax (shopping & fees)")
+.replace(/市長が使った税金/g,"Spent by the mayor")
+.replace(/あなたが納めた税金の合計/g,"Total tax you have paid")
+.replace(/まだ判断はありません。税金は金庫に貯まっています。/g,"No decision yet. The tax money is sitting in the treasury.")
+.replace(/今日の日雇いバイトは\s*(\d+)\/(\d+)\s*回済みです。/g,"Day jobs today: $1/$2 done. ")
+.replace(/今日の上限に達しました。/g,"You have hit today's limit.")
+.replace(/あと(\d+)回できます。/g,"$1 more available.")
+.replace(/これまでの給料・報酬合計：/g,"Total pay earned so far: ")
+.replace(/うちボーナス・賞与\s*/g,"including bonuses: ")
+.replace(/正規雇用先：なし（学校を中退して社会人になると正規雇用に応募できます）/g,"Full-time job: none (drop out of school and start working to apply for full-time jobs)")
+.replace(/正規雇用先：なし（正規雇用の求人に応募できます）/g,"Full-time job: none (you can apply for full-time jobs)")
+.replace(/日雇いバイト：登録なし/g,"Day jobs: not registered")
+.replace(/日雇いバイト：登録済み\s*/g,"Day jobs: registered for ")
+.replace(/仕事に採用されると、カレンダーに出勤日・勤務日の印が付きます。/g,"Once hired, your workdays will be marked on the calendar.")
+.replace(/有給休暇：今月あと(\d+)回（月(\d+)回まで）/g,"Paid leave: $1 left this month (up to $2/month)")
+.replace(/有給\s*月(\d+)回まで/g,"Paid leave up to $1/month")
+.replace(/有給休暇：月(\d+)回まで/g,"Paid leave: up to $1/month")
+.replace(/（今月あと(\d+)回）/g," ($1 left this month)")
+.replace(/勤務(\d+)回ごと/g,"every $1 shifts")
+.replace(/勤務1回ごと/g,"per shift")
+.replace(/／勤務1回/g," per shift").replace(/\/勤務1回/g," per shift")
+.replace(/(\d+)回ごと/g,"every $1 times")
+.replace(/1日ごとの手当/g,"allowance per workday")
+.replace(/／出勤日/g," per workday").replace(/\/出勤日/g," per workday")
+.replace(/／回（1日3回まで）/g," per shift (up to 3 day jobs/day)")
+.replace(/／回（勤務完了時に支払い）/g," per shift (paid on completion)")
+.replace(/／回/g," per shift").replace(/\/回/g," per shift")
+.replace(/報酬\s*¥([\d,]+)/g,"Pay ¥$1")
+.replace(/日当\s*¥([\d,]+)/g,"Daily wage ¥$1").replace(/日当：¥([\d,]+)/g,"Daily wage: ¥$1")
+.replace(/勤務\s*(\d+:\d+)〜(\d+:\d+)/g,"Hours $1–$2")
+.replace(/勤務時間：約(\d+)分/g,"Shift length: about $1 min")
+.replace(/1回約(\d+)分/g,"about $1 min per shift")
+.replace(/評価(\d+)点/g,"rating $1 pts")
+.replace(/次の称号「([^」]+)」は勤務(\d+)回・評価(\d+)点から/g,"Next title \"$1\" at $2 shifts and a rating of $3 pts")
+.replace(/この仕事の称号：/g,"Job title: ")
+.replace(/※日雇いバイトは、どの仕事でも合わせて1日3回までです（今日は(\d+)\/3回）。/g,"Note: day jobs are limited to 3 shifts a day across all jobs (today: $1/3).")
+.replace(/勤務地：/g,"Workplace: ").replace(/応募条件：/g,"Requirements: ")
+.replace(/勤務回数：(\d+)回/g,"Shifts worked: $1")
+.replace(/今日は(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)曜日で勤務日ではありません/g,"Today is $1, not a workday")
+.replace(/勤務曜日\s*/g,"workdays: ")
+.replace(/オンライン応募/g,"Apply online")
+.replace(/勤務地へ案内する（地図に表示）/g,"Show workplace on map")
+.replace(/総合スコア\s*(\d+)点/g,"Overall score $1 pts")
+.replace(/次の称号「([^」]+)」まであと\s*(\d+)点/g,"$2 pts to the next title \"$1\"")
+.replace(/まであと\s*(\d+)点/g,"$1 pts to go")
+.replace(/あと\s*(\d+)点/g,"$1 pts to go")
+.replace(/(\d+)点/g,"$1 pts")
+.replace(/(\d+)問正解\s*\/\s*(\d+)問/g,"$1/$2 correct")
+.replace(/(\d+)問/g,"$1 questions")
+.replace(/あなたは\s*(\d+)位\s*\/\s*(\d+)人/g,function(m,a,b){var n=+a,s=(n%10===1&&n!==11)?"st":(n%10===2&&n!==12)?"nd":(n%10===3&&n!==13)?"rd":"th";return "You are "+n+s+" of "+b})
+.replace(/次の順位まであと\s*/g,"Next rank in ")
+.replace(/1位です/g,"You are in 1st place")
+.replace(/(\d+)日連続/g,"$1-day streak").replace(/連続(\d+)日/g,"$1-day streak")
+.replace(/(\d+)台/g,"$1 cars").replace(/(\d+)匹/g,"$1")
+.replace(/注文して約(\d+)時間後/g,"Delivered about $1 h after ordering")
+.replace(/注文後約(\d+)時間/g,"about $1 h after ordering")
+.replace(/約(\d+)時間後に自宅へ配達されます/g,"Delivered to your home in about $1 h")
+.replace(/自宅へ配達されます/g,"Delivered to your home")
+.replace(/まだ車を持っていない。/g,"You don't have a car yet. ")
+.replace(/カーディーラーの南の駐車場で買える。軽自動車は¥([\d,]+)から。/g,"You can buy one at the lot south of the car dealership. Kei cars start at ¥$1.")
+.replace(/軽自動車は¥([\d,]+)から/g,"Kei cars start at ¥$1")
+.replace(/価値\s*¥([\d,]+)\s*／\s*売却査定/g,"Value ¥$1 / Trade-in")
+.replace(/耐久\s*(\d+)\/(\d+)/g,"Condition $1/$2")
+.replace(/近くに呼び出す（手配料\s*¥([\d,]+)）/g,"Summon car (fee ¥$1)")
+.replace(/手配中…（自動運転で向かっている）/g,"On its way (self-driving to you)…")
+.replace(/最終セーブ：/g,"Last saved: ")
+.replace(/所持金\s*¥([\d,]+)\s*／\s*車\s*(\d+)台\s*／\s*(\d+)日目/g,"Cash ¥$1 / Cars $2 / Day $3")
+.replace(/(\d+)日目/g,"Day $1")
+.replace(/選挙権：18歳から（現在(\d+)歳）\s*\/\s*立候補：20歳から/g,"Voting age: 18 (you are $1) / Candidacy: 20")
+.replace(/次回投票日：/g,"Next election: ")
+.replace(/選挙期間：投票日の7日前から/g,"Campaign period: from 7 days before election day")
+.replace(/(\d+)年生/g,"Year $1 student")
+.replace(/誕生日\s*/g,"Birthday ")
+.replace(/遊びの予定を立てる/g,"Make plans to meet")
+.replace(/話題を選ぶ/g,"Topics").replace(/返信を選ぶ/g,"Choose a reply")
+.replace(/お店に聞く/g,"Ask the shop").replace(/時刻表・運賃/g,"Timetable & fares")
+.replace(/忘れ物/g,"Lost & found").replace(/求人について聞く/g,"Ask about jobs")
+.replace(/ここから未読/g,"Unread from here")
+.replace(/メッセージをタップするとリアクションできる/g,"Tap a message to react")
+.replace(/このスレッドはお知らせ専用です。返信はできません。/g,"This thread is for announcements only. You can't reply here.")
+.replace(/付ける（プレイ総時間・日数・所持金）/g,"Include (play time, days, cash)")
+.replace(/(\d+)人クラス/g,"class of $1")
+.replace(/既読\s*(\d+)人/g,"Seen by $1")
+.replace(/オンライン\s*(\d+)人/g,"$1 online")
+.replace(/(\d+)歳/g,"$1 years old")
+.replace(/([\d,]+)円/g,"¥$1")
 .replace(/さんからメッセージが届いた（未読(\d+)件）/g," sent you a message ($1 unread)")
 .replace(/さんからお店のお知らせが届いた（未読(\d+)件）/g," sent you a store announcement ($1 unread)")
 .replace(/さんから折り返しの電話だ！?/g," is calling you back!")
@@ -1181,7 +1698,7 @@ return s
 .replace(/(\d+)回/g,"$1 times")
 .replace(/(\d+)冊まで/g,"up to $1 books")
 .replace(/(\d+)匹まで/g,"up to $1")
-.replace(/(\d+)[個台本枚件着組杯皿足]/g,"$1")
+.replace(/(\d+)[個本枚件着組杯皿足]/g,"$1")
 .replace(/(\d+)人/g,"$1 people")
 .replace(/(\d+)年(\d{1,2})月(\d{1,2})日/g,function(m,y,mo,d){return MONTH_EN[+mo-1]+" "+d+", "+y})
     .replace(/(\d{1,2})月(\d{1,2})日/g,function(m,mo,d){return MONTH_EN[+mo-1]+" "+d})
@@ -1217,6 +1734,32 @@ return s
 .replace(/(\d+)[個台本匹枚件冊杯皿着足組]/g,"$1")
 .replace(/(\d+)日/g,"$1 days")
 .replace(/(\d+)年/g,"$1 years")
+.replace(/Circular Line|Circle Line/g,"Loop Line")
+.replace(/\bStore clerk\b/g,"Staff")
+.replace(/\bTraffic\b/g,"Transport")
+.replace(/Day-Labor Jobs/g,"Day jobs").replace(/Day-Labor Job/g,"Day job")
+.replace(/day-labor/g,"day-job").replace(/Day gig/g,"Day jobs")
+.replace(/Full-Time Employment/g,"Full-time work")
+.replace(/Permanent employment/g,"Full-time job")
+.replace(/permanent employment/g,"full-time job")
+.replace(/Trust Rating/g,"Trust")
+.replace(/\bBank App\b/g,"Bank").replace(/\bOnline store\b/g,"Online Shop")
+.replace(/\bMail Order\b/g,"Online Shop").replace(/\bJob opening\b/g,"Jobs")
+.replace(/\bMunicipal Government\b/g,"City")
+.replace(/\bPlatform\b/g,"Home")
+.replace(/Ekimae/g,"Station-front")
+.replace(/Ichinose(?!ki)/g,"Ichinoseki")
+.replace(/\bJim\b/g,"Gym")
+.replace(/Best (\d+) ?°C/g,"High $1°C")
+.replace(/(\d)℃/g,"$1°C").replace(/° C/g,"°C")
+.replace(/¥\s+(\d)/g,"¥$1")
+.replace(/([A-Za-z][A-Za-z ]*Station) -front/g,"In front of $1")
+.replace(/([A-Za-z][A-Za-z ]*School) -front/g,"In front of $1")
+.replace(/\s-front\b/g," front")
+.replace(/\b1 times\b/g,"1 time").replace(/\b1 people\b/g,"1 person")
+.replace(/\b1 days\b/g,"1 day").replace(/\b1 hours\b/g,"1 hour")
+.replace(/\b1 questions\b/g,"1 question").replace(/every 1 shifts/g,"every shift")
+.replace(/(\d)~(?=[¥\d])/g,"$1–")
 .replace(/\s{2,}/g," ");
 }
 function trText(s){
@@ -1228,6 +1771,36 @@ function trText(s){
   var lead=(s.match(/^\s*/) || [""])[0];
   var trail=(s.match(/\s*$/) || [""])[0];
   var core=s.trim(),out;
+  /* 複数行（開発者お知らせ・遊び方など）は行ごとに訳す。
+     全体では辞書に当たらず、部分一致で文が壊れるのを防ぐ。 */
+  if(core.indexOf("\n")>=0){
+    out=core.split("\n").map(function(line){
+      return line.trim()?trText(line):line;
+    }).join("\n");
+    out=lead+out+trail;
+    if(_trCacheN>6000){_trCache={};_trCacheN=0}
+    _trCache[s]=out;_trCacheN++;
+    return out;
+  }
+  if(I18N_DICT[core]==null&&core.indexOf("。")>0){
+    /* 文ごとに辞書へ当たる場合は、文単位で訳してつなぐ */
+    var parts=core.match(/[^。]+。?/g)||[];
+    var hits=0;
+    parts.forEach(function(part){
+      if(I18N_DICT[part.trim()]!=null)hits++;
+    });
+    if(parts.length>1&&hits>=Math.ceil(parts.length/2)){
+      out=parts.map(function(part){
+        var q=part.trim();
+        return q?trText(q):part;
+      }).join(" ");
+      out=_trPost(out).replace(/\s{2,}/g," ").trim();
+      out=lead+out+trail;
+      if(_trCacheN>6000){_trCache={};_trCacheN=0}
+      _trCache[s]=out;_trCacheN++;
+      return out;
+    }
+  }
   if(I18N_DICT[core]!=null){
     out=_trPost(String(I18N_DICT[core])).trim();
   }else{
@@ -1239,7 +1812,8 @@ function trText(s){
       .replace(/[「『]/g,'"').replace(/[」』]/g,'"')
       .replace(/（/g," (").replace(/）/g,") ")
       .replace(/：/g,": ").replace(/／/g," / ").replace(/・/g," · ")
-      .replace(/！/g,"! ").replace(/？/g,"? ").replace(/〜/g,"~")
+      .replace(/！/g,"! ").replace(/？/g,"? ")
+      .replace(/(\d)〜(?=[¥\d])/g,"$1–").replace(/〜/g,"~")
       .replace(/　/g," ")
       .replace(/\s+/g," ")
       .replace(/\s+([.,!?;:%)\]])/g,"$1")
@@ -1447,14 +2021,14 @@ var S={started:false,money:1200,hp:100,stamina:100,maxStamina:100,gymDay:0,gymGa
   library:{loans:{},debt:0,read:{},totalBorrowed:0,noticeDay:0},
   weapon:false,equipped:false,carOwned:false,carColor:0xc1272d,wanted:0,wantedTimer:0,crimeReason:"",
 quest:0,apples:0,job:null,jobDoneDay:0,jobDoneCount:0,driving:null,dialogue:null,dialogueNpc:null,lastKnownPos:null,policeSeen:false,panelOpen:false,runHeld:false,running:false,exhausted:false,
-  quality:0,qualityMode:"high",gameMin:600,policeCooldown:0,npcCrimeTimer:38,interrogating:false,questDone:false,
+  quality:0,qualityMode:((window.matchMedia&&matchMedia("(pointer:coarse)").matches)?"low":"high"),gameMin:600,policeCooldown:0,npcCrimeTimer:38,interrogating:false,questDone:false,
   captures:0,escapes:0,lastPoliceLine:-1,inside:null,fleeTime:0,warned:false,shotToastT:0,carHpRatio:null,sub:{active:null,found:{},cleared:{},timer:24,lastId:null},
   dayCount:1,firstPerson:false,tx:[],phoneLikes:{},phonePosts:[],snsReplies:{},snsPending:[],phoneChat:{},phoneChatUsed:{},msgBaseReactions:{},msgSchedule:{nextAt:0,nextPartnerAt:0,seq:0},msgPending:[],msgChase:{},msgOptHist:{},msgTextHist:{},jobs:{status:{},appliedDay:{},pending:[],shifts:{},earned:0,guideId:null,regularId:null,attendance:null},guns:{owned:{},ammo:{pellet:0,shell:0,bullet:0,rifle:0},equipped:null,mag:0,license:false},navDest:null,msgChase:{},msgOptHist:{},
    devNoticeDelivered:{},
 playStats:{totalSec:0,sessionSec:0,longestSessionSec:0,sessions:0,firstPlayedAt:0,lastPlayedAt:0},
 feedbackDraft:{category:"感想",name:"",message:"",includeInfo:"yes"},
 feedbackHistory:[],
-records:{totalEarned:0,jobsDone:0,studyCorrect:0,studyAnswered:0,fishCaught:0,biggestFishCm:0,biggestFishName:"",subClears:0,charity:0,carDistanceM:0,trainRides:0,trainDistanceM:0,busRides:0,busDistanceM:0,taxiRides:0,taxiDistanceM:0,prevSelf:null},
+records:{totalEarned:0,jobsDone:0,studyCorrect:0,studyAnswered:0,fishCaught:0,biggestFishCm:0,biggestFishName:"",subClears:0,charity:0,carDistanceM:0,trainRides:0,trainDistanceM:0,busRides:0,busDistanceM:0,taxiRides:0,taxiDistanceM:0,nightRepelled:0,photosTaken:0,mealsEaten:0,gymSessions:0,unexcusedAbsences:0,jobQuits:0,peakDebt:0,prevSelf:null},
 health:{condition:100,rainMin:0,awakeSinceAbs:0,lastSleepMin:0,lastSleepEndAbs:0,symptomAt:0,warnLevel:0},
   saveOff:false,lastSavedAt:0,
   riding:null,soundVol:0.8,muted:false,
@@ -1653,7 +2227,9 @@ try{
     _softwareGLPre=/swiftshader|llvmpipe|software|angle \(google/i.test(_rn);
   }
 }catch(e){}
-var renderer=new THREE.WebGLRenderer({antialias:!_softwareGLPre,powerPreference:"high-performance"});
+var _savedQualityMode="";try{_savedQualityMode=localStorage.getItem("ichinoseki-days-quality")||""}catch(e){}
+var renderer=new THREE.WebGLRenderer({antialias:!_softwareGLPre&&_savedQualityMode!=="saver",
+  powerPreference:_savedQualityMode==="saver"?"low-power":"high-performance"});
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -1668,7 +2244,7 @@ try{
   IS_SOFTWARE_GL=/swiftshader|llvmpipe|software|angle \(google/i.test(rendererName);
 }catch(e){}
 if(IS_SOFTWARE_GL)S.quality=3;
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,IS_SOFTWARE_GL?1.1:1.75));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,IS_SOFTWARE_GL?1.1:_savedQualityMode==="saver"?0.85:1.6));
 var _ls0=logicalSize();renderer.setSize(_ls0.w,_ls0.h);
 renderer.shadowMap.autoUpdate=false;
 if(IS_SOFTWARE_GL)renderer.shadowMap.enabled=false;
@@ -2540,7 +3116,7 @@ function gymTrain(kind){
   advanceGameTime(menu.mins);
   S.stamina=clamp(S.stamina-menu.cost,0,S.maxStamina);
   var gain=Math.min(menu.gain,6-S.gymGainToday,200-S.maxStamina);
-  S.maxStamina+=gain;S.gymGainToday+=gain;
+  S.maxStamina+=gain;S.gymGainToday+=gain;records().gymSessions++;checkTitleUps();
   S.stamina=clamp(S.stamina+gain,0,S.maxStamina);
   sfx("quest");saveGame(false);updateHUD();
   showDialogue([
@@ -6210,7 +6786,14 @@ function greetLine(npc){
     if(gb.tier>=1)return pickBondLine(npc,["うわさ、聞いたよ…","大丈夫…？"]);
     return pickBondLine(npc,["……すみません、急いでいるので","ごめん、今ちょっと…"]);
   }
-  if(S.spouse===npc.name)return pickAvoid(["おかえり。今日も気をつけてね","おかえりなさい。疲れてない？","会えてうれしいな"],npc.recentGreet);
+  var _rep=(typeof reputationInfo==="function")?reputationInfo():null;
+if(_rep&&_rep.negTier>=2&&npc.role!=="police"&&npc.role!=="cat"&&
+bondInfo(npc).tier<2&&!(typeof isFollowing==="function"&&isFollowing(npc))){
+if(_rep.negTier>=4)
+return pickAvoid(["……すみません、急いでいるので","ごめんなさい、関わりたくないんです","（目をそらして足早に去っていく）"],npc.recentGreet);
+return pickAvoid(["「"+_rep.negWorst.current+"」のうわさ、聞いてますよ…","あまり近づかないでください","警戒してますからね"],npc.recentGreet);
+}
+if(S.spouse===npc.name)return pickAvoid(["おかえり。今日も気をつけてね","おかえりなさい。疲れてない？","会えてうれしいな"],npc.recentGreet);
   if(S.lover===npc.name)return pickAvoid(["あ、会えてうれしい！","今日も会えたね♥","元気にしてた？"],npc.recentGreet);
   var pool=[],gbond=bondInfo(npc),gprof=personProfile(npc);
   if(typeof isFollowing==="function"&&isFollowing(npc))
@@ -6228,6 +6811,10 @@ else if(ctx.band==="late")pool.push("こんばんは。遅くまでお疲れさ�
   if(ctx.age==="child")pool.push("やっほー！　元気？","ねえねえ、こんにちは！");
   if(ctx.age==="elder")pool.push("こんにちは。無理してないかい？","今日もいい日だねぇ");
   if(ctx.soft)pool.push("こんにちは。穏やかな日ですね");
+if(_rep&&_rep.posBest&&_rep.posBest.tier>=3&&_rep.negTier===0)
+pool.push("「"+_rep.posBest.current+"」さん、こんにちは","いつも町のためにありがとうございます","あなたの活躍、うわさになってますよ");
+else if(_rep&&_rep.negTier===1)
+pool.push("……こんにちは","（少し警戒している）");
   var line=pickAvoid(pool,npc.recentGreet);
   npc.recentGreet=(npc.recentGreet||[]).concat([line]).slice(-6);
   return line;
@@ -7191,12 +7778,12 @@ if(jobDoneToday())return "今日はもう日雇いバイトを"+DAY_JOB_LIMIT+"�
    2) 仕事ごとの称号：その仕事の勤務回数と評価ポイントで上がる。
       特典はその仕事の報酬アップ。 */
 var CITIZEN_RANKS=[
-  {name:"一般市民",points:0,discount:0},
-  {name:"町の顔見知り",points:60,discount:0.02},
-  {name:"頼れる市民",points:160,discount:0.04},
-  {name:"模範市民",points:320,discount:0.06},
-  {name:"町の名士",points:560,discount:0.08},
-  {name:"一関の誇り",points:900,discount:0.10}
+{name:"一般市民",points:0,discount:0},
+{name:"町の顔見知り",points:150,discount:0.02},
+{name:"頼れる市民",points:400,discount:0.04},
+{name:"模範市民",points:900,discount:0.06},
+{name:"町の名士",points:1800,discount:0.08},
+{name:"一関の誇り",points:3200,discount:0.10}
 ];
 function citizenPoints(){
   var r=records();
@@ -7231,11 +7818,11 @@ function checkCitizenRankUp(){
   S._citizenTierSeen=tier;
 }
 var JOB_TITLE_TIERS=[
-  {name:"見習い",shifts:0,eval:0,payBonus:0},
-  {name:"一人前",shifts:3,eval:25,payBonus:0.02},
-  {name:"ベテラン",shifts:8,eval:80,payBonus:0.04},
-  {name:"エース",shifts:15,eval:160,payBonus:0.07},
-  {name:"伝説",shifts:30,eval:320,payBonus:0.10}
+{name:"見習い",shifts:0,eval:0,payBonus:0},
+{name:"一人前",shifts:5,eval:50,payBonus:0.02},
+{name:"ベテラン",shifts:15,eval:170,payBonus:0.04},
+{name:"エース",shifts:35,eval:420,payBonus:0.07},
+{name:"伝説",shifts:70,eval:850,payBonus:0.10}
 ];
 function jobEvalPoints(id){
   var js=jobsState();
@@ -7250,6 +7837,130 @@ function jobTitle(l){
     next:JOB_TITLE_TIERS[tier+1]||null,shifts:shifts,eval:ev};
 }
 function jobTitlePayMult(l){return 1+jobTitle(l).current.payBonus}
+
+/* ---- 活動ごとの称号（プラス軸）とマイナス軸の称号 ----
+どちらも5段階で、条件は重め。称号は街の人の対応（挨拶・好感度の
+上がり方・店の値段・信頼度）に反映される。 */
+function friendCount(){return Object.keys(S.affinity||{}).filter(function(k){return S.affinity[k]>=20}).length}
+function crimeCountOf(key){return (S.crimeProfile&&S.crimeProfile.counts&&S.crimeProfile.counts[key])||0}
+function currentDebtYen(){
+var lib=(typeof libraryState==="function")?libraryState():null;
+if(!lib)return 0;
+var total=lib.debt||0;
+Object.keys(lib.loans||{}).forEach(function(id){total+=overdueFee(lib.loans[id])});
+var r=records();
+if(total>r.peakDebt)r.peakDebt=Math.floor(total);
+return total;
+}
+var ACTIVITY_TITLES=[
+{id:"night",label:"夜の見回り",unit:"回",value:function(){return records().nightRepelled},
+tiers:[[5,"町の見回り"],[15,"自警団"],[35,"夜の守護者"],[70,"夜警の英雄"],[120,"一関の夜明け"]]},
+{id:"work",label:"仕事",unit:"回",value:function(){return records().jobsDone},
+tiers:[[10,"駆け出しワーカー"],[30,"働き者"],[70,"仕事の達人"],[140,"町の柱"],[250,"伝説の働き者"]]},
+{id:"study",label:"勉強",unit:"問正解",value:function(){return records().studyCorrect},
+tiers:[[30,"本の虫"],[80,"優等生"],[180,"学問の探求者"],[350,"町の知識人"],[600,"歩く図書館"]]},
+{id:"fish",label:"釣り",unit:"匹",value:function(){return records().fishCaught},
+tiers:[[15,"釣り好き"],[40,"川の釣り師"],[90,"磐井川の名人"],[180,"釣りの達人"],[320,"伝説の釣り師"]]},
+{id:"charity",label:"慈善",unit:"回",value:function(){return records().charity},
+tiers:[[10,"親切な隣人"],[25,"善行の人"],[60,"町のボランティア"],[120,"慈善の心"],[220,"一関の良心"]]},
+{id:"drive",label:"運転",unit:"km",value:function(){return Math.floor(records().carDistanceM/1000)},
+tiers:[[30,"町のドライバー"],[100,"ドライブ好き"],[250,"ベテランドライバー"],[550,"街道の達人"],[1100,"伝説のドライバー"]]},
+{id:"friends",label:"友達作り",unit:"人",value:function(){return friendCount()},
+tiers:[[3,"友達の輪"],[7,"交友上手"],[12,"みんなの友達"],[18,"人脈の達人"],[26,"一関の顔役"]]},
+{id:"events",label:"イベント参加",unit:"回",value:function(){return (S.festivalCount||0)+subClearTotal()},
+tiers:[[10,"祭り好き"],[30,"祭りの常連"],[70,"イベントの顔"],[140,"祭りの達人"],[250,"伝説の祭り人"]]},
+{id:"photo",label:"写真",unit:"枚",value:function(){return records().photosTaken},
+tiers:[[20,"写真好き"],[60,"町のカメラマン"],[140,"フォトグラファー"],[280,"写真の達人"],[500,"一関の記録者"]]},
+{id:"food",label:"料理・食事",unit:"回",value:function(){return records().mealsEaten},
+tiers:[[20,"食いしん坊"],[60,"グルメ"],[140,"町の美食家"],[280,"食の達人"],[500,"伝説のグルメ"]]},
+{id:"gym",label:"運動",unit:"回",value:function(){return records().gymSessions},
+tiers:[[10,"運動好き"],[30,"トレーニー"],[70,"筋トレの達人"],[140,"アスリート"],[250,"町の鉄人"]]},
+{id:"explore",label:"探索",unit:"種発見",value:function(){return subProgress().found},
+tiers:[[4,"町歩き好き"],[8,"探索者"],[12,"町の探検家"],[14,"発見の達人"],[16,"一関を知り尽くした者"]]}
+];
+var NEGATIVE_TITLES=[
+{id:"crime",label:"犯罪",unit:"点",value:function(){return Math.round(S.crimeProfile.score||0)},
+tiers:[[12,"要注意人物"],[30,"町の厄介者"],[50,"危険人物"],[70,"指名手配級"],[90,"町の恐怖"]]},
+{id:"nuisance",label:"迷惑行為",unit:"回",value:function(){return (S.photoOffenses||0)+crimeCountOf("damage")+crimeCountOf("photo")},
+tiers:[[3,"迷惑な人"],[8,"町の迷惑者"],[18,"トラブルメーカー"],[35,"厄介者筆頭"],[60,"町の災難"]]},
+{id:"debt",label:"借金・延滞",unit:"円",value:function(){currentDebtYen();return records().peakDebt},
+tiers:[[300,"支払い遅れ気味"],[1000,"延滞常習者"],[2000,"借金まみれ"],[3500,"取り立て注意"],[6000,"町の借金王"]]},
+{id:"skip",label:"サボり",unit:"回",value:function(){return records().unexcusedAbsences},
+tiers:[[3,"サボり気味"],[7,"サボり魔"],[15,"欠席常習者"],[30,"姿を見せない人"],[50,"伝説のサボり屋"]]},
+{id:"driveBad",label:"危険運転",unit:"回",value:function(){return crimeCountOf("signal")+crimeCountOf("damage")},
+tiers:[[5,"荒い運転"],[15,"危険ドライバー"],[35,"暴走気味"],[70,"街道の恐怖"],[120,"指名手配ドライバー"]]},
+{id:"jobQuit",label:"仕事放棄",unit:"回",value:function(){return records().jobQuits},
+tiers:[[2,"仕事が続かない人"],[4,"転職魔"],[7,"辞め癖の人"],[12,"仕事放棄常習者"],[20,"伝説の辞め屋"]]}
+];
+function titleTierOf(def){
+var v=def.value(),tier=0;
+for(var i=0;i<def.tiers.length;i++)if(v>=def.tiers[i][0])tier=i+1;
+return{def:def,value:v,tier:tier,
+current:tier>0?def.tiers[tier-1][1]:null,
+next:tier<def.tiers.length?{need:def.tiers[tier][0],name:def.tiers[tier][1]}:null};
+}
+function activityTitleStates(){return ACTIVITY_TITLES.map(titleTierOf)}
+function negativeTitleStates(){return NEGATIVE_TITLES.map(titleTierOf)}
+function reputationInfo(){
+var pos=activityTitleStates(),neg=negativeTitleStates();
+var posSum=0,posBest=null;
+pos.forEach(function(s){posSum+=s.tier;if(s.tier>0&&(!posBest||s.tier>posBest.tier))posBest=s});
+var negTier=0,negWorst=null;
+neg.forEach(function(s){if(s.tier>negTier){negTier=s.tier;negWorst=s}});
+return{posSum:posSum,posBest:posBest,negTier:negTier,negWorst:negWorst,
+affinityMult:clamp(1+Math.min(0.30,posSum*0.01)-negTier*0.12,0.30,1.30),
+priceMult:1+negTier*0.04-Math.min(0.05,posSum*0.002)};
+}
+var _titleTierSeen=null;
+function checkTitleUps(){
+if(!S.started)return;
+var states=activityTitleStates().concat(negativeTitleStates());
+var cur={};
+states.forEach(function(s){cur[s.def.id]=s.tier});
+if(_titleTierSeen){
+states.forEach(function(s){
+var before=_titleTierSeen[s.def.id]||0;
+if(s.tier>before&&s.current){
+var bad=NEGATIVE_TITLES.indexOf(s.def)>=0;
+toast((bad?"悪い称号が付いた…「":"称号を獲得した！「")+s.current+"」",
+bad?"#ff8a7a":"#ffd23f");
+if(!bad)sfx("quest");
+}
+});
+}
+_titleTierSeen=cur;
+}
+function countNightRepel(){
+records().nightRepelled++;
+checkTitleUps();
+}
+function activityTitlesHTML(){
+function rows(states,bad){
+return states.map(function(s){
+var stars="★".repeat(s.tier)+"☆".repeat(5-s.tier);
+return '<div class="tx-row"><span>'+esc(s.def.label)+
+'<small style="display:block;color:#7a8794">'+stars+"　"+
+(s.next?("次「"+esc(s.next.name)+"」まであと"+(s.next.need-s.value)+s.def.unit)
+:"最高称号")+
+'</small></span><span class="ta">'+
+(s.current?esc(s.current):"未獲得")+
+'<small style="display:block;color:#7a8794">'+s.value+s.def.unit+"</small></span></div>";
+}).join("");
+}
+var rep=reputationInfo();
+var effect="称号は街の人の対応に反映されます。良い称号が多いと挨拶が丁寧になり、好感度が上がりやすく、店の値段も少し安くなります。悪い称号が付くと警戒され、好感度が上がりにくく、店の値段も高くなります。";
+return '<div class="ph-card"><p class="ph-h">活動ごとの称号</p>'+
+rows(activityTitleStates(),false)+
+'<p style="font-size:12.5px;color:#4a5864;line-height:1.65;margin:8px 0 0">'+effect+"</p></div>"+
+'<div class="ph-card"><p class="ph-h">マイナスの称号</p>'+
+rows(negativeTitleStates(),true)+
+'<p style="font-size:12.5px;color:#4a5864;line-height:1.65;margin:8px 0 0">'+
+(rep.negTier>0
+?"今は「"+esc(rep.negWorst.current)+"」として警戒されています。善行や真面目な暮らしで犯罪指数を下げ、延滞料金を払い、無断欠席をなくすと、少しずつ信頼を取り戻せます。"
+:"悪い称号は付いていません。犯罪・迷惑行為・延滞・無断欠席・危険運転・仕事の辞め癖で付きます。")+
+"</p></div>";
+}
+
 function citizenRankHTML(){
   var rank=citizenRank(),pts=rank.points;
   return '<div class="ph-card"><p class="ph-h">市民ランク</p>'+
@@ -7289,7 +8000,7 @@ function completeJob(pay,label,good){
   var doneListing=doneJob&&doneJob.listingId;
   var doneDef=doneListing?listingById(doneListing):null;
   var isRegular=!!(doneDef&&isRegularListing(doneDef));
-  S.job=null;records().jobsDone++;
+  S.job=null;records().jobsDone++;checkTitleUps();
   var beforeJobTier=doneDef?jobTitle(doneDef).tier:0;
   var perkDef=doneDef&&typeof jobPerk==="function"?jobPerk(doneDef):null;
   var allowancePay=0,bonusPay=0;
@@ -7917,7 +8628,7 @@ function storePrice(name,key){
   var prof=storeProfile(name),it=ITEMS[key];
   var adj=(prof.adj&&prof.adj[key])||1;
   var sale=storeSaleKey(name)===key?0.8:1;
-  return Math.max(10,Math.round(it.price*prof.mult*adj*sale*shopPriceMult()*(1-citizenDiscount())*electionState().pricePolicy/10)*10);
+  return Math.max(10,Math.round(it.price*prof.mult*adj*sale*shopPriceMult()*(1-citizenDiscount())*(typeof reputationInfo==="function"?reputationInfo().priceMult:1)*electionState().pricePolicy/10)*10);
 }
 function openShop(){
   if(!requireShopOpen("商店街・鈴木さんの店"))return;
@@ -8017,7 +8728,7 @@ function renderShop(){
       if(dailyValue("fishDay","fishSold")>=5){
         toast("今日はもう魚を買い取れないと言われた（買取は1日5匹まで）","#ffb03a");return;
       }
-      S.fish[fish.id]--;S.money+=fish.price;recordTx(fish.name+"を売却",fish.price);
+      S.fish[fish.id]--;records().mealsEaten++;checkTitleUps();S.money+=fish.price;recordTx(fish.name+"を売却",fish.price);
       addDaily("fishDay","fishSold",1);
       sfx("coin");toast(fish.name+"を"+fmtMoney(fish.price)+"で売った","#7ee787");
       saveGame(false);updateHUD();renderShop();
@@ -8081,8 +8792,8 @@ function renderItems(){
     var it=ITEMS[key];
     row(it.name+" × "+(S.items[key]||0),it.desc,"使う",function(){
       if((S.items[key]||0)<=0)return;
-      S.items[key]--;
-      if(it.hp)S.hp=clamp(S.hp+it.hp,0,100);
+ S.items[key]--;records().mealsEaten++;checkTitleUps();
+if(it.hp)S.hp=clamp(S.hp+it.hp,0,100);
       if(it.st)S.stamina=clamp(S.stamina+it.st,0,S.maxStamina);
       if(it.xp)S.studyXp=(S.studyXp||0)+it.xp;
       sfx("pickup");toast(it.name+"を使った（"+it.desc+"）");saveGame(false);updateHUD();renderItems();
@@ -8369,7 +9080,8 @@ function equippedGun(){
 /* 信頼度：善行・友達の数・犯罪の少なさで上がる */
 function trustScore(){
   var friends=Object.keys(S.affinity||{}).filter(function(k){return S.affinity[k]>=20}).length;
-  return (S.crimeProfile.goodDeeds||0)*2+friends*3+(crimeLevel()===0?5:0);
+  var rep=(typeof reputationInfo==="function")?reputationInfo():{posSum:0,negTier:0};
+return Math.max(0,(S.crimeProfile.goodDeeds||0)*2+friends*3+(crimeLevel()===0?5:0)+rep.posSum-rep.negTier*8);
 }
 function gunBuyCheck(g){
   if(S.age<g.age)return{ok:false,reason:g.age+"歳以上でないと買えません（現在"+S.age+"歳）"};
@@ -9029,7 +9741,7 @@ function fireGun(){
     if(hitSomething.kind==="criminal"){
       sfx("hit");
       if(t.state==="fleeLoot"){recoverLoot(t);endNightEvent(95)}
-      else nightFlee(t,"銃で犯罪者を撃退した！（正当防衛）");
+      else{countNightRepel();nightFlee(t,"銃で犯罪者を撃退した！（正当防衛）")}
       legal=true;
     }else if(hitSomething.kind==="npc"){
       sfx("hit");
@@ -9428,7 +10140,7 @@ function homeInteract(id){
       showDialogue([{name:"キッチン",text:"さっき食べたばかりだ。あと約"+Math.ceil(waitMeal/60)+"時間はお腹いっぱいだろう。"}]);
       return;
     }
-    S.homeMealAt=absMin();advanceGameTime(20);
+    S.homeMealAt=absMin();advanceGameTime(20);records().mealsEaten++;checkTitleUps();
     S.hp=clamp(S.hp+35,0,100);S.stamina=clamp(S.stamina+30,0,S.maxStamina);changeCondition(3);
     sfx("pickup");updateHUD();
     showDialogue([{name:"キッチン",text:"家で温かい食事をした。HPとスタミナが回復した（今は"+clockText()+"）。"}]);
@@ -9777,7 +10489,7 @@ function askQuizQuestion(subject,questions,idx,correct,onFinish){
     choices.map(function(choice){
       return{label:choice,action:function(){
         var ok=choice===correctText;
-        records().studyAnswered++;if(ok)records().studyCorrect++;
+        records().studyAnswered++;if(ok){records().studyCorrect++;checkTitleUps()}
         var nextCorrect=correct+(ok?1:0);
         sfx(ok?"pickup":"hit");
         showDialogue([
@@ -9821,7 +10533,9 @@ function finishQuiz(subject,correct,total){
 /* ============================== 友達・恋愛・結婚・加齢・学校・生活 ============================== */
 function affinityOf(npc){return S.affinity[npc.name]||0}
 function addAffinity(npc,amount){
-  if(!npc||npc.role==="cat")return;
+if(!npc||npc.role==="cat")return;
+if(amount>0&&typeof reputationInfo==="function")
+amount=Math.round(amount*reputationInfo().affinityMult*10)/10;
   if(amount>=4&&npc.name&&typeof addTrust==="function")addTrust(npc.name,1);
   var before=affinityOf(npc);
   S.affinity[npc.name]=clamp(before+amount,0,100);
@@ -10447,7 +11161,7 @@ function startFishing(){
             for(var i=0;i<FISH_TYPES.length;i++){roll-=FISH_TYPES[i].w;if(roll<=0){fish=FISH_TYPES[i];break}}
             S.fish[fish.id]=(S.fish[fish.id]||0)+1;
             var sizeCm=Math.round((fish.minCm+Math.random()*(fish.maxCm-fish.minCm))*10)/10;
-            var rec=records();rec.fishCaught++;var isRecord=sizeCm>rec.biggestFishCm;
+            var rec=records();rec.fishCaught++;checkTitleUps();var isRecord=sizeCm>rec.biggestFishCm;
             if(isRecord){rec.biggestFishCm=sizeCm;rec.biggestFishName=fish.name}
             advanceGameTime(45);
             S.stamina=clamp(S.stamina-6,0,S.maxStamina);
@@ -10683,7 +11397,7 @@ function onNewDay(){
     if(S.absenceNoticeDay===yesterday){
       toast("昨日は連絡済みの欠席だった。先生も承知している","#9be7ff");
     }else{
-      S.schoolScold=true;S.schoolStreak=0;
+      S.schoolScold=true;S.schoolStreak=0;records().unexcusedAbsences++;checkTitleUps();
       Object.keys(S.academic).forEach(function(k){S.academic[k]=Math.max(0,S.academic[k]-1)});
       toast("昨日は無断欠席だった。学力が少し下がった","#ffb03a");
       scheduleAbsenceWorry(false);
@@ -11194,12 +11908,12 @@ d=(d&&typeof d==="object")?d:{};
 function num(v,max){v=Number(v);return isFinite(v)?clamp(v,0,max||1e12):0}
 var prev=null;
 if(d.prevSelf&&typeof d.prevSelf==="object")prev={at:num(d.prevSelf.at,9007199254740991),totalSec:num(d.prevSelf.totalSec),totalEarned:num(d.prevSelf.totalEarned),subClears:num(d.prevSelf.subClears),studyCorrect:num(d.prevSelf.studyCorrect),biggestFishCm:num(d.prevSelf.biggestFishCm),charity:num(d.prevSelf.charity),carDistanceM:num(d.prevSelf.carDistanceM),score:num(d.prevSelf.score)};
-return{totalEarned:num(d.totalEarned),jobsDone:Math.floor(num(d.jobsDone)),studyCorrect:Math.floor(num(d.studyCorrect)),studyAnswered:Math.floor(num(d.studyAnswered)),fishCaught:Math.floor(num(d.fishCaught)),biggestFishCm:num(d.biggestFishCm,1000),biggestFishName:typeof d.biggestFishName==="string"?d.biggestFishName.slice(0,30):"",subClears:Math.floor(num(d.subClears)),charity:Math.floor(num(d.charity)),carDistanceM:num(d.carDistanceM),trainRides:Math.floor(num(d.trainRides)),trainDistanceM:num(d.trainDistanceM),busRides:Math.floor(num(d.busRides)),busDistanceM:num(d.busDistanceM),taxiRides:Math.floor(num(d.taxiRides)),taxiDistanceM:num(d.taxiDistanceM),prevSelf:prev};
+return{totalEarned:num(d.totalEarned),jobsDone:Math.floor(num(d.jobsDone)),studyCorrect:Math.floor(num(d.studyCorrect)),studyAnswered:Math.floor(num(d.studyAnswered)),fishCaught:Math.floor(num(d.fishCaught)),biggestFishCm:num(d.biggestFishCm,1000),biggestFishName:typeof d.biggestFishName==="string"?d.biggestFishName.slice(0,30):"",subClears:Math.floor(num(d.subClears)),charity:Math.floor(num(d.charity)),carDistanceM:num(d.carDistanceM),trainRides:Math.floor(num(d.trainRides)),trainDistanceM:num(d.trainDistanceM),busRides:Math.floor(num(d.busRides)),busDistanceM:num(d.busDistanceM),taxiRides:Math.floor(num(d.taxiRides)),taxiDistanceM:num(d.taxiDistanceM),nightRepelled:Math.floor(num(d.nightRepelled)),photosTaken:Math.floor(num(d.photosTaken)),mealsEaten:Math.floor(num(d.mealsEaten)),gymSessions:Math.floor(num(d.gymSessions)),unexcusedAbsences:Math.floor(num(d.unexcusedAbsences)),jobQuits:Math.floor(num(d.jobQuits)),peakDebt:Math.floor(num(d.peakDebt)),prevSelf:prev};
 }
-function records(){if(!S.records||typeof S.records!=="object")S.records=normalizeRecords(null);return S.records}
+function records(){if(!S.records||typeof S.records!=="object")S.records=normalizeRecords(null);var r=S.records;["nightRepelled","photosTaken","mealsEaten","gymSessions","unexcusedAbsences","jobQuits","peakDebt"].forEach(function(k){if(!isFinite(r[k]))r[k]=0});return r}
 function subClearTotal(){var derived=0;if(S.sub&&S.sub.cleared)Object.keys(S.sub.cleared).forEach(function(k){derived+=Math.max(0,S.sub.cleared[k]||0)});return Math.max(derived,records().subClears||0)}
 function recordScore(){var r=records(),ps=playStats();return Math.round(Math.min(300,ps.totalSec/3600*12)+Math.min(300,r.totalEarned/1000)+Math.min(300,subClearTotal()*25)+Math.min(240,r.studyCorrect*4)+Math.min(240,r.biggestFishCm*3)+Math.min(300,r.carDistanceM/1000*8)+Math.min(300,r.charity*20)+Math.min(180,r.jobsDone*15))}
-var RANK_TITLES=[{score:0,title:"町の新人"},{score:80,title:"散歩上手"},{score:180,title:"町の常連"},{score:320,title:"一関の顔"},{score:500,title:"町の人気者"},{score:750,title:"一関マイスター"},{score:1050,title:"町のレジェンド"},{score:1450,title:"伝説の住人"}];
+var RANK_TITLES=[{score:0,title:"町の新人"},{score:300,title:"散歩上手"},{score:650,title:"町の常連"},{score:1000,title:"一関の顔"},{score:1350,title:"町の人気者"},{score:1650,title:"一関マイスター"},{score:1900,title:"町のレジェンド"},{score:2100,title:"伝説の住人"}];
 function rankTitle(score){var cur=RANK_TITLES[0],next=null;for(var i=0;i<RANK_TITLES.length;i++){if(score>=RANK_TITLES[i].score)cur=RANK_TITLES[i];else{next=RANK_TITLES[i];break}}return{current:cur,next:next,progress:next?clamp((score-cur.score)/(next.score-cur.score),0,1):1}}
 function recordSnapshot(){var r=records();return{at:Date.now(),totalSec:playStats().totalSec,totalEarned:r.totalEarned,subClears:subClearTotal(),studyCorrect:r.studyCorrect,biggestFishCm:r.biggestFishCm,charity:r.charity,carDistanceM:r.carDistanceM,score:recordScore()}}
 function rankingCategories(){
@@ -11214,6 +11928,7 @@ return[
 {id:"study",label:"勉強クイズ",value:r.studyCorrect,format:function(v){return Math.round(v)+"問正解"},npc:[npc("あかり",145+day*2),npc("ゆい",118+day*2),npc("そうた",86+day),npc("佐藤さん",64+day),npc("鈴木さん",48+Math.floor(day/2)),npc("高橋さん",36+Math.floor(day/2)),npc("青木さん",22+Math.floor(day/3))]},
 {id:"fish",label:"最大の魚",value:r.biggestFishCm,format:function(v){return v>0?(Math.round(v*10)/10)+"cm":"記録なし"},npc:[npc("山田さん",82.5),npc("高橋さん",68),npc("佐藤さん",57.5),npc("そうた",49),npc("ゆい",42.5),npc("あかり",35),npc("鈴木さん",28.5)]},
 {id:"distance",label:"車の走行距離",value:r.carDistanceM/1000,format:function(v){return (Math.round(v*10)/10)+"km"},npc:[npc("青木さん",420+day*2),npc("ケンさん",365+day*3),npc("佐藤さん",248+day),npc("鈴木さん",176+day),npc("高橋さん",121+day/2),npc("そうた",74+day/3),npc("ゆい",52+day/4)]},
+{id:"night",label:"夜の撃退",value:r.nightRepelled,format:function(v){return Math.round(v)+"回"},npc:[npc("佐藤さん",42+Math.floor(day/4)),npc("高橋さん",31+Math.floor(day/5)),npc("鈴木さん",24+Math.floor(day/6)),npc("青木さん",17+Math.floor(day/7)),npc("そうた",11+Math.floor(day/8)),npc("ゆい",7+Math.floor(day/9)),npc("あかり",4+Math.floor(day/10))]},
 {id:"jobs",label:"バイト",value:r.jobsDone,format:function(v){return Math.round(v)+"回"},npc:[npc("そうた",28+Math.floor(day/3)),npc("ゆい",24+Math.floor(day/4)),npc("あかり",19+Math.floor(day/4)),npc("佐藤さん",15+Math.floor(day/5)),npc("高橋さん",12+Math.floor(day/6)),npc("鈴木さん",9+Math.floor(day/7)),npc("青木さん",6+Math.floor(day/8))]},
 {id:"trainRides",label:"電車の利用回数",value:r.trainRides,format:function(v){return Math.round(v)+"回"},npc:[npc("佐藤さん",86+Math.floor(day/2)),npc("ゆい",64+Math.floor(day/3)),npc("あかり",52+Math.floor(day/3)),npc("そうた",41+Math.floor(day/4)),npc("鈴木さん",33+Math.floor(day/5)),npc("高橋さん",18+Math.floor(day/6)),npc("青木さん",9+Math.floor(day/8))]},
 {id:"trainDist",label:"電車の移動距離",value:r.trainDistanceM/1000,format:function(v){return (Math.round(v*10)/10)+"km"},npc:[npc("佐藤さん",412+day*2),npc("ゆい",286+day),npc("あかり",231+day),npc("そうた",174+Math.floor(day/2)),npc("鈴木さん",138+Math.floor(day/2)),npc("高橋さん",76+Math.floor(day/3)),npc("青木さん",34+Math.floor(day/4))]},
@@ -11329,6 +12044,8 @@ function loadSaveData(){
 function deleteSaveData(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
 function saveDateText(ts){
   var d=new Date(ts);
+  if(typeof LANG!=="undefined"&&LANG==="en")
+    return MONTH_EN[d.getMonth()]+" "+d.getDate()+", "+pad2(d.getHours())+":"+pad2(d.getMinutes());
   return(d.getMonth()+1)+"/"+d.getDate()+" "+pad2(d.getHours())+":"+pad2(d.getMinutes());
 }
 function applySave(d){
@@ -11361,7 +12078,7 @@ function applySave(d){
   S.absenceNoticeDay=d.absenceNoticeDay||0;S.absenceMsgDay=d.absenceMsgDay||0;S.schoolMsg=(d.schoolMsg&&typeof d.schoolMsg==="object")?d.schoolMsg:{morningDay:0,afterDay:0,classDay:0,classChatDay:0,weekendDay:0};S.orders=d.orders||[];
   S.furniture=d.furniture||{};S.fish=d.fish||{};S.rod=!!d.rod;S.festivalCount=d.festivalCount||0;
   setSoundVolume(d.soundVol==null?0.8:d.soundVol,!!d.muted,false);
-  S.qualityMode=(d.qualityMode==="low"?"low":"high");
+  S.qualityMode=(d.qualityMode==="saver"?"saver":d.qualityMode==="low"?"low":"high");
   if(typeof applyQuality==="function"){try{applyQuality()}catch(e){}}
   S.sub.found={};S.sub.cleared={};
   SUBEVENTS.forEach(function(def){
@@ -11776,7 +12493,7 @@ boughtDay:num(c.boughtDay,0,0,100000),
     escapes:Math.floor(num(d.escapes,0,0,100000)),
     gameMin:num(d.gameMin,600,0,1439.99),dayCount:Math.max(1,Math.floor(num(d.dayCount,1,1,100000))),
     firstPerson:bool(d.firstPerson),
-    soundVol:num(d.soundVol,0.8,0,1),muted:bool(d.muted),qualityMode:(d.qualityMode==="low"?"low":"high"),
+    soundVol:num(d.soundVol,0.8,0,1),muted:bool(d.muted),qualityMode:(d.qualityMode==="saver"?"saver":d.qualityMode==="low"?"low":"high"),
     homeMealAt:num(d.homeMealAt,-99999,-99999,1e12),
     homeBathAt:num(d.homeBathAt,-99999,-99999,1e12),
     studyCount:Math.floor(num(d.studyCount,0,0,1000000)),
@@ -13600,7 +14317,7 @@ function updatePhoneBadge(){
   var chip=$("chipPhone");
   if(chip)chip.setAttribute("aria-label",n?"スマホ（未読メッセージ"+n+"件）":"スマホ");
   var hb=$("phoneUnreadBadge");
-  if(hb){hb.style.display=n?"inline-flex":"none";hb.textContent="未読 "+label}
+  if(hb){hb.style.display=n?"inline-flex":"none";hb.textContent="✉ "+label}
 }
 function markThreadRead(id){
   var th0=threadById(id);
@@ -14074,6 +14791,12 @@ function personIconHTML(name,color,motif,small){
   if(!color)color=ICON_PALETTE[nameHash(name)%ICON_PALETTE.length];
   var color2=ICON_PALETTE[(nameHash(name)+5)%ICON_PALETTE.length];
   var initial=String(name||"?").replace(/^(担任|学級委員|倫理|国語|英語|地理)・/,"").charAt(0);
+  if(typeof LANG!=="undefined"&&LANG==="en"){
+    var _enName=trText(String(name||"").replace(/^(担任|学級委員|倫理|国語|英語|地理)・/,"")
+      .replace(/(さん|先生|くん|ちゃん)$/,""));
+    var _m=_enName.match(/[A-Za-z]/);
+    initial=_m?_m[0].toUpperCase():"?";
+  }
   return '<div class="avatar'+(small?" sm":"")+'" style="background:linear-gradient(135deg,'+
     color+","+color2+')" aria-hidden="true">'+esc(initial)+
     (motif?'<span class="motif">'+motif+"</span>":"")+"</div>";
@@ -16964,7 +17687,7 @@ toast("今日はもう日雇いバイトを"+DAY_JOB_LIMIT+"回したよ。日�
     if(fromPhone)showPhoneApp("jobdetail",l.id);
   }
 }
-function quitJob(l){
+function quitJob(l){records().jobQuits++;checkTitleUps();
   var js=jobsState();
   var wasRegular=isRegularListing(l)&&js.regularId===l.id;
   delete js.status[l.id];
@@ -17123,7 +17846,7 @@ function jobsHTML(filter){
     var st=jobStatus(l.id);
     html+='<div class="msg-thread" role="button" tabindex="0" data-act="job-open" data-arg="'+l.id+'">'+
       '<div class="avatar" style="background:'+(regular?"#7a3b2e":l.kind==="online"?"#2b6cb0":"#2e8b57")+'">'+
-      (regular?"正":l.kind==="online"?"在":"日")+"</div>"+
+      ((typeof LANG!=="undefined"&&LANG==="en")?(regular?"💼":l.kind==="online"?"💻":"🧰"):(regular?"正":l.kind==="online"?"在":"日"))+"</div>"+
       '<div style="min-width:0"><div class="mn">'+esc(l.title)+
       '<span class="msg-tag '+(st==="hired"?"love":st==="applied"?"friend":"official")+'">'+
       jobStatusLabel(l.id)+"</span></div>"+
@@ -17389,14 +18112,18 @@ body:"Q. お金がなくなった\n"+
 "Q. 別の場所（Safariなど）で続きを遊びたい\n"+
 "A. 「セーブコード」で移せます。次の項目を見てください。"},
 {id:"titles",icon:"称",color:"#c9930a",title:"称号と市民ランク",sub:"市民ランクと仕事ごとの称号、2つの軸",
- body:"称号には2つの軸があります。スマホの「ランキング」で確認できます。\n\n"+
+ body:"称号はスマホの「ランキング」で確認できます。市民ランク・仕事ごとの称号に加え、活動ごとの称号とマイナスの称号があります。どれも5段階で、条件は重めです。\n\n"+
  "【市民ランク】一般市民→町の顔見知り→頼れる市民→模範市民→町の名士→一関の誇り。\n"+
  "・学校の成績（学力）と連続出席、勉強クイズで上がります。\n"+
  "・仕事の回数と収入、善行やサブイベントでも上がります。犯罪は減点です。\n"+
  "・特典：お店で最大10%割引、求人の採用で優先（採用率アップ・審査が速い）。\n\n"+
  "【仕事ごとの称号】見習い→一人前→ベテラン→エース→伝説。\n"+
- "・その仕事の勤務回数と評価ポイントで上がります。評価は勤務完了で増えます。\n"+
- "・特典：その仕事の報酬が最大10%アップします。"},
+"・その仕事の勤務回数と評価ポイントで上がります。評価は勤務完了で増えます。\n"+
+"・特典：その仕事の報酬が最大10%アップします。\n\n"+
+"【活動ごとの称号】夜の犯罪者撃退（町の見回り→自警団→夜の守護者→夜警の英雄→一関の夜明け）、仕事、勉強、釣り、慈善、運転、友達作り、イベント参加、写真、食事、運動、探索の12分野。\n"+
+"・良い称号が多いと、街の人の挨拶が丁寧になり、好感度が上がりやすく、店の値段も少し安くなります。\n\n"+
+"【マイナスの称号】犯罪（要注意人物→町の厄介者→危険人物→指名手配級→町の恐怖）、迷惑行為、借金・延滞、サボり、危険運転、仕事放棄の6分野。\n"+
+"・悪い称号が付くと街の人に警戒され、好感度が上がりにくく、店の値段も高くなります。善行や真面目な暮らしで信頼を取り戻しましょう。"},
 {id:"election",icon:"選",color:"#b01e1e",title:"選挙・市長・カレンダー",sub:"30日ごとの市長選挙とイベント",
  body:"・市民は1,000人。市長選挙は30日ごとで、投票日の7日前から選挙期間です。\n"+
  "・18歳から選挙権、20歳から立候補できます。投票は学校の体育館です。\n"+
@@ -17428,8 +18155,12 @@ return '<div class="ph-page">'+
 var html='<div class="ph-page"><div class="help-hero"><div class="ht">遊び方ガイド</div>'+
 '<div class="hs">この町の暮らし方と、「こうなったときどうする？」をまとめました。知りたい項目をタップしてください。</div></div>';
 HELP_TOPICS.forEach(function(t){
+var _helpIcon=(typeof LANG!=="undefined"&&LANG==="en")?
+({start:"🌱",controls:"🎮",park:"🛝",time:"🕐",money:"💴",school:"🏫",jobs:"💼",
+move:"🚗",crime:"🚓",health:"🩺",phone:"📱",call:"📞",trouble:"🆘",titles:"🏅",
+election:"🗳️",save:"💾"})[t.id]||t.icon:t.icon;
 html+='<button class="help-item" data-act="help-topic" data-arg="'+t.id+'">'+
-'<span class="hi" style="background:'+t.color+'">'+t.icon+'</span>'+
+'<span class="hi" style="background:'+t.color+'">'+_helpIcon+'</span>'+
 '<span><span class="hn">'+esc(t.title)+'</span><span class="hd" style="display:block">'+esc(t.sub)+'</span></span>'+
 '<span class="ha">›</span></button>';
 });
@@ -17445,7 +18176,7 @@ var firstDate=gameDateForDay(firstDay);
 var startOffset=firstDate.getDay();
 var daysInMonth=new Date(firstDate.getFullYear(),firstDate.getMonth()+1,0).getDate();
 var cells="";
-["日","月","火","水","木","金","土"].forEach(function(d){
+((typeof LANG!=="undefined"&&LANG==="en")?["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]:["日","月","火","水","木","金","土"]).forEach(function(d){
 cells+='<div style="text-align:center;font-size:11px;font-weight:800;color:#7a8794;padding:4px 0">'+d+"</div>";
 });
 for(var i=0;i<startOffset;i++)cells+="<div></div>";
@@ -17453,7 +18184,13 @@ for(var d=1;d<=daysInMonth;d++){
 var day=firstDay+d-1;
 var entries=day>=1?calendarEntriesForDay(day):[];
 var isToday=day===S.dayCount;
-var markDef={election:["選","#b01e1e"],campaign:["期","#b01e1e"],
+var markDef=(typeof LANG!=="undefined"&&LANG==="en")?
+{election:["🗳","#b01e1e"],campaign:["📣","#b01e1e"],
+festival:["🎆","#e07a1e"],birthday:["🎂","#c2185b"],event:["⭐","#7a4a9a"],
+"work-regular":["W","#1d6fd1"],"work-day":["D","#2e8b57"],
+worked:["✓","#5c7a8a"],bonus:["$","#b8860b"],leave:["P","#7a4a9a"],
+absence:["A","#c2181c"],holiday:["–","#9aa7b1"]}:
+{election:["選","#b01e1e"],campaign:["期","#b01e1e"],
 festival:["祭","#e07a1e"],birthday:["誕","#c2185b"],event:["イ","#7a4a9a"],
 "work-regular":["出","#1d6fd1"],"work-day":["勤","#2e8b57"],
 worked:["済","#5c7a8a"],bonus:["賞","#b8860b"],leave:["有","#7a4a9a"],
@@ -17462,7 +18199,7 @@ var seenMark={},marks="";
 entries.forEach(function(en){
 var md=markDef[en.kind]||markDef.event;
 if(seenMark[md[0]])return;seenMark[md[0]]=true;
-marks+='<span style="color:'+(isToday?(md[0]==="賞"?"#ffe9a8":"#ffffff"):md[1])+'">'+md[0]+"</span>";
+marks+='<span style="color:'+(isToday?((md[0]==="賞"||md[0]==="$")?"#ffe9a8":"#ffffff"):md[1])+'">'+md[0]+"</span>";
 });
 var wdCell=gameDateForDay(Math.max(1,day)).getDay();
 cells+='<div title="'+esc(entries.map(function(en){return en.label}).join("／"))+
@@ -17583,7 +18320,7 @@ return html+"</div>";
 function phoneHTML(app,param){
   if(app==="home"){
     var w=weatherFor(0),hour=Math.floor(S.gameMin/60);
-    var days=["日","月","火","水","木","金","土"];
+    var days=(typeof LANG!=="undefined"&&LANG==="en")?["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]:["日","月","火","水","木","金","土"];
     var unread=unreadCount();
     function appIcon(id,label,glyph,bg,badge){
       return '<button class="ph-app" data-app="'+id+'" aria-label="'+label+'">'+
@@ -17651,8 +18388,11 @@ conditionValue()<65?"!":0)+
       '<div class="news-list">';
     for(var i=1;i<arts.length;i++){
       var a=arts[i];
+      var _newsIcon=(typeof LANG!=="undefined"&&LANG==="en")?
+        ({"空":"☀️","車":"🚗","駅":"🚃","猫":"🐱","校":"🏫","町":"🏘️","警":"🚓",
+          "田":"🍎","山":"⛰️","川":"🌊","祭":"🎆","金":"💴"})[a.icon]||"📰":a.icon;
       html+='<div class="news-item" role="button" tabindex="0" data-act="article" data-arg="'+i+'">'+
-        '<div class="th" style="background:'+a.color+'">'+a.icon+"</div>"+
+        '<div class="th" style="background:'+a.color+'">'+_newsIcon+"</div>"+
         "<div><span class=\"news-cat "+a.cls+'">'+a.cat+"</span><h4>"+esc(a.title)+
         '</h4><div class="tm">'+a.time+"</div></div></div>";
     }
@@ -17668,7 +18408,7 @@ conditionValue()<65?"!":0)+
   }
   if(app==="weather"){
     var w0=weatherFor(0),hour2=Math.floor(S.gameMin/60);
-    var days2=["日","月","火","水","木","金","土"];
+    var days2=(typeof LANG!=="undefined"&&LANG==="en")?["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]:["日","月","火","水","木","金","土"];
     var hours="";
     for(var h=0;h<6;h++){
       var hh=(hour2+h*2)%24,wv=weatherFor(hh<hour2?1:0);
@@ -18611,8 +19351,7 @@ function callHTML(param){
       '<span class="msg-tag '+(isPartnerThread(th)?"love":"friend")+'">'+
       esc(relationLabel(th))+'</span></div>'+
       '<div class="mp">好感度 '+aff+' ／ 信頼度 '+trust+' ／ '+
-      (together?"一緒にいる":esc(avail.label)+"・"+esc(avail.ease)+
-        "（"+esc(avail.style.label)+"）")+'</div></div>'+
+      (together?"一緒にいる":esc(avail.label)+"・"+esc(avail.ease))+'</div></div>'+
       '<div class="msg-right"><div class="mt" style="font-size:18px">📞</div></div></div>';
   });
   html+='</div><p class="ph-note">電話の出やすさは時間帯と相手で変わる。授業中・仕事中・深夜は出にくく、'+
@@ -19347,7 +20086,7 @@ return '<div class="ph-page">'+
 '<div style="font-size:13px;margin-top:5px">総合スコア '+score+'点'+(title.next?'　次の称号「'+esc(title.next.title)+'」まであと '+(title.next.score-score)+'点':'　最高ランクです')+'</div>'+
 '<div class="rank-progress"><i style="width:'+Math.round(title.progress*100)+'%"></i></div>'+
 '<div style="font-size:12.5px;margin-top:9px;opacity:.94">プレイ総時間 '+fmtPlayTime(ps.totalSec)+' ／ 総所得 '+fmtMoney(rec.totalEarned)+'</div></div>'+
-citizenRankHTML()+jobTitlesHTML()+
+citizenRankHTML()+activityTitlesHTML()+jobTitlesHTML()+
 '<div class="rank-tabs">'+cats.map(function(c){return '<button data-act="rank-cat" data-arg="'+c.id+'"'+(c.id===cat.id?' class="on"':'')+'>'+esc(c.label)+'</button>'}).join("")+'</div>'+
 '<div class="ph-card"><p class="ph-h">'+esc(cat.label)+'ランキング</p>'+
 '<p style="font-size:12.5px;color:#4a5864;margin:0 0 6px">あなたは '+(me?me.rank+"位 / "+rows.length+"人":"")+(next?'。次の順位まであと '+cat.format(Math.max(0,next.value-cat.value+(cat.id==="fish"||cat.id==="distance"?0.1:1))):'。1位です')+'</p>'+
@@ -19373,6 +20112,10 @@ rows.map(function(r){return '<div class="rank-row'+(r.rank<=3?" top":"")+(r.me?"
 '<div class="tx-row"><span>最大の魚</span><span class="ta">'+(rec.biggestFishCm?esc(rec.biggestFishName)+" "+rec.biggestFishCm+"cm":"記録なし")+'</span></div>'+
 '<div class="tx-row"><span>車の走行距離</span><span class="ta">'+(Math.round(rec.carDistanceM/100)/10)+'km</span></div>'+
 '<div class="tx-row"><span>バイト</span><span class="ta">'+rec.jobsDone+'回</span></div>'+
+'<div class="tx-row"><span>夜の犯罪者を撃退</span><span class="ta">'+rec.nightRepelled+'回</span></div>'+
+'<div class="tx-row"><span>写真を撮った</span><span class="ta">'+rec.photosTaken+'枚</span></div>'+
+'<div class="tx-row"><span>食事</span><span class="ta">'+rec.mealsEaten+'回</span></div>'+
+'<div class="tx-row"><span>運動（ジム）</span><span class="ta">'+rec.gymSessions+'回</span></div>'+
 '<div class="tx-row"><span>プレイ回数</span><span class="ta">'+ps.sessions+'回</span></div>'+
 '<div class="tx-row"><span>初めて遊んだ日</span><span class="ta">'+esc(first)+'</span></div>'+
 '<div class="tx-row"><span>最後に遊んだ日</span><span class="ta">'+esc(last)+'</span></div></div>'+
@@ -19639,7 +20382,7 @@ if(app==="health"){
       var lastMsg=extra.length?extra[extra.length-1]:null;
  return{th:th,extra:extra,unread:unreadInThread(th.id),
 partner:isPartnerThread(th),aff:threadAffinity(th),
-last:lastMsg?(lastMsg.noticeTitle?""+lastMsg.text:lastMsg.text)
+last:lastMsg?(lastMsg.noticeTitle?lastMsg.noticeTitle:lastMsg.text)
 :th.base[th.base.length-1],lastAbs:lastMsg&&lastMsg.abs?lastMsg.abs:0,
         lastTime:lastMsg?(th.developer&&lastMsg.day&&lastMsg.day!==S.dayCount
           ?lastMsg.day+"日目 "+lastMsg.time:lastMsg.time||""):""};
@@ -19666,7 +20409,8 @@ if(a.partner!==b.partner)return a.partner?-1:1;if((a.unread>0)!==(b.unread>0))re
         '<div style="position:relative;flex:0 0 44px">'+threadIconHTML(th,false)+
         (r.unread?'<span class="avatar-dot"></span>':"")+"</div>"+
         '<div style="min-width:0"><div class="mn">'+esc(th.name)+tag+
-        '</div><div class="mp">'+(r.unread?"● ":"")+esc(r.last)+"</div></div>"+
+        '</div><div class="mp">'+(r.unread?"● ":"")+
+        esc(String(r.last||"").length>90?String(r.last).slice(0,90)+"…":r.last)+"</div></div>"+
         '<div class="msg-right"><div class="mt">'+esc(r.lastTime)+"</div>"+
         (r.unread?'<span class="msg-badge">'+(r.unread>99?"99+":r.unread)+"</span>":"")+
         "</div></div>";
@@ -19822,9 +20566,10 @@ html4+='<div class="ph-card"><p class="ph-h">'+esc(car.modelName)+"</p>"+
       '<div class="ph-card"><p class="ph-h">画質</p>'+
       '<div style="display:flex;gap:8px;margin:4px 0 8px">'+
       '<button class="ph-btn" style="flex:1;margin:0;'+(S.qualityMode==="high"?'background:#1d7a48;color:#fff;font-weight:800':'')+'" data-act="quality-mode" data-arg="high">'+(S.qualityMode==="high"?'✓ ':'')+'高画質</button>'+
-      '<button class="ph-btn" style="flex:1;margin:0;'+(S.qualityMode==="low"?'background:#1d7a48;color:#fff;font-weight:800':'')+'" data-act="quality-mode" data-arg="low">'+(S.qualityMode==="low"?'✓ ':'')+'低画質</button></div>'+
+      '<button class="ph-btn" style="flex:1;margin:0;'+(S.qualityMode==="low"?'background:#1d7a48;color:#fff;font-weight:800':'')+'" data-act="quality-mode" data-arg="low">'+(S.qualityMode==="low"?'✓ ':'')+'低画質</button>'+
+      '<button class="ph-btn" style="flex:1;margin:0;'+(S.qualityMode==="saver"?'background:#1d7a48;color:#fff;font-weight:800':'')+'" data-act="quality-mode" data-arg="saver">'+(S.qualityMode==="saver"?'✓ ':'')+'省電力</button></div>'+
       '<div style="font-size:12.5px;color:#3d4a56;line-height:1.6">'+esc(qualityStatusText())+'</div>'+
-      '<div style="font-size:12px;color:#7a8794;line-height:1.6;margin-top:4px">Wi-Fi環境下にないときだけ自動で低画質になります。それ以外は自動で切り替わらず、ここで選んだ画質のままです。</div></div>'+
+      '<div style="font-size:12px;color:#7a8794;line-height:1.6;margin-top:4px">省電力は30fps上限で、描画解像度・影・遠くの人や車の更新を減らして電池の減りを抑えます。電池が25%以下で充電していないときは自動で省電力になります。Wi-Fi環境下にないときは自動で低画質になります。</div></div>'+
       '<div class="ph-card"><p class="ph-h">サウンド</p>'+
       '<div style="font-size:13.5px">音量 <b id="volLabel">'+Math.round(S.soundVol*100)+'%</b>'+
       (S.muted?'（ミュート中）':'')+'</div>'+
@@ -20374,10 +21119,10 @@ if(act==="ignore-msg"){
   }
   if(act==="lang-mode"){setLanguage(arg);return}
   if(act==="quality-mode"){
-    S.qualityMode=(arg==="low"?"low":"high");
+    S.qualityMode=(arg==="saver"?"saver":arg==="low"?"low":"high");
+    _batteryOverride=true;dynPr=1;
     applyQuality();saveGame(false);showPhoneApp("settings");
-    toast(connectionKind()==="cellular"?"画質を設定した（Wi-Fiでないため今は低画質）":
-      "画質を"+(S.qualityMode==="low"?"低画質":"高画質")+"にした","#4fd2e8");
+    toast("画質を"+(S.qualityMode==="saver"?"省電力":S.qualityMode==="low"?"低画質":"高画質")+"にした","#4fd2e8");
     return;
   }
   if(act==="tts-toggle"){
@@ -20587,7 +21332,8 @@ function capturePhoto(){
   var photo={img:img,filter:photoFilter,day:S.dayCount,time:clockText(),phase:phaseName(),
     place:nearestLandmarkName(pp.x,pp.z),
     people:found.people.map(function(p){return p.npc.name})};
-  S.photos.unshift(photo);
+  records().photosTaken++;checkTitleUps();
+ S.photos.unshift(photo);
   var dropped=false;
   if(S.photos.length>12){S.photos.length=12;dropped=true}
   saveGame(false);
@@ -22167,12 +22913,13 @@ function recordCrime(reason,stars){
   var before=crimeLevel();
   cp.score=clamp(cp.score+weights[key]+(stars-1)*4,0,100);
   var after=crimeLevel();
-  if(after>before)
-    toast("犯罪プロファイルが「"+crimeLevelName()+"」になった。警察や町の人の対応が変わる","#ff8a7a");
+ if(after>before)
+toast("犯罪プロファイルが「"+crimeLevelName()+"」になった。警察や町の人の対応が変わる","#ff8a7a");
+if(typeof checkTitleUps==="function")checkTitleUps();
 }
 function goodDeed(amount,label){
   var cp=S.crimeProfile;
-  cp.goodDeeds++;records().charity++;
+  cp.goodDeeds++;records().charity++;checkTitleUps();
   if(cp.score>0){
     var beforeLv=crimeLevel(),beforeScore=Math.round(cp.score);
     cp.score=Math.max(0,cp.score-(amount||6));
@@ -22473,7 +23220,7 @@ function stealFromPlayer(ev){
   updateHUD();
   return amount;
 }
-function recoverLoot(ev){
+function recoverLoot(ev){countNightRepel();
   if(ev.loot>0){
     var bonus=Math.min(500,Math.max(0,600-dailyValue("crimeBonusDay","crimeBonus")));
     if(bonus>0)addDaily("crimeBonusDay","crimeBonus",bonus);
@@ -22505,7 +23252,7 @@ function suspiciousDialogue(ev){
     var chance=pd<35?0.9:(pd<70?0.62:0.38);
     if(Math.random()<chance){
       sfx("siren");
-      nightFlee(ev,"サイレンの音を聞いて不審者は逃げていった");
+      countNightRepel();nightFlee(ev,"サイレンの音を聞いて不審者は逃げていった");
     }else{
       stealFromPlayer(ev);
       ev.state="fleeLoot";ev.timer=15;
@@ -22514,7 +23261,7 @@ function suspiciousDialogue(ev){
   }});
   if(S.weapon)choices.push({label:"木刀で威嚇する",action:function(){
     if(Math.random()<0.8){
-      nightFlee(ev,"木刀を見せたら不審者は逃げていった");
+      countNightRepel();nightFlee(ev,"木刀を見せたら不審者は逃げていった");
       crimeBonus(300,"落としていったお金を拾った");
     }else{
       stealFromPlayer(ev);
@@ -22591,7 +23338,7 @@ function updateNightCrime(dt){
       if(ev.alarmT<=0){ev.alarmT=4;if(dPlayer<70)sfx("siren")}
       var dCar=Math.hypot(pp.x-ev.car.group.position.x,pp.z-ev.car.group.position.z);
       if(dCar<7.5){
-        nightFlee(ev,"車上荒らしを追い払った！");
+        countNightRepel();nightFlee(ev,"車上荒らしを追い払った！");
         if(Math.random()<0.5)crimeBonus(400,"犯人が落としていったお金を拾った");
       }else if(ev.timer<=0){
         var dmg=Math.max(8,Math.round(ev.car.maxHp*0.10));
@@ -23054,13 +23801,13 @@ function doInteract(){
         if(S.money<500){toast("お金が足りない","#ff8a7a");return}
         S.money-=500;recordTx("屋台の焼きそば",-500);
         S.hp=clamp(S.hp+40,0,100);S.stamina=S.maxStamina;
-        S.festivalCount++;saveGame(false);updateHUD();
+        S.festivalCount++;records().mealsEaten++;checkTitleUps();saveGame(false);updateHUD();
         toast("焼きそばを食べた。HPとスタミナが回復した","#ffd23f");
       }},
       {label:"リンゴ飴（¥300・幸福）",action:function(){
         if(S.money<300){toast("お金が足りない","#ff8a7a");return}
         S.money-=300;recordTx("屋台のリンゴ飴",-300);
-        S.stamina=clamp(S.stamina+40,0,S.maxStamina);S.festivalCount++;
+        S.stamina=clamp(S.stamina+40,0,S.maxStamina);S.festivalCount++;records().mealsEaten++;checkTitleUps();
         saveGame(false);updateHUD();toast("リンゴ飴を食べた。甘くて美味しい","#ff9ecb");
       }},
       {label:"やめる",action:null}
@@ -23296,7 +24043,7 @@ function doAttack(){
     if(nd<reach+0.5&&(ndx*fx+ndz*fz)/(nd||1)>0.2){
       sfx("hit");addShake(0.25);
       if(nev.state==="fleeLoot"){recoverLoot(nev);endNightEvent(95)}
-      else nightFlee(nev,"犯罪者を撃退した！");
+      else{countNightRepel();nightFlee(nev,"犯罪者を撃退した！")}
       return;
     }
   }
@@ -24071,11 +24818,11 @@ function updateNPCs(dt){
     var dPlayer=Math.hypot(p.x-pp.x,p.z-pp.z);
     n.label.visible=dPlayer<26&&!(n.speakingUntil&&n.speakingUntil>elapsed);
     n._simAcc=(n._simAcc||0)+stepDt;
-    var farNpc=dPlayer>68&&n.role!=="police"&&n!==S.dialogueNpc&&!n.transit&&
+    var farNpc=dPlayer>(S.quality>=3?42:S.quality===2?55:68)&&n.role!=="police"&&n!==S.dialogueNpc&&!n.transit&&
       !(n.followUntil&&n.followUntil>absMin())&&
       n.state!=="crime"&&n.state!=="flee"&&n.state!=="interrogated"&&
       n.state!=="chaseNpc";
-    if(farNpc&&n._simAcc<1/15)return;
+    if(farNpc&&n._simAcc<(S.quality>=3?1/8:S.quality===2?1/10:1/15))return;
     var dt=n._simAcc;n._simAcc=0;
     if(n.role==="cat"){
       if(n===S.dialogueNpc&&S.dialogue){
@@ -24532,7 +25279,7 @@ function updateTrafficAndTrain(dt){
     if(c.inactive)return;
     var p=c.group.position;
     c._simAcc=(c._simAcc||0)+stepDt;
-    if(Math.hypot(p.x-pp.x,p.z-pp.z)>95&&c._simAcc<1/15)return;
+    if(Math.hypot(p.x-pp.x,p.z-pp.z)>(S.quality>=3?60:S.quality===2?75:95)&&c._simAcc<(S.quality>=3?1/8:S.quality===2?1/10:1/15))return;
     var dt=c._simAcc;c._simAcc=0;
     var along=c.axis==="x"?p.x:p.z, side=c.axis==="x"?p.z:p.x;
     /* 前方のプレイヤー・他車・歩行者がいたら止まる */
@@ -24822,7 +25569,7 @@ function completeSubEvent(){
   var basePay=firstClear?def.reward:Math.max(100,Math.round(def.reward*0.25/10)*10);
   var pay=Math.min(basePay,Math.max(0,3000-dailyValue("subDay","subPaid")));
   if(pay>0)addDaily("subDay","subPaid",pay);
-  S.sub.cleared[def.id]=(S.sub.cleared[def.id]||0)+1;records().subClears++;
+  S.sub.cleared[def.id]=(S.sub.cleared[def.id]||0)+1;records().subClears++;checkTitleUps();
   S.sub.found[def.id]=true;
   var prog=subProgress();
   cleanupSubEvent();
@@ -25034,6 +25781,7 @@ function updateMarkersAndPrompt(){
   }else{prompt.style.display="none";shownInteract=null}
 }
 var _moonColor=new THREE.Color(0x8fb4e8),_mtnNight=new THREE.Color(0x141f2a);
+var _envSunDir=new THREE.Vector3(),_envMoonDir=new THREE.Vector3();
 function updateEnvironment(dt){
   /* 時間の進行：現実3分でゲーム内1時間（開始前は止めておく） */
   if(S.started){
@@ -25067,10 +25815,10 @@ function updateEnvironment(dt){
   var warm=clamp(1-Math.abs(elev)/0.38,0,1)*(1-dark*0.55);   // 朝焼け・夕焼けの暖かさ
   var az=lerp(-1.15,1.15,clamp((hourNow()-6)/12,0,1));
   var focus=S.driving?S.driving.group.position:player.group.position;
-  var sunDir=new THREE.Vector3(Math.sin(az)*0.85,Math.max(elev,0.05)*1.15,0.42).normalize();
+  var sunDir=_envSunDir.set(Math.sin(az)*0.85,Math.max(elev,0.05)*1.15,0.42).normalize();
   var moonT=clamp(((hourNow()+5)%24)/10,0,1);                 // 19時→0、翌5時→1
   var moonAz=lerp(-1.05,1.05,moonT);
-  var moonDir=new THREE.Vector3(Math.sin(moonAz)*0.8,0.75,-0.35).normalize();
+  var moonDir=_envMoonDir.set(Math.sin(moonAz)*0.8,0.75,-0.35).normalize();
   var lightDir=dark>0.62?moonDir:sunDir;
   var _fx=Math.round(focus.x*2)/2,_fz=Math.round(focus.z*2)/2;
   sun.position.set(_fx,focus.y,_fz).addScaledVector(lightDir,190);
@@ -25984,11 +26732,21 @@ function drawMinimap(){
 
 /* ============================== 画質（手動選択・Wi-Fiでないときだけ自動で低） ============================== */
 var QUALITY=[
-  {label:"高画質",pr:1.75,shadow:2048,grass:1,fog:430},
-  {label:"中画質",pr:1.5,shadow:1024,grass:0.6,fog:340},
-  {label:"低画質",pr:1.12,shadow:1024,grass:0.35,fog:265},
-  {label:"省電力",pr:0.7,shadow:512,grass:0.18,fog:205}
+  {label:"高画質",pr:1.6,shadow:2048,grass:1,fog:430,fps:60,shadowEvery:2,cullSmall:115,cullMed:175,fx:1},
+  {label:"中画質",pr:1.35,shadow:1024,grass:0.6,fog:340,fps:60,shadowEvery:3,cullSmall:95,cullMed:150,fx:0.7},
+  {label:"低画質",pr:1.15,shadow:1024,grass:0.35,fog:275,fps:45,shadowEvery:3,cullSmall:85,cullMed:140,fx:0.5},
+  {label:"省電力",pr:0.85,shadow:512,grass:0.2,fog:235,fps:30,shadowEvery:6,cullSmall:70,cullMed:125,fx:0.3}
 ];
+/* 電池残量が少ないときは自動で省電力（設定で選び直すとその選択を優先） */
+var _batteryLow=false,_batteryOverride=false;
+try{
+  if(navigator.getBattery)navigator.getBattery().then(function(b){
+    function upd(){_batteryLow=b.level<=0.25&&!b.charging;applyQuality()}
+    b.addEventListener("levelchange",upd);
+    b.addEventListener("chargingchange",upd);
+    upd();
+  }).catch(function(){});
+}catch(e){}
 /* 接続種別。Wi-Fi/有線が確認できれば "wifi"、モバイル回線等が確認できれば "cellular"。
    種別を取得できない端末（iOS Safari等）では "unknown" とし、手動設定をそのまま尊重する。 */
 function connectionKind(){
@@ -26004,16 +26762,20 @@ function connectionKind(){
 }
 function effectiveQualityIndex(){
   if(typeof IS_SOFTWARE_GL!=="undefined"&&IS_SOFTWARE_GL)return 3;
-  if(connectionKind()==="cellular")return 2;
-  return S.qualityMode==="low"?2:0;
+  var manual=S.qualityMode==="saver"?3:S.qualityMode==="low"?2:0;
+  if(_batteryLow&&!_batteryOverride)return 3;
+  if(connectionKind()==="cellular")return Math.max(manual,2);
+  return manual;
 }
 function qualityStatusText(){
   var kind=connectionKind();
-  var manual=S.qualityMode==="low"?"低画質":"高画質";
-  if(kind==="cellular")
+  var manual=S.qualityMode==="saver"?"省電力":S.qualityMode==="low"?"低画質":"高画質";
+  if(_batteryLow&&!_batteryOverride&&S.qualityMode!=="saver")
+    return "電池残量が少ないため、省電力モードで表示しています（設定は"+manual+"）。充電するか、ここで画質を選び直すと設定どおりになります。";
+  if(kind==="cellular"&&S.qualityMode==="high")
     return "Wi-Fiではないため、低画質に自動で切り替え中です（設定は"+manual+"。Wi-Fiに戻ると設定どおりになります）。";
   if(kind==="wifi")return "Wi-Fi接続中です。設定どおり"+manual+"で表示しています。";
-  return "接続種別を取得できないため、設定どおり"+manual+"で表示しています。";
+  return "設定どおり"+manual+"で表示しています。";
 }
 function applyQuality(){
   S.quality=effectiveQualityIndex();
@@ -26030,9 +26792,22 @@ function applyQuality(){
     if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
   }
   if(anim.grass)anim.grass.count=Math.floor(anim.grassFull*q.grass);
+  try{localStorage.setItem("ichinoseki-days-quality",S.qualityMode)}catch(e){}
+  if(typeof cullList!=="undefined"&&cullList){
+    for(var ci2=0;ci2<cullList.length;ci2++){
+      var ce2=cullList[ci2],lim2=(ce2.r||3)<4?q.cullSmall:q.cullMed;
+      ce2.d2=lim2*lim2;
+    }
+  }
+  [anim.precip,anim.petals].forEach(function(pts){
+    if(!pts||!pts.geometry||!pts.geometry.attributes.position)return;
+    var full=pts.geometry.attributes.position.count;
+    pts.geometry.setDrawRange(0,Math.max(0,Math.floor(full*q.fx)));
+  });
   var el=$("quality");
-  if(el)el.textContent=connectionKind()==="cellular"?"画質：低画質（Wi-Fiでないため自動）":
-    "画質："+q.label;
+  if(el)el.textContent="画質："+q.label+
+    ((_batteryLow&&!_batteryOverride&&S.qualityMode!=="saver")?"（電池残量のため自動）":
+     (connectionKind()==="cellular"&&S.qualityMode==="high")?"（Wi-Fiでないため自動）":"");
 }
 try{
   var _conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
@@ -26302,7 +27077,7 @@ elapsed+=dt;
     updateGun(dt);
     /* 周辺システムは15Hzで十分。移動・当たり判定・時計は毎ステップ進める */
     ambientAcc+=dt;
-    if(ambientAcc>=1/15){
+    if(ambientAcc>=(S.quality>=3?1/8:S.quality===2?1/10:1/15)){
       var adt=ambientAcc;ambientAcc=0;
       updateRoute(adt);
       updateSubEvent(adt);
@@ -26322,16 +27097,16 @@ elapsed+=dt;
       updateTv(adt);
     }
     promptTimer-=dt;
-    if(promptTimer<=0){promptTimer=0.07;updateMarkersAndPrompt()}
+    if(promptTimer<=0){promptTimer=S.quality>=3?0.14:S.quality===2?0.1:0.07;updateMarkersAndPrompt()}
     updateEnvironment(dt);
     updateCamera(dt);
     mmTimer-=dt;
     if(mmTimer<=0){
-      mmTimer=0.15;
+      mmTimer=S.quality>=3?0.35:S.quality===2?0.25:0.15;
       if(S.started&&!S.panelOpen)drawMinimap();
     }
     hudTimer-=dt;
-if(hudTimer<=0){hudTimer=0.25;
+if(hudTimer<=0){hudTimer=S.quality>=3?0.5:0.25;
 if(S.driving)updateCarInfo();
 $("hpFill").style.width=clamp(S.hp,0,100)+"%";
       $("stFill").style.width=clamp(S.stamina/S.maxStamina*100,0,100)+"%";
@@ -26364,9 +27139,17 @@ $("hpFill").style.width=clamp(S.hp,0,100)+"%";
 }
 function frame(){
   requestAnimationFrame(frame);
+  var now=performance.now();
+  if(document.hidden){lastFrameTime=now;return}
+  /* フレームレート上限：高画質60 / 低画質45 / 省電力30fps。
+     スマホ画面を開いている間と開始前はさらに落とす。 */
+  var _q=QUALITY[S.quality]||QUALITY[0];
+  var _fpsCap=_q.fps||60;
+  if(!S.started)_fpsCap=Math.min(_fpsCap,30);
+  else if(S.panelOpen&&S.quality>=2)_fpsCap=Math.min(_fpsCap,20);
+  if(now-lastFrameTime<1000/_fpsCap-1)return;
   updatePlayTime();
   frameCount++;
-  var now=performance.now();
   var frameDt=(now-lastFrameTime)/1000;lastFrameTime=now;
   if(!(frameDt>0))frameDt=0;
   if(frameDt>0.5)frameDt=0.5;   /* タブ復帰時に一気に進めない */
@@ -26389,7 +27172,7 @@ function frame(){
   if(dynEmaMs>70&&frameCount%2!==0)return;
   cullTimer-=frameDt;
   if(cullList&&cullTimer<=0){
-    cullTimer=0.6;
+    cullTimer=S.quality>=3?1.0:0.6;
     var cx=camera.position.x,cz=camera.position.z;
     for(var ci=0;ci<cullList.length;ci++){
       var ce=cullList[ci],mw=ce.o.matrixWorld.elements;
@@ -26397,7 +27180,7 @@ function frame(){
       ce.o.visible=(dx*dx+dz*dz)<ce.d2;
     }
   }   /* 120Hz等で状態が進んでいない描画は省く */
-  if(S.quality===0||frameCount%(S.quality>=2?3:2)===0)
+  if(frameCount%((QUALITY[S.quality]||QUALITY[0]).shadowEvery||2)===0)
     renderer.shadowMap.needsUpdate=true;
   try{
     renderer.render(scene,camera);
@@ -26412,10 +27195,11 @@ function frame(){
     if(dynTimer>0.8){
       dynTimer=0;
       var q=QUALITY[S.quality]||QUALITY[0];
-      if(dynEmaMs>36&&dynPr>0.45){
-        dynPr=Math.max(0.45,dynPr-0.14);
+      var _targetMs=1000/(q.fps||60);
+      if(dynEmaMs>_targetMs*1.3&&dynPr>0.5){
+        dynPr=Math.max(0.5,dynPr-0.14);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,q.pr)*dynPr);
-      }else if(dynEmaMs<17.5&&dynPr<1){
+      }else if(dynEmaMs<_targetMs*0.78&&dynPr<1){
         dynPr=Math.min(1,dynPr+0.1);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,q.pr)*dynPr);
       }
@@ -26454,7 +27238,7 @@ setTimeout(function(){
         }
         if(r>16)return;
         var lim=r<4?115:175;
-        cullList.push({o:o,d2:lim*lim});
+        cullList.push({o:o,d2:lim*lim,r:r});
       });
     }catch(e){cullList=null}
     lastFrameTime=performance.now();
