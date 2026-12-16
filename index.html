@@ -373,7 +373,7 @@ body:not(.started) #dialogue{display:none!important}
   }
   /* ===== スマホ（ゲーム内） ===== */
   #phoneWrap{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;background:rgba(4,10,16,.45)}
-  #phone{width:min(348px,calc(var(--sw)*0.94));height:min(620px,calc(var(--sh)*0.94));background:#101418;border:3px solid #2c343c;border-radius:38px;box-shadow:0 24px 60px rgba(0,0,0,.75),inset 0 0 0 2px #000;display:flex;flex-direction:column;overflow:hidden;color:#17202a}
+  #phone{position:relative;width:min(348px,calc(var(--sw)*0.94));height:min(620px,calc(var(--sh)*0.94));background:#101418;border:3px solid #2c343c;border-radius:38px;box-shadow:0 24px 60px rgba(0,0,0,.75),inset 0 0 0 2px #000;display:flex;flex-direction:column;overflow:hidden;color:#17202a}
   #phoneStatus{display:flex;justify-content:space-between;align-items:center;padding:8px 20px 4px;font-size:12.5px;font-weight:700;color:#fff;background:#101418;font-variant-numeric:tabular-nums}
   #phoneStatus .sig{display:inline-flex;align-items:flex-end;gap:2px;margin-right:6px;vertical-align:-1px}
   #phoneStatus .sig i{display:block;width:3px;background:#fff;border-radius:1px}
@@ -383,7 +383,9 @@ body:not(.started) #dialogue{display:none!important}
   #phoneBack,#phoneClose{background:rgba(255,255,255,.13);color:#fff;border:none;border-radius:999px;min-height:34px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
   #phoneClose{padding:6px 12px}
   #phoneTitle{flex:1;text-align:center;font-size:14.5px;font-weight:800;letter-spacing:.05em}
-  #phoneBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#eef1f4;overscroll-behavior:contain;overflow-anchor:none}
+  #phoneBody{flex:1;overflow-y:auto;background:#eef1f4;overscroll-behavior:contain;overflow-anchor:none}
+  .chat,.chat *{overflow-anchor:none}
+  #chatNewPill{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:66px;z-index:8;background:#1d7a48;color:#fff;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:800;min-height:42px;cursor:pointer;box-shadow:0 6px 18px rgba(10,30,20,.45);white-space:nowrap}
   #phoneHomeBar{height:18px;background:#101418;display:flex;align-items:center;justify-content:center;cursor:pointer}
   #phoneHomeBar i{display:block;width:120px;height:4.5px;border-radius:3px;background:rgba(255,255,255,.75)}
   .ph-home{background:linear-gradient(165deg,#1d4e79 0%,#2e7d6b 55%,#7fae4e 115%);min-height:100%;padding:18px 16px 22px;color:#fff}
@@ -539,7 +541,7 @@ border-radius:50%;cursor:pointer;padding:0}
 .react-picker button.on{background:#ffe3ee}
 .react-picker button.react-close{font-size:15px;color:#7a8794;min-width:34px}
 .chat-status-bar{position:sticky;bottom:0;z-index:5;display:flex;gap:7px;align-items:center;
-justify-content:center;flex-wrap:wrap;background:rgba(238,241,244,.96);
+justify-content:center;flex-wrap:wrap;min-height:33px;box-sizing:border-box;background:rgba(238,241,244,.96);
 border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-weight:700}
 .chat-status-bar .dot{width:8px;height:8px;border-radius:50%;background:#37c978;flex:0 0 auto}
 .chat-status-bar .dot.off{background:#b6c2cc}
@@ -983,6 +985,7 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
     <div id="phoneStatus"><span id="phoneClock">10:00</span><span><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span>5G<span class="batt"><i></i></span></span></div>
     <div id="phoneHead"><button id="phoneBack">‹ 戻る</button><div id="phoneTitle">ホーム</div><button id="phoneUnreadBadge" style="display:none" aria-label="未読メッセージを開く"></button><button id="phoneClose">✕ 閉じる</button></div>
     <div id="phoneBody"></div>
+    <button id="chatNewPill" type="button" aria-label="新着メッセージまで移動する"></button>
     <div id="phoneHomeBar"><i></i></div>
   </div>
 </div>
@@ -11202,6 +11205,7 @@ function openPhone(){
 }
 function closePhone(){
   $("phoneWrap").style.display="none";S.panelOpen=false;phoneDeleteArm=false;schoolQuitArm=false;
+  if(typeof updateChatNewPill==="function")updateChatNewPill();
 }
 $("chipPhone").addEventListener("click",openPhone);
 $("phoneClose").addEventListener("click",closePhone);
@@ -11225,15 +11229,113 @@ $("phoneBody").addEventListener("keydown",function(ev){
     phoneAction("free-send",ev.target.getAttribute("data-thread"));
   }
 });
-/* チャットのスクロール位置を常時記録する。
-   「一番下付近」は返信ボタン等を含む全体ではなく、メッセージ一覧の末尾で判定する */
-var chatScrollState={id:null,top:0,nearMsgBottom:true,token:0};
-function chatNearMsgBottom(body){
-  if(!body)return true;
-  var list=body.querySelector(".chat");
-  if(!list)return body.scrollHeight-body.scrollTop-body.clientHeight<140;
-  var listBottom=list.offsetTop+list.offsetHeight;
-  return listBottom-(body.scrollTop+body.clientHeight)<120;
+/* ===== チャットのスクロール制御 =====
+   原則：読んでいる位置は勝手に動かさない。
+   ・新着・既読・入力中・リアクション数などのタイマー更新は全再描画せず、
+     その場でDOMを足し引きする（appendChatMessageなど）。
+   ・全再描画が要る場合も、見えている吹き出しをアンカーにして視覚位置を保つ。
+   ・新着に追従するのは一番下付近（72px以内）を見ているときだけ。
+     そうでなければ位置はそのままで「新着」ピルだけ出す。 */
+var chatScrollState={id:null,top:0,nearBottom:true,newCount:0,dividerSeq:null,
+  anchorGen:0,progUntil:0,progTarget:-1,lastUserScrollAt:0,touching:false};
+function chatDistToBottom(body){
+  return body.scrollHeight-body.scrollTop-body.clientHeight;
+}
+function chatNearBottom(body){
+  return !body||chatDistToBottom(body)<=72;
+}
+function chatUserScrolling(){
+  return chatScrollState.touching||Date.now()-chatScrollState.lastUserScrollAt<250;
+}
+function setChatScrollTop(body,val){
+  chatScrollState.progUntil=Date.now()+120;
+  body.scrollTop=val;
+  chatScrollState.progTarget=body.scrollTop;
+  chatScrollState.top=body.scrollTop;
+  chatScrollState.nearBottom=chatNearBottom(body);
+}
+function updateChatNewPill(){
+  var pill=$("chatNewPill");
+  if(!pill)return;
+  var show=phoneApp==="chat"&&chatScrollState.newCount>0&&
+    !chatScrollState.nearBottom&&$("phoneWrap").style.display==="flex";
+  pill.style.display=show?"block":"none";
+  if(show)pill.textContent="新着メッセージ "+chatScrollState.newCount+"件 ↓";
+}
+function scrollChatToBottom(body){
+  body=body||$("phoneBody");
+  if(!body)return;
+  chatScrollState.newCount=0;
+  setChatScrollTop(body,body.scrollHeight);
+  updateChatNewPill();
+  var gen=++chatScrollState.anchorGen;
+  requestAnimationFrame(function(){
+    if(gen===chatScrollState.anchorGen&&phoneApp==="chat"&&!chatScrollState.touching){
+      setChatScrollTop(body,body.scrollHeight);
+      updateChatNewPill();
+    }
+  });
+}
+function captureChatAnchor(body){
+  if(!body)return null;
+  var br=body.getBoundingClientRect();
+  var els=body.querySelectorAll(".chat [data-seq]");
+  for(var i=0;i<els.length;i++){
+    var r=els[i].getBoundingClientRect();
+    if(r.bottom>br.top+4)
+      return{seq:els[i].getAttribute("data-seq"),offset:r.top-br.top,top:body.scrollTop};
+  }
+  return{seq:null,offset:0,top:body.scrollTop};
+}
+function applyChatAnchor(body,anchor){
+  if(!body||!anchor)return;
+  if(anchor.seq!=null){
+    var el=body.querySelector('.chat [data-seq="'+anchor.seq+'"]');
+    if(el){
+      var br=body.getBoundingClientRect(),r=el.getBoundingClientRect();
+      var delta=(r.top-br.top)-anchor.offset;
+      if(Math.abs(delta)>0.5)setChatScrollTop(body,body.scrollTop+delta);
+      return;
+    }
+  }
+  setChatScrollTop(body,anchor.top);
+}
+function scheduleChatAnchorRestore(body,anchor,param){
+  var gen=++chatScrollState.anchorGen;
+  applyChatAnchor(body,anchor);
+  function again(){
+    if(gen===chatScrollState.anchorGen&&phoneApp==="chat"&&
+       phoneParam===param&&!chatScrollState.touching)
+      applyChatAnchor(body,anchor);
+  }
+  requestAnimationFrame(again);
+  setTimeout(again,80);
+  setTimeout(again,300);
+}
+function captureChatFocus(body){
+  var ae=document.activeElement;
+  if(!ae||!body.contains(ae))return null;
+  if(ae.id==="chatFreeInput")
+    return{id:ae.id,start:ae.selectionStart,end:ae.selectionEnd};
+  var act=ae.getAttribute&&ae.getAttribute("data-act");
+  if(act)return{act:act,arg:ae.getAttribute("data-arg")};
+  return null;
+}
+function restoreChatFocus(body,f){
+  if(!f)return;
+  var el=null;
+  if(f.id)el=document.getElementById(f.id);
+  else if(f.act){
+    var els=body.querySelectorAll("[data-act]");
+    for(var i=0;i<els.length;i++)
+      if(els[i].getAttribute("data-act")===f.act&&
+         els[i].getAttribute("data-arg")===f.arg){el=els[i];break}
+  }
+  if(!el)return;
+  try{el.focus({preventScroll:true})}catch(e){el.focus()}
+  if(f.id&&el.setSelectionRange&&f.start!=null){
+    try{el.setSelectionRange(f.start,f.end)}catch(e){}
+  }
 }
 function bindChatScroll(){
   var body=$("phoneBody");
@@ -11241,20 +11343,58 @@ function bindChatScroll(){
   body._chatScrollBound=true;
   body.addEventListener("scroll",function(){
     if(phoneApp!=="chat")return;
+    var prog=Date.now()<chatScrollState.progUntil&&
+      Math.abs(body.scrollTop-chatScrollState.progTarget)<=2;
     chatScrollState.id=phoneParam;
     chatScrollState.top=body.scrollTop;
-    chatScrollState.nearMsgBottom=chatNearMsgBottom(body);
-    chatScrollState.token++;
+    chatScrollState.nearBottom=chatNearBottom(body);
+    if(!prog){
+      chatScrollState.lastUserScrollAt=Date.now();
+      chatScrollState.anchorGen++;
+    }
+    if(chatScrollState.nearBottom)chatScrollState.newCount=0;
+    updateChatNewPill();
   },{passive:true});
+  body.addEventListener("touchstart",function(){
+    if(phoneApp!=="chat")return;
+    chatScrollState.touching=true;
+    chatScrollState.lastUserScrollAt=Date.now();
+    chatScrollState.anchorGen++;
+  },{passive:true});
+  ["touchend","touchcancel"].forEach(function(ev){
+    body.addEventListener(ev,function(){
+      chatScrollState.touching=false;
+      chatScrollState.lastUserScrollAt=Date.now();
+    },{passive:true});
+  });
+  body.addEventListener("wheel",function(){
+    if(phoneApp!=="chat")return;
+    chatScrollState.lastUserScrollAt=Date.now();
+    chatScrollState.anchorGen++;
+  },{passive:true});
+  var pill=$("chatNewPill");
+  if(pill)pill.addEventListener("click",function(){scrollChatToBottom()});
 }
 function showPhoneApp(app,param,opts){
 if(app!=="chat"||!reactPicker||reactPicker.id!==param)reactPicker=null;
 bindChatScroll();
 var body0=$("phoneBody");
-var sameChat=app==="chat"&&phoneApp==="chat"&&phoneParam===param;
-var prevTop=sameChat&&chatScrollState.id===param?chatScrollState.top:(body0?body0.scrollTop:0);
-var prevNearBottom=sameChat&&chatScrollState.id===param
-  ?chatScrollState.nearMsgBottom:chatNearMsgBottom(body0);
+var sameChat=app==="chat"&&phoneApp==="chat"&&phoneParam===param&&
+  $("phoneWrap").style.display==="flex";
+var wasNearBottom=sameChat?chatNearBottom(body0):false;
+var anchor=sameChat&&!(opts&&opts.scrollBottom)?captureChatAnchor(body0):null;
+var focusCap=sameChat?captureChatFocus(body0):null;
+if(app==="chat"&&!sameChat){
+  /* 新しく開くときだけ未読区切りの位置を決める。既読化で区切りが
+     次の再描画から消えて高さが変わり、位置がずれるのを防ぐ */
+  chatScrollState.dividerSeq=null;
+  (S.phoneChat[param]||[]).forEach(function(m){
+    if(m&&m.unread&&chatScrollState.dividerSeq==null)
+      chatScrollState.dividerSeq=m.seq;
+  });
+  chatScrollState.newCount=0;
+}
+if(app!=="chat")chatScrollState.newCount=0;
 phoneApp=app;phoneParam=param||null;
   $("phoneClock").textContent=clockText();
   $("phoneBack").style.visibility=app==="home"?"hidden":"visible";
@@ -11269,31 +11409,26 @@ ranking:"プレイ時間ランキング",feedback:"開発者へ",help:"遊び方
 body.innerHTML=phoneHTML(app,param);
 if(app==="chat"){
 markThreadRead(param);
-/* 同じチャットを開いたままの再描画（新着・既読・入力中・リアクションなど）では、
-読んでいる位置を勝手に動かさない。新着（opts.followNew）のときだけ、
-メッセージ末尾付近を見ていた場合に追従する。
-自分が送信したときは opts.scrollBottom で一番下へ。 */
-if(opts&&opts.scrollBottom)body.scrollTop=body.scrollHeight;
-else if(sameChat&&!(opts&&opts.followNew&&prevNearBottom)){
-  body.scrollTop=prevTop;
-  /* 再描画直後のレイアウト確定でずれた分も戻す（その間に自分で
-     スクロールしていたら邪魔しない） */
-  var restoreToken=chatScrollState.token;
-  var restoreTop=prevTop;
+if((opts&&opts.scrollBottom)||!sameChat||((opts&&opts.followNew)&&wasNearBottom)){
+  /* 自分が送信したとき／新しく開いたとき／一番下付近で新着を受けたときだけ下へ */
+  chatScrollState.newCount=0;
+  setChatScrollTop(body,body.scrollHeight);
+  var bottomGen=++chatScrollState.anchorGen;
   requestAnimationFrame(function(){
-    if(phoneApp==="chat"&&phoneParam===param&&chatScrollState.token===restoreToken)
-      body.scrollTop=restoreTop;
+    if(bottomGen===chatScrollState.anchorGen&&phoneApp==="chat"&&
+       phoneParam===param&&!chatScrollState.touching)
+      setChatScrollTop(body,body.scrollHeight);
   });
-  setTimeout(function(){
-    if(phoneApp==="chat"&&phoneParam===param&&chatScrollState.token===restoreToken)
-      body.scrollTop=restoreTop;
-  },60);
+}else{
+  if(opts&&opts.followNew)chatScrollState.newCount++;
+  scheduleChatAnchorRestore(body,anchor,param);
 }
-else body.scrollTop=body.scrollHeight;
 chatScrollState.id=param;chatScrollState.top=body.scrollTop;
-chatScrollState.nearMsgBottom=chatNearMsgBottom(body);
+chatScrollState.nearBottom=chatNearBottom(body);
+restoreChatFocus(body,focusCap);
 }
-else body.scrollTop=0;
+else{body.scrollTop=0;chatScrollState.anchorGen++}
+updateChatNewPill();
   updatePhoneBadge();
   if(app==="map"){var cv=$("phoneMap");if(cv){bindMapTap(cv,function(){drawBigMap(cv)});drawBigMap(cv)}}
    body.onkeydown=function(e){
@@ -11342,6 +11477,13 @@ if(e.target&&(e.target.id==="fbCategory"||e.target.id==="fbInclude"))saveGame(fa
 id は一度使ったら変えない・再利用しないこと（配信済み判定に使うため）。
 新しいお知らせはゲーム開始後に未読で1回だけ届き、既読状態はセーブに残る。 */
 var DEVELOPER_NOTICES=[
+{id:"2026-12-16-chat-scroll-fix2",date:"2026年12月16日",
+title:"メッセージが勝手に下へ動く問題を根本から直しました",
+body:"前回の修正でも直らなかったので、仕組み自体を変えました。\n\n"+
+"・新着・既読・入力中・リアクション数の更新で、画面全体を作り直すのをやめました。その場で吹き出しを足したり、既読やリアクションだけを書き換えます。読んでいる位置は動きません。\n"+
+"・新しいメッセージに自動で付いていくのは、一番下付近を見ているときだけです。上の方を読んでいるときは位置そのままで、下に「新着メッセージ ○件 ↓」という表示だけが出ます。タップすると新着まで移動します。\n"+
+"・リアクション選択も画面を作り直さず、タップしたメッセージの直下に出します。選んだあとも位置はそのままです。\n"+
+"・自分が送信したときと、チャットを新しく開いたときは今までどおり一番下へ移動します。"},
 {id:"2026-12-16-car-hud-no-box",date:"2026年12月16日",
 title:"運転表示・駐車場・市の税金・シフトを入れました",
 body:"いくつかまとめて直しました。\n\n"+
@@ -12001,7 +12143,8 @@ if(th.npcName&&!isStaffThread(th)&&topic!=="promise"){
 }
   if(S.started)saveGame(false);
   if(inThisChat){
-    showPhoneApp("chat",th.id,{followNew:true});
+    if(!appendChatMessage(th,msg))
+      showPhoneApp("chat",th.id,{followNew:true});
   }else{
     sfx("msg");
     if(!quietToast){
@@ -12086,7 +12229,7 @@ function maybeReactBack(th){
     if(!target)return;
     target.reactionByThem=reactionForText(target.text,th);
     saveGame(false);
-    if(chatIsOpen(th.id))refreshChatKeepScroll(th.id);
+    updateChatBubbleMeta(th,target);
   },delay);
 }
 
@@ -12217,13 +12360,14 @@ function initClassReadPlan(m){
 function updateClassChat(now){
   var arr=S.phoneChat&&S.phoneChat.class;
   if(!arr||!arr.length)return;
-  var changed=false;
+  var changed=false,changedMsgs=[];
   arr.forEach(function(m){
     if(!m)return;
     if(m.readPlan){
       var p=clamp((now-m.readPlan.start)/m.readPlan.dur,0,1);
       var n=Math.floor(m.readPlan.target*Math.sqrt(p));
       if(n>(m.readCount||0)){m.readCount=n;changed=true;
+        if(changedMsgs.indexOf(m)<0)changedMsgs.push(m);
         if(n>0)m.readByThem=true;}
     }
     if(m.reactPlan&&m.reactPlan.target){
@@ -12232,13 +12376,14 @@ function updateClassChat(now){
       if(!m.reactions)m.reactions={};
       Object.keys(m.reactPlan.target).forEach(function(e){
         var n2=Math.floor(m.reactPlan.target[e]*eased);
-        if(n2>(m.reactions[e]||0)){m.reactions[e]=n2;changed=true}
+        if(n2>(m.reactions[e]||0)){m.reactions[e]=n2;changed=true;
+          if(changedMsgs.indexOf(m)<0)changedMsgs.push(m)}
       });
     }
   });
   if(changed&&chatIsOpen("class")){
-    var ae=document.activeElement;
-    if(!ae||ae.id!=="chatFreeInput")refreshChatKeepScroll("class");
+    var cth=threadById("class");
+    if(cth)changedMsgs.forEach(function(m){updateChatBubbleMeta(cth,m)});
   }
 }
 function classOnlineCount(){
@@ -12259,7 +12404,7 @@ return'<div class="reaction-pill" aria-label="リアクション">'+esc((mine||"
 function bubbleWrapHTML(th,seqKey,from,cls,wide,inner,mine,theirs,sender,counts){
 var core='<div class="bw '+from+(wide?" wide":"")+'">'+
 (sender&&from==="them"?'<div class="sender-name">'+esc(sender)+"</div>":"")+
-'<div class="bubble '+from+(cls?" "+cls:"")+'" role="button" tabindex="0" data-act="react-open" data-arg="'+
+'<div class="bubble '+from+(cls?" "+cls:"")+'" role="button" tabindex="0" data-seq="'+seqKey+'" data-act="react-open" data-arg="'+
 th.id+"|"+seqKey+'" aria-label="タップしてリアクション">'+inner+"</div>"+
 reactionPillHTML(mine,theirs,counts)+"</div>";
 var picker=(reactPicker&&reactPicker.id===th.id&&
@@ -12288,21 +12433,216 @@ return'<button data-act="react" data-arg="'+th.id+"|"+reactPicker.seq+"|"+i+'"'+
 '<button class="react-close" data-act="react-close" data-arg="'+th.id+'" aria-label="閉じる">✕</button></div>';
 }
 function refreshChatKeepScroll(id){
-var body=$("phoneBody"),top=body?body.scrollTop:0;
-chatScrollState.id=id;chatScrollState.top=top;
-chatScrollState.nearMsgBottom=chatNearMsgBottom(body);
-showPhoneApp("chat",id);
-if(body)body.scrollTop=top;
+  /* 互換用：全再描画してもアンカーで位置を保つ */
+  if(chatIsOpen(id))showPhoneApp("chat",id);
+}
+function chatListEl(){
+  var b=$("phoneBody");
+  return b?b.querySelector(".chat"):null;
+}
+function messageBubbleHTML(th,m){
+  var readLabel="";
+  if(m.from==="me"&&th.id==="class"&&(m.readCount||0)>0)
+    readLabel='<span class="read-mark">既読 '+m.readCount+"</span> ";
+  else if(m.from==="me"&&m.readByThem)
+    readLabel='<span class="read-mark">既読</span> ';
+  var meta=m.time?'<div class="bubble-meta">'+readLabel+
+    (m.noticeId&&m.day?m.day+"日目 ":"")+esc(m.time)+"</div>":"";
+  if(m.noticeId)
+    return bubbleWrapHTML(th,m.seq,"them","notice",true,
+      (m.noticeDate?'<div class="notice-date">'+esc(m.noticeDate)+"</div>":"")+
+      (m.noticeTitle?'<div class="notice-title">'+esc(m.noticeTitle)+"</div>":"")+
+      esc(m.text)+meta,m.reaction||null,m.reactionByThem||null);
+  if(isStaffThread(th)&&m.from==="them"&&m.kind==="auto")
+    return bubbleWrapHTML(th,m.seq,"them","official",true,
+      '<div class="official-label">お店からのお知らせ</div>'+esc(m.text)+meta,
+      m.reaction||null,m.reactionByThem||null);
+  if(th.id==="class"&&m.from==="them"){
+    var parsed=parseClassSender(m.text);
+    return bubbleWrapHTML(th,m.seq,"them","",false,esc(parsed.body)+meta,
+      m.reaction||null,m.reactionByThem||null,m.sender||parsed.sender,m.reactions||null);
+  }
+  if(th.id==="class"&&m.from==="me")
+    return bubbleWrapHTML(th,m.seq,"me","",false,esc(m.text)+meta,
+      m.reaction||null,m.reactionByThem||null,null,m.reactions||null);
+  return bubbleWrapHTML(th,m.seq,m.from,"",false,esc(m.text)+meta,
+    m.reaction||null,m.reactionByThem||null);
+}
+function typingBubbleHTML(th){
+  return '<div class="bw-row typing-row">'+threadIconHTML(th,true)+
+    '<div class="bw them"><div class="bubble them typing">入力中<span class="dots">…</span></div></div></div>';
+}
+function chatComposerHTML(th){
+  var un=(isStaffThread(th)||conversationEnded(th))?null:unansweredInfo(th);
+  var html="";
+  if(un&&un.min>6*60)
+    html+='<p class="ph-note" style="margin:0 16px 8px">'+esc(th.short)+
+      'さんのメッセージに、しばらく返信していない。無視が続くと好感度が下がることがある。</p>';
+  var chips="";
+  var chipPool=isStaffThread(th)?(STAFF_CHIPS[th.id]||[]):TOPIC_CHIPS;
+  chipPool.forEach(function(c){
+    chips+='<button data-act="topic" data-arg="'+th.id+"|"+c.key+'">'+esc(c.label)+"</button>";
+  });
+  html+='<div class="chat-replies topic-chips"><div class="reply-head">'+
+    (isStaffThread(th)?"お店に聞く":"話題を選ぶ")+"</div>"+chips+"</div>";
+  html+=msgPlanHTML(th);
+  var opts=replyOptionsFor(th),replies="";
+  opts.forEach(function(o){
+    replies+='<button data-act="reply" data-arg="'+th.id+"|"+o.id+'"'+
+      (o.special?' class="special"':"")+">"+esc(o.label)+"</button>";
+  });
+  if(replies)
+    html+='<div class="chat-replies"><div class="reply-head">'+
+      (isStaffThread(th)?"お店への問い合わせを選ぶ":"返信を選ぶ（毎回新しい選択肢になる）")+
+      (isPartnerThread(th)?"・♥は恋人への特別な返信":"")+"</div>"+replies+"</div>";
+  return html;
+}
+function chatIgnoreHTML(th){
+  var un=(isStaffThread(th)||conversationEnded(th))?null:unansweredInfo(th);
+  if(!un)return "";
+  return '<div class="chat-ignore"><button data-act="ignore-msg" data-arg="'+th.id+
+    '">今は返信しない（無視する）</button></div>';
+}
+function refreshChatComposer(th){
+  if(!th||!chatIsOpen(th.id))return;
+  var c=$("chatComposer");
+  if(c)c.innerHTML=chatComposerHTML(th);
+  var ig=$("chatIgnoreWrap");
+  if(ig)ig.innerHTML=chatIgnoreHTML(th);
+  var sb=$("chatStatusBar");
+  if(sb){var sh=chatStatusInner(th);sb._last=sh;sb.innerHTML=sh}
+  var rel=document.querySelector(".chat-head .rel");
+  if(rel)rel.textContent=relationLabel(th);
+}
+/* メッセージ一覧より下（返信ボタン等）を見ているとき、吹き出しが増えて
+   下の内容が押し下げられないよう、コンポーザの見た目の位置を保つ */
+function captureComposerOffset(body){
+  var comp=$("chatComposer"),list=chatListEl();
+  if(!comp||!list)return null;
+  var br=body.getBoundingClientRect();
+  if(list.getBoundingClientRect().bottom>=br.top+4)return null;
+  return comp.getBoundingClientRect().top-br.top;
+}
+function restoreComposerOffset(body,offset){
+  if(offset==null)return;
+  var comp=$("chatComposer");
+  if(!comp)return;
+  var br=body.getBoundingClientRect();
+  var delta=(comp.getBoundingClientRect().top-br.top)-offset;
+  if(Math.abs(delta)>0.5)setChatScrollTop(body,body.scrollTop+delta);
+}
+function appendChatMessage(th,msg,forceBottom){
+  var body=$("phoneBody"),list=chatListEl();
+  if(!body||!list||!chatIsOpen(th.id))return false;
+  var wasNear=chatNearBottom(body);
+  var compOffset=captureComposerOffset(body);
+  var typing=list.querySelector(".typing-row");
+  list.insertAdjacentHTML("beforeend",messageBubbleHTML(th,msg));
+  if(typing)typing.remove();
+  typingShown[th.id]=false;
+  markThreadRead(th.id);
+  refreshChatComposer(th);
+  if(forceBottom||(wasNear&&!chatUserScrolling()))scrollChatToBottom(body);
+  else{
+    restoreComposerOffset(body,compOffset);
+    chatScrollState.nearBottom=chatNearBottom(body);
+    if(!forceBottom&&!chatScrollState.nearBottom)chatScrollState.newCount++;
+    updateChatNewPill();
+  }
+  return true;
+}
+function setChatTyping(th,on){
+  if(!chatIsOpen(th.id))return;
+  var body=$("phoneBody"),list=chatListEl();
+  if(!body||!list)return;
+  var ex=list.querySelector(".typing-row");
+  if(on&&!ex){
+    var wasNear=chatNearBottom(body);
+    var compOffset=captureComposerOffset(body);
+    list.insertAdjacentHTML("beforeend",typingBubbleHTML(th));
+    if(wasNear&&!chatUserScrolling())scrollChatToBottom(body);
+    else{restoreComposerOffset(body,compOffset);
+      chatScrollState.nearBottom=chatNearBottom(body);updateChatNewPill()}
+  }else if(!on&&ex){
+    var compOffset2=captureComposerOffset(body);
+    ex.remove();
+    restoreComposerOffset(body,compOffset2);
+  }
+}
+function updateChatReactionPill(th,seqKey,html){
+  var body=$("phoneBody");
+  if(!body||!chatIsOpen(th.id))return;
+  var el=body.querySelector('.chat [data-seq="'+seqKey+'"]');
+  if(!el)return;
+  var bw=el.closest(".bw");
+  if(!bw)return;
+  var before=bw.getBoundingClientRect();
+  var old=bw.querySelector(".reaction-pill,.reaction-counts");
+  if(old)old.remove();
+  if(html)bw.insertAdjacentHTML("beforeend",html);
+  var delta=bw.getBoundingClientRect().height-before.height;
+  var br=body.getBoundingClientRect();
+  if(delta&&before.top<br.top)
+    setChatScrollTop(body,body.scrollTop+delta);
+}
+function updateChatBubbleMeta(th,msg){
+  if(!msg||!chatIsOpen(th.id))return;
+  var body=$("phoneBody");
+  var el=body?body.querySelector('.chat [data-seq="'+msg.seq+'"]'):null;
+  if(el){
+    var meta=el.querySelector(".bubble-meta");
+    if(meta){
+      var readLabel="";
+      if(msg.from==="me"&&th.id==="class"&&(msg.readCount||0)>0)
+        readLabel='<span class="read-mark">既読 '+msg.readCount+"</span> ";
+      else if(msg.from==="me"&&msg.readByThem)
+        readLabel='<span class="read-mark">既読</span> ';
+      meta.innerHTML=readLabel+(msg.noticeId&&msg.day?msg.day+"日目 ":"")+
+        esc(msg.time||"");
+    }
+  }
+  updateChatReactionPill(th,msg.seq,
+    reactionPillHTML(msg.reaction||null,msg.reactionByThem||null,
+      th.id==="class"?(msg.reactions||null):null));
+}
+function removeReactPickerEl(){
+  var body=$("phoneBody");
+  if(!body)return;
+  var picker=body.querySelector(".react-picker");
+  if(!picker)return;
+  var pr=picker.getBoundingClientRect(),br=body.getBoundingClientRect();
+  var h=pr.height+14;
+  picker.remove();
+  if(pr.bottom<=br.top)
+    setChatScrollTop(body,body.scrollTop-h);
+}
+function openReactPickerEl(th,seqKey){
+  var body=$("phoneBody");
+  if(!body)return;
+  var el=body.querySelector('.chat [data-seq="'+seqKey+'"]');
+  removeReactPickerEl();
+  if(!el)return;
+  var br=body.getBoundingClientRect();
+  var offset=el.getBoundingClientRect().top-br.top;
+  var wrap=el.closest(".bw-row")||el.closest(".bw");
+  if(!wrap)return;
+  wrap.insertAdjacentHTML("afterend",reactPickerHTML(th));
+  var delta=(el.getBoundingClientRect().top-br.top)-offset;
+  if(Math.abs(delta)>0.5)setChatScrollTop(body,body.scrollTop+delta);
+  positionReactPicker();
 }
 /* リアクション選択が画面の外や端で切れないよう、最小限だけスクロールして収める */
 function positionReactPicker(){
-var body=$("phoneBody");if(!body)return;
-var picker=body.querySelector(".react-picker");if(!picker)return;
-var br=body.getBoundingClientRect(),pr=picker.getBoundingClientRect();
-var status=body.querySelector(".chat-status-bar");
-var bottomLimit=br.bottom-(status?status.getBoundingClientRect().height:0)-8;
-if(pr.bottom>bottomLimit)body.scrollTop+=pr.bottom-bottomLimit;
-else if(pr.top<br.top+8)body.scrollTop-=br.top+8-pr.top;
+  var body=$("phoneBody");if(!body)return;
+  var picker=body.querySelector(".react-picker");if(!picker)return;
+  chatScrollState.anchorGen++;
+  var br=body.getBoundingClientRect(),pr=picker.getBoundingClientRect();
+  var status=body.querySelector(".chat-status-bar");
+  var bottomLimit=br.bottom-(status?status.getBoundingClientRect().height:0)-8;
+  if(pr.bottom>bottomLimit)
+    setChatScrollTop(body,body.scrollTop+(pr.bottom-bottomLimit));
+  else if(pr.top<br.top+8)
+    setChatScrollTop(body,body.scrollTop-(br.top+8-pr.top));
 }
 /* チャット下部の小さいステータス（オンライン／オフライン・好感度） */
 function chatStatusInner(th){
@@ -13140,10 +13480,11 @@ function processPending(now){
     if(!th)return;
     if(!p.readDone&&now>=p.readAt){
       p.readDone=true;changed=true;
+ var readMsg=null;
  (S.phoneChat[p.id]||[]).forEach(function(m){
-if(m&&m.seq===p.seq){m.readByThem=true;maybeReactByThem(th,m)}
+if(m&&m.seq===p.seq){m.readByThem=true;maybeReactByThem(th,m);readMsg=m}
 });
-      if(chatIsOpen(p.id))showPhoneApp("chat",p.id);
+      if(readMsg)updateChatBubbleMeta(th,readMsg);
     }
     if(p.replyAt&&now>=p.replyAt){
       changed=true;
@@ -13173,7 +13514,7 @@ if(m&&m.seq===p.seq){m.readByThem=true;maybeReactByThem(th,m)}
     });
     if(!!typingShown[th.id]!==typing){
       typingShown[th.id]=typing;
-      if(chatIsOpen(th.id))showPhoneApp("chat",th.id);
+      setChatTyping(th,typing);
     }
   });
   if(changed&&S.started)saveGame(false);
@@ -13812,7 +14153,8 @@ function sendMyMessage(th,meText,themText,topic,followUp,gain,label){
   if(th.npcName&&gain)addAffinity({name:th.npcName},gain);
   if(themText)scheduleReply(th,meMsg.seq,themText,topic,followUp);
  saveGame(false);
-showPhoneApp("chat",th.id,{scrollBottom:true});
+if(!appendChatMessage(th,meMsg,true)&&chatIsOpen(th.id))
+  showPhoneApp("chat",th.id,{scrollBottom:true});
 sfx("talk");
 }
 /* ============================== 学校生活・学級メール ============================== */
@@ -16888,7 +17230,7 @@ function msgPlanChoose(th,key){
   if(!msgPlanEligible(th))return;
   var pers=threadPersonality(th),plan=callState().plan;
   var aff=threadAffinity(th),partner=isPartnerThread(th);
-  if(key==="abort"){msgPlanUI=null;showPhoneApp("chat",th.id);return}
+  if(key==="abort"){msgPlanUI=null;refreshChatComposer(th);return}
   if(key==="confirmPlan"&&plan){
     sendMyMessage(th,"待ち合わせの確認だよ。",
       fmtAbsClock(plan.meetAbs)+"に"+plan.placeName+"だね。忘れてないよ。待ってるね！",
@@ -16897,7 +17239,7 @@ function msgPlanChoose(th,key){
   }
   if(key==="cancelPlan"&&plan){
     msgPlanUI={threadId:th.id,stage:"cancelConfirm",kind:"play",spot:null,meetAbs:0};
-    showPhoneApp("chat",th.id);return;
+    refreshChatComposer(th);return;
   }
   if(key==="cancelYes"&&plan){
     msgPlanUI=null;
@@ -16912,7 +17254,7 @@ function msgPlanChoose(th,key){
       return;
     }
     msgPlanUI={threadId:th.id,stage:"kind",kind:"play",spot:null,meetAbs:0};
-    showPhoneApp("chat",th.id);return;
+    refreshChatComposer(th);return;
   }
   if(!msgPlanUI||msgPlanUI.threadId!==th.id)return;
   if(key==="play"||key==="drive"){
@@ -16946,8 +17288,8 @@ function msgPlanChoose(th,key){
       "invite",null,1,null);
     return;
   }
-  if(key==="backPlace"){msgPlanUI.stage="place";showPhoneApp("chat",th.id);return}
-  if(key==="backTime"){msgPlanUI.stage="time";showPhoneApp("chat",th.id);return}
+  if(key==="backPlace"){msgPlanUI.stage="place";refreshChatComposer(th);return}
+  if(key==="backTime"){msgPlanUI.stage="time";refreshChatComposer(th);return}
   if(key.indexOf("time")===0){
     var now=absMin(),meetAbs;
     if(key==="timeTomorrow")meetAbs=(S.dayCount+1)*1440+10*60;
@@ -16974,7 +17316,7 @@ function msgPlanChoose(th,key){
     if(callState().plan){
       msgPlanUI=null;
       toast("別の約束があるよ。それが終わったら誘ってね","#ffb03a");
-      showPhoneApp("chat",th.id);return;
+      refreshChatComposer(th);return;
     }
     var spot2=msgPlanUI.spot,meetAbs2=msgPlanUI.meetAbs,kind2=msgPlanUI.kind;
     msgPlanUI=null;
@@ -17565,76 +17907,24 @@ myBase,null,parsed.sender,counts);
 html2+=bubbleWrapHTML(th,"base"+bi,"them","",false,esc(m),myBase,null);
 }
 });
-    var dividerShown=false;
     (S.phoneChat[th.id]||[]).forEach(function(m){
-      if(m.unread&&!dividerShown){
+      if(chatScrollState.dividerSeq!=null&&m.seq===chatScrollState.dividerSeq)
         html2+='<div class="unread-divider">ここから未読</div>';
-        dividerShown=true;
-      }
- var readLabel="";
-if(m.from==="me"&&th.id==="class"&&(m.readCount||0)>0)
-readLabel='<span class="read-mark">既読 '+m.readCount+"</span> ";
-else if(m.from==="me"&&m.readByThem)readLabel='<span class="read-mark">既読</span> ';
- var meta=m.time?'<div class="bubble-meta">'+readLabel+
-(m.noticeId&&m.day?m.day+"日目 ":"")+esc(m.time)+"</div>":"";
-if(m.noticeId){
-html2+=bubbleWrapHTML(th,m.seq,"them","notice",true,
-(m.noticeDate?'<div class="notice-date">'+esc(m.noticeDate)+"</div>":"")+
-(m.noticeTitle?'<div class="notice-title">'+esc(m.noticeTitle)+"</div>":"")+
-esc(m.text)+meta,m.reaction||null,m.reactionByThem||null);
-}else if(isStaffThread(th)&&m.from==="them"&&m.kind==="auto"){
-html2+=bubbleWrapHTML(th,m.seq,"them","official",true,
-'<div class="official-label">お店からのお知らせ</div>'+esc(m.text)+meta,
-m.reaction||null,m.reactionByThem||null);
-}else if(th.id==="class"&&m.from==="them"){
-var parsed2=parseClassSender(m.text);
-html2+=bubbleWrapHTML(th,m.seq,"them","",false,esc(parsed2.body)+meta,
-m.reaction||null,m.reactionByThem||null,m.sender||parsed2.sender,m.reactions||null);
-}else if(th.id==="class"&&m.from==="me"){
-html2+=bubbleWrapHTML(th,m.seq,"me","",false,esc(m.text)+meta,
-m.reaction||null,m.reactionByThem||null,null,m.reactions||null);
-}else{
-html2+=bubbleWrapHTML(th,m.seq,m.from,"",false,esc(m.text)+meta,
-m.reaction||null,m.reactionByThem||null);
-}
-});
-if(typingShown[th.id])
-html2+='<div class="bw-row">'+threadIconHTML(th,true)+
-'<div class="bw them"><div class="bubble them typing">入力中<span class="dots">…</span></div></div></div>';
+      html2+=messageBubbleHTML(th,m);
+    });
+    if(typingShown[th.id])html2+=typingBubbleHTML(th);
 html2+="</div>";
 html2+='<p class="chat-hint">メッセージをタップするとリアクションできる</p>';
  if(th.developer){
 html2+='<p class="ph-note" style="margin:0 16px 16px">このスレッドはお知らせ専用です。返信はできません。</p>';
 return html2+chatStatusBarHTML(th);
 }
-var un=(isStaffThread(th)||conversationEnded(th))?null:unansweredInfo(th);
-if(un&&un.min>6*60)
-html2+='<p class="ph-note" style="margin:0 16px 8px">'+esc(th.short)+
-        'さんのメッセージに、しばらく返信していない。無視が続くと好感度が下がることがある。</p>';
- var chips="";
-var chipPool=isStaffThread(th)?(STAFF_CHIPS[th.id]||[]):TOPIC_CHIPS;
-chipPool.forEach(function(c){
-chips+='<button data-act="topic" data-arg="'+th.id+"|"+c.key+'">'+esc(c.label)+"</button>";
-});
-html2+='<div class="chat-replies topic-chips"><div class="reply-head">'+
-(isStaffThread(th)?"お店に聞く":"話題を選ぶ")+"</div>"+chips+"</div>";
-    html2+=msgPlanHTML(th);
-    var opts=replyOptionsFor(th),replies="";
-    opts.forEach(function(o){
-      replies+='<button data-act="reply" data-arg="'+th.id+"|"+o.id+'"'+
-        (o.special?' class="special"':"")+">"+esc(o.label)+"</button>";
-    });
-    if(replies)
- html2+='<div class="chat-replies"><div class="reply-head">'+
-(isStaffThread(th)?"お店への問い合わせを選ぶ":"返信を選ぶ（毎回新しい選択肢になる）")+
-(partner?"・♥は恋人への特別な返信":"")+"</div>"+replies+"</div>";
+html2+='<div id="chatComposer">'+chatComposerHTML(th)+"</div>";
     html2+='<div class="chat-free"><input id="chatFreeInput" type="text" maxlength="200" '+
       'placeholder="自由にメッセージを書く…" value="'+esc(chatDrafts[th.id]||"")+'" '+
       'data-thread="'+th.id+'" autocomplete="off">'+
       '<button data-act="free-send" data-arg="'+th.id+'">送信</button></div>';
- if(un)
-html2+='<div class="chat-ignore"><button data-act="ignore-msg" data-arg="'+th.id+
-'">今は返信しない（無視する）</button></div>';
+html2+='<div id="chatIgnoreWrap">'+chatIgnoreHTML(th)+"</div>";
 return html2+chatStatusBarHTML(th);
 }
 if(app==="jobs")return jobsHTML(param||"all");
@@ -17977,21 +18267,26 @@ chipPool2.forEach(function(c){if(c.key===tkey)chip=c});
       var cr=classReplyFor(text);
       sendMyMessage(fth,text,cr.text,"free",cr.followUp,1,null);
     }else sendMyMessage(fth,text,freeReplyFor(fth,text),"free",null,gain,null);
+    if(input)input.value="";
     return;
   }
   if(act==="react-open"){
 var rsep=arg.indexOf("|");
 if(rsep<0)return;
 var rid=arg.slice(0,rsep),rseq=arg.slice(rsep+1);
-if(reactPicker&&reactPicker.id===rid&&String(reactPicker.seq)===rseq)reactPicker=null;
-else reactPicker={id:rid,seq:rseq};
-refreshChatKeepScroll(rid);
-positionReactPicker();
+var rth0=threadById(rid);
+if(!rth0)return;
+if(reactPicker&&reactPicker.id===rid&&String(reactPicker.seq)===rseq){
+  reactPicker=null;removeReactPickerEl();
+}else{
+  reactPicker={id:rid,seq:rseq};
+  openReactPickerEl(rth0,rseq);
+}
 return;
 }
 if(act==="react-close"){
 reactPicker=null;
-refreshChatKeepScroll(arg);
+removeReactPickerEl();
 return;
 }
 if(act==="react"){
@@ -18033,7 +18328,16 @@ if(!rmsg)return;
 }
 reactPicker=null;
 saveGame(false);sfx("talk");
-refreshChatKeepScroll(parts[0]);
+removeReactPickerEl();
+if(parts[1].indexOf("base")===0){
+  var myBase=(S.msgBaseReactions||{})[parts[0]+"|"+parts[1]]||null;
+  if(parts[0]==="class"){
+    var bi2=parseInt(parts[1].slice(4),10)||0;
+    var counts2=bi2===0?{"👍":18,"🙏":6}:{"❤️":9,"👍":12};
+    if(myBase)counts2[myBase]=(counts2[myBase]||0)+1;
+    updateChatReactionPill(rth,parts[1],reactionPillHTML(myBase,null,counts2));
+  }else updateChatReactionPill(rth,parts[1],reactionPillHTML(myBase,null,null));
+}else if(rmsg)updateChatBubbleMeta(rth,rmsg);
 return;
 }
 if(act==="ignore-msg"){
