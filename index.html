@@ -81,10 +81,13 @@
   #gear{display:inline-block;min-width:30px;text-align:center;font-size:19px;font-weight:900;font-style:italic;color:#201a00;background:#ffd23f;border-radius:7px;padding:1px 6px;margin-right:7px;vertical-align:4px;box-shadow:0 3px 10px rgba(0,0,0,.5)}
   #carInfo{margin-top:5px;text-align:right}
   #carName{font-size:12px;font-weight:800;text-shadow:0 2px 6px #000}
-  #carHpBar{width:150px;margin-left:auto}
-  #carHpFill{background:linear-gradient(90deg,#37d67a,#a6f06a);width:100%}
-  #btnRepair,#btnHorn{pointer-events:auto;margin-top:6px;background:#ffd23f;color:#201a00;border:none;border-radius:999px;padding:8px 16px;font-weight:900;font-size:13px;min-height:38px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5)}
-  #btnRepair:disabled{background:#44525e;color:#aeb9c2}
+ #carHpBar{width:150px;margin-left:auto}
+#carHpFill{background:linear-gradient(90deg,#37d67a,#a6f06a);width:100%}
+#carFuelText{font-size:12px;font-weight:800;text-shadow:0 2px 6px #000;margin-top:4px}
+#carFuelBar{width:150px;margin-left:auto}
+#carFuelFill{background:linear-gradient(90deg,#e07a1e,#ffb03a);width:100%}
+#btnRepair,#btnHorn,#btnFuel{pointer-events:auto;margin-top:6px;background:#ffd23f;color:#201a00;border:none;border-radius:999px;padding:8px 16px;font-weight:900;font-size:13px;min-height:38px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+#btnRepair:disabled,#btnFuel:disabled{background:#44525e;color:#aeb9c2}
   /* driving controls : 左下=ハンドル、右下=アクセル/ブレーキ/降りる（運転中のみ表示） */
   #steerBtns{left:calc(var(--safe-l) + 18px);bottom:calc(var(--edge-bottom) + 22px);display:none;gap:12px;pointer-events:auto}
   #pedalBtns{right:calc(var(--safe-r) + 16px);bottom:calc(var(--edge-bottom) + 22px);display:none;gap:10px;align-items:flex-end;pointer-events:auto}
@@ -375,7 +378,7 @@ body:not(.started) #dialogue{display:none!important}
   #phoneBack,#phoneClose{background:rgba(255,255,255,.13);color:#fff;border:none;border-radius:999px;min-height:34px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
   #phoneClose{padding:6px 12px}
   #phoneTitle{flex:1;text-align:center;font-size:14.5px;font-weight:800;letter-spacing:.05em}
-  #phoneBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#eef1f4;overscroll-behavior:contain}
+  #phoneBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#eef1f4;overscroll-behavior:contain;overflow-anchor:none}
   #phoneHomeBar{height:18px;background:#101418;display:flex;align-items:center;justify-content:center;cursor:pointer}
   #phoneHomeBar i{display:block;width:120px;height:4.5px;border-radius:3px;background:rgba(255,255,255,.75)}
   .ph-home{background:linear-gradient(165deg,#1d4e79 0%,#2e7d6b 55%,#7fae4e 115%);min-height:100%;padding:18px 16px 22px;color:#fff}
@@ -523,10 +526,10 @@ box-shadow:0 1px 4px rgba(20,35,50,.30);line-height:1}
 .reaction-counts .rc{background:#fff;border:1px solid #e3e9ee;border-radius:999px;
 padding:1px 8px;font-size:12px;line-height:1.5;box-shadow:0 1px 4px rgba(20,35,50,.16);
 font-variant-numeric:tabular-nums}
-.react-picker{position:sticky;bottom:40px;z-index:6;display:flex;align-items:center;
-justify-content:space-between;margin:0 12px 8px;background:#fff;border-radius:999px;
+.react-picker{position:relative;z-index:6;display:flex;align-items:center;flex-wrap:wrap;
+justify-content:space-between;align-self:stretch;margin:2px 0 4px;background:#fff;border-radius:999px;
 box-shadow:0 4px 18px rgba(20,35,50,.28);padding:5px 8px}
-.react-picker button{background:none;border:none;font-size:21px;min-width:40px;min-height:42px;
+.react-picker button{background:none;border:none;font-size:20px;min-width:38px;min-height:42px;
 border-radius:50%;cursor:pointer;padding:0}
 .react-picker button.on{background:#ffe3ee}
 .react-picker button.react-close{font-size:15px;color:#7a8794;min-width:34px}
@@ -678,9 +681,18 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
       padding:6px 13px;font-size:12px;min-height:34px}
     #btnSound{bottom:calc(var(--edge-bottom) + 174px);right:calc(var(--safe-r) + 14px);
       padding:6px 13px;font-size:12px;min-height:34px}
-    #speedo{left:calc(var(--safe-l) + 16px);right:auto;bottom:calc(var(--edge-bottom) + 132px);text-align:left}
-    #carInfo{text-align:left}
-    #carHpBar{margin-left:0}
+    /* 運転中：速度・耐久・燃料は左下ハンドルの上にコンパクトにまとめ、
+       左上のHP・スタミナ・体調バーとは重ならない高さに置く */
+    #speedo{left:calc(var(--safe-l) + 14px);right:auto;bottom:calc(var(--edge-bottom) + 80px);
+      text-align:left;background:rgba(8,18,28,.62);border:1px solid rgba(255,255,255,.28);
+      border-radius:12px;padding:5px 10px 7px;max-width:228px;backdrop-filter:blur(5px)}
+    #speedNum{font-size:21px}
+    #gear{font-size:13px;min-width:22px;vertical-align:2px}
+    #carInfo{text-align:left;margin-top:2px}
+    #carName{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #carHpBar,#carFuelBar{width:132px;margin-left:0;height:6px}
+    #carFuelText{font-size:11px;margin-top:3px}
+    #btnRepair,#btnHorn,#btnFuel{margin-top:5px;padding:5px 11px;font-size:12px;min-height:30px}
     #rideText{font-size:12px}
   }
   @media (orientation:landscape) and (max-height:560px), (orientation:portrait) and (max-width:560px){
@@ -776,9 +788,12 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
 <div class="hud" id="speedo"><span id="gear">N</span><span id="speedNum">0</span> <small>km/h</small>
   <div id="carInfo">
     <div id="carName"></div>
-    <div class="bar" id="carHpBar"><i id="carHpFill"></i></div>
-    <button id="btnHorn">クラクション</button>
-    <button id="btnRepair" style="display:none">修理する</button>
+ <div class="bar" id="carHpBar"><i id="carHpFill"></i></div>
+<div id="carFuelText">燃料 --</div>
+<div class="bar" id="carFuelBar"><i id="carFuelFill"></i></div>
+<button id="btnHorn">クラクション</button>
+<button id="btnFuel" style="display:none">給油する</button>
+<button id="btnRepair" style="display:none">修理する</button>
   </div>
 </div>
 
@@ -1037,8 +1052,80 @@ function showFriendlyError(err){
   if(_errHideTimer)clearTimeout(_errHideTimer);
   _errHideTimer=setTimeout(function(){b.style.display="none"},4500);
 }
-window.addEventListener("error",function(e){showFriendlyError(e.error||e.message||e.type)});
-window.addEventListener("unhandledrejection",function(e){showFriendlyError(e.reason)});
+/* クラッシュ時の自動リスタート：エラーが起きたらセーブして再読み込みし、
+   セーブデータから続きを自動で再開する。短時間に繰り返す場合は
+   無限ループにならないよう止めて案内を出す（記録はタブを閉じるまで保持）。 */
+var CRASH_LOG_KEY="openworld-rpg-crash-restarts-v1";
+var CRASH_AUTO_KEY="openworld-rpg-crash-auto-continue-v1";
+var _crashRestarting=false,_crashStopped=false;
+function crashRestartLog(){
+  try{
+    var raw=sessionStorage.getItem(CRASH_LOG_KEY);
+    var arr=raw?JSON.parse(raw):[];
+    if(!Array.isArray(arr))return[];
+    var now=Date.now();
+    return arr.filter(function(t){return typeof t==="number"&&now-t<120000});
+  }catch(e){return[]}
+}
+function isBenignError(err){
+  var msg=String((err&&err.message)||err||"");
+  var name=String((err&&err.name)||"");
+  if(/ResizeObserver loop/i.test(msg))return true;
+  if(msg==="Script error."||msg==="Script error")return true;
+  if(name==="AbortError"||name==="NotAllowedError")return true;
+  return false;
+}
+function showCrashStopped(){
+  _crashStopped=true;
+  try{sessionStorage.removeItem(CRASH_AUTO_KEY)}catch(e){}
+  var b=document.getElementById("errBox");
+  if(!b)return;
+  if(_errHideTimer)clearTimeout(_errHideTimer);
+  b.style.display="block";
+  b.innerHTML="ごめんね、不具合が繰り返し起きているため、自動再起動を止めました。"+
+    "セーブデータは残っています。少し時間をおいてから手動で再読み込みするか、"+
+    "ブラウザを再起動して開き直してみてください。直らない場合は、"+
+    "スマホの「開発者へ」から状況を教えてください。"+
+    '<div style="margin-top:10px"><button id="crashReloadBtn" '+
+    'style="background:#ffd23f;color:#201a00;border:none;border-radius:999px;'+
+    'padding:9px 18px;font-weight:900;font-size:13px;cursor:pointer">手動で再読み込みする</button></div>';
+  var btn=document.getElementById("crashReloadBtn");
+  if(btn)btn.addEventListener("click",function(){
+    try{sessionStorage.removeItem(CRASH_LOG_KEY);
+      sessionStorage.setItem(CRASH_AUTO_KEY,"1")}catch(e){}
+    location.reload();
+  });
+}
+function handleCrash(err,source){
+  try{console.error("crash",source,err)}catch(e){}
+  if(_crashRestarting||_crashStopped)return;
+  if(isBenignError(err)){showFriendlyError(err);return}
+  var log=crashRestartLog();
+  if(log.length>=3){showCrashStopped();return}
+  _crashRestarting=true;
+  log.push(Date.now());
+  try{
+    sessionStorage.setItem(CRASH_LOG_KEY,JSON.stringify(log));
+    sessionStorage.setItem(CRASH_AUTO_KEY,"1");
+  }catch(e){}
+  /* 続きから再開できるよう、今の状態をセーブしてから再起動する */
+  try{
+    if(typeof S!=="undefined"&&S&&S.started&&!S.saveOff&&
+       typeof saveGame==="function")saveGame(false);
+  }catch(e){}
+  var b=document.getElementById("errBox");
+  if(b){
+    if(_errHideTimer)clearTimeout(_errHideTimer);
+    b.style.display="block";
+    b.textContent="ごめんね、不具合が起きたので自動で再起動します。"+
+      "セーブデータから続きを再開します…";
+  }
+  setTimeout(function(){location.reload()},900);
+}
+window.addEventListener("error",function(e){
+  handleCrash(e.error||e.message||e.type,"error")});
+window.addEventListener("unhandledrejection",function(e){
+  handleCrash(e.reason,"unhandledrejection")});
 
 /* ============================== 基本状態 ============================== */
 var $=function(id){return document.getElementById(id)};
@@ -1067,7 +1154,7 @@ function westStationName(){return place.isIchinoseki?"リンゴ畑駅":place.sho
 var S={started:false,money:1200,hp:100,stamina:100,maxStamina:100,gymDay:0,gymGainToday:0,items:{onigiri:1,juice:0,apple:0,water:0,tea:0,sports:0,bar:0,bread:0,pudding:0,coffee:0,melonpan:0,yakisoba:0,protein:0,amazake:0,ichigo:0,matcha:0,cider:0,applepie:0,tunamayo:0,bento:0,manga:0,novel:0,reference:0,cap:0,scarf:0,game:0},
   library:{loans:{},debt:0,read:{},totalBorrowed:0,noticeDay:0},
   weapon:false,equipped:false,carOwned:false,carColor:0xc1272d,wanted:0,wantedTimer:0,crimeReason:"",
-  quest:0,apples:0,job:null,jobDoneDay:0,driving:null,dialogue:null,dialogueNpc:null,lastKnownPos:null,policeSeen:false,panelOpen:false,runHeld:false,running:false,exhausted:false,
+quest:0,apples:0,job:null,jobDoneDay:0,jobDoneCount:0,driving:null,dialogue:null,dialogueNpc:null,lastKnownPos:null,policeSeen:false,panelOpen:false,runHeld:false,running:false,exhausted:false,
   quality:0,qualityMode:"high",gameMin:600,policeCooldown:0,npcCrimeTimer:38,interrogating:false,questDone:false,
   captures:0,escapes:0,lastPoliceLine:-1,inside:null,fleeTime:0,warned:false,shotToastT:0,carHpRatio:null,sub:{active:null,found:{},cleared:{},timer:24,lastId:null},
   dayCount:1,firstPerson:false,tx:[],phoneLikes:{},phonePosts:[],snsReplies:{},snsPending:[],phoneChat:{},phoneChatUsed:{},msgBaseReactions:{},msgSchedule:{nextAt:0,nextPartnerAt:0,seq:0},msgPending:[],msgChase:{},msgOptHist:{},msgTextHist:{},jobs:{status:{},appliedDay:{},pending:[],shifts:{},earned:0,guideId:null,regularId:null,attendance:null},guns:{owned:{},ammo:{pellet:0,shell:0,bullet:0,rifle:0},equipped:null,mag:0,license:false},navDest:null,msgChase:{},msgOptHist:{},
@@ -1193,7 +1280,8 @@ var SHOP_CLOSED_DAYS={
 function shopHoursFor(name){
   if(!name)return null;
   var n=String(name).replace(/の中$/,"");
-  if(n.indexOf("コンビニ")===0)return{name:n,open:0,close:24,always:true,closedDays:[]};
+ if(n.indexOf("コンビニ")===0)return{name:n,open:0,close:24,always:true,closedDays:[]};
+if(/ガソリンスタンド|給油所/.test(n))return{name:n,open:0,close:24,always:true,closedDays:[]};
   if(n==="病院"||n==="交番")return{name:n,open:0,close:24,always:true,closedDays:[]};
   if(/駅$/.test(n))return{name:n,open:0,close:24,always:true,station:true,closedDays:[]};
   if(n===place.school||n==="体育館")
@@ -1268,6 +1356,8 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 $("game").appendChild(renderer.domElement);
+renderer.domElement.addEventListener("webglcontextlost",function(e){
+  e.preventDefault();handleCrash(new Error("WebGL context lost"),"webgl")});
 var IS_SOFTWARE_GL=false;
 try{
   var glCtx=renderer.getContext();
@@ -1294,7 +1384,7 @@ sun.shadow.camera.left=-70;sun.shadow.camera.right=70;sun.shadow.camera.top=70;s
 sun.shadow.camera.near=10;sun.shadow.camera.far=320;sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.35;
 scene.add(sun);scene.add(sun.target);
 var worldGroup=null,player=null;
-var colliders=[],circles=[],npcs=[],police=[],props=[],applePickups=[],cars=[],traffic=[],landmarks=[],mapRects=[];
+var colliders=[],circles=[],npcs=[],police=[],props=[],applePickups=[],cars=[],traffic=[],landmarks=[],mapRects=[],gasStations=[];
 var interiors=[],carBlockers=[],interiorNpcDefs=[];
 var camShake=0;
 function addShake(a){camShake=Math.min(1,camShake+a)}
@@ -2457,10 +2547,63 @@ function buildKonbiniStores(){
   buildKonbini({name:"コンビニ駅前店",x:16,z:-64,door:"north",accent:0x2e8b57,clerk:"店員・佐々木さん"});
   buildKonbini({name:"コンビニ学校前店",x:52,z:-8,door:"south",accent:0x2b6cb0,clerk:"店員・高田さん"});
   buildKonbini({name:"コンビニ住宅街店",x:-64,z:-2,door:"south",accent:0xe07a1e,clerk:"店員・小野寺さん"});
-  buildKonbini({name:"コンビニリンゴ畑店",x:-34,z:112,door:"south",accent:0xc1272d,clerk:"店員・菅原さん"});
+  buildKonbini({name:"コンビニリンゴ畑店",x:-32.5,z:112,door:"south",accent:0xc1272d,clerk:"店員・菅原さん"});
   buildKonbini({name:"コンビニ南町店",x:58,z:138,door:"north",accent:0x7a4a9a,clerk:"店員・千葉さん"});
 }
 
+/* ガソリンスタンド（24時間セルフ）。敷地は道路にかからない区画に置き、
+住宅より先に建てて敷地を登録するので、家が重なって建つこともない。 */
+function buildGasStations(){
+gasStations=[];
+var defs=[
+{name:"ガソリンスタンド いちのせき中央",x:88,z:39,w:20,d:22,
+shopZ:46,pumpZ:34,signX:80,signZ:29.5,signRot:Math.PI},
+{name:"ガソリンスタンド 南町",x:62,z:80,w:22,d:20,
+shopZ:86,pumpZ:78,signX:54,signZ:88.5,signRot:0}
+];
+defs.forEach(function(def){
+layeredPlane(def.w,def.d,
+new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),
+def.x,"plaza",def.z);
+mapRects.push({x:def.x,z:def.z,w:def.w,d:def.d,color:"#f2b03a"});
+building(def.x,def.shopZ,14,6,4.2,"#f2f4f6",4,1,0,0,0xe07a1e);
+var faceZ=def.shopZ+(def.signRot?-3.06:3.06);
+signPlane(def.name,12.5,1.5,"#b01e1e","#ffffff",def.x,3.55,faceZ,def.signRot);
+signPlane("24時間セルフ給油",7,0.95,"#ffffff","#b01e1e",def.x,2.45,faceZ,def.signRot);
+/* キャノピー（給油レーンの屋根） */
+box(16.4,0.32,9.4,mat(0xf6f0e4,0.7),def.x,4.55,def.pumpZ);
+box(16.4,0.55,0.35,mat(0xe07a1e,0.6),def.x,4.35,
+def.pumpZ+(def.signRot?-4.7:4.7));
+[-7,7].forEach(function(dx){[-3.6,3.6].forEach(function(dz){
+cyl(0.22,0.22,4.4,mat(0x8a949c,0.4,0.7),def.x+dx,2.2,def.pumpZ+dz,worldGroup,10);
+addCollider(def.x+dx,def.pumpZ+dz,0.55,0.55,4.4);
+registerFootprint("pole",def.x+dx,def.pumpZ+dz,0.4,0.4);
+})});
+/* 給油機 */
+var pumps=[];
+[-4,4].forEach(function(dx){
+var px=def.x+dx;
+box(1.15,1.55,0.75,mat(0xd8dde0,0.45,0.4),px,0.78,def.pumpZ);
+box(1.15,0.42,0.78,mat(0xc1272d,0.55),px,1.38,def.pumpZ);
+box(0.72,0.5,0.06,mat(0x22303c,0.3,0.4),px,1.02,
+def.pumpZ+(def.signRot?-0.41:0.41));
+signPlane("給油",1.0,0.42,"#b01e1e","#ffffff",px,1.78,def.pumpZ,def.signRot);
+addCollider(px,def.pumpZ,1.25,0.95,1.6);
+circles.push({x:px,z:def.pumpZ,r:0.85});
+registerFootprint("pump",px,def.pumpZ,0.75,0.6);
+pumps.push({x:px,z:def.pumpZ});
+});
+/* 価格表示の看板 */
+cyl(0.09,0.09,3.4,mat(0x8a949c,0.4,0.7),def.signX,1.7,def.signZ,worldGroup,8);
+signPlane("レギュラー ¥"+FUEL_PRICE+"/L",6,1.15,"#26313c","#ffd23f",
+def.signX,3.35,def.signZ,def.signRot);
+registerFootprint("sign",def.signX,def.signZ,0.35,0.35);
+var label=labelSprite("ガソリンスタンド","#ffb03a",3.2);
+label.position.set(def.x,8.2,def.pumpZ);worldGroup.add(label);
+landmarks.push({name:def.name,x:def.x,z:def.z,type:"gas",color:"#e07a1e"});
+gasStations.push({name:def.name,x:def.x,z:def.z,pumps:pumps});
+});
+}
 function buildTown(){
   lampBulbs=[];
   /* ---- 駅（中に入れる） ---- */
@@ -2567,40 +2710,39 @@ function buildTown(){
   buildPlatformStairs(42,1,133);buildPlatformStairs(-8,-1,133);
   landmarks.push({name:"南町駅",x:20,z:134,type:"station",color:"#4db2ff"});
   /* ---- 東岸駅（環状線・東側の新駅。ホームは南北向き） ---- */
-  building(131,31,14,16,5.2,"#e6ddcb",4,2,0x51606e,0,"#2e5f7a",
+  building(131,32,14,16,5.2,"#e6ddcb",4,2,0x51606e,0,"#2e5f7a",
     {hollow:true,name:"東岸駅の中",doorSide:"east",doorW:3.2,ceilH:4.2,
      floorTex:TEX.concrete,floorColor:0xe2ddd2,wallColor:0xe8f0f2});
-  signPlane("東岸駅",9,1.7,"#173f57","#ffffff",138.15,4.5,31,Math.PI/2);
-  furn(128,25.5,1.1,5.4,1.12,0x7a8a94);
-  signPlane("きっぷうりば",5.2,0.9,"#173f57","#ffffff",127.4,2.7,25.5,Math.PI/2);
+  signPlane("東岸駅",9,1.7,"#173f57","#ffffff",138.15,4.5,32,Math.PI/2);
+  furn(128,26.5,1.1,5.4,1.12,0x7a8a94);
+  signPlane("きっぷうりば",5.2,0.9,"#173f57","#ffffff",127.4,2.7,26.5,Math.PI/2);
   signPlane("環状線　一関駅・リンゴ畑駅方面",11,1.1,"#14202c","#ffd23f",124.6,3.0,35,Math.PI/2);
-  benchSet(132,36.5,0);benchSet(128.5,36.5,0);
-  shelfUnit(125.2,31,Math.PI/2,0x2b6cb0);
-  plantPot(136.5,24.5);plantPot(136.5,37.5);
-  interiorNpcDefs.push({name:"駅員・及川さん",role:"clerk",x:127.2,z:25.5,wander:0,heading:Math.PI/2,
+  benchSet(132,37.5,0);benchSet(128.5,37.5,0);
+  shelfUnit(125.2,32,Math.PI/2,0x2b6cb0);
+  plantPot(136.5,25.5);plantPot(136.5,38.5);
+  interiorNpcDefs.push({name:"駅員・及川さん",role:"clerk",x:127.2,z:26.5,wander:0,heading:Math.PI/2,
     look:{top:0x274b73,bottom:0x2c3644,hat:"cap",hatColor:0x274b73,stripe:0xf2d13c,longHair:true}});
-  box(5.5,1.0,56,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),141,0.5,31);
-  box(0.5,0.14,56,mat(0xf2d13c,0.8),142.9,1.04,31);
-  mapRects.push({x:141,z:31,w:5.5,d:56,color:"#b9c4ca"});
+  /* ホームは大通り(z=18)を横切らないよう、道路の北側だけにする */
+  box(5.5,1.0,35,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),141,0.5,41.5);
+  box(0.5,0.14,35,mat(0xf2d13c,0.8),142.9,1.04,41.5);
+  mapRects.push({x:141,z:41.5,w:5.5,d:35,color:"#b9c4ca"});
   /* 東岸駅ホームの屋根・駅名標・階段（南北両端） */
-  box(4.6,0.22,36,mat(0x51606e,0.55,0.4),140.6,4.35,31);
-  box(0.18,0.5,36,mat(0x2e5f7a,0.6),142.8,4.02,31);
-  for(var ez=15;ez<=47;ez+=8){
+  box(4.6,0.22,24,mat(0x51606e,0.55,0.4),140.6,4.35,37);
+  box(0.18,0.5,24,mat(0x2e5f7a,0.6),142.8,4.02,37);
+  for(var ez=27;ez<=51;ez+=8){
     cyl(0.11,0.13,3.35,mat(0x5c686f,0.4,0.7),139.2,2.67,ez,worldGroup,8);
     circles.push({x:139.2,z:ez,r:0.32});
   }
-  signPlane("東岸駅",7.5,1.25,"#173f57","#ffffff",142.4,3.15,31,Math.PI/2);
-  signPlane("東岸駅",7.5,1.25,"#173f57","#ffffff",138.9,3.15,31,-Math.PI/2);
-  benchSet(140.2,22,Math.PI/2);benchSet(140.2,40,Math.PI/2);
+  signPlane("東岸駅",7.5,1.25,"#173f57","#ffffff",142.4,3.15,37,Math.PI/2);
+  signPlane("東岸駅",7.5,1.25,"#173f57","#ffffff",138.9,3.15,37,-Math.PI/2);
+  benchSet(140.2,28,Math.PI/2);benchSet(140.2,40,Math.PI/2);
   for(var si2=0;si2<5;si2++){
     var sh=1-(si2+0.5)/5;
     box(4.0,sh,1.0,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),
       141,sh/2,59+si2+0.5);
-    box(4.0,sh,1.0,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),
-      141,sh/2,3-si2-0.5);
   }
   vendingMachine(139.5,54.5,Math.PI/2,0x2b6cb0);
-  landmarks.push({name:"東岸駅",x:141,z:31,type:"station",color:"#4db2ff"});
+  landmarks.push({name:"東岸駅",x:141,z:32,type:"station",color:"#4db2ff"});
   /* ---- 交番（中に入れる） ---- */
   building(-13,-92,9,8,4.2,"#e9e4d8",3,1,0x3c5a78,0,"#274b73",
     {hollow:true,name:"交番の中",doorSide:"south",doorW:1.9,ceilH:3.3,
@@ -2736,8 +2878,9 @@ function buildTown(){
   }
   for(var hx2=30;hx2<=76;hx2+=15.5)for(var hz2=38;hz2<=56;hz2+=15)houseSpots.push([hx2+rr(-1.4,1.4),hz2,0]);
   for(var hx3=-70;hx3<=-24;hx3+=15.5)houseSpots.push([hx3,-122+rr(-2,2),0]);
-  buildHome();   /* 自分の持ち家（住宅街の南） */
-  buildGym();    /* ジム（トレーニングで最大スタミナ成長） */
+ buildHome(); /* 自分の持ち家（住宅街の南） */
+buildGym(); /* ジム（トレーニングで最大スタミナ成長） */
+buildGasStations(); /* ガソリンスタンド2か所（住宅より先に敷地を確保） */
   houseSpots.forEach(function(p){
     if(rng()>=0.88)return;
     var w=rr(8,11),d=rr(7,9),swap=Math.abs(Math.sin(p[2]))>0.5;
@@ -2831,14 +2974,16 @@ function addProp(x,z,kind){
 
 /* ============================== 街の拡大（東岸新市街・レジャー） ============================== */
 function buildExpansion(){
+  /* 東岸の店並み。東西の道路（大通り z=18・南通り z=96）を塞がないよう、
+     道路と道路の間の区画に収まる z に置く（建物の奥行きは13）。 */
   var shops=[
-    {n:"コンビニ いちのせき",c:"#e8f2e8",a:0x2e8b57,z:-34,clerk:"店員・あおいさん"},
-    {n:"スーパーまるや東岸店",c:"#f2e8d8",a:0xe07a1e,z:-8,clerk:"店員・けんさん"},
-    {n:"食堂 さくら",c:"#f2e2e2",a:0xc1272d,z:18,clerk:"店員・はなさん"},
-    {n:"本屋 ブックガーデン",c:"#e2e8f2",a:0x2b6cb0,z:44,clerk:"店員・しおりさん"},
-    {n:"服屋 モード一関",c:"#efe2f2",a:0x7a4a9a,z:70,clerk:"店員・ゆめさん"},
-    {n:"ゲームショップ ピクセル",c:"#e2f2ee",a:0x1d9e8f,z:96,clerk:"店員・れおさん"},
-    {n:"銃砲店 いちのせきアームズ",c:"#e8e2d8",a:0x5c4030,z:122,clerk:"店員・黒田さん"}
+    {n:"コンビニ いちのせき",c:"#e8f2e8",a:0x2e8b57,z:-40,clerk:"店員・あおいさん"},
+    {n:"スーパーまるや東岸店",c:"#f2e8d8",a:0xe07a1e,z:-16,clerk:"店員・けんさん"},
+    {n:"食堂 さくら",c:"#f2e2e2",a:0xc1272d,z:2,clerk:"店員・はなさん"},
+    {n:"本屋 ブックガーデン",c:"#e2e8f2",a:0x2b6cb0,z:36,clerk:"店員・しおりさん"},
+    {n:"服屋 モード一関",c:"#efe2f2",a:0x7a4a9a,z:60,clerk:"店員・ゆめさん"},
+    {n:"ゲームショップ ピクセル",c:"#e2f2ee",a:0x1d9e8f,z:80,clerk:"店員・れおさん"},
+    {n:"銃砲店 いちのせきアームズ",c:"#e8e2d8",a:0x5c4030,z:116,clerk:"店員・黒田さん"}
   ];
   shops.forEach(function(shop){
     var x=158,z=shop.z;
@@ -3013,14 +3158,44 @@ function roundedBox(w,h,d,r,material){
   return new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
 }
 /* 車種カタログ：価格が高いほど豪華で耐久値も高い */
+var FUEL_PRICE=175; /* レギュラーガソリン 1Lあたりの価格（円） */
+/* tank: タンク容量(L) / fuelUse: 走行1mあたりの消費量(L)。満タンで町を何周もできる程度 */
 var CAR_MODELS={
-  kei:     {name:"軽自動車",       price:30000, maxHp:60,  bodyW:1.60,bodyH:0.74,bodyL:3.45,cabinH:0.80,cabinL:1.95,wheelR:0.29,topSpeed:19,  accel:9.5},
-  compact: {name:"コンパクトカー", price:60000, maxHp:95,  bodyW:1.76,bodyH:0.62,bodyL:4.05,cabinH:0.58,cabinL:1.95,wheelR:0.33,topSpeed:22,  accel:11},
-  sedan:   {name:"セダン",         price:120000,maxHp:140, bodyW:1.86,bodyH:0.60,bodyL:4.65,cabinH:0.54,cabinL:2.10,wheelR:0.35,topSpeed:24.5,accel:12},
-  suv:     {name:"SUV",            price:200000,maxHp:200, bodyW:1.98,bodyH:0.86,bodyL:4.55,cabinH:0.74,cabinL:2.45,wheelR:0.42,topSpeed:23.5,accel:11.5},
-  sports:  {name:"スポーツカー",   price:350000,maxHp:300, bodyW:1.92,bodyH:0.54,bodyL:4.45,cabinH:0.46,cabinL:1.95,wheelR:0.36,topSpeed:27.5,accel:13.5},
-  supercar:{name:"スーパーカー",   price:800000,maxHp:520, bodyW:2.04,bodyH:0.48,bodyL:4.70,cabinH:0.42,cabinL:1.85,wheelR:0.37,topSpeed:32,  accel:17}
+kei: {name:"軽自動車", price:30000, maxHp:60, bodyW:1.60,bodyH:0.74,bodyL:3.45,cabinH:0.80,cabinL:1.95,wheelR:0.29,topSpeed:19, accel:9.5, tank:30,fuelUse:0.0040},
+compact: {name:"コンパクトカー", price:60000, maxHp:95, bodyW:1.76,bodyH:0.62,bodyL:4.05,cabinH:0.58,cabinL:1.95,wheelR:0.33,topSpeed:22, accel:11, tank:40,fuelUse:0.0050},
+sedan: {name:"セダン", price:120000,maxHp:140, bodyW:1.86,bodyH:0.60,bodyL:4.65,cabinH:0.54,cabinL:2.10,wheelR:0.35,topSpeed:24.5,accel:12, tank:50,fuelUse:0.0060},
+suv: {name:"SUV", price:200000,maxHp:200, bodyW:1.98,bodyH:0.86,bodyL:4.55,cabinH:0.74,cabinL:2.45,wheelR:0.42,topSpeed:23.5,accel:11.5,tank:60,fuelUse:0.0075},
+sports: {name:"スポーツカー", price:350000,maxHp:300, bodyW:1.92,bodyH:0.54,bodyL:4.45,cabinH:0.46,cabinL:1.95,wheelR:0.36,topSpeed:27.5,accel:13.5,tank:55,fuelUse:0.0090},
+supercar:{name:"スーパーカー", price:800000,maxHp:520, bodyW:2.04,bodyH:0.48,bodyL:4.70,cabinH:0.42,cabinL:1.85,wheelR:0.37,topSpeed:32, accel:17, tank:70,fuelUse:0.0120}
 };
+function fuelText(car){
+return "燃料 "+car.fuel.toFixed(1)+"/"+car.fuelMax+"L";
+}
+function nearestGasStation(x,z,maxDist){
+var best=null,bd=(maxDist||9)*(maxDist||9);
+gasStations.forEach(function(st){
+st.pumps.forEach(function(pm){
+var d=dist2(x,z,pm.x,pm.z);
+if(d<bd){bd=d;best=st}
+});
+});
+return best;
+}
+/* 燃料を消費する。残りわずか・燃料切れは運転中に知らせる */
+function consumeFuel(car,liters){
+if(!car||liters<=0||car.fuel<=0)return;
+var prev=car.fuel/car.fuelMax;
+car.fuel=Math.max(0,car.fuel-liters);
+var ratio=car.fuel/car.fuelMax;
+if(S.driving===car){
+if(car.fuel<=0&&prev>0)
+toast("燃料切れ！　エンジンが止まった。ガソリンスタンドまで行くか、止まったまま「出張給油」を頼もう","#ff8a7a");
+else if(prev>0.10&&ratio<=0.10)
+toast("燃料が残りわずか（"+fuelText(car)+"）。早めにガソリンスタンドへ","#ffb03a");
+else if(prev>0.25&&ratio<=0.25)
+toast("燃料が少なくなってきた（"+fuelText(car)+"）。ガソリンスタンドは地図で確認できる","#ffd23f");
+}
+}
 function createCar(color,opts){
   opts=opts||{};
   var model=CAR_MODELS[opts.model]||CAR_MODELS.compact;
@@ -3118,7 +3293,8 @@ function createCar(color,opts){
   var car={group:outer,inner:inner,wheels:wheels,paint:paint,paintColor:color,heading:0,speed:0,steer:0,lastHitT:0,
     lamps:g.userData.lamps||null,owned:!!opts.owned,police:!!opts.police,buyable:!!opts.buyable,
     traffic:!!opts.traffic,taxi:!!opts.taxi,lane:opts.lane||0,name:opts.name||model.name,
-    model:modelKey,modelName:model.name,price:model.price,maxHp:model.maxHp,hp:model.maxHp,
+ model:modelKey,modelName:model.name,price:model.price,maxHp:model.maxHp,hp:model.maxHp,
+fuelMax:model.tank||40,fuel:model.tank||40,fuelUse:model.fuelUse||0.005,
     topSpeed:model.topSpeed,accelPower:model.accel,bodyParts:{body:body,nose:nose,cabin:cabin},
     headlightMats:headlightMats,taillightMats:taillightMats,smokeT:0};
   cars.push(car);return car;
@@ -3201,7 +3377,8 @@ function summonCar(car){
   if(S.driving===car){toast("その車に乗っているよ","#ffd23f");return false}
   if(S.riding){toast("乗車中は手配できない。降りてから呼んでね","#ffb03a");return false}
   if(S.inside){toast("建物の中では手配できない。外に出てから呼んでね","#ffb03a");return false}
-  if(car.hp<=0){toast(car.modelName+"は壊れている。修理してから呼んでね","#ff8a7a");return false}
+ if(car.hp<=0){toast(car.modelName+"は壊れている。修理してから呼んでね","#ff8a7a");return false}
+if(car.fuel<=0){toast(car.modelName+"は燃料切れで動けない。現地で出張給油するか、ガソリンスタンドへ押して…は無理なので出張給油を頼もう","#ff8a7a");return false}
   var p=player.group.position,c=car.group.position;
   var dist=Math.hypot(p.x-c.x,p.z-c.z);
   if(dist<12){toast(car.modelName+"はもう近くにあるよ","#7ee787");return false}
@@ -3238,9 +3415,15 @@ function updateCarSummon(dt){
   var diff=Math.atan2(Math.sin(heading-car.heading),Math.cos(heading-car.heading));
   car.heading+=clamp(diff,-dt*2.2,dt*2.2);
   car.group.rotation.y=car.heading;
-  c.x+=Math.sin(car.heading)*carSummon.speed*dt;
-  c.z+=Math.cos(car.heading)*carSummon.speed*dt;
-  car.speed=carSummon.speed;
+ c.x+=Math.sin(car.heading)*carSummon.speed*dt;
+c.z+=Math.cos(car.heading)*carSummon.speed*dt;
+car.speed=carSummon.speed;
+consumeFuel(car,carSummon.speed*dt*car.fuelUse);
+if(car.fuel<=0){
+carSummon=null;car.speed=0;
+toast(car.modelName+"が燃料切れで止まってしまった。現地で出張給油を頼もう","#ff8a7a");
+saveGame(false);
+}
 }
 /* 座っている乗客の簡易フィギュア（電車・バス・車の中） */
 var PASSENGER_TOPS=[0x7a6a9a,0x2e8b6a,0xc15a7a,0x2b6cb0,0xe8a34c,0x5c7a4a,0x9a4a5a,0x44586b,0xd8d2c4,0x8a4a3a];
@@ -3280,10 +3463,11 @@ function buildCarsAndTrain(){
   var parked=[[-18,-72,Math.PI/2,0xe8e8e8,"kei"],[-11,-72,Math.PI/2,0x3a6ea8,"compact"],
     [24,32,0,0x9aa4a8,"sedan"],[24,44,0,0x5c7a4a,"kei"],[-14,34,0,0x7a4a6b,"compact"],
     [52,-30,Math.PI/2,0xd8d2c4,"suv"],[-56,44,0,0x44586b,"sedan"],[-64,-66,0,0xb23a2e,"compact"]];
-  parked.forEach(function(p){
-    var c=createCar(p[3],{model:p[4],name:"駐車中の"+CAR_MODELS[p[4]].name});
-    placeCar(c,p[0],p[1],p[2]);
-  });
+ parked.forEach(function(p){
+var c=createCar(p[3],{model:p[4],name:"駐車中の"+CAR_MODELS[p[4]].name});
+c.fuel=Math.round(c.fuelMax*(0.35+rng()*0.5)*10)/10;
+placeCar(c,p[0],p[1],p[2]);
+});
   // 自分の車（クエスト報酬のスポーツカー。入手前は非表示）
   var mine=createCar(S.carColor,{owned:true,model:"sports",name:"自分のスポーツカー"});
   placeCar(mine,-25,-72,Math.PI/2);
@@ -3297,7 +3481,8 @@ function buildCarsAndTrain(){
   var taxiLabel=labelSprite("タクシー","#7ee787",3.0);
   taxiLabel.position.y=2.75;taxiCar.group.add(taxiLabel);
   // パトカー（交番前）
-  var pc=createCar(0xf2f4f6,{police:true,model:"sedan",name:"パトカー"});
+ var pc=createCar(0xf2f4f6,{police:true,model:"sedan",name:"パトカー"});
+pc.fuel=Math.round(pc.fuelMax*0.8*10)/10;
   placeCar(pc,-13,-85.5,Math.PI/2);anim.policeCar=pc;
   // カーディーラーの販売車（価格表示付き、買える）
   var dealerCars=[
@@ -3619,7 +3804,8 @@ function updateAmbient(dt){
   [[12,18],[-34,-84],[64,-50],[84,-16],[-146,-84]].forEach(function(pt){
     townD=Math.min(townD,Math.hypot(pp.x-pt[0],pp.z-pt[1]));
   });
-  var town=(0.008+0.034*clamp(1-townD/95,0,1))*(isDay?1:0.42);
+var town=(0.008+0.034*clamp(1-townD/95,0,1))*
+(0.12+0.88*(typeof activityFactor==="function"?activityFactor():1));
   /* 川のせせらぎ */
   var riverD=Math.abs(pp.x-riverX(pp.z));
   var river=0.075*Math.pow(clamp(1-riverD/58,0,1),1.4);
@@ -3777,6 +3963,52 @@ else if(name==="break")tone(180,0.15,"triangle",0.06,0,58);
 else if(name==="siren")tone(720,0.34,"triangle",0.025,0,980);
 else if(name==="shot")tone(620,0.07,"triangle",0.07,0,120);
 else if(name==="honk")tone(370,0.18,"triangle",force?0.055:0.038);
+}
+/* 電話の着信音と発信中の呼び出し音。どちらも masterGain を通るので、
+   音量設定とミュートにそのまま従う（ミュート中は鳴らさない）。 */
+var phoneRing={timer:null,kind:null};
+function stopPhoneRing(){
+  if(phoneRing.timer){clearTimeout(phoneRing.timer);phoneRing.timer=null}
+  phoneRing.kind=null;
+}
+function phoneRingBurst(kind){
+  if(phoneRing.kind!==kind)return;
+  if(!S.muted&&S.soundVol>0){
+    if(!audioCtx){try{initAudio()}catch(e){}}
+    if(audioCtx){
+      if(audioCtx.state==="suspended")audioCtx.resume();
+      if(kind==="incoming"){
+        /* 着信音：明るい電子音のフレーズを繰り返す */
+        [1046.5,1318.5,1568,1318.5].forEach(function(f,i){
+          tone(f,0.22,"sine",0.075,i*0.17);
+          tone(f*2,0.12,"sine",0.018,i*0.17);
+        });
+      }else{
+        /* 呼び出し音：日本の電話の「プルルル…」（400Hz・約1秒） */
+        try{
+          var t=audioCtx.currentTime+0.02;
+          var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+          o.type="sine";o.frequency.value=400;
+          var lfo=audioCtx.createOscillator(),lg=audioCtx.createGain();
+          lfo.frequency.value=16;lg.gain.value=0.028;
+          lfo.connect(lg);lg.connect(g.gain);
+          g.gain.setValueAtTime(0.0001,t);
+          g.gain.exponentialRampToValueAtTime(0.055,t+0.05);
+          g.gain.setValueAtTime(0.055,t+0.92);
+          g.gain.exponentialRampToValueAtTime(0.0001,t+1.02);
+          o.connect(g);g.connect(masterGain||audioCtx.destination);
+          o.start(t);lfo.start(t);o.stop(t+1.08);lfo.stop(t+1.08);
+        }catch(e){}
+      }
+    }
+  }
+  phoneRing.timer=setTimeout(function(){phoneRingBurst(kind)},
+    kind==="incoming"?2300:3000);
+}
+function startPhoneRing(kind){
+  stopPhoneRing();
+  phoneRing.kind=kind;
+  phoneRingBurst(kind);
 }
 
 
@@ -4049,8 +4281,27 @@ function crimeBrushOffLine(npc){
 }
 /* 話しかけたときの挨拶。fallback は元のセリフ、hint はお店の営業時間など
    落としてはいけない情報（生成したセリフの後ろに付ける）。 */
+function timeGreeting(){
+var band=timeBand();
+if(band==="early"||band==="morning")return "おはよう";
+if(band==="evening"||band==="night"||band==="late")return "こんばんは";
+return "こんにちは";
+}
+function timeBandLine(npc){
+var band=timeBand(),p=personProfile(npc);
+var pools={
+early:["朝早いね。今日もいい一日になりそうだ。","朝の空気は気持ちいいね。"+p.topic+"の話でもしようか。"],
+morning:["おはよう。今日の予定は決まってる？","朝の町は静かでいいね。"+p.phrase+"。"],
+noon:["お昼はもう食べた？　"+p.fav+"がおすすめだよ。","昼間は町もにぎやかだね。"],
+afternoon:["午後も頑張ろうね。"+p.spot+"で一息つくのもいいよ。","おやつの時間が待ち遠しいね。"],
+evening:["夕方だね。今日はお疲れさま。","夕焼けがきれいだね。帰り道に気をつけて。"],
+night:["こんばんは。夜の町は静かだね。","もう暗くなったね。街灯のある道を選んで帰ろう。"],
+late:["こんな時間まで起きてるんだね。夜道に気をつけて。","深夜の町は静かだね。無理せず休んでね。"]
+};
+return pickBondLine(npc,pools[band]||pools.afternoon);
+}
 function bondLine(npc,fallback,hint){
-  var bond=bondInfo(npc),p=personProfile(npc);
+var bond=bondInfo(npc),p=personProfile(npc);
   var suffix=hint?"　"+hint:"";
   if(crimeLevel()>=2&&npc.role!=="police"&&npc.role!=="nurse"&&npc.role!=="cat"&&
      bond.tier>=1&&(npc.talkCount%2===1))
@@ -4071,9 +4322,9 @@ function bondLine(npc,fallback,hint){
       "今日も会えたね♥　"+p.spot+"でゆっくりしようか。"])+suffix;
   var pool=[];
   if(bond.tier===0){
-    pool=[fallback,
-      "こんにちは。"+p.phrase+"。",
-      "こんにちは。"+p.topic+"のこと、知ってる？"];
+pool=[fallback,timeBandLine(npc),
+timeGreeting()+"。"+p.phrase+"。",
+timeGreeting()+"。"+p.topic+"のこと、知ってる？"];
   }else if(bond.tier===1){
     pool=[personSignature(npc,"greet"),fallback,
       "あ、また会えたね。"+p.topic+"の話、また聞いてくれる？",
@@ -4101,8 +4352,9 @@ function bondLine(npc,fallback,hint){
   }else if(bond.tier>=1){
     pool=pool.concat(personalityBondLine(npc,bond.tier));
   }
-  var line=pickBondLine(npc,pool);
-  return line===fallback?line:line+suffix;
+pool.push(timeBandLine(npc),timeBandLine(npc));
+var line=pickBondLine(npc,pool);
+return line===fallback?line:line+suffix;
 }
 /* 一緒に遊んでいる間に話しかけたときのセリフ */
 function hangoutLine(npc){
@@ -4213,7 +4465,8 @@ function chatterLines(npc){
     night:["夜は気をつけて帰ろう","街灯のある道を選ぼう","星がよく見えるね"],
     late:["そろそろ家に帰る時間だ","深夜の町は静かだね","コンビニの明かりが頼もしい"]
   };
-  lines=lines.concat(bandLines[ctx.band]||[]);
+var bl=bandLines[ctx.band]||[];
+lines=lines.concat(bl,bl,bl); /* 時間帯の話題を出やすくする */
   /* 季節 */
   var seasonLines={
     "春":["桜が咲くのが楽しみだね","リンゴの花が白くてきれいだ","春の風が気持ちいい"],
@@ -4291,9 +4544,9 @@ function greetLine(npc){
   else if(gbond.tier>=1)pool.push("あ、また会えたね","こんにちは",gprof.phrase);
   if(ctx.weather==="雨")pool.push("雨だね。傘は大丈夫？","足元に気をつけてね");
   if(ctx.weather==="雪")pool.push("雪だね。滑らないでね","寒いけどきれいだね");
-  if(ctx.band==="early"||ctx.band==="morning")pool.push("おはようございます","おはよう。いい朝だね");
-  else if(ctx.band==="evening"||ctx.band==="night")pool.push("こんばんは。お疲れさまです","こんばんは。気をつけて帰ってね");
-  else if(ctx.band==="late")pool.push("こんばんは。遅くまでお疲れさま","夜道に気をつけてね");
+if(ctx.band==="early"||ctx.band==="morning")pool.push("おはようございます","おはよう。いい朝だね","おはよう。今日も頑張ろう");
+else if(ctx.band==="evening"||ctx.band==="night")pool.push("こんばんは。お疲れさまです","こんばんは。気をつけて帰ってね","こんばんは。今日はどうだった？");
+else if(ctx.band==="late")pool.push("こんばんは。遅くまでお疲れさま","夜道に気をつけてね","こんな時間にどうしたの？");
   else pool.push(npc.role==="police"?"こんにちは。ご安全に":"こんにちは","こんにちは。いい天気ですね");
   if(ctx.age==="child")pool.push("やっほー！　元気？","ねえねえ、こんにちは！");
   if(ctx.age==="elder")pool.push("こんにちは。無理してないかい？","今日もいい日だねぇ");
@@ -5193,7 +5446,11 @@ function addDaily(dayKey,valKey,amount){
   e[valKey]=(e[valKey]||0)+amount;
   return e[valKey];
 }
-function jobDoneToday(){return S.jobDoneDay===S.dayCount}
+var DAY_JOB_LIMIT=3; /* 日雇いバイトは、どの仕事でも合わせて1日3回まで */
+function jobsDoneTodayCount(){
+return S.jobDoneDay===S.dayCount?Math.max(0,S.jobDoneCount||0):0;
+}
+function jobDoneToday(){return jobsDoneTodayCount()>=DAY_JOB_LIMIT}
 function jobPayMult(){
   var lv=crimeLevel();
   if(lv>=3)return 0;                 /* 指名手配中は仕事を紹介してもらえない */
@@ -5203,7 +5460,7 @@ function jobPayMult(){
 }
 function adjustedJobPay(base){return Math.max(0,Math.round(base*jobPayMult()/10)*10)}
 function jobRefusalText(){
-  if(jobDoneToday())return "今日はもう日雇いバイトをしたよ。日雇いバイトは1日1回まで。また明日頼むね。";
+if(jobDoneToday())return "今日はもう日雇いバイトを"+DAY_JOB_LIMIT+"回したよ。日雇いバイトは1日"+DAY_JOB_LIMIT+"回まで。また明日頼むね。";
   if(crimeLevel()>=3)return "評判が悪すぎて、今は仕事を紹介できない。まずは警察や町の人の信頼を取り戻してくれ。";
   return "";
 }
@@ -5315,6 +5572,9 @@ function completeJob(pay,label,good){
   var isRegular=!!(doneDef&&isRegularListing(doneDef));
   S.job=null;records().jobsDone++;
   var beforeJobTier=doneDef?jobTitle(doneDef).tier:0;
+  var perkDef=doneDef&&typeof jobPerk==="function"?jobPerk(doneDef):null;
+  var allowancePay=0,bonusPay=0;
+  var workDay=(doneJob&&doneJob.startDay)||S.dayCount;
   if(doneListing){
     var js=jobsState();
     js.shifts[doneListing]=(js.shifts[doneListing]||0)+1;
@@ -5323,16 +5583,51 @@ function completeJob(pay,label,good){
        連続出勤（goodStreak）が長いほど評価される。 */
     js.eval[doneListing]=(js.eval[doneListing]||0)+(good?14:10)+
       (isRegular?Math.min(6,attendanceState().goodStreak||0):0);
-    js.earned=(js.earned||0)+pay;
+    /* 仕事ごとの手当（勤務1回ごと）とボーナス（勤務回数が一定数ごと）。
+       ボーナスはカレンダーの「賞」の日に勤務を完了すると支給される。 */
+    if(perkDef&&perkDef.allowance)allowancePay=perkDef.allowance;
+    if(perkDef&&perkDef.bonus&&perkDef.every&&
+        js.shifts[doneListing]%perkDef.every===0)
+      bonusPay=jobBonusAmount(doneDef);
+    js.earned=(js.earned||0)+pay+allowancePay+bonusPay;
+    if(bonusPay)js.bonusEarned=(js.bonusEarned||0)+bonusPay;
+    if(typeof recordWorkLog==="function"){
+      recordWorkLog(workDay,doneListing,"worked");
+      if(bonusPay)recordWorkLog(workDay,doneListing,"bonus",bonusPay);
+    }
     if(doneListing==="library-helper"||doneListing==="online-tutor")S.studyXp=(S.studyXp||0)+10;
   }
   if(isRegular){
-    /* 正規雇用は出勤扱い。日雇いバイトの1日1回枠は消費しない */
-    onRegularWorked((doneJob&&doneJob.startDay)||S.dayCount);
-  }else{
-    S.jobDoneDay=(doneJob&&doneJob.startDay)||S.dayCount;  /* 日雇いバイトは1日1回まで */
-  }
-  reward(pay,label);
+/* 正規雇用は出勤扱い。日雇いバイトの1日3回枠は消費しない */
+onRegularWorked((doneJob&&doneJob.startDay)||S.dayCount);
+}else{
+var jdDay=(doneJob&&doneJob.startDay)||S.dayCount;
+if(S.jobDoneDay===jdDay)S.jobDoneCount=(S.jobDoneCount||0)+1;
+else{S.jobDoneDay=jdDay;S.jobDoneCount=1}
+}
+  if(doneDef&&(allowancePay||bonusPay)){
+    S.money+=pay+allowancePay+bonusPay;
+    recordTx(label,pay);
+    if(allowancePay)
+      recordTx(doneDef.employer+" "+perkDef.allowanceName,allowancePay);
+    if(bonusPay)
+      recordTx(doneDef.employer+" "+perkDef.bonusName,bonusPay);
+    sfx("coin");
+    toast(label+"　+"+fmtMoney(pay)+
+      (allowancePay?"＋"+perkDef.allowanceName+fmtMoney(allowancePay):"")+
+      (bonusPay?"＋"+perkDef.bonusName+fmtMoney(bonusPay):"")+
+      "（合計"+fmtMoney(pay+allowancePay+bonusPay)+"）",
+      bonusPay?"#ffd23f":"#7ee787");
+    updateHUD();
+    if(bonusPay){
+      var bonusName=perkDef.bonusName,bonusAmt=bonusPay,bonusEvery=perkDef.every;
+      setTimeout(function(){
+        toast("🎉 "+bonusName+" "+fmtMoney(bonusAmt)+"が支給された！　次回はあと"+
+          bonusEvery+"回勤務で支給（カレンダーの「賞」の印）","#ffd23f");
+        sfx("quest");
+      },1900);
+    }
+  }else reward(pay,label);
   if(good)goodDeed(3,"job");
   if(doneDef&&jobTitle(doneDef).tier>beforeJobTier){
     var newTitle=jobTitle(doneDef);
@@ -5341,7 +5636,7 @@ function completeJob(pay,label,good){
         (newTitle.current.payBonus>0?"　報酬+"+Math.round(newTitle.current.payBonus*100)+"%":""),
         "#ffd23f");
       sfx("quest");
-    },1600);
+    },bonusPay?3800:1600);
   }
   checkCitizenRankUp();
   saveGame(false);updateHUD();
@@ -5582,7 +5877,8 @@ function talkTo(npc){
           {name:"佐藤さん",text:"運転は安全に。無茶をすれば警察に止められるからね。"}
         ],function(){
           reward(3000,"ミッション報酬");
-          S.carOwned=true;if(anim.myCar)anim.myCar.group.visible=true;
+ S.carOwned=true;
+if(anim.myCar){anim.myCar.group.visible=true;anim.myCar.fuel=anim.myCar.fuelMax}
           setQuest(8);toast("車を入手した！　駅前駐車場の赤い車に乗れる","#ffd23f");sfx("quest");
         });
       }else{
@@ -6089,7 +6385,7 @@ function renderItems(){
   ownedCars.forEach(function(c){
     var cost=repairCost(c);
     row("車："+c.modelName+"（"+fmtMoney(c.price)+"）",
-      "耐久 "+Math.ceil(c.hp)+"/"+c.maxHp+(c.hp<=0?"・壊れて走れない":"")+"・売却査定 "+fmtMoney(sellPrice(c))+"（カーディーラーで売れる）",
+ "耐久 "+Math.ceil(c.hp)+"/"+c.maxHp+(c.hp<=0?"・壊れて走れない":"")+"・"+fuelText(c)+(c.fuel<=0?"・燃料切れ":"")+"・売却査定 "+fmtMoney(sellPrice(c))+"（カーディーラーで売れる）",
       cost>0?"修理 "+fmtMoney(cost):null,
       cost>0?function(){if(repairCar(c))renderItems()}:null,
       cost>0&&S.money<cost);
@@ -7148,7 +7444,7 @@ function renderKonbini(){
   rows.appendChild(libraryRow(
     jobListing?"日雇いバイト募集中："+jobListing.title:"バイトの求人について",
     jobListing?"店員の"+store.clerk+"に話を聞いて、その場で申し込めます。日雇い報酬は1回"+
-      fmtMoney(adjustedJobPay(jobListing.pay))+"（日雇いバイトは1日1回まで・勤務 "+
+fmtMoney(adjustedJobPay(jobListing.pay))+"（日雇いバイトは1日3回まで・今日"+jobsDoneTodayCount()+"/3回・勤務 "+
       workWindowLabel(listingWorkHours(jobListing))+"）。"
       :"この店では今は募集していません。駅前店で店員バイトを募集しています。",
     jobListing?jobStatusLabel(jobListing.id):"案内",[
@@ -7300,8 +7596,8 @@ function sellCar(car){
     car.owned=false;car.group.visible=false;
   }else{
     /* 売った車は整備されて販売車として駐車場に戻る */
-    car.owned=false;car.buyable=true;car.name="販売中の"+car.modelName;
-    car.hp=car.maxHp;updateCarDamageVisual(car);
+ car.owned=false;car.buyable=true;car.name="販売中の"+car.modelName;
+car.hp=car.maxHp;car.fuel=car.fuelMax;updateCarDamageVisual(car);
     if(car.home)placeCar(car,car.home.x,car.home.z,car.home.heading);
     if(car.priceLabel)car.priceLabel.visible=true;
   }
@@ -8166,7 +8462,7 @@ function socialChoices(npc){
   if(S.lover===npc.name&&aff>=90&&!S.spouse)
     choices.push({label:"プロポーズする（指輪¥30,000）",action:function(){propose(npc)}});
   if(npc.role==="student"||npc.role==="student2")
-    choices.push({label:jobDoneToday()?"家庭教師【日雇い】（今日は日雇い済み）":"家庭教師をする【日雇い】（クイズ3問・1日1回）",
+    choices.push({label:jobDoneToday()?"家庭教師【日雇い】（今日は3回済み）":"家庭教師をする【日雇い】（クイズ3問・今日"+jobsDoneTodayCount()+"/3回）",
       action:function(){tutorJob(npc)}});
   choices.push({label:"やめる",action:null});
   return choices;
@@ -8620,12 +8916,24 @@ function onNewDay(){
   /* 正規雇用の勤怠（無断欠勤・減給・解雇）を前日まで確定する */
   processRegularAttendance();
   var regToday=regularListing();
+  var bonusTodayList=(typeof hiredJobListings==="function")
+    ?hiredJobListings().filter(function(l){
+      var nb=nextBonusInfo(l);return nb&&nb.day===S.dayCount}):[];
   if(regToday&&isRegularWorkDay(regToday,S.dayCount)){
     var attToday=attendanceState();
     if(attToday.lastWorkDay!==S.dayCount&&attToday.paidLeaveDay!==S.dayCount&&
        attToday.noticeDay!==S.dayCount)
       toast("今日は"+regToday.employer+"の出勤日（日当"+fmtMoney(dailyAllowance(regToday))+
-        "）。休むなら仕事の欠席連絡か有給申請を","#9be7ff");
+        "）。休むなら仕事の欠席連絡か有給申請を"+
+        (bonusTodayList.length?"。今日出勤を完了すると"+
+          bonusTodayList.map(function(l){var nb=nextBonusInfo(l);
+            return nb.name+" "+fmtMoney(nb.amount)}).join("、")+"も支給される":""),
+        "#9be7ff");
+  }else if(bonusTodayList.length){
+    toast("今日は"+bonusTodayList.map(function(l){return l.title}).join("、")+
+      "の勤務日。勤務を完了すると"+
+      bonusTodayList.map(function(l){var nb=nextBonusInfo(l);
+        return nb.name+" "+fmtMoney(nb.amount)}).join("、")+"が支給される","#ffd23f");
   }
   /* 学校の欠席（正規雇用中は学校ではなく仕事の欠席連絡になる） */
   var yesterday=S.dayCount-1;
@@ -8735,8 +9043,29 @@ function updateLife(dt){
     }else if(n.role==="guard"){
       n.group.visible=!schoolOpen||hNow>=16;
       n.away=false;
-    }else if(n.inside&&n!==S.dialogueNpc){
-      /* 店の人は営業時間だけ店内にいる（コンビニ等24時間の店は常駐） */
+}else if(!n.inside&&!n.crowd&&
+["cat","police","station"].indexOf(n.role)<0&&
+n!==S.dialogueNpc&&!n.pairWith&&!n.transit&&
+!(n.followUntil&&n.followUntil>absMin())&&
+S.spouse!==n.name&&S.lover!==n.name){
+/* 名前のついた住民は時間帯で帰宅・外出する。子供は19時以降出歩かない */
+var outNow=npcOutNow(n);
+if(outNow){
+if(n.away){
+n.away=false;n.group.visible=true;
+n.group.position.set(n.homeX,0,n.homeZ);
+n.state="idle";n.timer=rr(0.5,3);
+}
+}else if(!n.away){
+var pd=player?Math.hypot(n.group.position.x-player.group.position.x,
+n.group.position.z-player.group.position.z):999;
+/* 近くで急に消えないよう、離れてから帰宅させる。22時以降は必ず帰宅 */
+if(pd>35||hNow>=22||hNow<5){
+n.away=true;n.group.visible=false;n.sitting=false;
+}
+}
+}else if(n.inside&&n!==S.dialogueNpc){
+/* 店の人は営業時間だけ店内にいる（コンビニ等24時間の店は常駐） */
       var shopH=shopHoursFor(n.inside.name);
       if(shopH&&!shopH.always){
         var shopOpenNow=isShopOpen(n.inside.name);
@@ -9183,10 +9512,10 @@ sessions:playStats().sessions,firstPlayedAt:playStats().firstPlayedAt,
 lastPlayedAt:playStats().lastPlayedAt},
 feedbackDraft:normalizeFeedbackDraft(S.feedbackDraft),
 feedbackHistory:normalizeFeedbackHistory(S.feedbackHistory),records:normalizeRecords(S.records),
-    jobDoneDay:S.jobDoneDay,econ:econState(),library:S.library,
+jobDoneDay:S.jobDoneDay,jobDoneCount:S.jobDoneCount||0,econ:econState(),library:S.library,
     player:{x:p.x,z:p.z,heading:player?player.heading:1.05},
     cars:ownedCarsList().map(function(c){
-      return{model:c.model,mine:c===anim.myCar,color:c.paint.color.getHex(),hp:c.hp,
+ return{model:c.model,mine:c===anim.myCar,color:c.paint.color.getHex(),hp:c.hp,fuel:c.fuel,
         boughtDay:c.boughtDay||0,
         x:c.group.position.x,z:c.group.position.z,heading:c.heading};
     })};
@@ -9299,6 +9628,8 @@ S.feedbackHistory=normalizeFeedbackHistory(d.feedbackHistory);
 S.records=normalizeRecords(d.records);
 if(!d.records){S.records.totalEarned=(d.tx||[]).reduce(function(a,t){return a+(t&&t.amount>0?t.amount:0)},0);S.records.charity=(d.crimeProfile&&d.crimeProfile.goodDeeds)||0;S.records.subClears=subClearTotal()}
 S.jobDoneDay=(typeof d.jobDoneDay==="number")?d.jobDoneDay:0;
+S.jobDoneCount=(typeof d.jobDoneCount==="number")?Math.max(0,Math.min(DAY_JOB_LIMIT,d.jobDoneCount))
+:(S.jobDoneDay===S.dayCount?1:0);
   S.econ=(d.econ&&typeof d.econ==="object")?d.econ:{};
   econState();
   updatePhoneBadge();
@@ -9321,7 +9652,8 @@ S.jobDoneDay=(typeof d.jobDoneDay==="number")?d.jobDoneDay:0;
     car.boughtDay=cd.boughtDay||0;
     car.name="自分の"+car.modelName;
     car.paintColor=cd.color;car.paint.color.set(cd.color);
-    car.hp=clamp(cd.hp,0,car.maxHp);updateCarDamageVisual(car);
+ car.hp=clamp(cd.hp,0,car.maxHp);updateCarDamageVisual(car);
+car.fuel=cd.fuel==null?car.fuelMax:clamp(cd.fuel,0,car.fuelMax);
     placeCar(car,cd.x,cd.z,cd.heading);
     if(car.priceLabel)car.priceLabel.visible=false;
     if(car===anim.myCar){S.carOwned=true;S.carHpRatio=car.hp/car.maxHp}
@@ -9530,7 +9862,8 @@ var carModels=["kei","compact","sedan","suv","sports","supercar"];
     if(!c||carModels.indexOf(c.model)<0)return;
     cars.push({model:c.model,mine:bool(c.mine),
       color:Math.floor(num(c.color,0xc1272d,0,0xffffff)),
-      hp:num(c.hp,100,0,100000),boughtDay:num(c.boughtDay,0,0,100000),
+ hp:num(c.hp,100,0,100000),fuel:(c.fuel==null?null:num(c.fuel,40,0,200)),
+boughtDay:num(c.boughtDay,0,0,100000),
       x:num(c.x,0,-400,400),z:num(c.z,0,-400,400),heading:num(c.heading,0,-100,100)});
   });
   var lib=(d.library&&typeof d.library==="object")?d.library:{};
@@ -9566,7 +9899,21 @@ var carModels=["kei","compact","sedan","suv","sports","supercar"];
         jobStatusMap[id]=jobsIn.status[id];
     });
   var attIn=(jobsIn.attendance&&typeof jobsIn.attendance==="object")?jobsIn.attendance:{};
+  var workLogSan={};
+  if(jobsIn.workLog&&typeof jobsIn.workLog==="object")
+    Object.keys(jobsIn.workLog).slice(-400).forEach(function(day){
+      if(!/^\d{1,6}$/.test(day)||!Array.isArray(jobsIn.workLog[day]))return;
+      var list=jobsIn.workLog[day].slice(-8).filter(function(x){
+        return x&&typeof x.id==="string"&&/^[a-z0-9-]{1,40}$/.test(x.id)&&
+          ["worked","leave","absence","unexcused","bonus"].indexOf(x.kind)>=0;
+      }).map(function(x){
+        return{id:x.id,kind:x.kind,amount:Math.floor(num(x.amount,0,0,1e9))}});
+      if(list.length)workLogSan[day]=list;
+    });
   var jobsSan={status:jobStatusMap,
+    hiredDay:numMap(jobsIn.hiredDay,100000),
+    workLog:workLogSan,
+    bonusEarned:Math.floor(num(jobsIn.bonusEarned,0,0,1e12)),
     appliedDay:numMap(jobsIn.appliedDay,100000),
     pending:Array.isArray(jobsIn.pending)?jobsIn.pending.slice(0,20).filter(function(x){
       return x&&typeof x.id==="string"&&/^[a-z0-9-]{1,40}$/.test(x.id);
@@ -9740,7 +10087,8 @@ var carModels=["kei","compact","sedan","suv","sports","supercar"];
     feedbackDraft:normalizeFeedbackDraft(d.feedbackDraft),
     feedbackHistory:normalizeFeedbackHistory(d.feedbackHistory),
     records:normalizeRecords(d.records),
-    jobDoneDay:num(d.jobDoneDay,0,0,100000),
+jobDoneDay:num(d.jobDoneDay,0,0,100000),
+jobDoneCount:(d.jobDoneCount==null?null:num(d.jobDoneCount,0,0,3)),
     econ:numMap(d.econ,1e12),
     library:{loans:loans,debt:Math.floor(num(lib.debt,0,0,1000000)),
       read:boolMap(lib.read),
@@ -10157,6 +10505,10 @@ function calendarEntriesForDay(day){
         (day===ev.startDay?" 初日":day===ev.startDay+ev.days-1?" 最終日":""),kind:"event"});
   });
   if(day>1&&(day-1)%30===0)out.push({label:"誕生日（"+(17+(day-1)/30)+"歳）",kind:"birthday"});
+  /* 採用中の仕事の出勤日・勤務日・休日・有給・欠勤・ボーナス */
+  if(typeof jobCalendarEntriesForDay==="function"){
+    try{out=out.concat(jobCalendarEntriesForDay(day))}catch(e){}
+  }
   return out;
 }
 function updateElectionDaily(){
@@ -10409,8 +10761,36 @@ $("phoneBody").addEventListener("keydown",function(ev){
     phoneAction("free-send",ev.target.getAttribute("data-thread"));
   }
 });
-function showPhoneApp(app,param){
+/* チャットのスクロール位置を常時記録する。
+   「一番下付近」は返信ボタン等を含む全体ではなく、メッセージ一覧の末尾で判定する */
+var chatScrollState={id:null,top:0,nearMsgBottom:true,token:0};
+function chatNearMsgBottom(body){
+  if(!body)return true;
+  var list=body.querySelector(".chat");
+  if(!list)return body.scrollHeight-body.scrollTop-body.clientHeight<140;
+  var listBottom=list.offsetTop+list.offsetHeight;
+  return listBottom-(body.scrollTop+body.clientHeight)<120;
+}
+function bindChatScroll(){
+  var body=$("phoneBody");
+  if(!body||body._chatScrollBound)return;
+  body._chatScrollBound=true;
+  body.addEventListener("scroll",function(){
+    if(phoneApp!=="chat")return;
+    chatScrollState.id=phoneParam;
+    chatScrollState.top=body.scrollTop;
+    chatScrollState.nearMsgBottom=chatNearMsgBottom(body);
+    chatScrollState.token++;
+  },{passive:true});
+}
+function showPhoneApp(app,param,opts){
 if(app!=="chat"||!reactPicker||reactPicker.id!==param)reactPicker=null;
+bindChatScroll();
+var body0=$("phoneBody");
+var sameChat=app==="chat"&&phoneApp==="chat"&&phoneParam===param;
+var prevTop=sameChat&&chatScrollState.id===param?chatScrollState.top:(body0?body0.scrollTop:0);
+var prevNearBottom=sameChat&&chatScrollState.id===param
+  ?chatScrollState.nearMsgBottom:chatNearMsgBottom(body0);
 phoneApp=app;phoneParam=param||null;
   $("phoneClock").textContent=clockText();
   $("phoneBack").style.visibility=app==="home"?"hidden":"visible";
@@ -10421,10 +10801,35 @@ phoneApp=app;phoneParam=param||null;
     car:"マイカー",jobs:"求人情報",jobdetail:"求人の詳細",settings:"設定・セーブ",camera:"カメラ",photos:"写真",photo:"写真",profile:"犯罪プロファイル",school:(typeof regularListing==="function"&&regularListing()?"仕事の連絡":S.droppedOut?"社会人":"学校"),onlineshop:"オンラインショップ",health:"健康",
 ranking:"プレイ時間ランキング",feedback:"開発者へ",help:"遊び方ガイド",calendar:"カレンダー"};
   $("phoneTitle").innerHTML=appIconSvg(app)+esc(titles[app]||"ホーム");
-  var body=$("phoneBody");
-  body.innerHTML=phoneHTML(app,param);
-  if(app==="chat"){markThreadRead(param);body.scrollTop=body.scrollHeight}
-  else body.scrollTop=0;
+ var body=$("phoneBody");
+body.innerHTML=phoneHTML(app,param);
+if(app==="chat"){
+markThreadRead(param);
+/* 同じチャットを開いたままの再描画（新着・既読・入力中・リアクションなど）では、
+読んでいる位置を勝手に動かさない。新着（opts.followNew）のときだけ、
+メッセージ末尾付近を見ていた場合に追従する。
+自分が送信したときは opts.scrollBottom で一番下へ。 */
+if(opts&&opts.scrollBottom)body.scrollTop=body.scrollHeight;
+else if(sameChat&&!(opts&&opts.followNew&&prevNearBottom)){
+  body.scrollTop=prevTop;
+  /* 再描画直後のレイアウト確定でずれた分も戻す（その間に自分で
+     スクロールしていたら邪魔しない） */
+  var restoreToken=chatScrollState.token;
+  var restoreTop=prevTop;
+  requestAnimationFrame(function(){
+    if(phoneApp==="chat"&&phoneParam===param&&chatScrollState.token===restoreToken)
+      body.scrollTop=restoreTop;
+  });
+  setTimeout(function(){
+    if(phoneApp==="chat"&&phoneParam===param&&chatScrollState.token===restoreToken)
+      body.scrollTop=restoreTop;
+  },60);
+}
+else body.scrollTop=body.scrollHeight;
+chatScrollState.id=param;chatScrollState.top=body.scrollTop;
+chatScrollState.nearMsgBottom=chatNearMsgBottom(body);
+}
+else body.scrollTop=0;
   updatePhoneBadge();
   if(app==="map"){var cv=$("phoneMap");if(cv){bindMapTap(cv,function(){drawBigMap(cv)});drawBigMap(cv)}}
    body.onkeydown=function(e){
@@ -10473,6 +10878,47 @@ if(e.target&&(e.target.id==="fbCategory"||e.target.id==="fbInclude"))saveGame(fa
 id は一度使ったら変えない・再利用しないこと（配信済み判定に使うため）。
 新しいお知らせはゲーム開始後に未読で1回だけ届き、既読状態はセーブに残る。 */
 var DEVELOPER_NOTICES=[
+{id:"2026-12-16-job-calendar-bonus-phone",date:"2026年12月16日",
+title:"仕事の印・ボーナスと日雇い3回、電話、車の燃料、夜の人出を直しました",
+body:"仕事と電話の仕組みを変えました。\n\n"+
+"\n"+
+"・仕事に採用されると、スマホのカレンダーに勤務日の印が付くようになりました。正規雇用は出勤日に「出」、休日に「休」、バイトは勤務日に「勤」、働いた日は「済」、有給は「有」、欠勤は「欠」です。採用前の日には印が付きません。\n"+
+"・仕事によってボーナスや手当が付きました。コンビニ店員の皆勤ボーナス、配達の無事故ボーナスと交通費、新聞配達の早朝手当、正規雇用の賞与（市役所の期末賞与、駅員の安全賞与、営業の成果賞与など）といった具合です。条件と金額は求人の詳細で確認できます。\n"+
+"・ボーナスは勤務回数が一定数に達した勤務の完了時に支給されます。支給見込み日にはカレンダーに「賞」の印が付き、「仕事の予定・ボーナス」であと何回かと支給見込み日が見られます。見込み日は勤務日に毎回出勤した場合の予定で、有給・欠勤や別のバイトをした日は後ろへずれます。\n"+
+"・手当は勤務1回ごとに報酬・日当とは別に支給されます。有給の日は日当のみで、手当とボーナスの勤務回数には入りません。正規雇用で減給中の間は賞与も同じ割合で減ります。\n\n"+
+"\n"+
+"・電話の出やすさが時間帯と相手で変わるようになりました。友達感覚で気軽に出る人（社交的・明るい・せっかちで仲がいい相手や恋人）はすぐ出ますが、知り合い・慎重・まじめな人やお店の人はそうではありません。連絡先に今の出やすさが表示されます。\n"+
+"・授業中・仕事中・深夜は出にくく、出ても手短な通話になります。お店の人は営業時間内ならお店の電話として出ますが、営業時間外はお店の留守番電話になります。\n"+
+"・出なかったら留守電にメッセージを残せます。相手によっては、授業や仕事が終わったころに折り返し電話やメッセージが来ます。短時間に何度もかけ直すと、かえって出にくくなります。\n"+
+"・相手からかかってくる電話も、社交的な人や恋人が中心になりました。お店の人から私用電話は来ません。\n\n"+
+"【建物と道路】\n"+
+"・ゲームショップ ピクセルが南通りの真上にあって道路を塞いでいたので、道路と道路の間の区画へ移しました。同じ東岸の店並みで大通りの上にあった食堂さくらも移し、店並み全体を道路にかからない配置に直しました。\n"+
+"・他の建物も全部調べ、東岸駅の建物とホームが大通りにかかっていた点と、コンビニリンゴ畑店の端がリンゴ畑通りにかかっていた点を直しました。\n\n"+
+"\n"+
+"・電話がかかってくると着信音が鳴るようになりました。折り返しの電話でも鳴ります。出る・出ない・期限切れで止まります。\n"+
+"・自分からかけたときも、相手が出るまで呼び出し音（プルルル…）が鳴ります。出たとき・留守番電話になったとき・切ったときに止まります。\n"+
+"・どちらも設定の音量とミュートに従います。ミュート中は鳴りません。\n\n"+
+"\n"+
+"・エラーやクラッシュが起きたら、自動で再起動（再読み込み）して、セーブデータから続きを自動で再開するようになりました。再起動前に今の状態をセーブします。\n"+
+"・短時間に繰り返し起きる場合は、無限ループにならないよう自動再起動を止めて案内を出します。その場合は手動で再読み込みするか、ブラウザを開き直してください。\n\n"+
+"\n"+
+"・車に燃料が付きました。走ると減り、残量は運転画面の燃料ゲージとスマホの「マイカー」で確認できます。車種でタンク容量と燃費が違います（軽自動車は30Lで燃費がよく、スーパーカーは70Lで減りが早いです）。\n"+
+"・ガソリンスタンドを2か所設置しました。大通りの東側（カーディーラーの南）と南町（ジムの南東）で、どちらも24時間セルフ、レギュラー1L ¥175です。給油機の近くで止まると「給油する」ボタンが出て、満タン・10L・¥1,000分から選べます。場所は地図にも表示されます。\n"+
+"・燃料が少なくなると知らせが出ます。燃料切れになるとエンジンが止まって加速もバックもできなくなります。止まったまま出張給油（10L・出張料込み¥3,500）を頼めますが、スタンドより高いので早めの給油がおすすめです。車の呼び出し（自動運転）でも燃料を使い、燃料切れの車は呼べません。\n\n"+
+"\n"+
+"・メッセージ画面で、読んでいる途中に勝手に一番下へ戻らなくなりました。新着・既読・入力中表示の更新では位置を保ち、一番下近くにいるときだけ追従します。自分が送信したときは一番下へ移動します。\n"+
+"・リアクション選択は、タップしたメッセージの直下に出るようになりました。画面の端で切れないよう、必要な分だけ自動でスクロールして画面内に収めます。\n\n"+
+"\n"+
+"・日雇いバイトの上限を、1日1回から1日3回までに変えました。どの仕事でも合わせて3回までで、正規雇用は別枠です。今日何回働いたかは求人アプリに表示されます。ボーナスの支給見込み日も、1日3回まで働いた場合で計算します。\n\n"+
+"\n"+
+"・時間帯で人の往来をはっきり変えました。昼間は多く、夕方は帰宅・買い物で多く、夜はぐっと減り、深夜は歩行者がいなくなります。車の量と町のざわめきも連動します。\n"+
+"・名前のついた住民も時間帯で帰宅・外出します。子供は19時以降出歩かず、生徒は21時まで、お年寄りは19時まで、農家や釣り人は朝早くから、といった具合です。警察官と駅員は夜もいます。\n"+
+"・話す内容も時間帯で変わります。朝は「おはよう」と今日の予定、昼はお昼の話、夕方はお疲れさま、夜は帰り道の注意、深夜は夜道の心配といった具合です。立ち話や独り言も時間帯の話題が出やすくなりました。"+
+"\n"+
+"・メッセージの返信が直前の話題に沿うようになりました。連投したときは最新の話題への返信だけが届き、話題を変えるときは自然に切り替わります。\n"+
+"・商店など勤務地への水色のナビが、到着しても消えずに続く問題を直しました。到着すると案内が終わります。\n"+
+"・車に乗ったとき、速度・耐久・燃料の表示が左上のHP・スタミナ・体調バーと重ならないよう、左下にコンパクトにまとめました。\n"+
+"・メッセージからも遊びの予定を立てられるようになりました。友達や恋人とのメッセージ画面で「遊びの予定を立てる」を押すと場所と時間を決めて約束でき、確認やキャンセルもメッセージからできます。待ち合わせや遅刻、信頼度の仕組みは電話と同じです。"},
 {id:"2026-12-16-koban-busstop-weekend-fix",date:"2026年12月16日",
 title:"バス停の位置と、土日・定休日のルールを直しました",
 body:"交番前バス停が歩行者信号と重なって見える問題と、土日・休みの日のルールを直しました。\n\n"+
@@ -11067,7 +11513,7 @@ if(th.npcName&&!isStaffThread(th)&&topic!=="promise"){
 }
   if(S.started)saveGame(false);
   if(inThisChat){
-    showPhoneApp("chat",th.id);
+    showPhoneApp("chat",th.id,{followNew:true});
   }else{
     sfx("msg");
     if(!quietToast){
@@ -11328,11 +11774,13 @@ var core='<div class="bw '+from+(wide?" wide":"")+'">'+
 '<div class="bubble '+from+(cls?" "+cls:"")+'" role="button" tabindex="0" data-act="react-open" data-arg="'+
 th.id+"|"+seqKey+'" aria-label="タップしてリアクション">'+inner+"</div>"+
 reactionPillHTML(mine,theirs,counts)+"</div>";
+var picker=(reactPicker&&reactPicker.id===th.id&&
+String(reactPicker.seq)===String(seqKey))?reactPickerHTML(th):"";
 if(from==="them"&&!wide){
 var icon=sender?personIconHTML(sender,null,null,true):threadIconHTML(th,true);
-return'<div class="bw-row">'+icon+core+"</div>";
+return'<div class="bw-row">'+icon+core+"</div>"+picker;
 }
-return core;
+return core+picker;
 }
 function reactPickerHTML(th){
 if(!reactPicker||reactPicker.id!==th.id)return"";
@@ -11353,8 +11801,20 @@ return'<button data-act="react" data-arg="'+th.id+"|"+reactPicker.seq+"|"+i+'"'+
 }
 function refreshChatKeepScroll(id){
 var body=$("phoneBody"),top=body?body.scrollTop:0;
+chatScrollState.id=id;chatScrollState.top=top;
+chatScrollState.nearMsgBottom=chatNearMsgBottom(body);
 showPhoneApp("chat",id);
 if(body)body.scrollTop=top;
+}
+/* リアクション選択が画面の外や端で切れないよう、最小限だけスクロールして収める */
+function positionReactPicker(){
+var body=$("phoneBody");if(!body)return;
+var picker=body.querySelector(".react-picker");if(!picker)return;
+var br=body.getBoundingClientRect(),pr=picker.getBoundingClientRect();
+var status=body.querySelector(".chat-status-bar");
+var bottomLimit=br.bottom-(status?status.getBoundingClientRect().height:0)-8;
+if(pr.bottom>bottomLimit)body.scrollTop+=pr.bottom-bottomLimit;
+else if(pr.top<br.top+8)body.scrollTop-=br.top+8-pr.top;
 }
 /* チャット下部の小さいステータス（オンライン／オフライン・好感度） */
 function chatStatusInner(th){
@@ -11812,8 +12272,18 @@ function partnerCandidates(th,welcome){
   if(ctx.wanted>0||ctx.hp<40)add(PARTNER_LINES.worry,5);
   return c;
 }
+function threadMidConversation(th){
+  if(!th||th.developer)return false;
+  if(S.msgPending&&S.msgPending.some(function(p){return p.id===th.id&&p.seq>0}))
+    return true; /* 返信待ちの間は新しい話題を送らない */
+  var un=conversationEnded(th)?null:unansweredInfo(th);
+  if(un&&un.min<180)return true; /* 相手の質問・誘いに未返信 */
+  var pair=lastChatPair(th.id);
+  var lastAbs=Math.max(pair.them?pair.them.abs:0,pair.me?pair.me.abs:0);
+  return lastAbs>0&&absMin()-lastAbs<20&&!conversationEnded(th);
+}
 function sendGeneralMessage(){
-var threads=chatThreads().filter(function(th){return!isPartnerThread(th)&&!th.developer&&th.id!=="class"&&!threadCooled(th)});if(!threads.length)return;
+var threads=chatThreads().filter(function(th){return!isPartnerThread(th)&&!th.developer&&th.id!=="class"&&!threadCooled(th)&&!threadMidConversation(th)});if(!threads.length)return;
   var total=0,weights=threads.map(function(th){
     var aff=threadAffinity(th);
     var w=isStaffThread(th)?0.35:1+aff/18+(aff>=50?1.2:aff>=20?0.6:0);
@@ -11830,6 +12300,7 @@ var threads=chatThreads().filter(function(th){return!isPartnerThread(th)&&!th.de
 function sendPartnerMessage(welcome){
   var th=threadById(partnerThreadId());
   if(!th)return;
+  if(!welcome&&threadMidConversation(th)){schedulePartner(absMin());return}
   if(!welcome&&threadCooled(th)&&S.msgChase[th.id]&&S.msgChase[th.id].finalSent)return;
   var cand=pickCandidate(th,partnerCandidates(th,welcome));
   if(cand)deliverMessage(th,cand.text,cand.topic,"partner");
@@ -11841,6 +12312,9 @@ function sendPartnerMessage(welcome){
         if(!S.started||!partnerName())return;
         var t2=threadById(partnerThreadId());
         if(!t2)return;
+        /* 間に返信が来ていたら、前の話題の連投は止める */
+        var pair2=lastChatPair(t2.id);
+        if(pair2.me&&pair2.them&&pair2.me.abs>=pair2.them.abs)return;
         var text=PARTNER_BURST[Math.floor(Math.random()*PARTNER_BURST.length)];
         deliverMessage(t2,text,"partner","partner",true);
       },4500+idx*5200+Math.random()*2500);
@@ -12121,6 +12595,18 @@ function readThroughChance(th){
 /* 自分のメッセージに対する相手の既読・返信タイミングを決めて保留キューへ */
 function scheduleReply(th,meSeq,themText,topic,followUp){
   if(!S.msgPending)S.msgPending=[];
+  /* 連投・話題変更のとき、前の話題への返信が後から届いて
+     話していない内容にならないよう、保留中の返信は最新のものに置き換える */
+  var chatArr=S.phoneChat[th.id]||[];
+  S.msgPending=S.msgPending.filter(function(p){
+    if(p.id!==th.id)return true;
+    if(p.seq>0){
+      chatArr.forEach(function(m){if(m&&m.seq===p.seq)m.readByThem=true});
+      return false;
+    }
+    if(p.topic==="partner"&&!p.seq)return false; /* 前の話題の続きも止める */
+    return true;
+  });
   var now=absMin(),busy=threadBusyInfo(th,now);
   var speed=personalitySpeed(threadPersonality(th));
   var aff=threadAffinity(th);
@@ -12621,6 +13107,22 @@ function freeReplyFor(th,text){
       "おはよう、って夜だよ〜。今日もお疲れさま。"]));
   if(/こんばんは/.test(text)&&ctx.hour>=5&&ctx.hour<16)
     return done("こんばんは、にはまだ早いよ。今日はいい天気だね。");
+  /* 短い肯定・否定は、直前の相手の質問・誘いへの返事として受ける */
+  var lastPair=lastChatPair(th.id),lastThem=lastPair.them;
+  var trimmed=text.trim();
+  if(lastThem&&lastThem.abs>=absMin()-720&&
+     (/[？?]/.test(lastThem.text||"")||lastThem.topic==="invite"||lastThem.topic==="promise")){
+    if(/^(うん|はい|いいよ|いいね|行く|行こう|分かった|わかった|了解|オッケー|OK|もちろん|ぜひ)[。！!〜~]*$/i.test(trimmed))
+      return done(pickMsgText(th.id,[
+        "やった！　じゃあ、その話で決まりだね。楽しみにしてるよ。",
+        "ありがとう！　話が進んで嬉しいな。詳しくはまた相談しようね。",
+        "うん、決まりだね。無理のない範囲で進めよう。"]));
+    if(/^(ううん|いや|無理|できない|行けない|ごめん|また今度|難しい)[。！!〜~]*$/.test(trimmed))
+      return done(pickMsgText(th.id,[
+        "そっか、大丈夫だよ。無理しないで、また今度にしようね。",
+        "分かったよ。教えてくれてありがとう。また誘うね。",
+        "うん、気にしないで。都合のいいときにまた話そう。"]));
+  }
   /* 短い相づちには相づちらしく */
   if(/^(うん|そうだね|そうそう|なるほど|へえ|ほんと|まじ|了解|わかった)[。！!〜~]*$/.test(text.trim()))
     return done(pickMsgText(th.id,["うんうん。","そうだよね。話せてよかった。",
@@ -12658,13 +13160,18 @@ function freeReplyFor(th,text){
       return done(pickMsgText(th.id,["私は好きだよ。あなたはどう思う？",
         "いいと思うな。理由も聞かせて？"]));
   }
+  var bestRule=null,bestScore=-1;
   for(var i=0;i<FREE_RULES.length;i++){
-    if(FREE_RULES[i][0].test(text)){
-      var out=pickMsgText(th.id,FREE_RULES[i][1]);
-      if(talkedToday&&/会いたい|話そう|元気/.test(text))
-        out="さっき話したばかりだね。"+out;
-      return done(out);
-    }
+    var mm=text.match(FREE_RULES[i][0]);
+    if(!mm)continue;
+    var score=mm[0].length*2+(mm.index===0?3:0);
+    if(score>bestScore){bestScore=score;bestRule=FREE_RULES[i]}
+  }
+  if(bestRule){
+    var out=pickMsgText(th.id,bestRule[1]);
+    if(talkedToday&&/会いたい|話そう|元気/.test(text))
+      out="さっき話したばかりだね。"+out;
+    return done(out);
   }
   if(th.short&&text.indexOf(th.short)>=0)
     return done("呼んだ？　"+th.short+"だよ。どうしたの？　話聞くよ。");
@@ -12713,12 +13220,16 @@ function replyOptionsFor(th){
   var seed=meCount+S.dayCount*7;
   if(!S.msgOptHist)S.msgOptHist={};
   var recent=S.msgOptHist[th.id]||[];
-  function add(o,force){
+  function add(o,force,source){
     for(var i=0;i<opts.length;i++)if(opts[i].label===o.label)return;
     if(!force&&recent.indexOf(o.label)>=0)return;
+    /* 相手の話に未返信のまま別の話題を出すときは、自然な切り替えにする */
+    if(un&&source!=="topic"&&o.me&&
+       !/^(おはよう|こんにちは|こんばんは|おやすみ|ありがとう|ごめん|返信遅く|話は変わるけど)/.test(o.me))
+      o.me="話は変わるけど、"+o.me;
     opts.push(o);
   }
-  function fromPool(pool,count,force){
+  function fromPool(pool,count,force,source){
     if(!pool||!pool.length)return;
     var start=seed%pool.length,added=0;
     for(var k=0;k<pool.length&&added<count;k++){
@@ -12726,7 +13237,7 @@ function replyOptionsFor(th){
       var before=opts.length;
       add({id:"o"+seed+"-"+r[0],label:r[1],me:fillMsg(r[2],th),
         them:resolveThem(r,th,tier),gain:r[5]||1,topic:"checkin",
-        special:tier==="partner"},force);
+        special:tier==="partner"},force,source);
       if(opts.length>before)added++;
     }
   }
@@ -12744,7 +13255,7 @@ function replyOptionsFor(th){
   for(var i=arr.length-1;i>=0;i--){
     if(arr[i]&&arr[i].from==="them"&&arr[i].topic){latest=arr[i];break}
   }
-  if(latest&&TOPIC_REPLIES[latest.topic])fromPool(TOPIC_REPLIES[latest.topic],3,false);
+  if(latest&&TOPIC_REPLIES[latest.topic])fromPool(TOPIC_REPLIES[latest.topic],3,false,"topic");
   if(tier==="partner"){
     var pStart=seed%PARTNER_REPLIES.length,pAdded=0;
     for(var p=0;p<PARTNER_REPLIES.length&&pAdded<3;p++){
@@ -12777,7 +13288,7 @@ function replyOptionsFor(th){
   });
   /* 直近で使ったものばかりで足りなければ、制限を外して補充する */
   if(opts.length<5){
-    if(latest&&TOPIC_REPLIES[latest.topic])fromPool(TOPIC_REPLIES[latest.topic],3,true);
+    if(latest&&TOPIC_REPLIES[latest.topic])fromPool(TOPIC_REPLIES[latest.topic],3,true,"topic");
     if(!isStaffThread(th)){
       fromPool(QUESTION_OPTIONS,3,true);
       fromPool(MOOD_OPTIONS,3,true);
@@ -12812,9 +13323,9 @@ function sendMyMessage(th,meText,themText,topic,followUp,gain,label){
   }
   if(th.npcName&&gain)addAffinity({name:th.npcName},gain);
   if(themText)scheduleReply(th,meMsg.seq,themText,topic,followUp);
-  saveGame(false);
-  showPhoneApp("chat",th.id);
-  sfx("talk");
+ saveGame(false);
+showPhoneApp("chat",th.id,{scrollBottom:true});
+sfx("talk");
 }
 /* ============================== 学校生活・学級メール ============================== */
 var CLASS_NOTICES=[
@@ -13102,8 +13613,207 @@ var JOB_LISTINGS=[
    desc:"町の魅力をSNSで発信するお仕事です。写真と短い文章で一関をPRしてください。",
    req:"SNSが好きな方。写真撮影歓迎。"}
 ];
+
+/* ===== 仕事ごとのボーナス・手当 =====
+   採用されるとカレンダーに勤務日の印が付く（正規雇用=出、日雇い=勤、
+   勤務済み=済、有給=有、欠勤=欠、休日=休、ボーナス支給見込み=賞）。
+   ボーナスは勤務回数が every の倍数になった勤務の完了時に支給される。
+   支給見込み日は勤務日に毎回出勤した場合の予定日で、有給・欠勤や
+   別の日雇いバイトをした日は後ろへずれる。手当は勤務完了ごとに
+   報酬・日当とは別に支給される（有給の日は手当なし）。 */
+var JOB_PERKS={
+  "konbini-clerk":{bonusName:"皆勤ボーナス",every:5,bonus:2000,perk:"夜勤は夜間手当（報酬2割増）"},
+  "farm-hand":{bonusName:"収穫ボーナス",every:5,bonus:1500,allowanceName:"収穫手当",allowance:150},
+  "delivery-staff":{bonusName:"無事故ボーナス",every:5,bonus:2500,allowanceName:"交通費",allowance:200},
+  "news-delivery":{bonusName:"皆勤ボーナス",every:7,bonus:3000,allowanceName:"早朝手当",allowance:300},
+  "library-helper":{bonusName:"図書カード支給",every:5,bonus:1000,perk:"勤務で学力が少し上がる"},
+  "station-guide":{bonusName:"接客ボーナス",every:5,bonus:2000,allowanceName:"交通費",allowance:200},
+  "carwash":{bonusName:"技術ボーナス",every:5,bonus:2000,allowanceName:"技術手当",allowance:250},
+  "data-entry":{bonusName:"成果ボーナス",every:5,bonus:1500,perk:"在宅勤務"},
+  "online-tutor":{bonusName:"指導ボーナス",every:5,bonus:3000,perk:"勤務で学力が少し上がる"},
+  "review-writer":{bonusName:"掲載ボーナス",every:10,bonus:2000,perk:"短時間勤務"},
+  "translate-check":{bonusName:"専門ボーナス",every:5,bonus:2500,allowanceName:"専門手当",allowance:200},
+  "city-office":{bonusName:"期末賞与",every:10,bonus:30000,allowanceName:"交通費",allowance:500},
+  "ja-staff":{bonusName:"収穫賞与",every:10,bonus:25000,allowanceName:"農作業手当",allowance:400},
+  "station-staff":{bonusName:"安全賞与",every:10,bonus:35000,allowanceName:"交通費",allowance:500},
+  "konbini-manager":{bonusName:"売上賞与",every:10,bonus:28000,allowanceName:"店長手当",allowance:600},
+  "sales-job":{bonusName:"成果賞与",every:10,bonus:40000,allowanceName:"営業手当",allowance:700},
+  "sns-ops":{bonusName:"拡散ボーナス",every:5,bonus:2000,perk:"在宅勤務"}
+};
+function jobPerk(l){return l&&typeof JOB_PERKS!=="undefined"?JOB_PERKS[l.id]||null:null}
+function jobBonusAmount(l){
+  var perk=jobPerk(l);if(!perk||!perk.bonus)return 0;
+  /* 正規雇用で減給中の間は賞与も同じ割合で減る */
+  var cut=isRegularListing(l)?(attendanceState().payCutRate||0):0;
+  return Math.round(perk.bonus*(1-cut)/10)*10;
+}
+function jobPerkText(l){
+  var perk=jobPerk(l);if(!perk)return "";
+  var parts=[];
+  if(perk.bonus)parts.push(perk.bonusName+" "+fmtMoney(jobBonusAmount(l))+
+    "（勤務"+perk.every+"回ごと）");
+  if(perk.allowance)parts.push(perk.allowanceName+" "+fmtMoney(perk.allowance)+"／勤務1回");
+  if(perk.perk)parts.push(perk.perk);
+  return parts.join("・");
+}
+function hiredJobListings(){
+  return JOB_LISTINGS.filter(function(l){return jobStatus(l.id)==="hired"});
+}
+function recordWorkLog(day,id,kind,amount){
+  if(!day||!id||!kind)return;
+  var js=jobsState();
+  if(!js.workLog||typeof js.workLog!=="object")js.workLog={};
+  var key=String(day),list=Array.isArray(js.workLog[key])?js.workLog[key]:[];
+  /* 同じ仕事のその日の状態は1つだけ（欠席連絡→有給への変更など）。
+     ボーナス支給の記録は状態とは別に残す。 */
+  if(kind!=="bonus")
+    list=list.filter(function(x){return !(x&&x.id===id&&x.kind!=="bonus")});
+  else
+    list=list.filter(function(x){return !(x&&x.id===id&&x.kind==="bonus")});
+  list.push({id:id,kind:kind,amount:amount||0});
+  js.workLog[key]=list.slice(-8);
+  Object.keys(js.workLog).forEach(function(k){
+    if(+k<S.dayCount-370)delete js.workLog[k];
+  });
+}
+function workLogForDay(day){
+  var js=jobsState(),list=js.workLog&&js.workLog[String(day)];
+  return Array.isArray(list)?list:[];
+}
+function jobWorkedOn(l,day){
+  if(workLogForDay(day).some(function(x){
+    return x&&x.id===l.id&&x.kind==="worked"}))return true;
+  var reg=isRegularListing(l)?regularListing():null;
+  return !!(reg&&reg.id===l.id&&attendanceState().lastWorkDay===day);
+}
+/* 次回ボーナスまであと何回かと、支給見込み日（勤務日に毎回出勤した場合） */
+function jobWorkWindowEndedToday(l){
+  var wh=listingWorkHours(l);
+  return wh[1]<24&&S.gameMin>=wh[1]*60;
+}
+function nextBonusInfo(l){
+  var perk=jobPerk(l);
+  if(!perk||!perk.bonus||!perk.every||jobStatus(l.id)!=="hired")return null;
+  var shifts=jobsState().shifts[l.id]||0;
+  var remaining=perk.every-(shifts%perk.every);
+var att=attendanceState(),start=S.dayCount;
+if(isRegularListing(l)){
+/* 正規雇用は1日1回。今日もう出勤できない場合は明日から数える */
+if(jobWorkedOn(l,S.dayCount))start++;
+else if(att.paidLeaveDay===S.dayCount||att.noticeDay===S.dayCount)start++;
+var count=0,day=start;
+for(;day<start+400;day++){
+if(isJobWorkDay(l,day)){count++;if(count>=remaining)break}
+}
+}else{
+/* 日雇いは1日3回まで。今日の残り枠も数に入れる */
+var left=remaining,day2=start;
+for(;day2<start+400;day2++){
+if(!isJobWorkDay(l,day2))continue;
+var cap=DAY_JOB_LIMIT;
+if(day2===S.dayCount)
+cap=jobWorkWindowEndedToday(l)?0:DAY_JOB_LIMIT-jobsDoneTodayCount();
+if(cap<=0)continue;
+if(left<=cap)break;
+left-=cap;
+}
+day=day2;
+}
+  return{remaining:remaining,day:day,amount:jobBonusAmount(l),
+    name:perk.bonusName,every:perk.every,shifts:shifts};
+}
+function nextWorkDay(l){
+  if(jobStatus(l.id)!=="hired")return 0;
+var att=attendanceState(),start=S.dayCount;
+if(isRegularListing(l)&&jobWorkedOn(l,S.dayCount))start++;
+else if(isRegularListing(l)&&
+(att.paidLeaveDay===S.dayCount||att.noticeDay===S.dayCount))start++;
+else if(!isRegularListing(l)&&(jobDoneToday()||jobWorkWindowEndedToday(l)))start++;
+  for(var day=start;day<start+14;day++)if(isJobWorkDay(l,day))return day;
+  return 0;
+}
+/* カレンダーに出す仕事の予定（採用中の仕事の勤務日・休日・有給・欠勤・
+   勤務済み・ボーナス支給／支給見込み） */
+function jobCalendarEntriesForDay(day){
+  var out=[];
+  if(typeof JOB_LISTINGS==="undefined"||!JOB_LISTINGS||day<1)return out;
+  var js=jobsState(),att=attendanceState();
+  /* 実際に働いた日・有給・欠勤・ボーナス支給日（辞めた仕事の記録も残す） */
+  workLogForDay(day).forEach(function(x){
+    var l=x&&listingById(x.id);if(!l)return;
+    if(x.kind==="worked")
+      out.push({label:(isRegularListing(l)?"出勤済み":"勤務済み")+"："+l.title,kind:"worked"});
+    else if(x.kind==="leave")
+      out.push({label:"有給休暇："+l.employer,kind:"leave"});
+    else if(x.kind==="absence")
+      out.push({label:"欠席連絡済み："+l.employer,kind:"absence"});
+    else if(x.kind==="unexcused")
+      out.push({label:"無断欠勤："+l.employer,kind:"absence"});
+    else if(x.kind==="bonus"){
+      var perk=jobPerk(l);
+      out.push({label:(perk?perk.bonusName:"ボーナス")+"支給："+l.employer+
+        (x.amount?" "+fmtMoney(x.amount):""),kind:"bonus"});
+    }
+  });
+  hiredJobListings().forEach(function(l){
+    var hiredDay=(js.hiredDay&&js.hiredDay[l.id])||
+      (isRegularListing(l)?att.hiredDay:0)||S.dayCount;
+    if(day<hiredDay)return;   /* 採用前の日には印を付けない */
+    var regular=isRegularListing(l),perk=jobPerk(l);
+    var logged=workLogForDay(day).some(function(x){
+      return x&&x.id===l.id&&x.kind!=="bonus"});
+    var extra=perk&&perk.allowance?"＋"+perk.allowanceName+fmtMoney(perk.allowance):"";
+    if(regular&&!logged){
+      if(att.lastWorkDay===day)
+        out.push({label:"出勤済み："+l.title,kind:"worked"});
+      else if(att.paidLeaveDay===day)
+        out.push({label:"有給休暇："+l.employer,kind:"leave"});
+      else if(att.noticeDay===day)
+        out.push({label:"欠席連絡済み："+l.employer,kind:"absence"});
+      else if(isJobWorkDay(l,day)){
+        if(day>=S.dayCount)
+          out.push({label:"出勤日："+l.employer+"（日当"+fmtMoney(dailyAllowance(l))+extra+"）",
+            kind:"work-regular"});
+      }else if(day>=S.dayCount-31)
+        out.push({label:"休日："+l.employer,kind:"holiday"});
+    }else if(!regular&&!logged&&day>=S.dayCount&&isJobWorkDay(l,day)&&
+        !(day===S.dayCount&&(jobDoneToday()||jobWorkWindowEndedToday(l)))){
+      out.push({label:"バイト勤務日："+l.title+"（報酬"+fmtMoney(adjustedJobPay(l.pay))+extra+"）",
+        kind:"work-day"});
+    }
+    var nb=nextBonusInfo(l);
+    if(nb&&nb.day===day)
+      out.push({label:nb.name+"支給見込み："+l.employer+" "+fmtMoney(nb.amount)+
+        "（あと"+nb.remaining+"回勤務で支給）",kind:"bonus"});
+  });
+  return out;
+}
+/* カレンダーの「仕事の予定・ボーナス」カード */
+function jobScheduleHTML(){
+  var hired=hiredJobListings();
+  if(!hired.length)
+    return '<div class="ph-card"><p class="ph-h">仕事の予定・ボーナス</p>'+
+      '<p style="font-size:13px;line-height:1.7;margin:0">仕事に採用されると、このカレンダーに'+
+      '出勤日・バイト勤務日の印が付きます。仕事によってボーナスや手当もあります。</p>'+
+      '<button class="ph-btn plain" data-app="jobs">求人アプリを開く</button></div>';
+  var rows=hired.map(function(l){
+    var nb=nextBonusInfo(l),nw=nextWorkDay(l),perk=jobPerk(l);
+    return '<div class="tx-row"><span>'+esc(l.title)+
+      '<small style="display:block;color:#7a8794">'+
+      (isRegularListing(l)?"出勤日 ":"勤務日 ")+workDaysLabel(l)+
+      (nw?"・次回 "+gameDateText(nw-S.dayCount)+"（"+WEEKDAY_NAMES[weekdayOfDay(nw)]+"）":"")+
+      (perk&&perk.allowance?"・"+esc(perk.allowanceName)+" "+fmtMoney(perk.allowance)+"／回":"")+
+      '</small></span><span class="ta">'+
+      (nb?esc(nb.name)+" "+fmtMoney(nb.amount)+
+        '<small style="display:block;color:#7a8794">あと'+nb.remaining+"回・"+
+        gameDateText(nb.day-S.dayCount)+"支給見込み</small>":"")+"</span></div>";
+  }).join("");
+  return '<div class="ph-card"><p class="ph-h">仕事の予定・ボーナス</p>'+rows+
+    '<p style="font-size:11.5px;color:#7a8794;margin:8px 0 0">支給見込み日は、勤務日に'+
+    '毎回出勤した場合の予定日です。有給・欠勤や、別の日雇いバイトをした日は後ろへずれます。</p></div>';
+}
 /* ===== 雇用形態：日雇いバイトと正規雇用を分ける =====
-   日雇いバイト: 登録は複数可。働けるのは1日1回まで（jobDoneDay）。報酬は1回ごと。
+日雇いバイト: 登録は複数可。働けるのは合わせて1日3回まで。報酬は1回ごと。
    正規雇用: 1社のみ。出勤日ごとに日当（1日ごとの手当）。出勤曜日と
    有給休暇の月上限は職場ごとに決まっている。休む日は仕事へ欠席連絡するか
    有給を使う。無断欠勤が続くと警告→減給（10%→20%→30%）→解雇。 */
@@ -13161,7 +13871,7 @@ function defaultAttendance(){
 function jobsState(){
   if(!S.jobs||typeof S.jobs!=="object")
     S.jobs={status:{},appliedDay:{},pending:[],shifts:{},earned:0,guideId:null,
-      regularId:null,attendance:null};
+      regularId:null,attendance:null,hiredDay:{},workLog:{},bonusEarned:0};
   var js=S.jobs;
   if(!js.status||typeof js.status!=="object")js.status={};
   if(!js.appliedDay||typeof js.appliedDay!=="object")js.appliedDay={};
@@ -13169,6 +13879,9 @@ function jobsState(){
   if(!js.shifts||typeof js.shifts!=="object")js.shifts={};
   if(!js.eval||typeof js.eval!=="object")js.eval={};
   if(typeof js.earned!=="number"||!isFinite(js.earned))js.earned=0;
+  if(!js.hiredDay||typeof js.hiredDay!=="object")js.hiredDay={};
+  if(!js.workLog||typeof js.workLog!=="object")js.workLog={};
+  if(typeof js.bonusEarned!=="number"||!isFinite(js.bonusEarned))js.bonusEarned=0;
   if(!js.attendance||typeof js.attendance!=="object")js.attendance=defaultAttendance();
   var att=js.attendance,def=defaultAttendance();
   Object.keys(def).forEach(function(k){
@@ -13189,6 +13902,12 @@ function jobsState(){
       if(l.id!==js.regularId)delete js.status[l.id];
     });
   }
+  /* 採用済みの仕事はカレンダーに勤務日の印を付けるため採用日を持つ。
+     採用日が残っていない旧セーブは、今日から印を付ける。 */
+  Object.keys(js.status).forEach(function(id){
+    if(js.status[id]==="hired"&&!js.hiredDay[id])
+      js.hiredDay[id]=(js.regularId===id&&att.hiredDay)?att.hiredDay:S.dayCount;
+  });
   return js;
 }
 function attendanceState(){return jobsState().attendance}
@@ -13245,6 +13964,7 @@ function regularTodayStatus(l){
 function onRegularHired(l){
   var js=jobsState();
   js.regularId=l.id;
+  js.hiredDay[l.id]=S.dayCount;
   js.attendance=defaultAttendance();
   js.attendance.hiredDay=S.dayCount;
   js.attendance.lastCheckedDay=S.dayCount;
@@ -13294,12 +14014,17 @@ function processRegularAttendance(){
     att.lastCheckedDay=day;guard++;
     if(day<=(att.hiredDay||0))continue;
     if(!isRegularWorkDay(l,day))continue;
-    if(att.lastWorkDay===day||att.paidLeaveDay===day)continue;
+    if(att.lastWorkDay===day||att.paidLeaveDay===day){
+      recordWorkLog(day,l.id,att.paidLeaveDay===day?"leave":"worked");
+      continue;
+    }
     if(att.noticeDay===day){
+      recordWorkLog(day,l.id,"absence");
       att.unexcusedStreak=0;att.goodStreak=0;
       att.lastEvent=day+"日目は連絡済みの欠勤だった";
       continue;
     }
+    recordWorkLog(day,l.id,"unexcused");
     att.unexcusedStreak++;att.unexcusedTotal++;att.goodStreak=0;
     var streak=att.unexcusedStreak;
     if(streak>=5){
@@ -13330,6 +14055,7 @@ function requestWorkAbsenceNotice(){
   if(att.lastWorkDay===S.dayCount){toast("今日はもう出勤済みだよ","#ffd23f");return false}
   if(att.noticeDay===S.dayCount){toast("今日の欠席連絡は送信済みだよ","#9be7ff");return false}
   att.noticeDay=S.dayCount;
+  recordWorkLog(S.dayCount,l.id,"absence");
   att.lastEvent=l.employer+"へ今日の欠席連絡を送った";
   sfx("talk");saveGame(false);
   toast(l.employer+"へ欠席連絡を送った。無断欠勤にはならない（今日の日当は出ない）","#9be7ff");
@@ -13357,6 +14083,7 @@ function requestPaidLeave(){
   att.lastEvent=l.employer+"で有給休暇を使った（今月あと"+paidLeaveRemaining(l)+"回）";
   onRegularWorked(S.dayCount);   /* 有給日は出勤扱い（無断欠勤の連続も切れる） */
   att.paidLeaveDay=S.dayCount;
+  recordWorkLog(S.dayCount,l.id,"leave");
   reward(pay,l.employer+" 有給休暇手当");
   toast("有給休暇を取得した。今月あと"+paidLeaveRemaining(l)+"回使える","#7ee787");
   saveGame(false);updateHUD();
@@ -13401,12 +14128,15 @@ function processJobApplications(now){
     var block=isRegularListing(l)?regularBlockReason(l):"";
     if(!block&&Math.random()<hireChance(l)){
       js.status[l.id]="hired";
+      js.hiredDay[l.id]=S.dayCount;
       if(isRegularListing(l)){
         onRegularHired(l);
         toast("🎉 "+l.employer+"に正規雇用された！　出勤日は"+workDaysLabel(l)+
-          "、日当"+fmtMoney(dailyAllowance(l))+"、有給は月"+paidLeaveCap(l)+"回まで","#7ee787");
+          "、日当"+fmtMoney(dailyAllowance(l))+"、有給は月"+paidLeaveCap(l)+"回まで。"+
+          "カレンダーに出勤日の印が付いた。特典："+jobPerkText(l),"#7ee787");
       }else{
-        toast("🎉 「"+l.title+"」に採用された！　求人アプリから勤務開始できる","#7ee787");
+        toast("🎉 「"+l.title+"」に採用された！　カレンダーに勤務日の印が付いた。"+
+          "特典："+jobPerkText(l)+"。求人アプリから勤務開始できる","#7ee787");
       }
       sfx("quest");
     }else{
@@ -13439,7 +14169,7 @@ function startShift(l,fromPhone){
     if(att.lastWorkDay===S.dayCount){toast("今日はもう出勤済みだよ。日当は1日分まで","#ffd23f");return}
     if(att.noticeDay===S.dayCount){toast("今日は欠席連絡済みだよ。出勤はできない","#ffb03a");return}
   }else if(jobDoneToday()){
-    toast("今日はもう日雇いバイトをしたよ。日雇いバイトは1日1回まで。また明日！","#ffb03a");return;
+toast("今日はもう日雇いバイトを"+DAY_JOB_LIMIT+"回したよ。日雇いバイトは1日"+DAY_JOB_LIMIT+"回まで。また明日！","#ffb03a");return;
   }
   if(!canWorkJobNow(l)){toast(jobClosedMessage(l,true),"#ffb03a");return}
   if(l.kind==="visit"&&fromPhone&&player){
@@ -13523,9 +14253,11 @@ function listingChoicesFor(npc){
           {name:npc.name,text:regular
             ?"正規雇用で、出勤日（"+workDaysLabel(l)+"）ごとに日当"+fmtMoney(adjustedJobPay(l.pay))+
               "が出るよ。有給休暇は月"+paidLeaveCap(l)+"回まで。休むときは欠席連絡を忘れずにね。"+
-              "無断欠勤が続くと減給、最悪の場合は解雇になるよ。どうする？"
+              "無断欠勤が続くと減給、最悪の場合は解雇になるよ。"+
+              "採用されたらカレンダーに出勤日の印が付くよ。特典は"+jobPerkText(l)+"。どうする？"
             :"日雇い報酬は1回"+fmtMoney(adjustedJobPay(l.pay))+
-              (l.minutes?"、勤務は約"+l.minutes+"分":"")+"。日雇いバイトは1日1回までだよ。どうする？"},
+(l.minutes?"、勤務は約"+l.minutes+"分":"")+"。日雇いバイトは合わせて1日3回までだよ（今日は"+jobsDoneTodayCount()+"/3回）。"+
+              "採用されたらカレンダーに勤務日の印が付くよ。特典は"+jobPerkText(l)+"。どうする？"},
           {name:npc.name,text:jobHoursText(l)+"。"+
             (canApplyJobNow(l)?"今なら申し込めるよ。"
               :!isJobWorkDay(l)?"今日は休みで申し込めないんだ。勤務曜日（"+workDaysLabel(l)+"）にまた来てね。"
@@ -13540,17 +14272,20 @@ function listingChoicesFor(npc){
             js.appliedDay[l.id]=S.dayCount;
             if(Math.random()<hireChance(l)){
               js.status[l.id]="hired";
+              js.hiredDay[l.id]=S.dayCount;
               if(regular)onRegularHired(l);
               saveGame(false);
               addAffinity(npc,3);sfx("quest");
               showDialogue([
                 {name:npc.name,text:regular
                   ?"採用だよ！　正規雇用としてよろしくね。出勤日は"+workDaysLabel(l)+
-                    "、休むときは欠席連絡か有給申請を忘れずに。"
-                  :"採用だよ！　よろしくね。働きたいときに声をかけて。"},
-                {name:"あなた",text:"（「"+l.title+"」に採用された！）"}
+                    "で、カレンダーに出勤日の印を付けたよ。休むときは欠席連絡か有給申請を忘れずに。"+
+                    "特典は"+jobPerkText(l)+"だよ。"
+                  :"採用だよ！　よろしくね。勤務日はカレンダーに印を付けたよ。"+
+                    "特典は"+jobPerkText(l)+"。働きたいときに声をかけて。"},
+                {name:"あなた",text:"（「"+l.title+"」に採用された！　カレンダーに勤務日の印が付いた）"}
               ]);
-              toast("🎉 「"+l.title+"」に採用された！","#7ee787");
+              toast("🎉 「"+l.title+"」に採用された！　カレンダーに勤務日の印が付いた","#7ee787");
             }else{
               js.status[l.id]="rejected";saveGame(false);
               showDialogue([{name:npc.name,text:
@@ -13578,7 +14313,7 @@ function jobsHTML(filter){
   var html='<div class="ph-page">'+
     '<div class="tt-hero"><div class="tl">いちのせき求人ナビ</div>'+
     '<div class="tv">日雇いバイト・正規雇用</div>'+
-    '<div class="tl">日雇いバイトは1日1回まで、報酬は1回ごと。正規雇用は1社のみで、出勤日ごとに日当が出ます。有給休暇の上限は職場ごとに月何回までと決まっています。</div></div>';
+    '<div class="tl">日雇いバイトは合わせて1日3回まで、報酬は1回ごと。正規雇用は1社のみで、出勤日ごとに日当が出ます。有給休暇の上限は職場ごとに月何回までと決まっています。採用されるとカレンダーに勤務日の印が付き、仕事によってボーナスや手当もあります。</div></div>';
   html+='<div class="ph-card"><p class="ph-h">あなたの雇用状況</p>'+
     '<div style="font-size:13.5px;line-height:1.75">';
   if(reg){
@@ -13596,8 +14331,18 @@ function jobsHTML(filter){
   }
   html+="<br><b>日雇いバイト：</b>"+
     (hiredDay.length?"登録済み "+hiredDay.map(function(l){return esc(l.title)}).join("、"):"登録なし")+
-    "<br>"+(jobDoneToday()?"今日の日雇いバイトは済みです（1日1回まで）。":"今日はまだ日雇いバイトができます。")+
+"<br>今日の日雇いバイトは "+jobsDoneTodayCount()+"/"+DAY_JOB_LIMIT+" 回済みです。"+
+(jobDoneToday()?"今日の上限に達しました。":"あと"+(DAY_JOB_LIMIT-jobsDoneTodayCount())+"回できます。")+
     "<br>これまでの給料・報酬合計："+fmtMoney(js.earned||0)+
+    (js.bonusEarned?"（うちボーナス・賞与 "+fmtMoney(js.bonusEarned)+"）":"")+
+    (reg||hiredDay.length
+      ?"<br><b>カレンダーの印：</b>"+[reg].concat(hiredDay).filter(Boolean).map(function(l){
+        var nb=nextBonusInfo(l);
+        return esc(l.title)+"は"+(isRegularListing(l)?"出勤日に「出」":"勤務日に「勤」")+
+          (nb?"、"+esc(nb.name)+"はあと"+nb.remaining+"回勤務で"+fmtMoney(nb.amount)+
+            "（"+gameDateText(nb.day-S.dayCount)+"支給見込み・「賞」の印）":"");
+      }).join("／")
+      :"<br>仕事に採用されると、カレンダーに出勤日・勤務日の印が付きます。")+
     (att.lastEvent?"<br><span style=\"color:#667\">"+esc(att.lastEvent)+"</span>":"")+
     "</div></div>";
   if(reg){
@@ -13623,13 +14368,14 @@ function jobsHTML(filter){
       '<div class="mp">'+(regular
         ?"正規雇用 ・ 日当 "+fmtMoney(adjustedJobPay(l.pay))+"／出勤日 ・ "+workDaysLabel(l)+
           " ・ 有給 月"+paidLeaveCap(l)+"回まで"
-        :"日雇いバイト ・ 報酬 "+fmtMoney(adjustedJobPay(l.pay))+"／回（1日1回まで）・ "+workDaysLabel(l))+
+:"日雇いバイト ・ 報酬 "+fmtMoney(adjustedJobPay(l.pay))+"／回（1日3回まで）・ "+workDaysLabel(l))+
       (l.minutes?" ・ 約"+l.minutes+"分":"")+
       " ・ 勤務 "+workWindowLabel(listingWorkHours(l))+
-      (js.shifts[l.id]?" ・ 勤務"+js.shifts[l.id]+"回":"")+"</div></div>"+
+      (js.shifts[l.id]?" ・ 勤務"+js.shifts[l.id]+"回":"")+"</div>"+
+      (jobPerkText(l)?'<div class="mp">特典：'+esc(jobPerkText(l))+"</div>":"")+"</div>"+
       '<div class="msg-right"><div class="mt">'+(regular?"正規雇用":l.kind==="online"?"オンライン":"現地")+"</div></div></div>";
   });
-  return html+'<p class="ph-note">勤務曜日は職場ごとに違います。コンビニ・駅など年中無休の職場は毎日勤務でき、定休日のある店はその曜日は申し込みも勤務もできません。現地の求人は、勤務先の営業時間内に勤務地へ行って担当者に「求人について聞く」から申し込めます。勤務も営業時間（勤務時間帯）の中で終わる場合だけ開始できます。オンラインの求人はこの画面からいつでも応募できますが、勤務は勤務曜日・時間帯の中で行います。コンビニの仕事は24時間営業なので夜勤もできます。日雇いバイトと正規雇用は別枠で、同じ日に両方できます（日雇いは1日1回まで）。</p></div>';
+  return html+'<p class="ph-note">採用されるとカレンダーに勤務日の印（正規雇用は「出」、バイトは「勤」）が付き、ボーナスの支給見込み日には「賞」の印が付きます。ボーナスは勤務回数が一定数に達した勤務の完了時に、手当は勤務1回ごとに支給されます。勤務曜日は職場ごとに違います。コンビニ・駅など年中無休の職場は毎日勤務でき、定休日のある店はその曜日は申し込みも勤務もできません。現地の求人は、勤務先の営業時間内に勤務地へ行って担当者に「求人について聞く」から申し込めます。勤務も営業時間（勤務時間帯）の中で終わる場合だけ開始できます。オンラインの求人はこの画面からいつでも応募できますが、勤務は勤務曜日・時間帯の中で行います。コンビニの仕事は24時間営業なので夜勤もできます。日雇いバイトと正規雇用は別枠で、同じ日に両方できます（日雇いは合わせて1日3回まで）。</p></div>';
 }
 function jobDetailHTML(id){
   var l=listingById(id);
@@ -13652,14 +14398,15 @@ function jobDetailHTML(id){
         fmtMoney(dailyAllowance(l))+"（"+Math.round(att.payCutRate*100)+"%カット）</span>":"")+"<br>"+
       "出勤日："+workDaysLabel(l)+(l.minutes?" ・ 1回約"+l.minutes+"分":"")+"<br>"+
       "有給休暇：月"+paidLeaveCap(l)+"回まで"+
-      (st==="hired"?"（今月あと"+paidLeaveRemaining(l)+"回）":"")+"。有給の日も日当が出ます<br>"+
+      (st==="hired"?"（今月あと"+paidLeaveRemaining(l)+"回）":"")+
+      "。有給の日も日当が出ます（手当はなし、ボーナスの勤務回数には入りません）<br>"+
       "休むとき：仕事へ欠席連絡（その日の日当は出ません）か有給申請<br>"+
       "無断欠勤が続くと：注意 → 減給（10%→20%→30%）→ 解雇<br>";
   }else{
     html+="雇用形態：日雇いバイト<br>"+
       "報酬："+fmtMoney(adjustedJobPay(l.pay))+"／回（勤務完了時に支払い）<br>"+
       (l.minutes?"勤務時間：約"+l.minutes+"分<br>":"勤務形態：タスク完了型<br>")+
-      "※日雇いバイトは、どの仕事でも合わせて1日1回までです。<br>";
+"※日雇いバイトは、どの仕事でも合わせて1日3回までです（今日は"+jobsDoneTodayCount()+"/3回）。<br>";
   }
   html+="勤務地："+esc(l.place)+"<br>"+
     esc(jobHoursText(l))+"<br>"+
@@ -13672,6 +14419,14 @@ function jobDetailHTML(id){
     (function(){var t=jobTitle(l);return "この仕事の称号："+t.current.name+
       "（評価"+t.eval+"点"+(t.current.payBonus>0?"・報酬+"+Math.round(t.current.payBonus*100)+"%":"")+"）"+
       (t.next?"<br>次の称号「"+t.next.name+"」は勤務"+t.next.shifts+"回・評価"+t.next.eval+"点から":"")+"<br>"})()+
+    (jobPerkText(l)?"ボーナス・手当："+esc(jobPerkText(l))+"<br>":"")+
+    (st==="hired"
+      ?"カレンダー："+(regular?"出勤日に「出」・休日に「休」":"勤務日に「勤」")+
+        "、勤務済みは「済」、ボーナス支給見込み日は「賞」の印が付きます<br>"+
+        (function(){var nb=nextBonusInfo(l);
+          return nb?"次回"+esc(nb.name)+"：あと"+nb.remaining+"回勤務で"+fmtMoney(nb.amount)+
+            "（"+gameDateText(nb.day-S.dayCount)+"支給見込み）<br>":""})()
+      :"採用されると、カレンダーに"+(regular?"出勤日":"勤務日")+"の印が付きます<br>")+
     (regular&&st==="hired"?"今日の状態："+regularTodayStatus(l)+"<br>":"")+
     "</div></div>";
   if(st==="hired"&&regular){
@@ -13769,7 +14524,7 @@ body:"・時間は現実3分でゲーム内1時間進みます。日付と天気
 "・営業時間と定休日は看板やドアの案内、スマホの地図で確認できます。学校は土日休校です。\n"+
 "・自宅のベッドで寝ると朝まで時間が進み、体調も回復します。早めに寝ると回復しやすいです。"},
 {id:"money",icon:"金",color:"#b8860b",title:"お金の稼ぎ方",sub:"バイト・クエスト・釣り・車の売却",
-body:"・バイトは1日1回まで。スマホの「求人」アプリで探せます。\n"+
+body:"・日雇いバイトは、どの仕事でも合わせて1日3回まで。スマホの「求人」アプリで探せます。今日何回働いたかは求人アプリに表示されます。\n"+
 "・クエスト（町の人のお願い）をこなすと報酬がもらえます。\n"+
 "・釣りやサブイベントでも稼げます。ただし報酬には上限があります。\n"+
 "・車はカーディーラーで売れます。無傷なら価値の約7割、傷んでいると査定が下がります。修理してから売ると高くなることも。\n"+
@@ -13785,9 +14540,14 @@ body:"・スマホの「求人」アプリに求人が並びます。\n"+
 "・勤務曜日は職場ごとに違います。コンビニ・駅など年中無休の職場は毎日、定休日のある店はその曜日は申し込みも勤務もできません。正規雇用も出勤曜日が職場ごとに決まっています。\n"+
 "・現地の求人（コンビニ店員、リンゴ畑、配達、図書館など）は、勤務地へ行って担当者に話しかけ、その場で申し込みます。営業日・営業時間内に行きましょう。\n"+
 "・オンライン求人（データ入力、家庭教師など）はスマホから応募でき、審査結果は後で届きます。\n"+
-"・採用されると勤務開始。給料は勤務完了時に支払われます。勤務回数と給料合計は求人アプリで確認できます。"},
+"・採用されると勤務開始。給料は勤務完了時に支払われます。勤務回数と給料合計は求人アプリで確認できます。日雇いバイトは、どの仕事でも合わせて1日3回まで働けます（正規雇用は別枠）。\n"+
+"・採用されると、スマホのカレンダーに勤務日の印が付きます。正規雇用は出勤日に「出」、休日に「休」、バイトは勤務日に「勤」、働いた日は「済」、有給は「有」、欠勤は「欠」です。\n"+
+"・仕事によってボーナスや手当もあります。ボーナスは勤務回数が一定数に達した勤務の完了時に支給され、支給見込み日にはカレンダーに「賞」の印が付きます。交通費・早朝手当などの手当は勤務1回ごとに付きます（有給の日は手当なし）。金額と条件は求人の詳細で確認できます。"},
 {id:"move",icon:"車",color:"#b01e1e",title:"車と移動手段",sub:"車の購入・呼び出し・電車・タクシー・バス",
 body:"・車はカーディーラーで買えます。軽自動車からスーパーカーまで。\n"+
+"・車には燃料があります。走ると減り、残量は運転画面の燃料ゲージとスマホの「マイカー」で確認できます。車種でタンク容量と燃費が違います。\n"+
+"・給油はガソリンスタンドで。大通りの東側（カーディーラーの南）と南町（ジムの南東）の2か所、24時間セルフでレギュラー1L ¥175です。給油機の近くで止まると「給油する」ボタンが出て、満タン・10L・¥1,000分から選べます。場所は地図にも表示されます。\n"+
+"・燃料が残り少なくなると知らせが出ます。燃料切れになるとエンジンが止まって加速もバックもできなくなります。その場で止まれば出張給油（10L・出張料込み¥3,500）を頼めますが、スタンドで入れるより高いので早めの給油がおすすめです。車の呼び出し（自動運転）でも燃料を使い、燃料切れの車は呼べません。\n"+
 "・置いてきた車は、スマホの「マイカー」から近くに呼び出せます。手配料は距離で200円〜上限1,500円。建物の中や乗車中、壊れているときは呼べません。\n"+
 "・電車は環状線で10分間隔・一周30分。乗るときに降りる駅を選べます。時刻表はスマホの「交通」アプリで。\n"+
 "・タクシーは交通アプリや駅前の乗り場から。初乗り400円＋距離制です。\n"+
@@ -13822,21 +14582,29 @@ body:"・ニュース：町の出来事や天気、あなたの活躍が記事�
 "・開発者へ：感想・要望・バグ報告を送れます。"},
 {id:"call",icon:"電",color:"#1d7a48",title:"電話と待ち合わせ",sub:"電話で誘って、一緒に遊ぼう",
 body:"・スマホの「電話」アプリから、友達や恋人、お店の人に電話できます。メッセージ画面の「📞 電話」ボタンからもかけられます。\n"+
+"・電話の出やすさは時間帯と相手で変わります。友達感覚で気軽に出る人（社交的・明るい・せっかちで仲がいい相手や恋人）はすぐ出ますが、知り合い・慎重・まじめな人やお店の人はそうではありません。連絡先に今の出やすさが表示されます。\n"+
+"・授業中・仕事中・深夜は出にくく、出ても手短な通話になります。お店の人は営業時間内ならお店の電話として出ますが、営業時間外は留守番電話になります。\n"+
+"・出なかったら留守電にメッセージを残しましょう。相手によっては、授業や仕事が終わったころに折り返し電話やメッセージが来ます。短時間に何度もかけ直すと、かえって出にくくなります。\n"+
 "・電話で「待ち合わせして遊ぼう」や「一緒にドライブしない？」と誘うと、場所（駅前・商店街・川辺公園・学校前・リンゴ畑・自宅前）と時間（30分後・1時間後・2時間後・明日10時）を決められます。学校や仕事の時間だと、相手が都合のいい時間を提案してくれます。\n"+
 "・約束すると紫のナビが待ち合わせ場所を指します。相手は時間になると場所で待っています。\n"+
 "・遅れて一定時間（性格で違います。せっかちな人は25分、のんびりな人は60分）経つと、相手は帰ってしまい、その人からの信頼度が下がります。信頼度が下がりすぎると、しばらく誘っても断られます。信頼度は約束を守ったり、プレゼントや会話で少しずつ回復します。\n"+
 "・会えたら一緒に歩いたり、車・電車・バスに乗ると同乗してくれます。話しかけると遊び中専用のセリフになり、「一緒に遊ぶ」「食事をおごる」「写真を撮る」などができます。選択肢が多いときは枠の中でスライドして選べます。\n"+
 "・解散は、会っているときに直接話しかけて「今日はここまで（解散する）」と言うか、相手から「そろそろ帰るね」と言って終わります（会っているときに電話で解散はしません）。\n"+
 "・終わってしばらくすると「今日はありがとう」のメッセージが来る人もいます。約束しただけでは来ません。会って解散した後です。\n"+
-"・たまに友達や恋人から電話がかかってくることもあります。電話アプリで出てみましょう。\n"+
-"・約束をキャンセルしたいときは、電話で伝えると信頼度の下がり方が小さくて済みます。"},
+ "・たまに友達や恋人から電話がかかってくることもあります。社交的な人ほどよくかけてきて、お店の人から私用電話は来ません。着信音が鳴るので、電話アプリで出てみましょう。自分からかけたときも、相手が出るまで呼び出し音（プルルル…）が鳴ります。どちらも設定の音量とミュートに従います。\n"+
+"・メッセージでも遊びの予定を立てられます。友達や恋人とのメッセージ画面で「遊びの予定を立てる」を押すと、場所と時間を決めて約束できます。遊びの話になったときはボタンが目立ちます。約束の確認やキャンセルもメッセージからでき、待ち合わせ・遅刻・信頼度の仕組みは電話と同じです。\n"+
+"・約束をキャンセルしたいときは、電話かメッセージで伝えると信頼度の下がり方が小さくて済みます。"},
 {id:"trouble",icon:"困",color:"#e07a1e",title:"困ったときは？",sub:"お金がない／警察が追ってくる／車が遠い など",
 body:"Q. お金がなくなった\n"+
-"A. バイト（1日1回）とクエストが基本です。求人アプリで探しましょう。車を持っていれば売る手もあります。\n\n"+
+"A. 日雇いバイト（1日3回まで）とクエストが基本です。求人アプリで探しましょう。車を持っていれば売る手もあります。\n\n"+
 "Q. 警察に追われている\n"+
 "A. 家に入ると手配度（★）は消えます。犯罪指数（指名手配かどうか）は、信号を守る・人を助ける・約束を守る等の小さな良い行動でも少しずつ下がります。\n\n"+
 "Q. 車を遠くに置いてきた／壊れた\n"+
 "A. スマホの「マイカー」から呼び出せます（200円〜1,500円）。壊れているときは呼べないので、現地で修理を。\n\n"+
+"Q. 燃料切れで車が止まった\n"+
+"A. 止まったまま運転画面の「出張給油」ボタン（10L・出張料込み¥3,500）を押すか、降りて歩いてガソリンスタンドへ。燃料切れの車は呼び出しもできません。残量が少なくなったら早めに給油を。\n\n"+
+"Q. 不具合で画面が止まった／真っ暗になった\n"+
+"A. エラーが起きると自動で再起動して、セーブデータから続きを再開します。短時間に繰り返す場合は自動再起動を止めて案内を出すので、手動で再読み込みするかブラウザを開き直してください。\n\n"+
 "Q. お店に入れない\n"+
 "A. 営業時間外か定休日かもしれません。看板や地図で営業時間と定休日を確認。コンビニは24時間・年中無休、駅も年中無休です。学校は土日休校です。\n\n"+
 "Q. 体調が悪い\n"+
@@ -13860,7 +14628,8 @@ body:"Q. お金がなくなった\n"+
  "・選挙期間中はスマホのカレンダーから立候補と演説（1日1回）ができます。市民ランクが高いほど支持されやすいです。\n"+
  "・候補はNPCも含めて複数人。市民1,000人の多数決で決まります。落ちても市民として活動は続けられます。\n"+
  "・市長になると、カレンダーからイベント追加（夏祭り・花火大会・リンゴ祭り・雪まつり・フリーマーケット・スポーツ大会・音楽フェス・イルミネーション・ハロウィン、期間も選べます）、祭りの時期、店の料金を決められます。市民からの評判も付きます。\n"+
- "・イベントの日は、町にそのイベントの飾り付けが出ます。"},
+ "・イベントの日は、町にそのイベントの飾り付けが出ます。\n"+
+"・仕事に採用されると、カレンダーに出勤日・バイト勤務日・休日・有給・欠勤の印が付きます。ボーナスの支給見込み日には「賞」の印が付き、「仕事の予定・ボーナス」で次回勤務日と支給見込みを確認できます。"},
 {id:"save",icon:"存",color:"#5c6a76",title:"セーブについて",sub:"自動セーブとセーブコード",
 body:"・進行は15秒ごとと、画面を閉じるときに自動でセーブされます。次に開いたとき「つづきから」で再開できます。\n"+
 "・セーブデータはこの端末のブラウザ内に保存されます。\n"+
@@ -13890,6 +14659,7 @@ return html+'<p class="ph-note">ここにないことは、スマホの「開発
 }
 /* スマホ：カレンダー（選挙・祭り・イベント期間。市長はイベント追加可） */
 function calendarHTML(){
+processRegularAttendance();
 var e=electionState();
 var today=gameDate();
 var firstDay=S.dayCount-(today.getDate()-1);
@@ -13904,13 +14674,21 @@ for(var i=0;i<startOffset;i++)cells+="<div></div>";
 for(var d=1;d<=daysInMonth;d++){
 var day=firstDay+d-1;
 var entries=day>=1?calendarEntriesForDay(day):[];
-var marks=entries.map(function(en){
-return en.kind==="election"?"選":en.kind==="campaign"?"期":
-en.kind==="festival"?"祭":en.kind==="birthday"?"誕":"イ";
-}).join("");
 var isToday=day===S.dayCount;
+var markDef={election:["選","#b01e1e"],campaign:["期","#b01e1e"],
+festival:["祭","#e07a1e"],birthday:["誕","#c2185b"],event:["イ","#7a4a9a"],
+"work-regular":["出","#1d6fd1"],"work-day":["勤","#2e8b57"],
+worked:["済","#5c7a8a"],bonus:["賞","#b8860b"],leave:["有","#7a4a9a"],
+absence:["欠","#c2181c"],holiday:["休","#9aa7b1"]};
+var seenMark={},marks="";
+entries.forEach(function(en){
+var md=markDef[en.kind]||markDef.event;
+if(seenMark[md[0]])return;seenMark[md[0]]=true;
+marks+='<span style="color:'+(isToday?(md[0]==="賞"?"#ffe9a8":"#ffffff"):md[1])+'">'+md[0]+"</span>";
+});
 var wdCell=gameDateForDay(Math.max(1,day)).getDay();
-cells+='<div style="text-align:center;padding:5px 0 4px;border-radius:9px;'+
+cells+='<div title="'+esc(entries.map(function(en){return en.label}).join("／"))+
+'" style="text-align:center;padding:5px 0 4px;border-radius:9px;'+
 (isToday?"background:#1d6fd1;color:#fff;font-weight:900"
 :wdCell===0?"color:#c2181c":wdCell===6?"color:#1d6fd1":"")+'">'+
 '<div style="font-size:13px;line-height:1.1">'+d+"</div>"+
@@ -13920,7 +14698,11 @@ cells+='<div style="text-align:center;padding:5px 0 4px;border-radius:9px;'+
 var upcoming="";
 for(var k=0;k<35;k++){
 var day2=S.dayCount+k;
-var ents=calendarEntriesForDay(day2);
+var ents=calendarEntriesForDay(day2).filter(function(en){
+if(en.kind==="holiday")return false;
+if((en.kind==="work-regular"||en.kind==="work-day")&&k>1)return false;
+return true;
+});
 if(!ents.length)continue;
 var dt=gameDateForDay(day2);
 upcoming+='<div class="tx-row"><span>'+(k===0?"今日":k===1?"明日":k+"日後")+" "+
@@ -13928,6 +14710,21 @@ upcoming+='<div class="tx-row"><span>'+(k===0?"今日":k===1?"明日":k+"日後"
 ents.map(function(en){return esc(en.label)}).join("／")+"</span></div>";
 }
 var ed=nextElectionDay();
+var todayJobText="";
+if(typeof hiredJobListings==="function"){
+var bonusToday=hiredJobListings().filter(function(l){
+var nb=nextBonusInfo(l);return nb&&nb.day===S.dayCount});
+if(bonusToday.length)todayJobText="今日勤務を完了すると"+
+bonusToday.map(function(l){var nb=nextBonusInfo(l);
+return l.employer+"の"+nb.name+" "+fmtMoney(nb.amount)}).join("、")+"が支給されます。";
+else{
+var workToday=hiredJobListings().filter(function(l){
+return isJobWorkDay(l,S.dayCount)&&!jobWorkedOn(l,S.dayCount)});
+if(workToday.length)todayJobText="今日は"+
+workToday.map(function(l){return l.title}).join("、")+"の"+
+(workToday.some(function(l){return isRegularListing(l)})?"出勤日":"勤務日")+"です。";
+}
+}
 var cands=electionCandidates();
 var candRows=cands.map(function(c){
 return '<div class="tx-row"><span>'+esc(c.name)+'</span><span class="ta">支持 '+
@@ -13943,11 +14740,12 @@ var html='<div class="ph-page">'+
 ?"今日は勤務先の"+(isRegularWorkDay(regularListing(),S.dayCount)?"出勤日":"休日")+"です。"
 :"学校は中退済みです。")
 :isSchoolDay()?"今日は登校日です（授業9:00〜16:00）。":"今日は土日で学校は休みです。")+
-"市民"+CITIZEN_POPULATION+"人、市長は"+esc(e.mayorName)+
+esc(todayJobText)+"市民"+CITIZEN_POPULATION+"人、市長は"+esc(e.mayorName)+
 (e.mayorIsPlayer?"（あなた）":"")+"、評判"+Math.round(e.reputation)+"/100。</div></div>"+
 '<div class="ph-card"><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">'+
 cells+"</div>"+
-'<p style="font-size:11.5px;color:#7a8794;margin:8px 0 0">選＝投票日　期＝選挙期間　祭＝お祭り　イ＝イベント　誕＝誕生日。学校は土日休み、仕事の休みは職場ごとに違います（コンビニ・駅は年中無休）。</p></div>'+
+'<p style="font-size:11.5px;color:#7a8794;margin:8px 0 0">出＝正規雇用の出勤日　勤＝バイト勤務日　済＝勤務済み　賞＝ボーナス支給／支給見込み　有＝有給　欠＝欠勤　休＝勤務先の休日。選＝投票日　期＝選挙期間　祭＝お祭り　イ＝イベント　誕＝誕生日。仕事に採用されると勤務日の印が付きます。学校は土日休み、仕事の休みは職場ごとに違います（コンビニ・駅は年中無休）。</p></div>'+
+(typeof jobScheduleHTML==="function"?jobScheduleHTML():"")+
 '<div class="ph-card"><p class="ph-h">これからの予定</p>'+
 (upcoming||'<p style="font-size:13px;margin:0">予定はありません。</p>')+"</div>"+
 '<div class="ph-card"><p class="ph-h">市長選挙</p>'+
@@ -14525,7 +15323,7 @@ function snsPosts(){
    終わってしばらくすると「今日はありがとう」のメッセージが来る人もいる。 */
 var callUI=null;
 function normalizeCallState(d){
-  var out={plan:null,trust:{},incoming:null,nextIncomingAt:0};
+  var out={plan:null,trust:{},incoming:null,nextIncomingAt:0,attempts:{},callbacks:[]};
   if(!d||typeof d!=="object")return out;
   if(d.trust&&typeof d.trust==="object")
     Object.keys(d.trust).slice(0,80).forEach(function(k){
@@ -14548,13 +15346,32 @@ function normalizeCallState(d){
   if(d.incoming&&typeof d.incoming==="object"&&
      typeof d.incoming.threadId==="string")
     out.incoming={threadId:d.incoming.threadId.slice(0,30),
-      at:Number(d.incoming.at)||0,expiresAt:Number(d.incoming.expiresAt)||0};
+      at:Number(d.incoming.at)||0,expiresAt:Number(d.incoming.expiresAt)||0,
+      callback:!!d.incoming.callback};
   out.nextIncomingAt=Number(d.nextIncomingAt)||0;
+  if(d.attempts&&typeof d.attempts==="object")
+    Object.keys(d.attempts).slice(0,30).forEach(function(k){
+      var a=d.attempts[k];
+      if(!a||typeof a!=="object")return;
+      out.attempts[String(k).slice(0,30)]={
+        count:clamp(Math.round(Number(a.count)||0),0,20),
+        lastAt:Number(a.lastAt)||0,lastMissAt:Number(a.lastMissAt)||0,
+        voicemailAt:Number(a.voicemailAt)||0,penalized:!!a.penalized};
+    });
+  if(Array.isArray(d.callbacks))
+    out.callbacks=d.callbacks.slice(0,12).filter(function(c){
+      return c&&typeof c.threadId==="string"&&isFinite(Number(c.at));
+    }).map(function(c){
+      return{threadId:c.threadId.slice(0,30),at:Number(c.at)||0,
+        reason:String(c.reason||"free").slice(0,20),voicemail:!!c.voicemail};
+    });
   return out;
 }
 function callState(){
   if(!S.call||typeof S.call!=="object")S.call=normalizeCallState(null);
   if(!S.call.trust)S.call.trust={};
+  if(!S.call.attempts||typeof S.call.attempts!=="object")S.call.attempts={};
+  if(!Array.isArray(S.call.callbacks))S.call.callbacks=[];
   return S.call;
 }
 function trustOf(name){
@@ -14566,6 +15383,269 @@ function addTrust(name,amt){
   callState().trust[name]=clamp(trustOf(name)+amt,0,100);
 }
 function callPick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+
+/* ===== 電話の応答：時間帯と相手で変える =====
+   友達感覚で気軽に出る人（社交的・明るい・せっかちで仲がいい相手や恋人）と、
+   そうでない人（知り合い・慎重・まじめ・お店の人）を分ける。
+   授業中・仕事中・深夜は出にくく、出ても手短な通話になる。
+   出なかった場合は留守電になり、相手によっては折り返し電話や
+   メッセージが来る。短時間に何度もかけ直すと、かえって出にくくなる。 */
+var STAFF_CALL_NAME={sato:"駅の窓口",morita:"駅の窓口",takahashi:"高橋リンゴ園",
+  suzuki:"商店街・鈴木さんの店",aoki:"カーディーラー"};
+function callStyle(th){
+  var pers=threadPersonality(th),aff=threadAffinity(th);
+  if(isPartnerThread(th))return{key:"casual",label:"恋人"};
+  if(isStaffThread(th))
+    return aff>=50?{key:"regular",label:"大常連さんで気軽"}
+      :aff>=20?{key:"polite",label:"常連さん"}
+      :{key:"polite",label:"お店の人"};
+  if(aff>=50)return{key:"casual",label:"親友"};
+  if(aff>=20&&(pers==="社交的"||pers==="明るい"||pers==="せっかち"))
+    return{key:"casual",label:"友達感覚"};
+  if(aff>=20)return{key:"friend",label:"友達"};
+  if(pers==="慎重"||pers==="まじめ")return{key:"reserved",label:"知り合い"};
+  return{key:"polite",label:"知り合い"};
+}
+function callAvailability(th,now){
+  now=(now===undefined?absMin():now);
+  var busy=threadBusyInfo(th,now);
+  var day=Math.floor(now/1440),min=now-day*1440;
+  var pers=threadPersonality(th),aff=threadAffinity(th);
+  var partner=isPartnerThread(th),staff=isStaffThread(th);
+  var style=callStyle(th),close=partner||aff>=50,friend=aff>=20;
+  var kind=busy.kind,chance,label;
+  if(kind==="sleep"){
+    label=min>=22*60||min<5*60?"深夜・寝てるかも":"寝てるかも";
+    chance=partner?(S.spouse?0.5:0.42):close?0.3
+      :style.key==="casual"?0.2:friend?0.14:staff?0.03:0.05;
+  }else if(kind==="school"){
+    label="授業中かも";
+    chance=partner?0.18:close?0.12:friend?0.07:0.03;
+  }else if(kind==="work"){
+    label=staff?"仕事中（お店）":"仕事中かも";
+    chance=staff?0.88:partner?0.35:close?0.28:friend?0.2:0.1;
+  }else if(kind==="break"||kind==="lunch"){
+    label=kind==="lunch"?"昼休みかも":"休憩中かも";
+    chance=partner?0.96:close?0.94:style.key==="casual"?0.92
+      :friend?0.86:staff?0.85:0.72;
+  }else if(min>=22*60){
+    label="夜遅い";kind="late";
+    chance=partner?0.9:close?0.8:style.key==="casual"?0.72
+      :friend?0.6:staff?0.12:0.38;
+  }else if(min<7*60){
+    label="早朝";kind="early";
+    chance=partner?0.75:close?0.6:friend?0.45:staff?0.15:0.25;
+  }else if(staff){
+    label="営業時間外";kind="offduty";
+    chance=aff>=50?0.45:aff>=20?0.28:0.14;
+  }else if(min>=19*60){
+    label="オンライン（夜）";
+    chance=partner?0.97:close?0.95:style.key==="casual"?0.93
+      :friend?0.87:0.68;
+  }else{
+    label="オンライン";
+    chance=partner?0.97:close?0.95:style.key==="casual"?0.94
+      :friend?0.88:0.7;
+  }
+  /* 性格：気軽な人は出やすく、慎重・のんびりは出にくい／気づきにくい */
+  if(pers==="社交的")chance+=0.04;
+  else if(pers==="明るい")chance+=0.03;
+  else if(pers==="せっかち")chance+=busy.busy?-0.05:0.02;
+  else if(pers==="まじめ")chance+=(kind==="school"||kind==="work"||kind==="sleep")?-0.08:-0.02;
+  else if(pers==="慎重")chance-=0.08+(friend?0:0.05);
+  else if(pers==="のんびり")chance-=0.06;
+  if(!partner&&trustOf(th.npcName)<25)chance-=0.15;
+  else if(!partner&&trustOf(th.npcName)<40)chance-=0.06;
+  else if(trustOf(th.npcName)>=75)chance+=0.03;
+  /* 短時間のかけ直しは、かえって出にくくなる */
+  var att=callState().attempts[th.id];
+  var recentMiss=att&&att.lastMissAt?now-att.lastMissAt:9999;
+  if(recentMiss<20)chance-=0.25;
+  else if(recentMiss<45)chance-=0.12;
+  if(att&&att.count>=3&&now-(att.lastAt||0)<180)chance-=0.2;
+  chance=clamp(chance,0.01,0.98);
+  var ease=chance>=0.8?"出やすい":chance>=0.55?"ふつう"
+    :chance>=0.3?"出にくい":"ほぼ出ない";
+  /* 折り返しの目安：用事が終わってから、性格に応じた間を置いて */
+  var delay=style.key==="casual"||partner?msgRand(5,20)
+    :pers==="のんびり"?msgRand(45,120)
+    :pers==="慎重"?msgRand(30,90)
+    :pers==="まじめ"?msgRand(15,45):msgRand(15,60);
+  var callbackAt;
+  if(kind==="sleep")callbackAt=busy.freeAt+msgRand(90,210); /* 朝になってから */
+  else if(busy.busy)callbackAt=busy.freeAt+delay;
+  else if(kind==="late")callbackAt=(day+1)*1440+8*60+msgRand(0,90);
+  else if(kind==="offduty"){
+    var range=STAFF_HOURS_RANGE[th.id]||[9,18];
+    callbackAt=(min<range[0]*60?day*1440+range[0]*60:(day+1)*1440+range[0]*60)+msgRand(10,60);
+  }
+  else callbackAt=now+delay+15;
+  var ringBase={"せっかち":700,"社交的":900,"明るい":1100,"まじめ":1400,
+    "慎重":1900,"のんびり":2600}[pers]||1200;
+  if(style.key==="casual"||partner)ringBase*=0.8;
+  if(style.key==="reserved")ringBase*=1.2;
+  if(busy.busy)ringBase*=1.5;
+  if(kind==="sleep")ringBase*=1.8;
+  return{busy:busy,kind:kind,label:label,ease:ease,chance:chance,
+    style:style,pers:pers,aff:aff,partner:partner,staff:staff,
+    shortCall:!!busy.busy||kind==="late"||kind==="early"||kind==="offduty",
+    callbackAt:callbackAt,ringMs:ringBase+Math.random()*600,
+    noAnswerRingMs:Math.min(6500,Math.max(3200,ringBase*1.8)+Math.random()*1200)};
+}
+function recordCallAttempt(th,result){
+  var cs=callState(),now=absMin();
+  var att=cs.attempts[th.id]||{count:0,lastAt:0,lastMissAt:0,voicemailAt:0,penalized:false};
+  if(now-(att.lastAt||0)>180){att.count=0;att.penalized=false}
+  att.count=(att.count||0)+1;att.lastAt=now;
+  if(result==="noanswer")att.lastMissAt=now;
+  if(result==="voicemail")att.voicemailAt=now;
+  if(result==="answered"){att.count=0;att.penalized=false;att.lastMissAt=0}
+  /* しつこいかけ直しは印象が悪くなる（3時間に1回だけ） */
+  if(result==="noanswer"&&att.count>=4&&!att.penalized){
+    att.penalized=true;
+    addTrust(th.npcName,-2);
+    var npc=npcByName(th.npcName);
+    if(npc)addAffinity(npc,-1);
+  }
+  cs.attempts[th.id]=att;
+  return att;
+}
+function scheduleCallback(th,avail,voicemail,force){
+  var cs=callState(),pers=avail.pers,aff=avail.aff;
+  var chance=avail.partner?0.95:aff>=50?0.85
+    :avail.style.key==="casual"?0.8:aff>=20?0.65
+    :avail.staff?(avail.kind==="work"?0.7:0.35):0.4;
+  if(pers==="社交的"||pers==="明るい")chance+=0.1;
+  else if(pers==="まじめ")chance+=0.05;
+  else if(pers==="のんびり"||pers==="慎重")chance-=0.12;
+  if(voicemail)chance+=0.25;
+  var att=cs.attempts[th.id];
+  if(att&&att.count>=3)chance-=0.2;
+  if(!force&&Math.random()>clamp(chance,0.05,0.98)){
+    cs.callbacks=cs.callbacks.filter(function(c){return c.threadId!==th.id});
+    return false;
+  }
+  var at=Math.max(absMin()+10,avail.callbackAt-(voicemail?15:0));
+  cs.callbacks=cs.callbacks.filter(function(c){return c.threadId!==th.id});
+  cs.callbacks.push({threadId:th.id,at:at,reason:avail.kind,voicemail:!!voicemail});
+  return true;
+}
+function callbackMessageText(th,cb){
+  var pers=threadPersonality(th),style=callStyle(th);
+  if(isPartnerThread(th))
+    return cb.reason==="sleep"?"さっき電話くれた？　寝てて出られなかった…。どうしたの？　心配したよ。"
+      :"さっき電話くれたね。出られなくてごめん！　どうしたの？";
+  if(isStaffThread(th))
+    return "お電話ありがとうございます。先ほどは出られず申し訳ありません。ご用件があれば、お店でもこちらでもどうぞ。";
+  if(cb.reason==="school")
+    return style.key==="casual"?"ごめん、授業中で出られなかった！　どうしたの？"
+      :"さっきは授業中で電話に出られなかった。どうしたの？";
+  if(cb.reason==="work")
+    return "さっきは仕事中で出られなかった。どうしたの？";
+  if(cb.reason==="sleep")
+    return style.key==="casual"?"寝てて電話に気づかなかった…。何かあった？"
+      :"夜中は寝ていて電話に出られなかった。急ぎの用事だった？";
+  if(pers==="のんびり")return "あ、電話くれてたんだね。気づかなくてごめんね〜。どうしたの？";
+  if(pers==="慎重")return "さっき電話くれたよね。出られなくてごめん…。何かあった？";
+  return "さっき電話くれた？　出られなくてごめん。どうしたの？";
+}
+function processCallCallbacks(now){
+  var cs=callState();
+  if(!cs.callbacks.length)return;
+  var keep=[],changed=false;
+  cs.callbacks.forEach(function(cb){
+    if(now<cb.at){keep.push(cb);return}
+    var th=threadById(cb.threadId);
+    if(!th)return;
+    var day=Math.floor(now/1440),min=now-day*1440;
+    /* 深夜・早朝の折り返しは朝まで待つ */
+    if(min<7*60||min>=22*60){
+      cb.at=(min>=22*60?day+1:day)*1440+8*60+msgRand(0,60);
+      keep.push(cb);changed=true;return;
+    }
+    changed=true;
+    var style=callStyle(th);
+    var wantCall=isPartnerThread(th)||style.key==="casual"||
+      (threadAffinity(th)>=50&&!isStaffThread(th));
+    if(wantCall&&!cs.incoming&&!S.dialogue&&!S.driving&&!S.riding&&
+        !togetherWithThread(th)){
+      cs.incoming={threadId:th.id,at:now,expiresAt:now+12,callback:true};
+      startPhoneRing("incoming");
+      toast("📞 "+th.short+"さんから折り返しの電話だ！　スマホの「電話」アプリで出よう","#7ee787");
+    }else{
+      deliverMessage(th,callbackMessageText(th,cb),"checkin","auto");
+    }
+  });
+  cs.callbacks=keep;
+  if(changed)saveGame(false);
+}
+function callGreeting(th,avail){
+  var pers=avail.pers,style=avail.style;
+  if(avail.partner){
+    if(avail.kind==="sleep")
+      return callPick(["もしもし…？　こんな時間にどうしたの？　大丈夫？",
+        "もしもし…寝てたけど、あなたの電話なら出るよ。何かあった？"]);
+    if(avail.busy.busy)
+      return "もしもし、今ちょっと手が離せないけど…急ぎ？　手短なら話せるよ。";
+    if(avail.kind==="late")
+      return "もしもし♥　もう寝ようとしてたけど、声聞けてうれしい。どうしたの？";
+    return callPick(CALL_LINES.greetPartner);
+  }
+  if(avail.staff&&avail.kind==="work")
+    return "はい、"+(STAFF_CALL_NAME[th.id]||th.name)+"です。お電話ありがとうございます。ご用件は？";
+  if(avail.staff&&avail.kind==="offduty")
+    return avail.aff>=50
+      ?"もしもし、"+th.short+"です。お店は終わったけど、どうしたの？"
+      :"もしもし…？　営業時間外なんですけど、急ぎのご用件ですか？";
+  if(avail.kind==="school")
+    return callPick(["もしもし、今授業中…！　手短にね。",
+      "もしもし…（小声）授業中だから、短くお願い。"]);
+  if(avail.kind==="work")
+    return callPick(["もしもし、今仕事中だから手短に…。どうしたの？",
+      "もしもし。手が離せないけど、短くなら聞けるよ。"]);
+  if(avail.kind==="sleep")
+    return style.key==="casual"
+      ?callPick(["もしもし…寝てた。どうしたの？　何かあった？",
+        "もしもーし…眠いけど出たよ。どうしたの？"])
+      :callPick(["もしもし…？　こんな時間に何ですか？",
+        "もしもし…寝ていたんですけど。急ぎですか？"]);
+  if(avail.kind==="late")
+    return style.key==="casual"
+      ?"もしもし、もう寝ようとしてたよ。どうしたの？"
+      :"もしもし。夜遅いけど、どうしたの？";
+  if(avail.kind==="early")
+    return style.key==="casual"?"もしもし、早いね！　どうしたの？"
+      :"もしもし、朝早くにどうしたの？";
+  if(avail.busy.busy)return callLine(pers,"greetBusy");
+  if(style.key==="casual")
+    return callPick(["おっ、電話じゃん！　どうした？",
+      "もしもし！　ちょうど暇してた。何かあった？",
+      callLine(pers,"greet")]);
+  if(style.key==="reserved")
+    return callPick(["もしもし…？　急にどうしたの？",
+      "もしもし。電話、どうしたの？"]);
+  if(style.key==="polite"&&avail.aff<20)
+    return "もしもし、"+th.short+"です。どうしましたか？";
+  return callLine(pers,"greet");
+}
+function callNoAnswerText(th,avail){
+  if(avail.staff&&avail.kind==="offduty"){
+    var range=STAFF_HOURS_RANGE[th.id]||[9,18];
+    return "（お店の留守番電話になった。営業時間は"+range[0]+":00〜"+range[1]+
+      ":00。時間内にかけ直すか、留守電にメッセージを残そう）";
+  }
+  if(avail.kind==="school")
+    return "（呼び出し音のあと、留守番電話になった。授業中かもしれない）";
+  if(avail.kind==="work")
+    return "（呼び出し音が続いて、留守番電話になった。仕事中で手が離せないのかもしれない）";
+  if(avail.kind==="sleep")
+    return "（呼び出し音が続いて、留守番電話になった。寝ているのかもしれない）";
+  var att=callState().attempts[th.id];
+  if(att&&att.count>=3)
+    return "（すぐに留守番電話になった。手が離せないか、着信に気づいていないようだ。"+
+      "かけ直しすぎると、かえって出にくくなる）";
+  return "（呼び出し音が続いて、留守番電話になった）";
+}
 var CALL_GRACE={"せっかち":25,"まじめ":30,"慎重":35,"明るい":40,"社交的":45,"のんびり":60};
 var CALL_LATE_PENALTY={"せっかち":16,"まじめ":13,"慎重":12,"明るい":11,"社交的":10,"のんびり":7};
 var CALL_LINES={
@@ -14704,7 +15784,8 @@ function callHTML(param){
   if(cs.incoming){
     var ith=threadById(cs.incoming.threadId);
     if(ith)html+='<div class="ph-card" style="background:#eaf6ee">'+
-      '<p class="ph-h">📞 '+esc(ith.short)+'さんから電話が来ている</p>'+
+      '<p class="ph-h">📞 '+esc(ith.short)+'さんから'+
+      (cs.incoming.callback?"折り返しの":"")+'電話が来ている</p>'+
       '<button class="ph-btn" data-act="call-answer">電話に出る</button>'+
       '<button class="ph-btn plain" data-act="call-decline">出ない</button></div>';
   }
@@ -14730,7 +15811,7 @@ function callHTML(param){
   html+='<div class="ph-card"><p class="ph-h">連絡先（タップで電話）</p>';
   callContacts().forEach(function(th){
     var aff=threadAffinity(th),trust=trustOf(th.npcName);
-    var busy=threadBusyInfo(th,now);
+    var avail=callAvailability(th,now);
     var together=plan&&plan.phase==="together"&&plan.threadId===th.id;
     html+='<div class="msg-thread" style="margin:8px 0 0" role="button" tabindex="0" '+
       'data-act="call-dial" data-arg="'+th.id+'" aria-label="'+esc(th.name)+'に電話する">'+
@@ -14739,12 +15820,16 @@ function callHTML(param){
       '<span class="msg-tag '+(isPartnerThread(th)?"love":"friend")+'">'+
       esc(relationLabel(th))+'</span></div>'+
       '<div class="mp">好感度 '+aff+' ／ 信頼度 '+trust+' ／ '+
-      (together?"一緒にいる":esc(busy.label))+'</div></div>'+
+      (together?"一緒にいる":esc(avail.label)+"・"+esc(avail.ease)+
+        "（"+esc(avail.style.label)+"）")+'</div></div>'+
       '<div class="msg-right"><div class="mt" style="font-size:18px">📞</div></div></div>';
   });
-  html+='</div><p class="ph-note">電話で待ち合わせの約束ができる。会えたら一緒に歩いたり、'+
-    '車に乗せてドライブしたりして遊べる。約束をすっぽかすと、その人からの信頼度が下がって、'+
-    'しばらく誘っても断られることがある。信頼度は約束を守ったり、プレゼントや会話で少しずつ回復する。</p></div>';
+  html+='</div><p class="ph-note">電話の出やすさは時間帯と相手で変わる。授業中・仕事中・深夜は出にくく、'+
+    '友達感覚で気軽に出る人もいれば、知り合いやお店の人はそうでない。出なかったら留守電にメッセージを残すと、'+
+    '折り返し電話やメッセージが来ることがある。短時間に何度もかけ直すと、かえって出にくくなる。'+
+    '着信音と発信中の呼び出し音は、設定の音量とミュートに従う。'+
+    '電話で待ち合わせの約束ができ、会えたら一緒に歩いたり車に乗せてドライブしたりして遊べる。'+
+    '約束をすっぽかすと信頼度が下がって、しばらく誘っても断られることがある。</p></div>';
   return html;
 }
 function callChoices(){
@@ -14753,10 +15838,17 @@ function callChoices(){
   var mine=plan&&plan.threadId===callUI.threadId;
   switch(callUI.stage){
     case "dialing":return[{key:"hangup",label:"電話を切る"}];
-    case "noanswer":return[
-      {key:"retry",label:"もう一度かける"},
-      {key:"message",label:"メッセージを送る"},
-      {key:"close",label:"やめる"}];
+    case "noanswer":{
+      var att=callState().attempts[callUI.threadId];
+      var c=[];
+      if(!callUI.voicemailLeft)
+        c.push({key:"voicemail",label:"留守電にメッセージを残す"});
+      c.push({key:"message",label:"メッセージを送る"});
+      c.push({key:"retry",label:att&&att.count>=2
+        ?"もう一度かける（かけ直しすぎると出にくくなる）":"もう一度かける"});
+      c.push({key:"close",label:"やめる"});
+      return c;
+    }
     case "main":{
       var c=[];
       if(mine&&plan.phase==="waiting"){
@@ -14765,11 +15857,13 @@ function callChoices(){
       }else if(plan){
         c.push({key:"busyPlan",label:"遊びに誘う"});
       }else if(!callUI.declined){
-        c.push({key:"invite",label:"待ち合わせして遊ぼう"});
+        c.push({key:"invite",label:callUI.shortCall?"手短に誘う":"待ち合わせして遊ぼう"});
         c.push({key:"drive",label:"一緒にドライブしない？"});
       }
-      c.push({key:"chat",label:"最近どう？（雑談）"});
-      c.push({key:"bye",label:"じゃあね、またね"});
+      c.push({key:"chat",label:callUI.shortCall?"手短に近況を聞く":"最近どう？（雑談）"});
+      if(callUI.shortCall)
+        c.push({key:"callback",label:"折り返しをお願いする"});
+      c.push({key:"bye",label:callUI.shortCall?"ごめん、また後でかけるね":"じゃあね、またね"});
       return c;
     }
     case "place":
@@ -14798,7 +15892,8 @@ function callTalkHTML(){
   var th=threadById(callUI.threadId);
   if(!th)return callHTML(null);
   var status=callUI.stage==="dialing"?"呼び出し中…":
-    callUI.stage==="noanswer"?"出なかった":"通話中";
+    callUI.stage==="noanswer"?"出なかった（留守電）":
+    callUI.shortCall?"通話中（手短に）":"通話中";
   var html='<div class="call-head">'+threadIconHTML(th,true)+
     '<span class="rel">'+esc(relationLabel(th))+'</span><span>'+esc(th.name)+'</span>'+
     '<span class="call-status">'+status+'</span></div>';
@@ -14825,37 +15920,57 @@ function callDial(threadId,incoming){
     return;
   }
   if(callUI&&callUI.timer)clearTimeout(callUI.timer);
+  stopPhoneRing();
   callUI={threadId:threadId,stage:incoming?"main":"dialing",log:[],
     kind:"play",spot:null,meetAbs:0,counterAbs:0,declined:false,
-    chatted:false,incoming:!!incoming,timer:null};
+    chatted:false,incoming:!!incoming,timer:null,
+    avail:null,willAnswer:false,shortCall:false,voicemailLeft:false};
   if(incoming){
-    var pers=threadPersonality(th);
     callLog("them",isPartnerThread(th)?callPick(CALL_LINES.greetPartner):
-      callPick(CALL_LINES.greetIncoming));
+      callStyle(th).key==="casual"
+        ?callPick(["もしもし！　ねえ、今度一緒に遊ぼうよ。電話しちゃった。",
+          "もしもし、元気？　今度どこか行かない？","おっ、電話出てくれた！　今度遊ぼうよ。"])
+        :callPick(["もしもし。今度、一緒に遊ばない？と思って電話したよ。",
+          "もしもし。元気にしてる？　今度どこか行かない？"]));
     addAffinity(npcByName(th.npcName)||{name:th.npcName},1);
   }else{
-    var wait=1300+personalitySpeed(threadPersonality(th))*700+Math.random()*700;
+    var avail=callAvailability(th,absMin());
+    callUI.avail=avail;
+    callUI.willAnswer=Math.random()<avail.chance;
+    var wait=callUI.willAnswer?avail.ringMs:avail.noAnswerRingMs;
     callUI.timer=setTimeout(function(){callAnswer(threadId)},wait);
+    startPhoneRing("dialing");
   }
   showPhoneApp("call",threadId);
 }
 function callAnswer(threadId){
   if(!callUI||callUI.threadId!==threadId||callUI.stage!=="dialing")return;
-  callUI.timer=null;
+  callUI.timer=null;stopPhoneRing();
   var th=threadById(threadId);if(!th)return;
-  var busy=threadBusyInfo(th,absMin()),pers=threadPersonality(th);
-  var chance=busy.busy?(busy.kind==="sleep"?0.15:0.45):0.93;
-  if(isPartnerThread(th))chance=busy.busy?0.4:0.98;
-  if(Math.random()>chance){
+  var avail=callUI.avail||callAvailability(th,absMin());
+  if(!callUI.willAnswer){
     callUI.stage="noanswer";
-    callLog("them","（呼び出し音が続いて、留守番電話になった）");
+    recordCallAttempt(th,"noanswer");
+    scheduleCallback(th,avail,false,false);
+    callLog("them",callNoAnswerText(th,avail));
+    saveGame(false);
     if(phoneApp==="call"&&phoneParam===threadId)showPhoneApp("call",threadId);
     return;
   }
   callUI.stage="main";
-  callUI.busyKind=busy.busy?busy.kind:null;
-  callLog("them",isPartnerThread(th)?callPick(CALL_LINES.greetPartner):
-    busy.busy?callLine(pers,"greetBusy"):callLine(pers,"greet"));
+  callUI.busyKind=avail.busy.busy?avail.kind:null;
+  callUI.shortCall=avail.shortCall;
+  recordCallAttempt(th,"answered");
+  /* 出てくれたので、折り返し予約は取り消す */
+  callState().callbacks=callState().callbacks.filter(function(c){
+    return c.threadId!==th.id});
+  callLog("them",callGreeting(th,avail));
+  /* 深夜に知り合い・お店の人を起こすと、少し印象が悪くなる */
+  if(avail.kind==="sleep"&&!avail.partner&&avail.aff<50){
+    var npc=npcByName(th.npcName);
+    if(npc)addAffinity(npc,-1);
+  }
+  saveGame(false);
   if(phoneApp==="call"&&phoneParam===threadId)showPhoneApp("call",threadId);
 }
 function callRefresh(){
@@ -14869,13 +15984,41 @@ function callChoose(key){
   var aff=threadAffinity(th),partner=isPartnerThread(th);
   if(key==="hangup"||key==="close"){
     if(callUI.timer)clearTimeout(callUI.timer);
+    stopPhoneRing();
     callUI=null;showPhoneApp("call");return;
   }
   if(key==="retry"){callDial(th.id,false);return}
-  if(key==="message"){callUI=null;showPhoneApp("chat",th.id);return}
+  if(key==="message"){stopPhoneRing();callUI=null;showPhoneApp("chat",th.id);return}
+  if(key==="voicemail"){
+    var availV=callUI.avail||callAvailability(th,absMin());
+    callUI.voicemailLeft=true;
+    recordCallAttempt(th,"voicemail");
+    scheduleCallback(th,availV,true,false);
+    callLog("me","（留守電にメッセージを残した）");
+    callLog("them","（留守番電話に録音された。相手が気づけば、折り返し電話やメッセージが来るかもしれない）");
+    saveGame(false);callRefresh();return;
+  }
+  if(key==="callback"){
+    var availC=callUI.avail||callAvailability(th,absMin());
+    scheduleCallback(th,availC,false,true);
+    callLog("me","今は忙しいよね。手が空いたら折り返してくれる？");
+    callLog("them",partner?"うん、"+fmtAbsClock(availC.callbackAt)+"ごろ折り返すね♥"
+      :isStaffThread(th)?"かしこまりました。"+fmtAbsClock(availC.callbackAt)+"ごろ、こちらからご連絡します。"
+      :"うん、分かった。"+fmtAbsClock(availC.callbackAt)+"ごろ折り返すね。");
+    callUI.stage="done";saveGame(false);callRefresh();return;
+  }
   if(key==="bye"){
-    callLog("me","じゃあね、またね。");
-    callLog("them",partner?"うん、また電話してね♥":"うん、またね！");
+    if(callUI.shortCall){
+      callLog("me","ごめんね、また後でかけるね。");
+      callLog("them",partner?"うん、ありがとう。また話そうね♥"
+        :isStaffThread(th)?"ありがとうございます。またお電話ください。"
+        :"うん、ありがとう。また後で話そうね。");
+    }else{
+      callLog("me","じゃあね、またね。");
+      callLog("them",partner?"うん、また電話してね♥"
+        :callStyle(th).key==="casual"?"うん、またね！　電話ありがとう！"
+        :"うん、またね。");
+    }
     callUI.stage="done";callRefresh();return;
   }
   if(key==="chat"){
@@ -14887,7 +16030,12 @@ function callChoose(key){
       :["元気だよ！　"+place.name+"は今日も穏やかだね。",
         "まあまあかな。声聞けてよかった。",
         "元気元気。そっちはどう？　無理してない？"];
-    callLog("them",callPick(pool));
+    callLog("them",callUI.shortCall
+      ?(partner?"元気だよ♥　でも今は手短にね。またゆっくり話そう。"
+        :isStaffThread(th)?"元気ですよ。すみません、今は少し手が離せなくて。"
+        :"元気だよ。ごめん、今は手短にね。また後で話そう。")
+      :callPick(pool));
+    if(callUI.shortCall)callUI.stage="done";
     if(!callUI.chatted){
       callUI.chatted=true;
       var npc0=npcByName(th.npcName);
@@ -14917,6 +16065,17 @@ function callChoose(key){
     callUI.stage="done";callRefresh();return;
   }
   if(key==="invite"||key==="drive"){
+    if(callUI.shortCall){
+      var availI=callUI.avail||callAvailability(th,absMin());
+      scheduleCallback(th,availI,false,true);
+      callLog("me",key==="drive"?"一緒にドライブしない？":"今度、待ち合わせして遊ばない？");
+      callLog("them",partner
+        ?"いいよ♥　でも今は話せないから、"+fmtAbsClock(availI.callbackAt)+"ごろ折り返すね。そのときに決めよう。"
+        :isStaffThread(th)
+          ?"ありがとうございます。今は仕事中ですので、"+fmtAbsClock(availI.callbackAt)+"ごろ改めてご連絡しますね。"
+          :"うん、いいよ。でも今は話せないから、"+fmtAbsClock(availI.callbackAt)+"ごろ折り返すね。そのときに決めよう。");
+      callUI.stage="done";saveGame(false);callRefresh();return;
+    }
     callUI.kind=key==="drive"?"drive":"play";
     callLog("me",key==="drive"?"一緒にドライブしない？　迎えに行くよ。":
       "今度、待ち合わせして遊ばない？");
@@ -14997,11 +16156,182 @@ function callChoose(key){
     saveGame(false);callRefresh();return;
   }
 }
+/* ---- メッセージから遊びの予定を立てる ----
+   電話と同じ callState().plan を使うので、待ち合わせ・遅刻キャンセル・
+   信頼度・一緒に遊ぶ流れはそのまま共通になる。 */
+var msgPlanUI=null;
+function msgPlanEligible(th){
+  return !!(th&&th.npcName&&!th.developer&&th.id!=="class"&&!isStaffThread(th));
+}
+function chatPlayTopicRecent(th){
+  var arr=S.phoneChat[th.id]||[];
+  for(var i=arr.length-1;i>=0&&i>=arr.length-8;i--){
+    var m=arr[i];if(!m)continue;
+    if(m.topic==="invite"||m.topic==="promise")return true;
+    if(/(遊ぼ|遊び|会おう|行こう|誘っ|デート|ドライブ|一緒に.*(行|歩|食べ|出かけ))/.test(m.text||""))
+      return true;
+  }
+  return false;
+}
+function msgPlanHTML(th){
+  if(!msgPlanEligible(th))return"";
+  var plan=callState().plan;
+  var mine=plan&&plan.threadId===th.id;
+  var head=chatPlayTopicRecent(th)?"遊びの話になったら、予定を立てよう":"遊びの予定";
+  var html='<div class="chat-replies"><div class="reply-head">'+head+'</div>';
+  if(msgPlanUI&&msgPlanUI.threadId===th.id){
+    var stage=msgPlanUI.stage,btns=[];
+    if(stage==="kind"){
+      btns=[["play","待ち合わせして遊ぶ"]];
+      if(ownedCarsList().length)btns.push(["drive","一緒にドライブする"]);
+      btns.push(["abort","やっぱりやめる"]);
+    }else if(stage==="place"){
+      btns=callMeetSpots().map(function(sp,i){return["place"+i,sp.name+"で会う"]});
+      btns.push(["abort","やっぱりやめる"]);
+    }else if(stage==="time"){
+      btns=[["time30","30分後"],["time60","1時間後"],["time120","2時間後"],
+        ["timeTomorrow","明日10:00"],["backPlace","場所を変える"],["abort","やっぱりやめる"]];
+    }else if(stage==="confirm"){
+      btns=[["confirmYes","この予定で約束する"],["backTime","時間を変える"],
+        ["abort","やっぱりやめる"]];
+    }else if(stage==="cancelConfirm"){
+      btns=[["cancelYes","本当にキャンセルする"],["abort","やっぱり約束どおり会う"]];
+    }
+    btns.forEach(function(b){
+      html+='<button data-act="msg-plan" data-arg="'+th.id+"|"+b[0]+'">'+esc(b[1])+"</button>";
+    });
+    return html+"</div>";
+  }
+  if(mine&&plan.phase==="waiting"){
+    html+='<button data-act="msg-plan" data-arg="'+th.id+'|confirmPlan">待ち合わせの確認（'+
+      esc(fmtAbsClock(plan.meetAbs))+"・"+esc(plan.placeName)+'）</button>'+
+      '<button data-act="msg-plan" data-arg="'+th.id+'|cancelPlan">約束をキャンセルする</button>';
+  }else if(mine&&plan.phase==="together"){
+    html+='<span style="font-size:12.5px;color:#7a8794">今一緒に遊んでいるよ。解散は直接話しかけてね。</span>';
+  }else if(plan){
+    html+='<span style="font-size:12.5px;color:#7a8794">'+esc(plan.short)+
+      'さんとの約束があるよ。それが終わったら誘える。</span>';
+  }else{
+    html+='<button data-act="msg-plan" data-arg="'+th.id+'|start"'+
+      (chatPlayTopicRecent(th)?' class="special"':"")+'>遊びの予定を立てる</button>';
+  }
+  return html+"</div>";
+}
+function msgPlanChoose(th,key){
+  if(!msgPlanEligible(th))return;
+  var pers=threadPersonality(th),plan=callState().plan;
+  var aff=threadAffinity(th),partner=isPartnerThread(th);
+  if(key==="abort"){msgPlanUI=null;showPhoneApp("chat",th.id);return}
+  if(key==="confirmPlan"&&plan){
+    sendMyMessage(th,"待ち合わせの確認だよ。",
+      fmtAbsClock(plan.meetAbs)+"に"+plan.placeName+"だね。忘れてないよ。待ってるね！",
+      "promise",null,1,null);
+    return;
+  }
+  if(key==="cancelPlan"&&plan){
+    msgPlanUI={threadId:th.id,stage:"cancelConfirm",kind:"play",spot:null,meetAbs:0};
+    showPhoneApp("chat",th.id);return;
+  }
+  if(key==="cancelYes"&&plan){
+    msgPlanUI=null;
+    sendMyMessage(th,"ごめん、約束をキャンセルしたいんだけど…。また今度誘うよ。",
+      callLine(pers,"playerCancel"),"promise",null,0,null);
+    cancelCallPlan("message");
+    return;
+  }
+  if(key==="start"){
+    if(plan){
+      toast(plan.short+"さんとの約束があるよ。それが終わったら誘ってね","#ffb03a");
+      return;
+    }
+    msgPlanUI={threadId:th.id,stage:"kind",kind:"play",spot:null,meetAbs:0};
+    showPhoneApp("chat",th.id);return;
+  }
+  if(!msgPlanUI||msgPlanUI.threadId!==th.id)return;
+  if(key==="play"||key==="drive"){
+    msgPlanUI.kind=key;
+    if(trustOf(th.npcName)<25&&!partner){
+      msgPlanUI=null;
+      sendMyMessage(th,key==="drive"?"一緒にドライブしない？　迎えに行くよ。":
+        "今度、待ち合わせして遊ばない？",
+        callPick(CALL_LINES.inviteDeclineTrust),"invite",null,1,null);
+      return;
+    }
+    if(aff<8&&!partner&&Math.random()<0.65){
+      msgPlanUI=null;
+      sendMyMessage(th,key==="drive"?"一緒にドライブしない？　迎えに行くよ。":
+        "今度、待ち合わせして遊ばない？",
+        callLine(pers,"inviteDecline"),"invite",null,1,null);
+      return;
+    }
+    msgPlanUI.stage="place";
+    sendMyMessage(th,key==="drive"?"一緒にドライブしない？　迎えに行くよ。":
+      "今度、待ち合わせして遊ばない？",
+      partner?"やった♥　どこで会う？":callLine(pers,"inviteAccept"),
+      "invite",null,2,null);
+    return;
+  }
+  if(key.indexOf("place")===0){
+    var spot=callMeetSpots()[parseInt(key.slice(5),10)];
+    if(!spot)return;
+    msgPlanUI.spot=spot;msgPlanUI.stage="time";
+    sendMyMessage(th,spot.name+"で会おう。",spot.name+"だね。何時にする？",
+      "invite",null,1,null);
+    return;
+  }
+  if(key==="backPlace"){msgPlanUI.stage="place";showPhoneApp("chat",th.id);return}
+  if(key==="backTime"){msgPlanUI.stage="time";showPhoneApp("chat",th.id);return}
+  if(key.indexOf("time")===0){
+    var now=absMin(),meetAbs;
+    if(key==="timeTomorrow")meetAbs=(S.dayCount+1)*1440+10*60;
+    else meetAbs=now+parseInt(key.slice(4),10);
+    var dayMin=meetAbs-Math.floor(meetAbs/1440)*1440;
+    var busy=threadBusyInfo(th,meetAbs),themText;
+    if(dayMin>=22*60||dayMin<7*60){
+      meetAbs=(Math.floor(meetAbs/1440)+1)*1440+10*60;
+      themText="その時間はもう寝てるよ…。"+fmtAbsClock(meetAbs)+"なら大丈夫。どう？";
+    }else if(busy.busy){
+      meetAbs=Math.ceil((busy.freeAt+15)/5)*5;
+      var why=busy.kind==="school"?"学校":busy.kind==="sleep"?"寝てる時間":"仕事";
+      themText="その時間は"+why+"なんだ。"+fmtAbsClock(meetAbs)+"なら大丈夫だよ。どう？";
+    }else{
+      themText=fmtAbsClock(meetAbs)+"に"+msgPlanUI.spot.name+"だね。いいよ、楽しみにしてる！";
+    }
+    msgPlanUI.meetAbs=meetAbs;msgPlanUI.stage="confirm";
+    var proposedAbs=key==="timeTomorrow"?(S.dayCount+1)*1440+10*60:now+parseInt(key.slice(4),10);
+    sendMyMessage(th,fmtAbsClock(proposedAbs)+"はどう？",themText,"invite",null,1,null);
+    return;
+  }
+  if(key==="confirmYes"){
+    if(!msgPlanUI.spot||!msgPlanUI.meetAbs)return;
+    if(callState().plan){
+      msgPlanUI=null;
+      toast("別の約束があるよ。それが終わったら誘ってね","#ffb03a");
+      showPhoneApp("chat",th.id);return;
+    }
+    var spot2=msgPlanUI.spot,meetAbs2=msgPlanUI.meetAbs,kind2=msgPlanUI.kind;
+    msgPlanUI=null;
+    callState().plan={threadId:th.id,npcName:th.npcName,short:th.short,
+      placeName:spot2.name,x:spot2.x,z:spot2.z,meetAbs:meetAbs2,kind:kind2,
+      phase:"waiting",warned:false,extended:false,startedAbs:0,endAtAbs:0};
+    S.navDest={x:spot2.x,z:spot2.z,name:spot2.name+"（待ち合わせ）"};
+    routeTimer=0;if(typeof updateRoute==="function")updateRoute(0);
+    if(S.msgPending)S.msgPending=S.msgPending.filter(function(p){
+      return !(p.id===th.id&&p.topic==="thanks")});
+    sendMyMessage(th,"決まりだね。"+fmtAbsClock(meetAbs2)+"に"+spot2.name+"で！",
+      fmtAbsClock(meetAbs2)+"に"+spot2.name+"で会う約束だね。楽しみにしてる！　遅れないでね！",
+      "promise",null,2,null);
+    toast(th.short+"さんと"+fmtAbsClock(meetAbs2)+"に"+spot2.name+
+      "で待ち合わせの約束をした","#7ee787");
+    saveGame(false);
+    return;
+  }
+}
 function cancelCallPlan(reason){
   var cs=callState(),plan=cs.plan;
   if(!plan)return;
   var npc=npcByName(plan.npcName);
-  if(reason==="phone"){
+  if(reason==="phone"||reason==="message"){
     addTrust(plan.npcName,-4);
     if(npc)addAffinity(npc,-3);
     toast(plan.short+"さんとの約束をキャンセルした（信頼度-4）","#ffb03a");
@@ -15119,12 +16449,17 @@ function lateCancelPlan(plan,npc,now){
 function updateCallSystem(now){
   if(!S.started||S.sleeping||!player)return;
   var cs=callState();
+  processCallCallbacks(now);
   /* 着信：たまに友達・恋人から電話が来る */
   if(cs.incoming&&now>cs.incoming.expiresAt){
     var ith=threadById(cs.incoming.threadId);
-    cs.incoming=null;
+    cs.incoming=null;stopPhoneRing();
     cs.nextIncomingAt=now+msgRand(300,700);
-    if(ith)queueMeetMessage(ith,"さっき電話したんだけど、出られなかった？　また今度話そうね。",
+    if(ith)queueMeetMessage(ith,isPartnerThread(ith)
+      ?"さっき電話したんだけど、出られなかった？　心配したよ。また話そうね♥"
+      :callStyle(ith).key==="casual"
+        ?"さっき電話したんだけど、出られなかった？　また今度話そうね！"
+        :"さっき電話したんだけど、忙しかったかな。また今度話そうね。",
       10,"checkin");
     saveGame(false);
   }
@@ -15132,16 +16467,32 @@ function updateCallSystem(now){
   if(!cs.incoming&&!cs.plan&&now>=cs.nextIncomingAt){
     cs.nextIncomingAt=now+msgRand(300,700);
     var h=hourNow();
-    if(h>=8&&h<21&&!S.dialogue&&!S.driving){
+    /* 相手からかけてくるのは、友達感覚の人や恋人が中心。
+       お店の人から私用電話は来ない。朝や授業・仕事の時間も避ける。 */
+    if(h>=8&&h<21&&!S.dialogue&&!S.driving&&!S.job){
       var cands=callContacts().filter(function(th){
-        return (isPartnerThread(th)||threadAffinity(th)>=20)&&
-          !togetherWithThread(th)&&!threadBusyInfo(th,now).busy;
+        if(isStaffThread(th))return false;
+        if(togetherWithThread(th)||threadBusyInfo(th,now).busy)return false;
+        if(isPartnerThread(th))return true;
+        var aff=threadAffinity(th),style=callStyle(th);
+        return aff>=50||(aff>=20&&style.key==="casual");
       });
-      if(cands.length&&Math.random()<0.6){
+      if(cands.length){
         var th2=cands[Math.floor(Math.random()*cands.length)];
-        cs.incoming={threadId:th2.id,at:now,expiresAt:now+12};
-        toast("📞 "+th2.short+"さんから電話だ！　スマホの「電話」アプリで出よう","#7ee787");
-        saveGame(false);
+        var pers2=threadPersonality(th2),chance2;
+        if(isPartnerThread(th2))chance2=0.85;
+        else if(pers2==="社交的"||pers2==="明るい")chance2=0.7;
+        else if(pers2==="せっかち")chance2=0.6;
+        else if(pers2==="のんびり")chance2=0.4;
+        else chance2=0.3;   /* まじめ・慎重な人はあまり電話してこない */
+        if(h>=17)chance2+=0.1;          /* 夕方〜夜はかけやすい */
+        else if(h<10)chance2-=0.15;     /* 朝は控えめ */
+        if(Math.random()<chance2){
+          cs.incoming={threadId:th2.id,at:now,expiresAt:now+12};
+          startPhoneRing("incoming");
+          toast("📞 "+th2.short+"さんから電話だ！　スマホの「電話」アプリで出よう","#7ee787");
+          saveGame(false);
+        }
       }
     }
   }
@@ -15320,6 +16671,14 @@ if(app==="health"){
         '<div class="tx-row"><span>今日の状態</span><span class="ta">'+regularTodayStatus(reg)+'</span></div>'+
         '<div class="tx-row"><span>有給休暇</span><span class="ta">今月あと'+paidLeaveRemaining(reg)+
           '回（月'+paidLeaveCap(reg)+'回まで）</span></div>'+
+        (jobPerk(reg)&&jobPerk(reg).allowance
+          ?'<div class="tx-row"><span>'+esc(jobPerk(reg).allowanceName)+'</span><span class="ta">'+
+            fmtMoney(jobPerk(reg).allowance)+'／出勤1回（有給の日はなし）</span></div>':"")+
+        (function(){var nb=nextBonusInfo(reg);
+          return nb?'<div class="tx-row"><span>次回'+esc(nb.name)+'</span><span class="ta">'+
+            fmtMoney(nb.amount)+'（あと'+nb.remaining+'回出勤・'+
+            gameDateText(nb.day-S.dayCount)+'支給見込み）</span></div>':""})()+
+        '<div class="tx-row"><span>カレンダー</span><span class="ta">出勤日に「出」・賞与見込み日に「賞」</span></div>'+
         (att.unexcusedStreak>0?'<div class="tx-row"><span>無断欠勤</span><span class="ta" style="color:#e0261c">'+
           att.unexcusedStreak+'回連続中（続くと減給・解雇）</span></div>':'')+
         (att.lastEvent?'<p style="font-size:12.5px;color:#667;line-height:1.6;margin:8px 0 0">'+
@@ -15578,7 +16937,7 @@ html2+="</div>";
 html2+='<p class="chat-hint">メッセージをタップするとリアクションできる</p>';
  if(th.developer){
 html2+='<p class="ph-note" style="margin:0 16px 16px">このスレッドはお知らせ専用です。返信はできません。</p>';
-return html2+reactPickerHTML(th)+chatStatusBarHTML(th);
+return html2+chatStatusBarHTML(th);
 }
 var un=(isStaffThread(th)||conversationEnded(th))?null:unansweredInfo(th);
 if(un&&un.min>6*60)
@@ -15591,6 +16950,7 @@ chips+='<button data-act="topic" data-arg="'+th.id+"|"+c.key+'">'+esc(c.label)+"
 });
 html2+='<div class="chat-replies topic-chips"><div class="reply-head">'+
 (isStaffThread(th)?"お店に聞く":"話題を選ぶ")+"</div>"+chips+"</div>";
+    html2+=msgPlanHTML(th);
     var opts=replyOptionsFor(th),replies="";
     opts.forEach(function(o){
       replies+='<button data-act="reply" data-arg="'+th.id+"|"+o.id+'"'+
@@ -15607,9 +16967,9 @@ html2+='<div class="chat-replies topic-chips"><div class="reply-head">'+
  if(un)
 html2+='<div class="chat-ignore"><button data-act="ignore-msg" data-arg="'+th.id+
 '">今は返信しない（無視する）</button></div>';
-return html2+reactPickerHTML(th)+chatStatusBarHTML(th);
-  }
-  if(app==="jobs")return jobsHTML(param||"all");
+return html2+chatStatusBarHTML(th);
+}
+if(app==="jobs")return jobsHTML(param||"all");
   if(app==="jobdetail")return jobDetailHTML(param);
   if(app==="sns"){
     var html3='<div class="ph-page"><div class="ph-card"><p class="ph-h">投稿する</p>'+
@@ -15677,19 +17037,25 @@ return html2+reactPickerHTML(th)+chatStatusBarHTML(th);
         '<div style="font-size:14px;line-height:1.7">まだ車を持っていない。<br>カーディーラーの南の駐車場で買える。軽自動車は'+
         fmtMoney(CAR_MODELS.kei.price)+"から。</div></div>";
     }
-    list.forEach(function(car,ci){
-      var ratio=clamp(car.hp/car.maxHp,0,1);
-      html4+='<div class="ph-card"><p class="ph-h">'+esc(car.modelName)+"</p>"+
-        '<div style="font-size:14px">価値 '+fmtMoney(car.price)+" ／ 売却査定 <b>"+fmtMoney(sellPrice(car))+"</b></div>"+
-        '<div style="font-size:12px;color:#7a8794;margin-top:4px">耐久 '+Math.ceil(car.hp)+"/"+car.maxHp+"</div>"+
-        '<div class="cond-bar"><i style="width:'+Math.round(ratio*100)+'%;'+
-        (ratio<0.25?"background:linear-gradient(90deg,#e05252,#ff8a7a)":ratio<0.5?"background:linear-gradient(90deg,#ffb03a,#ffd23f)":"")+'"></i></div>'+
+ list.forEach(function(car,ci){
+var ratio=clamp(car.hp/car.maxHp,0,1);
+var fratio=clamp(car.fuel/car.fuelMax,0,1);
+html4+='<div class="ph-card"><p class="ph-h">'+esc(car.modelName)+"</p>"+
+'<div style="font-size:14px">価値 '+fmtMoney(car.price)+" ／ 売却査定 <b>"+fmtMoney(sellPrice(car))+"</b></div>"+
+'<div style="font-size:12px;color:#7a8794;margin-top:4px">耐久 '+Math.ceil(car.hp)+"/"+car.maxHp+"</div>"+
+'<div class="cond-bar"><i style="width:'+Math.round(ratio*100)+'%;'+
+(ratio<0.25?"background:linear-gradient(90deg,#e05252,#ff8a7a)":ratio<0.5?"background:linear-gradient(90deg,#ffb03a,#ffd23f)":"")+'"></i></div>'+
+'<div style="font-size:12px;color:#7a8794;margin-top:4px">'+fuelText(car)+
+(car.fuel<=0?"（燃料切れ）":fratio<=0.25?"（少なめ）":"")+"</div>"+
+'<div class="cond-bar"><i style="width:'+Math.round(fratio*100)+'%;'+
+(fratio<=0.1?"background:linear-gradient(90deg,#e05252,#ff8a7a)":
+"background:linear-gradient(90deg,#e07a1e,#ffb03a)")+'"></i></div>'+
         '<button class="ph-btn" data-act="car-summon" data-arg="'+ci+'">'+
         (carSummon&&carSummon.car===car?"手配中…（自動運転で向かっている）":
          "近くに呼び出す（手配料 "+fmtMoney(summonFee(car))+"）")+"</button></div>";
     });
     html4+='<button class="ph-btn" data-act="sell-goto">カーディーラーで車を売る</button>'+
-      '<p class="ph-note">「近くに呼び出す」を押すと、自分の車が自動運転で近くの道路まで来ます（手配料は距離で変わります）。売却はカーディーラー店内の青木さんに話しかけるとできる。査定額は車の価値と傷み具合で決まり、無傷なら価値の約7割。</p></div>';
+ '<p class="ph-note">「近くに呼び出す」を押すと、自分の車が自動運転で近くの道路まで来ます（手配料は距離で変わります。自動運転でも燃料を使います）。燃料は走ると減り、ガソリンスタンド（大通り東側と南町・24時間セルフ、レギュラー¥'+FUEL_PRICE+'/L）で給油できます。売却はカーディーラー店内の青木さんに話しかけるとできる。査定額は車の価値と傷み具合で決まり、無傷なら価値の約7割。</p></div>';
     return html4;
   }
   if(app==="settings"){
@@ -15731,7 +17097,7 @@ function phoneAction(act,arg){
  if(act==="call-choice"){callChoose(arg);return}
  if(act==="call-answer"){
   var inc=callState().incoming;
-  if(inc){callState().incoming=null;
+  if(inc){callState().incoming=null;stopPhoneRing();
     callState().nextIncomingAt=absMin()+msgRand(300,700);
     saveGame(false);callDial(inc.threadId,true);}
   return;
@@ -15739,10 +17105,14 @@ function phoneAction(act,arg){
  if(act==="call-decline"){
   var inc2=callState().incoming;
   if(inc2){
-    callState().incoming=null;
+    callState().incoming=null;stopPhoneRing();
     callState().nextIncomingAt=absMin()+msgRand(300,700);
     var dth=threadById(inc2.threadId);
-    if(dth)queueMeetMessage(dth,"電話、出られなかった？　また今度話そうね。",20,"checkin");
+    if(dth)queueMeetMessage(dth,isPartnerThread(dth)
+      ?"電話、出られなかった？　心配したよ…。また今度話そうね♥"
+      :callStyle(dth).key==="casual"
+        ?"電話、出られなかった？　また今度話そうね！"
+        :"電話したけど、忙しかったかな。また今度ね。",20,"checkin");
     saveGame(false);
   }
   showPhoneApp("call");return;
@@ -15885,6 +17255,13 @@ if(act==="article"){showPhoneApp("article",parseInt(arg,10)||0);return}
     showPhoneApp("chat",arg);
     return;
   }
+  if(act==="msg-plan"){
+    var mpSep=arg.indexOf("|");
+    if(mpSep<0)return;
+    var mpTh=threadById(arg.slice(0,mpSep));
+    if(mpTh)msgPlanChoose(mpTh,arg.slice(mpSep+1));
+    return;
+  }
   if(act==="reply"){
     var sep=arg.indexOf("|");
     if(sep<0)return;
@@ -15909,7 +17286,11 @@ chipPool2.forEach(function(c){if(c.key===tkey)chip=c});
     var seed=(S.phoneChat[tid]||[]).filter(function(m){return m&&m.from==="me"}).length;
     var themText=fillMsg(chip.them[seed%chip.them.length],tth);
     if(isPartnerThread(tth))themText+="　あなたと話せて嬉しいな♥";
-    sendMyMessage(tth,fillMsg(chip.me,tth),themText,chip.key,null,1,chip.label);
+    var chipMe=fillMsg(chip.me,tth);
+    if(!isStaffThread(tth)&&!conversationEnded(tth)&&unansweredInfo(tth)&&
+       !/^(おはよう|こんにちは|こんばんは|おやすみ|ありがとう|ごめん)/.test(chipMe))
+      chipMe="話は変わるけど、"+chipMe;
+    sendMyMessage(tth,chipMe,themText,chip.key,null,1,chip.label);
     return;
   }
   if(act==="free-send"){
@@ -15933,6 +17314,7 @@ var rid=arg.slice(0,rsep),rseq=arg.slice(rsep+1);
 if(reactPicker&&reactPicker.id===rid&&String(reactPicker.seq)===rseq)reactPicker=null;
 else reactPicker={id:rid,seq:rseq};
 refreshChatKeepScroll(rid);
+positionReactPicker();
 return;
 }
 if(act==="react-close"){
@@ -16487,7 +17869,7 @@ function stationDefs(){
     {id:"south",name:"南町駅",cx:20,cz:128,platX:17,platZ:132.6,
      x1:-8,x2:42,z1:130.1,z2:135.9},
     {id:"east",name:"東岸駅",cx:146,cz:31,platX:141,platZ:31,
-     x1:138.3,x2:143.8,z1:3,z2:59}
+     x1:138.3,x2:143.8,z1:24,z2:59}
   ];
 }
 /* 1周のタイムライン：各駅の発車フェーズと到着フェーズ */
@@ -16554,7 +17936,7 @@ function groundHeightAt(x,z){
   if(z>=-106.9&&z<=-101.1&&x>=-82&&x<=14)return 1;          // 本駅ホーム
   if(z>=130.1&&z<=135.9&&x>=-116&&x<=-52)return 1;          // リンゴ畑駅ホーム
   if(z>=130.1&&z<=135.9&&x>=-8&&x<=42)return 1;             // 南町駅ホーム
-  if(x>=138.3&&x<=143.8&&z>=3&&z<=59)return 1;              // 東岸駅ホーム
+  if(x>=138.3&&x<=143.8&&z>=24&&z<=59)return 1;              // 東岸駅ホーム
   if(z>=-106.2&&z<=-101.8){
     if(x>14&&x<19)return 1-(x-14)/5;                        // 本駅・東階段
     if(x>-87&&x<-82)return (x+87)/5;                        // 本駅・西階段
@@ -16567,7 +17949,6 @@ function groundHeightAt(x,z){
   }
   if(x>=139&&x<=143){
     if(z>59&&z<64)return 1-(z-59)/5;                        // 東岸駅・北階段
-    if(z>-2&&z<3)return (z+2)/5;                            // 東岸駅・南階段
   }
   return 0;
 }
@@ -17576,12 +18957,31 @@ function updateNpcTransitOne(n,dt){
 
 /* ============================== 人・車の量（時間帯×性能） ============================== */
 function activityFactor(){
-  var h=hourNow();
-  if(h>=22||h<4)return 0.05;        /* 深夜：ほとんどいない */
-  if(h>=19||h<5)return 0.22;        /* 夜 */
-  if(h<7)return 0.55;               /* 早朝 */
-  if(h>=17)return 0.82;             /* 夕方 */
-  return 1;                          /* 昼間：最大 */
+var h=hourNow();
+if(h>=22||h<4)return 0; /* 深夜：歩行者はいない */
+if(h>=21)return 0.08; /* 夜遅く：帰宅する人がわずか */
+if(h>=19)return 0.18; /* 夜：ぐっと減る */
+if(h<5)return 0.05; /* 明け方前 */
+if(h<7)return 0.32; /* 早朝：農家・配達・釣り人など */
+if(h<9)return 0.85; /* 通勤・登校の時間 */
+if(h>=17)return 0.9; /* 夕方：帰宅・買い物で多い */
+return 1; /* 昼間：最大 */
+}
+/* 名前のついた住民が外に出ている時間帯。子供は夜に出歩かない */
+function npcOutNow(n){
+var h=hourNow();
+switch(n.role){
+case "child":return h>=9&&h<19;
+case "student":case "student2":
+return isSchoolDay()?(h>=7&&h<21):(h>=9&&h<21);
+case "elder":return h>=7&&h<19;
+case "farmer":return weekdayOfDay()===0?(h>=8&&h<19):(h>=5.5&&h<20);
+case "shop":return weekdayOfDay()===0?(h>=9&&h<19):(h>=7.5&&h<21);
+case "delivery":return h>=6.5&&h<20;
+case "fisher":return h>=4.5&&h<20;
+case "resident":return h>=6.5&&h<22;
+default:return true;
+}
 }
 var populationTimer=0;
 function updatePopulation(dt){
@@ -17595,8 +18995,8 @@ function updatePopulation(dt){
   var crowd=npcs.filter(function(n){return n.crowd});
   var targetCrowd=Math.round(crowd.length*factor);
   var changed=0;
-  crowd.forEach(function(n){
-    var should=n.crowdRank<targetCrowd;
+crowd.forEach(function(n){
+var should=n.crowdRank<targetCrowd&&npcOutNow(n);
     if(n===S.dialogueNpc||n.pairWith)should=true;
     if(should===n.activeCrowd||changed>=3)return;
     var d=Math.hypot(n.group.position.x-pp.x,n.group.position.z-pp.z);
@@ -17607,7 +19007,7 @@ function updatePopulation(dt){
     changed++;
   });
   /* 車（交通プール） */
-  var targetTraffic=Math.max(3,Math.round(traffic.length*factor));
+var targetTraffic=factor<=0.05?1:Math.max(2,Math.round(traffic.length*factor));
   changed=0;
   traffic.forEach(function(c){
     var should=(c.trafficRank||0)<targetTraffic;
@@ -18405,7 +19805,7 @@ function buildWorld(seed){
   rng=mulberry(seed);currentSeed=seed;
   anim.riverPhase=rr(0,6.28);
   colliders=[];circles=[];npcs=[];police=[];props=[];applePickups=[];cars=[];traffic=[];
-  landmarks=[];mapRects=[];roadRects=[];interiors=[];carBlockers=[];interiorNpcDefs=[];
+ landmarks=[];mapRects=[];roadRects=[];interiors=[];carBlockers=[];interiorNpcDefs=[];gasStations=[];
   propFootprints=[];vendingMachines=[];konbiniStores=[];
   S.driving=null;S.riding=null;S.job=null;S.wanted=0;S.crimeReason="";S.inside=null;S.fleeTime=0;S.warned=false;
   document.body.classList.remove("riding");rideHudCache="";
@@ -18723,21 +20123,107 @@ function doInteract(){
   else if(it.type==="car"){if(it.car.buyable)buyCarDialogue(it.car);else enterCar(it.car)}
 }
 function updateCarInfo(){
-  var car=S.driving;
-  if(!car)return;
-  $("carName").textContent=car.modelName+"（"+fmtMoney(car.price)+"）耐久 "+Math.ceil(car.hp)+"/"+car.maxHp;
-  var ratio=clamp(car.hp/car.maxHp,0,1);
-  var fill=$("carHpFill");
-  fill.style.width=(ratio*100)+"%";
-  fill.style.background=ratio<0.2?"linear-gradient(90deg,#e05252,#ff8a7a)"
-    :(ratio<0.45?"linear-gradient(90deg,#ffb03a,#ffd23f)":"linear-gradient(90deg,#37d67a,#a6f06a)");
-  var btn=$("btnRepair"),cost=repairCost(car);
-  if(cost>0){
-    btn.style.display="inline-block";
-    btn.textContent="出張修理する（24時間） "+fmtMoney(cost);
-    btn.disabled=S.money<cost;
-  }else btn.style.display="none";
+var car=S.driving;
+if(!car)return;
+$("carName").textContent=car.modelName+"（"+fmtMoney(car.price)+"）耐久 "+Math.ceil(car.hp)+"/"+car.maxHp;
+var ratio=clamp(car.hp/car.maxHp,0,1);
+var fill=$("carHpFill");
+fill.style.width=(ratio*100)+"%";
+fill.style.background=ratio<0.2?"linear-gradient(90deg,#e05252,#ff8a7a)"
+:(ratio<0.45?"linear-gradient(90deg,#ffb03a,#ffd23f)":"linear-gradient(90deg,#37d67a,#a6f06a)");
+var fratio=clamp(car.fuel/car.fuelMax,0,1);
+$("carFuelText").textContent=fuelText(car)+(car.fuel<=0?"（燃料切れ）":"");
+var ffill=$("carFuelFill");
+ffill.style.width=(fratio*100)+"%";
+ffill.style.background=fratio<=0.1?"linear-gradient(90deg,#e05252,#ff8a7a)"
+:(fratio<=0.25?"linear-gradient(90deg,#ffb03a,#ffd23f)":"linear-gradient(90deg,#e07a1e,#ffb03a)");
+var btn=$("btnRepair"),cost=repairCost(car);
+if(cost>0){
+btn.style.display="inline-block";
+btn.textContent="出張修理する（24時間） "+fmtMoney(cost);
+btn.disabled=S.money<cost;
+}else btn.style.display="none";
+/* 給油ボタン：給油機の近くでは給油、燃料が少ないときは出張給油 */
+var fbtn=$("btnFuel"),cp=car.group.position;
+var station=nearestGasStation(cp.x,cp.z,9);
+var stopped=Math.abs(car.speed)<0.5;
+if(station){
+fbtn.style.display="inline-block";
+if(car.fuel>=car.fuelMax-0.05){
+fbtn.textContent="燃料は満タン";fbtn.disabled=true;
+}else if(!stopped){
+fbtn.textContent="止まると給油できる";fbtn.disabled=true;
+}else{
+var fullCost=Math.ceil((car.fuelMax-car.fuel)*FUEL_PRICE/10)*10;
+fbtn.textContent="給油する（満タン "+fmtMoney(fullCost)+"）";
+fbtn.disabled=false;
 }
+}else if(fratio<0.25){
+fbtn.style.display="inline-block";
+var emg=emergencyFuel(car);
+fbtn.textContent=stopped
+?"出張給油 "+emg.liters.toFixed(0)+"L "+fmtMoney(emg.cost)
+:"止まると出張給油を頼める";
+fbtn.disabled=!stopped||S.money<emg.cost;
+}else fbtn.style.display="none";
+}
+function emergencyFuel(car){
+var liters=Math.min(10,car.fuelMax-car.fuel);
+return{liters:liters,
+cost:Math.ceil((liters*FUEL_PRICE+1750)/10)*10};
+}
+function doRefuel(car,liters,label,fee){
+var space=car.fuelMax-car.fuel;
+liters=Math.min(liters,space);
+if(liters<=0.01){toast("燃料は満タンだよ","#7ee787");return false}
+var cost=Math.ceil((liters*FUEL_PRICE+(fee||0))/10)*10;
+if(S.money<cost){
+toast("お金が足りない（"+fmtMoney(cost)+"必要）。少ない量から給油しよう","#ff8a7a");
+return false;
+}
+S.money-=cost;recordTx(label,-cost);
+car.fuel=Math.min(car.fuelMax,car.fuel+liters);
+if(audioCtx)tone(520,0.09,"sine",0.04,0,760);
+toast(liters.toFixed(1)+"L給油した（"+fmtMoney(cost)+"）。"+fuelText(car),"#7ee787");
+updateHUD();updateCarInfo();saveGame(false);
+return true;
+}
+function refuelDialogue(car,station){
+var space=car.fuelMax-car.fuel;
+function costOf(l){return Math.ceil(Math.min(l,space)*FUEL_PRICE/10)*10}
+showDialogue([
+{name:station.name,text:"いらっしゃいませ。レギュラーは1L "+fmtMoney(FUEL_PRICE)+
+"です。今の残量は"+fuelText(car)+"、満タンまで約"+space.toFixed(1)+"L入ります。"}
+],null,[
+{label:"満タンにする（約"+space.toFixed(1)+"L・"+fmtMoney(costOf(space))+"）",
+action:function(){doRefuel(car,space,"給油（"+station.name+"）",0)}},
+{label:"10L入れる（"+fmtMoney(costOf(10))+"）",
+action:function(){doRefuel(car,10,"給油（"+station.name+"）",0)}},
+{label:"¥1,000分入れる（約"+(1000/FUEL_PRICE).toFixed(1)+"L）",
+action:function(){doRefuel(car,1000/FUEL_PRICE,"給油（"+station.name+"）",0)}},
+{label:"やめる",action:null}
+]);
+}
+function emergencyFuelDialogue(car){
+var emg=emergencyFuel(car);
+showDialogue([
+{name:"出張給油",text:"燃料が少ないですね。"+emg.liters.toFixed(0)+
+"Lをその場で給油します。出張料込みで"+fmtMoney(emg.cost)+
+"です。ガソリンスタンドなら1L "+fmtMoney(FUEL_PRICE)+"で済みます。"}
+],null,[
+{label:"出張給油を頼む（"+fmtMoney(emg.cost)+"）",
+action:function(){doRefuel(car,emg.liters,"出張給油",1750)}},
+{label:"やめる",action:null}
+]);
+}
+$("btnFuel").addEventListener("click",function(){
+var car=S.driving;if(!car||Math.abs(car.speed)>=0.5)return;
+initAudio();
+var cp=car.group.position;
+var station=nearestGasStation(cp.x,cp.z,9);
+if(station)refuelDialogue(car,station);
+else emergencyFuelDialogue(car);
+});
 function repairCar(car){
   if(!car)return false;
   var cost=repairCost(car);
@@ -18783,13 +20269,14 @@ $("btnHorn").addEventListener("pointerdown",function(e){e.preventDefault();honk(
 function buyCarDialogue(car){
   if(!requireShopOpen("カーディーラー"))return;
   showDialogue([
-    {name:"カーディーラー",text:car.modelName+"ですね。価格は"+fmtMoney(car.price)+"、耐久値は"+car.maxHp+"、最高速度は時速"+Math.round(car.topSpeed*3.6)+"kmです。"},
+ {name:"カーディーラー",text:car.modelName+"ですね。価格は"+fmtMoney(car.price)+"、耐久値は"+car.maxHp+"、最高速度は時速"+Math.round(car.topSpeed*3.6)+"kmです。タンクは"+car.fuelMax+"Lで、納車時は満タンです。燃料はガソリンスタンド（レギュラー1L "+fmtMoney(FUEL_PRICE)+"）で給油してください。"},
     {name:"あなた",text:"（所持金は"+fmtMoney(S.money)+"）"}
   ],null,[
     {label:fmtMoney(car.price)+"で買う",action:function(){
       if(S.money<car.price){toast("お金が足りない。仕事やサブイベントで稼ごう","#ff8a7a");return}
-      S.money-=car.price;recordTx(car.modelName+"を購入",-car.price);
-      car.owned=true;car.buyable=false;car.name="自分の"+car.modelName;
+ S.money-=car.price;recordTx(car.modelName+"を購入",-car.price);
+car.owned=true;car.buyable=false;car.name="自分の"+car.modelName;
+car.fuel=car.fuelMax;
       car.boughtDay=S.dayCount;saveGame(false);
       if(car.priceLabel)car.priceLabel.visible=false;
       sfx("coin");updateHUD();
@@ -18802,13 +20289,15 @@ function enterCar(car){
   if(!car.owned){
     addCrime(car.police?3:2,car.police?"パトカーの盗難":"車の無断使用");
     toast("無断で車に乗った！　アクセル長押しで発進、警察が追ってくる","#ff8a7a");sfx("siren");
-  }else toast(car.modelName+"（"+fmtMoney(car.price)+"・耐久"+Math.ceil(car.hp)+"/"+car.maxHp+"）に乗った。アクセル長押しで発進");
+}else toast(car.modelName+"（"+fmtMoney(car.price)+"・耐久"+Math.ceil(car.hp)+"/"+car.maxHp+"・"+fuelText(car)+"）に乗った。アクセル長押しで発進");
   S.driving=car;car.speed=0;car.steer=0;S.running=false;clearDriveInput();
   player.group.visible=false;if(S.firstPerson)fpPitch=0;sfx("door");
   document.body.classList.add("driving");
   $("speedo").style.display="block";$("speedNum").textContent="0";$("gear").textContent="N";
   updateCarInfo();
-  if(car.hp<=0)toast("この車は壊れていて走れない。修理しよう","#ff8a7a");
+ if(car.hp<=0)toast("この車は壊れていて走れない。修理しよう","#ff8a7a");
+else if(car.fuel<=0)toast("燃料切れでエンジンがかからない。止まったまま「出張給油」ボタンを押そう","#ff8a7a");
+else if(car.fuel/car.fuelMax<=0.25)toast("燃料が少なめ（"+fuelText(car)+"）。ガソリンスタンドで給油しよう","#ffb03a");
   camYaw=car.heading;
   camDist=Math.max(camDist,11);
 }
@@ -19217,11 +20706,16 @@ function updateDriving(dt){
     +((driveInput.left||keys.KeyA||keys.ArrowLeft)?-1:0)
     +((driveInput.right||keys.KeyD||keys.ArrowRight)?1:0),-1,1);
   var throttle=clamp(joyVec.y+gas-brake,-1,1);
-  var canDrive=S.started&&!S.panelOpen&&!S.interrogating&&!S.transporting;
+ var canDrive=S.started&&!S.panelOpen&&!S.dialogue&&!S.interrogating&&!S.transporting;
   if(!canDrive){throttle=0;steerIn=0}
   /* 加速・減速：前進は高速ほど緩やかに、ブレーキは強く効いて止まったらバック */
-  var accel=0;
-  if(car.hp<=0)throttle=Math.min(throttle,0);   // 壊れた車は前に進めない（ブレーキのみ）
+ var accel=0;
+if(car.hp<=0)throttle=Math.min(throttle,0); // 壊れた車は前に進めない（ブレーキのみ）
+/* 燃料切れ：加速もバックもできない（ブレーキだけ効いて、惰性で止まる） */
+if(car.fuel<=0){
+if(throttle>0&&car.speed>=0)throttle=0;
+if(throttle<0&&car.speed<=0)throttle=0;
+}
   if(throttle>0){
     accel=throttle*(car.speed<0?21:car.accelPower*(1-clamp(car.speed/(car.topSpeed+3),0,0.72)));
   }else if(throttle<0){
@@ -19279,12 +20773,17 @@ function updateDriving(dt){
     w.rotation.x+=car.speed*dt/0.36;
     if(wi<2&&w.userData.pivot)w.userData.pivot.rotation.y=-car.steer;
   });
-  records().carDistanceM+=Math.abs(car.speed)*dt;
+ records().carDistanceM+=Math.abs(car.speed)*dt;
+/* 燃料消費：走行距離＋アクセルの踏み具合。乗車中はアイドリングでも少し減る */
+if(car.hp>0&&car.fuel>0)
+consumeFuel(car,Math.abs(car.speed)*dt*car.fuelUse*(0.75+Math.abs(throttle)*0.5)
++dt*0.0012);
   player.group.position.copy(p);
   $("speedNum").textContent=Math.round(Math.abs(car.speed)*3.6);
   $("gear").textContent=car.speed>0.3?"D":(car.speed<-0.3?"R":"N");
-  if(engineGain){
-    engineGain.gain.value=S.started?0.022+Math.abs(car.speed)*0.0012+Math.abs(throttle)*0.009:0;
+ if(engineGain){
+engineGain.gain.value=(S.started&&car.fuel>0&&car.hp>0)
+?0.022+Math.abs(car.speed)*0.0012+Math.abs(throttle)*0.009:0;
     engineOsc.frequency.value=52+Math.abs(car.speed)*4.6+Math.abs(throttle)*14;
   }
   /* NPCとの衝突：低速なら押しのけて止まり、高速ならはねて犯罪になる */
@@ -20688,7 +22187,7 @@ function jobTargetPos(){
   if(!S.job){
     var gid=S.jobs&&S.jobs.guideId;
     var gl=gid?listingById(gid):null;
-    return gl?{x:gl.x,z:gl.z}:null;
+    return gl?{x:gl.x,z:gl.z,guide:gl.place}:null;
   }
   if(S.job.type==="delivery"&&S.job.targetNpc)
     return{x:S.job.targetNpc.group.position.x,z:S.job.targetNpc.group.position.z};
@@ -20708,10 +22207,20 @@ function updateRoute(dt){
   var q=questInfo();
   routePts=q.target?findRoute(p.x,p.z,q.target.x,q.target.z):[];
   var jt=jobTargetPos();
-  jobRoutePts=jt?findRoute(p.x,p.z,jt.x,jt.z):[];
+  if(jt&&Math.hypot(p.x-jt.x,p.z-jt.z)<(jt.guide?12:5)){
+    /* 勤務地・届け先に着いたら青い案内は消す。
+       案内先（guideId）は到着で解除し、仕事中の目標は近くでは線を引かない */
+    if(jt.guide){
+      jobsState().guideId=null;saveGame(false);
+      toast("勤務地「"+jt.guide+"」に到着した。担当者に話しかけてね","#4fd2e8");
+      sfx("quest");
+    }
+    jobRoutePts=[];
+  }else jobRoutePts=jt?findRoute(p.x,p.z,jt.x,jt.z):[];
+  if(q.target&&Math.hypot(p.x-q.target.x,p.z-q.target.z)<6)routePts=[];
   if(S.navDest){
     var nd=Math.hypot(p.x-S.navDest.x,p.z-S.navDest.z);
-    if(nd<6){
+    if(nd<10){
       toast("目的地「"+(S.navDest.name||"設定した場所")+"」に到着した","#7ee787");
       sfx("quest");S.navDest=null;navRoutePts=[];saveGame(false);
     }else{
@@ -21548,8 +23057,9 @@ frameCount++;
     mmTimer-=dt;
     if(mmTimer<=0){mmTimer=0.12;drawMinimap()}
     hudTimer-=dt;
-    if(hudTimer<=0){hudTimer=0.25;
-      $("hpFill").style.width=clamp(S.hp,0,100)+"%";
+if(hudTimer<=0){hudTimer=0.25;
+if(S.driving)updateCarInfo();
+$("hpFill").style.width=clamp(S.hp,0,100)+"%";
       $("stFill").style.width=clamp(S.stamina/S.maxStamina*100,0,100)+"%";
       updateConditionHUD();
       if($("phoneWrap").style.display==="flex"){
@@ -21578,7 +23088,7 @@ frameCount++;
     renderer.render(scene,camera);
     if(S.photoPending){S.photoPending=false;capturePhoto()}
   }catch(err){
-    showFriendlyError(err);
+    handleCrash(err,"frame");
   }
 }
 setTimeout(function(){
@@ -21588,6 +23098,18 @@ setTimeout(function(){
   refreshStartSaveUI();
   lastFrameTime=performance.now();
   frame();
+  /* クラッシュ後の自動再起動なら、セーブデータから続きを自動で再開する */
+  try{
+    if(sessionStorage.getItem(CRASH_AUTO_KEY)==="1"){
+      sessionStorage.removeItem(CRASH_AUTO_KEY);
+      if(pendingSave){
+        setTimeout(function(){
+          if(!S.started)$("continueBtn").click();
+          toast("自動で再起動して、セーブデータから続きを再開した","#7ee787");
+        },350);
+      }
+    }
+  }catch(e){}
 },40);
 </script>
 </body>
