@@ -769,6 +769,27 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
   .tt-row .td{flex:1 1 150px;min-width:130px;line-height:1.45;word-break:keep-all}
   .tt-row .ta2{color:#1d7a48;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:auto;text-align:right}
   .tt-row.next{background:#eaf6ee;border-radius:10px;padding-left:8px;padding-right:8px}
+
+  /* 2026-12-17 バグ修正：HUD・スマホ・モーダルの重なりと文切れ */
+  #rightBox #quality{flex:1 1 100%;text-align:right;white-space:normal;line-height:1.3}
+  #rightBox #clock{flex:0 1 auto}
+  #compass{max-width:min(240px,calc(var(--sw)*0.30));pointer-events:none}
+  #phoneWrap{z-index:58}
+  .panel{z-index:60}
+  #dialogue{z-index:61}
+  #toast{z-index:62}
+  #phoneBody{overflow-x:hidden}
+  #phoneBody *{min-width:0;overflow-wrap:anywhere}
+  #phoneBody button{white-space:normal;line-height:1.35}
+  #phoneBody .bubble,#phoneBody .msg-thread .mp,#phoneBody .ph-note{word-break:break-word}
+  #phoneTitle{white-space:normal;line-height:1.25}
+  @media (orientation:landscape) and (max-height:560px), (orientation:portrait) and (max-width:560px){
+    #compass{top:calc(var(--safe-t) + 4px);font-size:10.5px;letter-spacing:.18em;
+      max-width:calc(var(--sw)*0.24)}
+    #rightBox{width:204px}
+    #minimapWrap{width:78px;height:78px}
+    #quality{font-size:9px}
+  }
 </style>
 <script data-goatcounter="https://ichinoseki-days.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -1879,7 +1900,11 @@ function setLanguage(l){
   if(l===LANG)return;
   try{localStorage.setItem(LANG_KEY,l)}catch(e){}
   try{
-    if(typeof S!=="undefined"&&S.started&&typeof saveGame==="function")saveGame(false);
+    if(typeof S!=="undefined"&&S.started&&typeof saveGame==="function"){
+      saveGame(false);
+      /* 再読み込み後はオープニングに戻らず、セーブから自動で続きを再開する */
+      sessionStorage.setItem("openworld-rpg-crash-auto-continue-v1","1");
+    }
   }catch(e){}
   location.reload();
 }
@@ -2303,9 +2328,13 @@ function makeTextures(){
   TEX.grass=canvasTex(512,512,function(x,w,h){x.fillStyle="#5d8f3e";x.fillRect(0,0,w,h);
     noiseOver(x,w,h,900,["#4c7c32","#6da34a","#7db356","#557f36","#8fbf62"],4,26,0.5);
     x.strokeStyle="rgba(40,70,25,.5)";for(var i=0;i<2600;i++){var px=Math.random()*w,py=Math.random()*h;x.beginPath();x.moveTo(px,py);x.lineTo(px+(Math.random()-0.5)*3,py-3-Math.random()*5);x.stroke()}},60,60);
-  TEX.asphalt=canvasTex(256,256,function(x,w,h){x.fillStyle="#46484a";x.fillRect(0,0,w,h);
-    noiseOver(x,w,h,2200,["#3a3c3e","#555759","#313335","#5f6163","#4e4c48"],1,3,0.7);
-    x.strokeStyle="rgba(0,0,0,.28)";for(var i=0;i<14;i++){x.beginPath();var px=Math.random()*w;x.moveTo(px,0);x.lineTo(px+(Math.random()-0.5)*40,h);x.stroke()}},1,24);
+  TEX.asphalt=canvasTex(512,512,function(x,w,h){x.fillStyle="#5e6062";x.fillRect(0,0,w,h);
+    /* 舗装の骨材：細かい明暗の粒を密に。大きな模様は繰り返しが目立つので入れない */
+    noiseOver(x,w,h,9000,["#4e5052","#6e7072","#454749","#7a7c7e","#66635e","#585a5c"],0.6,2.2,0.75);
+    noiseOver(x,w,h,260,["rgba(0,0,0,.16)","rgba(255,255,255,.10)"],8,42,0.35);
+    x.strokeStyle="rgba(0,0,0,.20)";x.lineWidth=1.4;
+    for(var i=0;i<10;i++){x.beginPath();var px=Math.random()*w,py=Math.random()*h;
+      x.moveTo(px,py);x.lineTo(px+(Math.random()-0.5)*90,py+(Math.random()-0.5)*90);x.stroke()}},1,24);
   TEX.concrete=canvasTex(256,256,function(x,w,h){x.fillStyle="#b7b3aa";x.fillRect(0,0,w,h);
     noiseOver(x,w,h,700,["#a8a49a","#c4c0b6","#9d998f"],2,9,0.5);
     x.strokeStyle="rgba(90,88,80,.65)";x.lineWidth=3;x.strokeRect(0,0,w,h);x.beginPath();x.moveTo(w/2,0);x.lineTo(w/2,h);x.stroke()},8,8);
@@ -2380,6 +2409,10 @@ function labelSprite(text,color,scale){
   (anim.labels=anim.labels||[]).push(sp);return sp;
 }
 function mat(color,rough,metal,map){return new THREE.MeshStandardMaterial({color:color,roughness:rough==null?0.85:rough,metalness:metal||0,map:map||null})}
+/* 道路専用素材：夜の青い照明・霧でも紺色に寄らず灰色アスファルトに見えるよう、
+   テクスチャ自体を弱く発光させて色味を保つ */
+function roadMat(tex){return new THREE.MeshStandardMaterial({map:tex,roughness:0.94,metalness:0,
+  emissive:0xffffff,emissiveMap:tex,emissiveIntensity:0.22})}
 function box(w,h,d,material,x,y,z,parent,shadow){
   var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
   m.position.set(x||0,y||0,z||0);if(shadow!==false){m.castShadow=true;m.receiveShadow=true}
@@ -2547,8 +2580,8 @@ function buildTerrain(){
     /* 交差点で同じ高さの面同士が重なってちらつかないよう、道路ごとに描画優先度をずらす */
     layeredPlane(r.w+3.4,r.d+3.4,new THREE.MeshStandardMaterial({map:texRepeat(TEX.concrete,Math.max(1,(r.w+3.4)/6),Math.max(1,(r.d+3.4)/6)),roughness:0.95}),r.x,"sidewalk",r.z,null,ri*0.35);
     var tex=TEX.asphalt.clone();tex.needsUpdate=true;
-    tex.repeat.set(Math.max(1,r.w/11),Math.max(1,r.d/11));
-    layeredPlane(r.w,r.d,new THREE.MeshStandardMaterial({map:tex,roughness:0.92}),r.x,"road",r.z,null,ri*0.35);
+    tex.repeat.set(Math.max(1,r.w/5.5),Math.max(1,r.d/5.5));
+    layeredPlane(r.w,r.d,roadMat(tex),r.x,"road",r.z,null,ri*0.35);
   });
   // 中央線（インスタンス）
   var dashGeo=new THREE.PlaneGeometry(0.32,2.6);
@@ -2599,7 +2632,7 @@ function buildRiver(){
   function buildBridge(bz,label){
     var bx=riverX(bz);
     box(38,0.7,12.5,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.9}),bx,0.28,bz);
-    applyGroundLayer(plane(38,11,new THREE.MeshStandardMaterial({map:TEX.asphalt,roughness:0.92}),bx,0.66,bz),"road",true);
+    applyGroundLayer(plane(38,11,roadMat(TEX.asphalt),bx,0.66,bz),"road",true);
     [-5.9,5.9].forEach(function(dz){
       box(38,0.16,0.16,mat(0xdfe6ea,0.35,0.8),bx,1.55,bz+dz);
       box(38,0.12,0.12,mat(0xb9c4ca,0.4,0.8),bx,1.05,bz+dz);
@@ -2660,17 +2693,24 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
   opts=opts||{};
   var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotY||0;worldGroup.add(g);
   g.userData.cullGroup=true;   /* 建物は部品ごとではなく全体で遠距離カリングする */
-  var side=new THREE.MeshStandardMaterial({map:getFacade(base,Math.max(2,Math.round(cols*d/w)),rows,band),roughness:0.88});
-  var front=new THREE.MeshStandardMaterial({map:getFacade(base,cols,rows,band),roughness:0.88});
-  var topM=mat(0x8a8d90,1);
+  g.userData.fogCull=true;     /* ただし霧の範囲内では必ず表示する（壁が消えない保証） */
+  /* 壁素材は両面描画＋弱い発光。裏面カリングや夜の暗さで壁が消えたように見せない */
+  var sideTex=getFacade(base,Math.max(2,Math.round(cols*d/w)),rows,band);
+  var frontTex=getFacade(base,cols,rows,band);
+  var side=new THREE.MeshStandardMaterial({map:sideTex,roughness:0.88,side:THREE.DoubleSide,
+    emissive:0xffffff,emissiveMap:sideTex,emissiveIntensity:0.20});
+  var front=new THREE.MeshStandardMaterial({map:frontTex,roughness:0.88,side:THREE.DoubleSide,
+    emissive:0xffffff,emissiveMap:frontTex,emissiveIntensity:0.20});
+  var topM=mat(0x8a8d90,1);topM.side=THREE.DoubleSide;
   if(opts.hollow){
     /* 入れる建物：壁・ドア開口・床・天井を作る（rotY=0 前提） */
     var t=0.45,ceilH=opts.ceilH||Math.min(h-0.2,4.4);
     var inM=mat(opts.wallColor||0xf0e9da,0.95);
+    inM.side=THREE.DoubleSide;inM.emissive=new THREE.Color(opts.wallColor||0xf0e9da);inM.emissiveIntensity=0.16;
     var doorSide=opts.doorSide||"south",doorW=opts.doorW||2.0,doorOff=opts.doorOff||0,doorH=2.6;
     function wallBox(bw,bh,bd,mats,lx,ly,lz,collide){
       var m=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),mats);
-      m.position.set(lx,ly,lz);m.castShadow=true;m.receiveShadow=true;g.add(m);
+      m.position.set(lx,ly,lz);m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;g.add(m);
       if(collide)addCollider(x+lx,z+lz,bw,bd,bh);
       return m;
     }
@@ -2771,14 +2811,14 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
     interiors.push({name:opts.name||"建物",x:x,z:z,w:w,d:d,ceilH:ceilH,doorX:doorX,doorZ:doorZ,doorW:doorW});
   }else{
     var body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),[side,side,topM,topM,front,front]);
-    body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;g.add(body);
+    body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;body.frustumCulled=false;g.add(body);
     var swap=Math.abs(Math.sin(rotY||0))>0.5;
     addCollider(x,z,swap?d:w,swap?w:d);
   }
   if(roofColor){
     var roof=roofPrism(w+1.1,Math.min(3.2,w*0.30),d+1.1,
       new THREE.MeshStandardMaterial({map:TEX.roof,color:roofColor,roughness:0.9}));
-    roof.position.y=h;g.add(roof);
+    roof.position.y=h;roof.frustumCulled=false;g.add(roof);
   }
   var swap2=Math.abs(Math.sin(rotY||0))>0.5;
   mapRects.push({x:x,z:z,w:swap2?d:w,d:swap2?w:d,color:"#d8cfc0"});
@@ -3623,7 +3663,7 @@ function buildTown(){
   var accessAng=Math.atan2(-72-(-46),148-96);
   var accessBase=box(9.5,0.05,59,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),-59,0.025,122);
   accessBase.rotation.y=accessAng;accessBase.castShadow=false;
-  var accessRoad=box(7.5,0.07,59,new THREE.MeshStandardMaterial({map:TEX.asphalt,roughness:0.92}),-59,0.04,122);
+  var accessRoad=box(7.5,0.07,59,roadMat(TEX.asphalt),-59,0.04,122);
   accessRoad.rotation.y=accessAng;accessRoad.castShadow=false;
   addProp(-70,132,"crate");addProp(-68.6,132,"crate");addProp(-98,132,"barrel");
   landmarks.push({name:westName,x:-84,z:134,type:"station",color:"#ff6b5e"});
@@ -5353,7 +5393,7 @@ function buildVegetation(){
       else col.setHSL(0.27+rng()*0.07,0.48,0.26+rng()*0.14);
       blobs.setColorAt(i*3+b,col);
     }
-    circles.push({x:t[0],z:t[1],r:0.55*t[2]});
+    circles.push({x:t[0],z:t[1],r:0.55*t[2],camR:3.55*t[2]});
   });
   trunks.castShadow=true;blobs.castShadow=true;blobs.receiveShadow=true;
   worldGroup.add(trunks);worldGroup.add(blobs);
@@ -5378,9 +5418,9 @@ function buildVegetation(){
   var gi=0,gt=0;
   while(gi<grassCount&&gt<grassCount*3){gt++;
     var gx=rr(-175,175),gz=rr(-175,175);
-    if(Math.abs(gx)<7||Math.abs(gz-18)<7)continue;
-    if(Math.abs(gx-riverX(gz))<8.4)continue;
-    dummy.position.set(gx,0,gz);dummy.rotation.set(0,rng()*3.14,0);
+    /* 道路・歩道・建物・田んぼの畦などに生やさない（浮いて見える原因） */
+    if(!isClear(gx,gz,0.4))continue;
+    dummy.position.set(gx,-0.03,gz);dummy.rotation.set(0,rng()*3.14,0);
     dummy.scale.setScalar(rr(0.75,1.7));dummy.updateMatrix();grass.setMatrixAt(gi,dummy.matrix);
     grass.setColorAt(gi,col.setHSL(0.27+rng()*0.05,0.5,0.3+rng()*0.16));gi++;
   }
@@ -5392,7 +5432,7 @@ function buildVegetation(){
   while(fi<520&&ft<2400){ft++;
     var fx=rr(-160,160),fz=rr(-160,160);
     if(!isClear(fx,fz,0.5))continue;
-    dummy.position.set(fx,0.22,fz);dummy.rotation.set(0,0,0);dummy.scale.setScalar(rr(0.8,1.5));
+    dummy.position.set(fx,0.12,fz);dummy.rotation.set(0,0,0);dummy.scale.setScalar(rr(0.8,1.5));
     dummy.updateMatrix();flowers.setMatrixAt(fi,dummy.matrix);
     flowers.setColorAt(fi,col.set(pick([0xffffff,0xffd23f,0xff9ec4,0xb49ae8,0xff7a5e])));fi++;
   }
@@ -5456,9 +5496,10 @@ function createCar(color,opts){
   var inner=new THREE.Group();g.add(inner);g=inner; // 車体の傾きは inner に付ける
   var outer=inner.parent;
   outer.userData.cullGroup=true;   /* 車は全体で遠距離カリングする */
-  var paint=new THREE.MeshStandardMaterial({color:color,roughness:modelKey==="kei"?0.55:0.36,metalness:modelKey==="kei"?0.2:0.35});
+  var paint=new THREE.MeshStandardMaterial({color:color,roughness:modelKey==="kei"?0.55:0.42,metalness:modelKey==="kei"?0.15:0.22,
+    emissive:color,emissiveIntensity:0.07});
   var bodyY=model.wheelR+0.27;
-  var body=roundedBox(model.bodyW,model.bodyH,model.bodyL,0.16,paint);body.position.y=bodyY;body.castShadow=true;g.add(body);
+  var body=roundedBox(model.bodyW,model.bodyH,model.bodyL,0.16,paint);body.position.y=bodyY;body.castShadow=true;body.frustumCulled=false;g.add(body);
   var nose=roundedBox(model.bodyW-0.08,model.bodyH*0.68,0.95,0.14,paint);
   nose.position.set(0,bodyY-0.09,model.bodyL/2+0.16);nose.castShadow=true;g.add(nose);
   var glass=new THREE.MeshStandardMaterial({color:0x18262f,roughness:0.18,metalness:0.55,
@@ -5542,8 +5583,8 @@ function createCar(color,opts){
     var hlMat=new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffedb0,emissiveIntensity:modelKey==="supercar"?1.4:0.65,roughness:0.2});
     var hl=box(0.42,0.17,0.07,hlMat,dx,bodyY+0.04,model.bodyL/2+0.67,g);
     hl.castShadow=false;headlightMats.push(hlMat);
-    var tlMat=new THREE.MeshStandardMaterial({color:0xb01e1e,emissive:0x8f1414,emissiveIntensity:0.5,roughness:0.25});
-    var tl=box(0.44,0.15,0.07,tlMat,dx,bodyY+0.1,-model.bodyL/2-0.05,g);
+    var tlMat=new THREE.MeshStandardMaterial({color:0x7e1616,emissive:0x8f1414,emissiveIntensity:0.28,roughness:0.3});
+    var tl=box(0.30,0.10,0.04,tlMat,dx,bodyY+0.1,-model.bodyL/2-0.01,g);
     tl.castShadow=false;taillightMats.push(tlMat);
     if(modelKey!=="kei")box(0.3,0.16,0.08,paint,sgn*(model.bodyW/2+0.1),cabinY,0.72,g);   // ミラー
   });
@@ -5783,15 +5824,21 @@ pc.fuel=Math.round(pc.fuelMax*0.8*10)/10;
   }
   // 電車（2編成。カーブに合わせて1両ずつ向きを変える）
   function makeTrain(){
-    var train=new THREE.Group();train.userData.cullGroup=true;var cars=[];
+    var train=new THREE.Group();var cars=[];
     for(var car=0;car<3;car++){
-      var cg=new THREE.Group();train.add(cg);cars.push(cg);
-      var bodyMat=new THREE.MeshStandardMaterial({color:0xe8edf0,roughness:0.32,metalness:0.55});
+      /* 車両ごとにカリングする。編成グループは原点に置いたまま車両だけが動くため、
+         編成単位で判定すると電車の現在位置と無関係に消えたり残ったりしていた */
+      var cg=new THREE.Group();cg.userData.cullGroup=true;cg.userData.fogCull=true;
+      train.add(cg);cars.push(cg);
+      var bodyMat=new THREE.MeshStandardMaterial({color:0xe8edf0,roughness:0.45,metalness:0.15,
+        side:THREE.DoubleSide,emissive:0xe8edf0,emissiveIntensity:0.13});
       var lowerM=roundedBox(18,1.75,2.95,0.20,bodyMat);
       lowerM.position.y=1.47;lowerM.castShadow=true;cg.add(lowerM);
       box(18,0.62,2.95,bodyMat,0,3.40,0,cg);
       [-8.88,8.88].forEach(function(ex){box(0.25,3.1,2.95,bodyMat,ex,2.15,0,cg)});
-      box(18.02,0.62,2.97,mat(0x2e8b6a,0.4,0.3),0,1.55,0,cg);
+      var stripe=box(18.02,0.62,2.97,new THREE.MeshStandardMaterial({color:0x2e8b6a,roughness:0.45,metalness:0.15,
+        side:THREE.DoubleSide,emissive:0x2e8b6a,emissiveIntensity:0.15}),0,1.55,0,cg);
+      stripe.frustumCulled=false;lowerM.frustumCulled=false;
       var glassM=new THREE.MeshStandardMaterial({color:0x9fc4d8,roughness:0.08,metalness:0.4,
         transparent:true,opacity:0.30,depthWrite:false});
       [-1.46,1.46].forEach(function(gz){
@@ -5879,7 +5926,7 @@ function createPerson(opts){
     var shoe=roundedBox(0.17,0.11,0.34,0.04,mat(opts.shoes||0xf0f0ea,0.7));
     shoe.position.set(0,-0.86,0.07);shoe.castShadow=true;leg.add(shoe);
   });
-  var torso=roundedBox(0.52,0.72,0.32,0.11,topM);torso.position.y=1.28;torso.castShadow=true;g.add(torso);
+  var torso=roundedBox(0.52,0.72,0.32,0.11,topM);torso.position.y=1.28;torso.castShadow=true;torso.frustumCulled=false;g.add(torso);
   if(opts.stripe)box(0.54,0.13,0.34,mat(opts.stripe,0.8),0,1.12,0,g);
   if(opts.backpack){
     var bp=roundedBox(0.44,0.58,0.24,0.09,mat(opts.backpack,0.85));
@@ -7396,7 +7443,10 @@ function addNPC(def){
   var person=createPerson(def.look);
   person.group.position.set(def.x,0,def.z);
   var label=labelSprite(def.name,def.role==="police"?"#5b8cff":"#ffd23f",2.35);
-  label.position.y=2.42;person.group.add(label);
+  var _ps=(def.look&&def.look.scale)||1;
+  label.position.set(0,2.42/_ps,0);
+  label.scale.x/=_ps;label.scale.y/=_ps;
+  person.group.add(label);
   var hash=0;for(var hi=0;hi<def.name.length;hi++)hash+=def.name.charCodeAt(hi)*(hi+3);
   var personalities=["明るい","慎重","のんびり","せっかち","社交的","まじめ"];
   var personality=def.role==="elder"?"のんびり":
@@ -7700,11 +7750,23 @@ function spawnMarkers(){
 }
 
 /* ============================== HUD・会話 ============================== */
-var toastTimer=null;
+var toastTimer=null,toastQueue=[],toastShowing=false;
 function toast(msg,color){
-  var t=$("toast");t.textContent=msg;t.style.display="block";
-  t.style.borderLeftColor=color||"#7ee787";
-  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.style.display="none"},3200);
+  /* 同時に複数出ても重ねず、順番に1つずつ表示する（同じ文は重複させない） */
+  msg=String(msg==null?"":msg);if(!msg)return;
+  if(toastQueue.some(function(q){return q.msg===msg}))return;
+  if(toastQueue.length>=5)toastQueue.shift();
+  toastQueue.push({msg:msg,color:color||"#7ee787"});
+  if(!toastShowing)showNextToast();
+}
+function showNextToast(){
+  var t=$("toast"),item=toastQueue.shift();
+  if(!item){toastShowing=false;t.style.display="none";return}
+  toastShowing=true;
+  t.textContent=item.msg;t.style.display="block";
+  t.style.borderLeftColor=item.color;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(showNextToast,clamp(2400+item.msg.length*55,2800,5200));
 }
 function fmtMoney(n){return "¥"+n.toLocaleString("ja-JP")}
 function updateHUD(){
@@ -8136,12 +8198,22 @@ function releaseDialogueNpc(){
 function showDialogue(lines,onEnd,choices,npc){
   if(dialogueReleaseTimer){clearTimeout(dialogueReleaseTimer);dialogueReleaseTimer=null}
   if(npc)setDialogueNpc(npc);
+  /* 壊れた行データでも会話がクラッシュしないよう正規化する */
+  if(!Array.isArray(lines)||!lines.length)
+    lines=[{name:(npc&&npc.name)||"町の人",text:"こんにちは。"}];
+  lines=lines.map(function(l){
+    if(!l||typeof l!=="object")return{name:(npc&&npc.name)||"町の人",text:String(l==null?"こんにちは。":l)};
+    return{name:String(l.name||(npc&&npc.name)||"町の人"),
+      text:String(l.text==null?"……":l.text)};
+  });
+  if(choices&&!Array.isArray(choices))choices=null;
   S.dialogue={lines:lines,idx:0,onEnd:onEnd||null,choices:choices||null};
   $("dialogue").style.display="flex";renderDialogue();sfx("talk");
 }
 function renderDialogue(){
   var d=S.dialogue;if(!d)return;
-  var line=d.lines[d.idx];
+  var line=d.lines[d.idx]||d.lines[d.lines.length-1]||{name:"町の人",text:"こんにちは。"};
+  d.idx=clamp(d.idx,0,Math.max(0,d.lines.length-1));
   $("dlgName").textContent=line.name;$("dlgText").textContent=line.text;
   if(S.dialogueNpc&&player&&line.name!=="あなた"&&
      (line.name===S.dialogueNpc.name||line.name===npcShortName(S.dialogueNpc)||
@@ -8161,7 +8233,9 @@ function renderDialogue(){
     ch.className=d.choices.length>6?"many":"";
     d.choices.forEach(function(c){
       var b=document.createElement("button");b.className="choice";b.textContent=c.label;
-      b.addEventListener("click",function(ev){ev.stopPropagation();closeDialogue();if(c.action)c.action()});
+      b.addEventListener("click",function(ev){ev.stopPropagation();closeDialogue();
+        if(c.action){try{c.action()}catch(err){console.error("dialogue choice",err);
+          toast("ごめんね、うまくいかなかった。もう一度話しかけてみて","#ffb03a")}}});
       ch.appendChild(b);
     });
     ch.scrollTop=0;
@@ -8178,7 +8252,8 @@ function renderDialogue(){
 function advanceDialogue(){
   var d=S.dialogue;if(!d)return;
   if(d.idx<d.lines.length-1){d.idx++;renderDialogue();sfx("talk")}
-  else if(!d.choices){var cb=d.onEnd;closeDialogue();if(cb)cb()}
+  else if(!d.choices){var cb=d.onEnd;closeDialogue();
+    if(cb){try{cb()}catch(err){console.error("dialogue end",err)}}}
 }
 function closeDialogue(){
   S.dialogue=null;$("dialogue").style.display="none";
@@ -8286,6 +8361,19 @@ function jobChoices(npc){
   return null;
 }
 function talkTo(npc){
+  try{talkToInner(npc)}
+  catch(err){
+    console.error("talkTo",err);
+    try{
+      S.dialogue=null;
+      showDialogue([{name:(npc&&npc.name)||"町の人",
+        text:"ごめんね、今ちょっと手が離せないんだ。また声をかけてね。"}],null,null,npc);
+    }catch(e2){S.dialogue=null;$("dialogue").style.display="none";releaseDialogueNpc()}
+  }
+}
+function talkToInner(npc){
+  if(!npc||!npc.group)return;
+  npc.talkCount=npc.talkCount||0;
   if(S.dialogue||S.panelOpen||S.interrogating)return;
   if(npc.parkAct&&typeof parkKidCancel==="function")parkKidCancel(npc);
   setDialogueNpc(npc);       /* 会話中は止まってこちらを向く */
@@ -12166,7 +12254,9 @@ S.jobDoneCount=(typeof d.jobDoneCount==="number")?Math.max(0,Math.min(DAY_JOB_LI
   S.lastKnownPos=(d.lastKnownPos&&typeof d.lastKnownPos.x==="number"&&typeof d.lastKnownPos.z==="number")
     ?{x:d.lastKnownPos.x,z:d.lastKnownPos.z}:null;
   S.policeCooldown=Math.max(typeof d.policeCooldown==="number"?d.policeCooldown:0,
-    S.wanted>0?5:0);   /* 再開直後に即・職務質問にならない猶予 */
+    S.wanted>0?20:0);   /* 再開直後に即・職務質問にならない猶予 */
+  S.wantedGraceUntil=elapsed+300;
+  S.profileStopCd=elapsed+300;
   S.job=null;S.lastSavedAt=d.savedAt||0;S.saveOff=false;
   if(player&&d.player){
     player.group.position.set(d.player.x,groundHeightAt(d.player.x,d.player.z),d.player.z);
@@ -13316,7 +13406,7 @@ function refreshCityProjectVisuals(){
     anim.cityBlockers=[];
   }
   var g=new THREE.Group();worldGroup.add(g);anim.cityGroup=g;anim.cityBlockers=[];
-  function circle(x,z,r){var c={x:x,z:z,r:r};circles.push(c);anim.cityBlockers.push(c)}
+  function circle(x,z,r,camR){var c={x:x,z:z,r:r,camR:camR||0};circles.push(c);anim.cityBlockers.push(c)}
   function lamp(x,z){
     cyl(0.08,0.11,4.6,mat(0x4c565e,0.45,0.7),x,2.3,z,g,8);
     var bulb=new THREE.Mesh(new THREE.SphereGeometry(0.22,10,8),
@@ -13348,7 +13438,7 @@ function refreshCityProjectVisuals(){
     cyl(0.16,0.24,2.4,mat(0x5d4630,1),x,1.2,z,g,8);
     var crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.8,1),mat(0x4e8f3a,1));
     crown.position.set(x,3.4,z);crown.castShadow=true;g.add(crown);
-    circle(x,z,0.5);
+    circle(x,z,0.5,2.1);
   }
   function cameraPole(x,z){
     cyl(0.07,0.1,4.2,mat(0x6a747c,0.45,0.7),x,2.1,z,g,8);
@@ -13646,6 +13736,7 @@ function newsArticles(){
 var phoneApp="home",phoneParam=null,phoneDeleteArm=false,photoDeleteArm=-1;
 var phoneScrollMemory={};
 function phoneScrollKey(app,param){return app+"|"+(param==null?"":param)}
+function phoneIsOpen(){var w=$("phoneWrap");return !!(w&&w.style.display==="flex")}
 function openPhone(){
   if(!S.started||S.dialogue||S.interrogating||S.panelOpen)return;
   S.panelOpen=true;$("phoneWrap").style.display="flex";
@@ -14675,7 +14766,7 @@ if(th.npcName&&!isStaffThread(th)&&topic!=="promise"){
       showPhoneApp("chat",th.id,{followNew:true});
   }else{
     sfx("msg");
-    if(!quietToast){
+    if(!quietToast&&!phoneOpen){
  var partner=isPartnerThread(th);
 if(th.developer)
 toast("📢 開発者からのお知らせが届いた（未読"+unreadCount()+"件）","#ffd23f");
@@ -15717,6 +15808,7 @@ function onPartnerEstablished(){
 var msgTimer=0;
 function updateMessages(dt){
   if(!S.started||S.sleeping)return;
+  if(typeof phoneIsOpen==="function"&&phoneIsOpen())return;
   msgTimer-=dt;
   if(msgTimer>0)return;
   msgTimer=1;
@@ -18627,7 +18719,7 @@ replies:[
 }
 
 /* SNS投稿用の写真風アート（NPCの投稿写真をその場で描く） */
-var snsArtCache={};
+var snsArtCache={};var snsArtCacheKeys=[];
 function snsPhotoArt(kind){
   if(snsArtCache[kind])return snsArtCache[kind];
   var c=document.createElement("canvas");c.width=640;c.height=400;
@@ -18705,7 +18797,12 @@ function snsPhotoArt(kind){
   }
   var url="";
   try{url=c.toDataURL("image/jpeg",0.85)}catch(e){}
-  snsArtCache[kind]=url;
+  snsArtCache[kind]=url;snsArtCacheKeys.push(kind);
+  /* 不要キャッシュを溜め込まない（上限を超えたら古い順に破棄） */
+  while(snsArtCacheKeys.length>24){
+    var oldKind=snsArtCacheKeys.shift();
+    if(oldKind!==kind)delete snsArtCache[oldKind];
+  }
   return url;
 }
 
@@ -22172,7 +22269,7 @@ function busPointAt(sv){
 function createBusMesh(){
   var g=new THREE.Group();
   var paint=new THREE.MeshStandardMaterial({color:0x2e8b6a,roughness:0.35,metalness:0.35});
-  var lowerB=roundedBox(2.6,1.55,9.6,0.20,paint);lowerB.position.y=1.32;lowerB.castShadow=true;g.add(lowerB);
+  var lowerB=roundedBox(2.6,1.55,9.6,0.20,paint);lowerB.position.y=1.32;lowerB.castShadow=true;lowerB.frustumCulled=false;g.add(lowerB);
   box(2.6,0.42,9.6,paint,0,3.02,0,g);
   box(2.6,2.5,0.22,paint,0,1.85,-4.70,g);
   box(2.64,0.55,9.64,mat(0xf2f4f6,0.5),0,0.85,0,g);
@@ -22342,11 +22439,14 @@ function updateBus(dt){
       /* 前方の車両・歩行者を避ける */
       var bp=bus.group.position;
       var q=busPointAt(bus.s);
-      var blocked=false;
+      var blocked=false,minAhead=1e9;
       function checkAhead(ox,oz){
         var dx=ox-bp.x,dz=oz-bp.z;
         var ahead=dx*q.fx+dz*q.fz,side=Math.abs(dx*q.fz-dz*q.fx);
-        if(ahead>2&&ahead<12+bus.speed*0.9&&side<2.7)blocked=true;
+        if(ahead>0&&side<2.7){
+          if(ahead<minAhead)minAhead=ahead;
+          if(ahead<14+bus.speed*1.15)blocked=true;
+        }
       }
       cars.forEach(function(o){if(o.group.visible)checkAhead(o.group.position.x,o.group.position.z)});
       BUS.buses.forEach(function(o){if(o!==bus)checkAhead(o.group.position.x,o.group.position.z)});
@@ -22363,6 +22463,14 @@ function updateBus(dt){
             var pq=busPointAt(bus.s+aheadS);
             var px=pq.x+pq.fz*1.1,pz=pq.z-pq.fx*1.1;
             if(pointBlocked(px,pz,1.15))shiftClear=false;
+            cars.forEach(function(o){
+              if(o.group.visible&&Math.hypot(o.group.position.x-px,o.group.position.z-pz)<3.4)
+                shiftClear=false;
+            });
+            BUS.buses.forEach(function(o){
+              if(o!==bus&&Math.hypot(o.group.position.x-px,o.group.position.z-pz)<5.2)
+                shiftClear=false;
+            });
             npcs.forEach(function(n){
               if(n.role!=="cat"&&Math.hypot(n.group.position.x-px,n.group.position.z-pz)<2.4)
                 shiftClear=false;
@@ -22377,7 +22485,9 @@ function updateBus(dt){
       }else{
         bus.blockedT=0;bus.laneShift=lerp(bus.laneShift,0,dt*1.2);
       }
-      bus.speed=lerp(bus.speed,target,dt*(target<bus.speed?2.4:1.1));
+      bus.speed=lerp(bus.speed,target,dt*(target<bus.speed?3.4:1.1));
+      /* 前車との間隔が詰まったら速度に上限を掛けてめり込まない */
+      if(minAhead<10)bus.speed=Math.min(bus.speed,Math.max(0,(minAhead-7.4)*1.1));
       if(target===0&&bus.speed<0.12)bus.speed=0;
       bus.s=(bus.s+bus.speed*dt)%BUS.total;
       if(distStop<1.6&&bus.speed<1.8&&!blocked){
@@ -22695,7 +22805,7 @@ _pedIconTex[key]=tex;return tex;
 }
 function makeSignalLamp(color,radius){
 var on=new THREE.Color(color);
-var off=on.clone().multiplyScalar(0.09);
+var off=on.clone().multiplyScalar(0.035);
 var material=new THREE.MeshStandardMaterial({color:off,emissive:on,
 emissiveIntensity:0.06,roughness:0.35,metalness:0.05});
 var mesh=new THREE.Mesh(new THREE.SphereGeometry(radius,18,14),material);
@@ -22709,9 +22819,9 @@ onColor:on,offColor:off,icon:null};
 function setSignalLamp(lamp,on){
 if(!lamp||!lamp.material)return;
 lamp.material.color.copy(on?lamp.onColor:lamp.offColor);
-lamp.material.emissiveIntensity=on?3.6:0.015;
+lamp.material.emissiveIntensity=on?3.6:0;
 if(lamp.glowMaterial)lamp.glowMaterial.opacity=on?0.62:0;
-if(lamp.icon)lamp.icon.opacity=on?1:0.16;
+if(lamp.icon)lamp.icon.opacity=on?1:0.07;
 }
 function buildSignals(){
   SIGNALS=SIGNAL_DEFS.map(function(def,i){
@@ -22805,6 +22915,8 @@ function buildSignals(){
 function updateSignals(dt){
   SIGNALS.forEach(function(sig){
     var ns=signalState(sig,"ns"),ew=signalState(sig,"ew");
+    if(sig._lampNs!==ns||sig._lampEw!==ew){
+      sig._lampNs=ns;sig._lampEw=ew;
      sig.heads.forEach(function(head){
 if(head.axis==="pedNs"||head.axis==="pedEw"){
 /* 歩行者は、渡る道路と平行する車両信号に従う。
@@ -22819,6 +22931,7 @@ setSignalLamp(head.lamps.yellow,st==="yellow");
 setSignalLamp(head.lamps.green,st==="green");
 }
 });
+    }
   });
   /* プレイヤーの信号無視チェック */
   if(!S.started||!player||S.riding)return;
@@ -23032,6 +23145,20 @@ function updateCrimeProfile(dt){
 }
 
 /* ============================== 警察・犯罪 ============================== */
+/* 釈放・罰金・警告で終わったら、手配と目撃・追跡のフラグを全部消し、
+   釈放直後のクールダウンを付ける。犯罪指数が高いままだと指名手配が
+   即座に再付与されて職務質問ループになるため、支払い時は指数も
+   指名手配ライン未満まで下げ、再付与にも長い猶予を付ける。 */
+function clearWanted(cooldownSec,reduceScore){
+  S.wanted=0;S.crimeReason="";S.wantedTimer=0;S.lastKnownPos=null;
+  S.fleeTime=0;S.warned=false;S.witnessToastCd=0;
+  S.policeCooldown=Math.max(S.policeCooldown||0,cooldownSec==null?30:cooldownSec);
+  S.wantedGraceUntil=elapsed+600;
+  S.profileStopCd=elapsed+600;
+  if(reduceScore&&S.crimeProfile)
+    S.crimeProfile.score=Math.min(S.crimeProfile.score,28);
+  if(typeof updateHUD==="function")updateHUD();
+}
 function addCrime(stars,reason){
   recordCrime(reason,stars);
   if(player){
@@ -23121,7 +23248,7 @@ function startInterrogation(officer){
   function settle(pay,label){
     var impoundNote=impoundDrivingCar();
     var paid=Math.min(S.money,pay);S.money-=paid;recordTx("罰金",-paid);
-    S.wanted=0;S.crimeReason="";S.policeCooldown=6;S.lastKnownPos=null;
+    clearWanted(45,true);
     var msg=label+"。罰金"+fmtMoney(paid)+(impoundNote?"。"+impoundNote:"");
     if(paid<pay)msg+="（所持金が足りない分は反省文で許してもらった）";
     toast(msg,"#ffb03a");updateHUD();
@@ -23148,7 +23275,7 @@ function startInterrogation(officer){
   if(n<=2&&S.wanted<=2){
     choice("事情を説明する","うまく伝われば警告だけで済むかもしれない",function(){
       if(Math.random()<0.5){
-        S.wanted=0;S.crimeReason="";S.policeCooldown=6;S.lastKnownPos=null;
+        clearWanted(45,true);
         if(S.driving)exitCar(true);
         toast(officer.name+"「……分かった。今回は警告だけだ。気をつけなさい」","#7ee787");
         updateHUD();
@@ -24419,19 +24546,36 @@ function moveToward(npc,tx,tz,speed,dt){
     dirX+=avoidX*1.9;dirZ+=avoidZ*1.9;
     var dl=Math.hypot(dirX,dirZ)||1;dirX/=dl;dirZ/=dl;
   }
+  /* 詰まって進めないときは横へ回り込む（足踏みし続けない） */
+  if(npc._stuckT>0.9){
+    npc._stuckT=0;
+    npc._sidestepUntil=elapsed+0.85;
+    npc._sidestepDir=(npc._sidestepDir||1)*-1;
+  }
+  if(npc._sidestepUntil&&npc._sidestepUntil>elapsed){
+    var sd=npc._sidestepDir||1,perpX=dirZ,perpZ=-dirX;
+    dirX+=perpX*sd*1.15;dirZ+=perpZ*sd*1.15; /* 横方向成分を足す */
+    var dl2=Math.hypot(dirX,dirZ)||1;dirX/=dl2;dirZ/=dl2;
+  }
   var targetHeading=Math.atan2(dirX,dirZ);
   npc.heading=angleLerp(npc.heading,targetHeading,dt*7);
   /* 大きいdtでも車体をすり抜けないよう細かく刻む */
   var steps=Math.max(1,Math.ceil(speed*dt/0.3));
   var sdt=dt/steps;
   var exclude=(npc.role==="police"&&S.wanted>0)?S.driving:null;
+  var startX=p.x,startZ=p.z;
   for(var st=0;st<steps;st++){
     p.x+=Math.sin(npc.heading)*speed*sdt;
     p.z+=Math.cos(npc.heading)*speed*sdt;
     resolveCollisions(p,0.45);
     resolveVsCars(p,0.45,exclude);
   }
-  npc.speed=speed;
+  /* 実際に進んだ距離から速度を出す。壁に詰まっているのに歩行アニメだけ
+     進む「足踏み」をなくし、詰まり時間もここで数える */
+  var moved=Math.hypot(p.x-startX,p.z-startZ);
+  npc.speed=dt>0?Math.min(speed,moved/dt):0;
+  if(speed>0.4&&moved<speed*dt*0.28)npc._stuckT=(npc._stuckT||0)+dt;
+  else npc._stuckT=0;
   return d;
 }
 var elapsed=0;
@@ -24723,7 +24867,7 @@ function respawnPlayer(){
   S.hp=100;S.stamina=S.maxStamina;
   if(S.health){S.health.condition=Math.max(S.health.condition,80);S.health.rainMin=0;S.health.awakeSinceAbs=absMin()}
   updateConditionHUD();
-  var fee=Math.min(S.money,500);S.money-=fee;recordTx("治療費",-fee);S.wanted=0;
+  var fee=Math.min(S.money,500);S.money-=fee;recordTx("治療費",-fee);clearWanted(45,true);
   toast("駅前で目を覚ました。治療費"+fmtMoney(fee),"#ffb03a");
   updateHUD();
 }
@@ -24774,8 +24918,8 @@ function updateTracers(dt){
 function policeCapture(){
   var impoundNote=impoundDrivingCar();
   var fee=Math.min(S.money,1000+S.wanted*500);
-  S.money-=fee;recordTx("罰金",-fee);S.wanted=0;S.crimeReason="";S.fleeTime=0;S.warned=false;S.lastKnownPos=null;
-  S.hp=60;S.stamina=S.maxStamina;S.policeCooldown=8;S.captures++;
+  S.money-=fee;recordTx("罰金",-fee);clearWanted(60,true);
+  S.hp=60;S.stamina=S.maxStamina;S.captures++;
   var box=null;
   landmarks.forEach(function(l){if(l.type==="police")box=l});
   if(box&&player){player.group.position.set(box.x,0,box.z+4.5);player.heading=Math.PI}
@@ -25254,14 +25398,34 @@ function separateOverlaps(){
       if(b.role==="cat"||b.state==="interrogated"||b.parkAct)continue;
       if(!!a.inside!==!!b.inside)continue;
       var dx=b.group.position.x-a.group.position.x;
+      if(dx>0.98||dx<-0.98)continue;
       var dz=b.group.position.z-a.group.position.z;
+      if(dz>0.98||dz<-0.98)continue;
       var d2=dx*dx+dz*dz;
-      if(d2>0.0001&&d2<0.85*0.85){
-        var d=Math.sqrt(d2),push=(0.85-d)/2,ux=dx/d,uz=dz/d;
+      if(d2>0.0001&&d2<0.98*0.98){
+        var d=Math.sqrt(d2),push=(0.98-d)/2,ux=dx/d,uz=dz/d;
         if(a!==S.dialogueNpc){a.group.position.x-=ux*push;a.group.position.z-=uz*push;
           resolveCollisions(a.group.position,0.45);resolveVsCars(a.group.position,0.45,null)}
         if(b!==S.dialogueNpc){b.group.position.x+=ux*push;b.group.position.z+=uz*push;
           resolveCollisions(b.group.position,0.45);resolveVsCars(b.group.position,0.45,null)}
+      }
+    }
+  }
+  /* プレイヤーと重なったNPCはNPC側だけ押し離す（会話相手・同行者は除く） */
+  if(player&&S.started&&!S.driving&&!S.riding){
+    var pp2=player.group.position;
+    for(var pi=0;pi<npcs.length;pi++){
+      var pn=npcs[pi];
+      if(pn.role==="cat"||pn===S.dialogueNpc||pn.parkAct||pn.away)continue;
+      if(pn.followUntil&&pn.followUntil>absMin())continue;
+      if(!!pn.inside!==!!S.inside)continue;
+      var pdx=pn.group.position.x-pp2.x,pdz=pn.group.position.z-pp2.z;
+      var pd2=pdx*pdx+pdz*pdz;
+      if(pd2>0.0001&&pd2<0.82*0.82){
+        var pd=Math.sqrt(pd2);
+        pn.group.position.x=pp2.x+pdx/pd*0.82;
+        pn.group.position.z=pp2.z+pdz/pd*0.82;
+        resolveCollisions(pn.group.position,0.45);
       }
     }
   }
@@ -25306,11 +25470,34 @@ function separateOverlaps(){
     }
   }
 }
+/* バス（路線固定）と車が重なったら、動ける車だけを押し出す */
+function separateBusCars(){
+  if(typeof BUS==="undefined"||!BUS.buses)return;
+  BUS.buses.forEach(function(bus){
+    cars.forEach(function(c){
+      if(!c.group.visible||c===S.driving)return;
+      if(!(c.traffic||c.police))return;
+      var bp=bus.group.position,cp=c.group.position;
+      if(Math.abs(cp.x-bp.x)>8||Math.abs(cp.z-bp.z)>8)return;
+      for(var i=0;i<BUS_SAMPLES.length;i++){
+        var bs=busSamplePos(bus,BUS_SAMPLES[i]);
+        for(var j=0;j<CAR_SAMPLES.length;j++){
+          var cs=carSamplePos(c,CAR_SAMPLES[j]);
+          var dx=cs.x-bs.x,dz=cs.z-bs.z,d=Math.hypot(dx,dz),minD=BUS_R+CAR_R;
+          if(d>0.0001&&d<minD){
+            cp.x+=dx/d*(minD-d);cp.z+=dz/d*(minD-d);
+            if(c.speed>bus.speed)c.speed=bus.speed;
+          }
+        }
+      }
+    });
+  });
+}
 var separateTimer=0;
 function updateTrafficAndTrain(dt){
   var stepDt=dt;
   separateTimer-=dt;
-  if(separateTimer<=0){separateTimer=0.08;separateOverlaps()}
+  if(separateTimer<=0){separateTimer=0.08;separateOverlaps();separateBusCars()}
   var pp=S.driving?S.driving.group.position:player.group.position;
   traffic.forEach(function(c){
     if(c.inactive)return;
@@ -25329,6 +25516,9 @@ function updateTrafficAndTrain(dt){
     checkAhead(pp.x,pp.z);
     cars.forEach(function(o){
       if(o!==c&&o.group.visible)checkAhead(o.group.position.x,o.group.position.z);
+    });
+    if(typeof BUS!=="undefined"&&BUS.buses)BUS.buses.forEach(function(o){
+      checkAhead(o.group.position.x,o.group.position.z);
     });
     npcs.forEach(function(n){checkAhead(n.group.position.x,n.group.position.z)});
     /* 交差点（x=0,z=18）に他車がいたら手前で止まる */
@@ -25749,8 +25939,7 @@ function updateInside(){
   }
   if(found&&found.home&&S.wanted>0){
     /* 家に逃げ込んだら手配は解ける（指名手配の再付与も猶予する） */
-    S.wanted=0;S.crimeReason="";S.wantedTimer=0;S.lastKnownPos=null;S.policeCooldown=6;
-    S.wantedGraceUntil=elapsed+180;
+    clearWanted(30,false);
     toast("家に逃げ込んで手配が解けた","#7ee787");updateHUD();
   }
   if(found!==S.inside){
@@ -25842,8 +26031,9 @@ function updateMarkersAndPrompt(){
 var _moonColor=new THREE.Color(0xaebfd4),_mtnNight=new THREE.Color(0x141f2a);
 var _envSunDir=new THREE.Vector3(),_envMoonDir=new THREE.Vector3();
 function updateEnvironment(dt){
-  /* 時間の進行：現実3分でゲーム内1時間（開始前は止めておく） */
-  if(S.started){
+  /* 時間の進行：現実3分でゲーム内1時間（開始前とスマホ操作中は止める。
+     スマホを見ている間に時間が進んで未読や予定が増え続けないように） */
+  if(S.started&&!(typeof phoneIsOpen==="function"&&phoneIsOpen())){
     var prevMin=S.gameMin;
     S.gameMin=(S.gameMin+dt*GAME_MIN_PER_REAL_SEC)%1440;
     if(S.gameMin<prevMin){S.dayCount++;onNewDay()}
@@ -25882,18 +26072,18 @@ function updateEnvironment(dt){
   var _fx=Math.round(focus.x*4)/4,_fz=Math.round(focus.z*4)/4;
   sun.position.set(_fx,focus.y,_fz).addScaledVector(lightDir,190);
   sun.target.position.set(_fx,focus.y,_fz);
-  sun.intensity=(1-dark)*(0.5+clamp(elev,0,1)*2.15)+dark*0.36;
+  sun.intensity=(1-dark)*(0.5+clamp(elev,0,1)*2.15)+dark*0.50;
   sun.color.setHSL(0.11-warm*0.05,0.55*warm+0.10,0.72);
   sun.color.lerp(_moonColor,dark*0.85);
-  hemi.intensity=(1-dark)*(0.52+clamp(elev,0,1)*0.45)+dark*0.32;
-  hemi.color.setHSL(0.58,lerp(0.30,0.12,dark),lerp(0.78,0.42,dark));
+  hemi.intensity=(1-dark)*(0.52+clamp(elev,0,1)*0.45)+dark*0.46;
+  hemi.color.setHSL(0.58,lerp(0.30,0.05,dark),lerp(0.78,0.52,dark));
   if(S.inside)hemi.intensity=Math.max(hemi.intensity,S.inside.home?1.05:1.0);   // 室内照明
-  renderer.toneMappingExposure=lerp(1.10,0.88,dark)+warm*0.03;
+  renderer.toneMappingExposure=lerp(1.10,0.96,dark)+warm*0.03;
   if(scene.background){
     scene.background.setHSL(lerp(0.58-warm*0.28,0.65,dark),lerp(0.55,0.50,dark),
       lerp(0.72,0.07,dark));
   }
-  scene.fog.color.setHSL(lerp(0.56-warm*0.40,0.62,dark),lerp(0.34,0.18,dark),lerp(0.76+clamp(elev,0,1)*0.06,0.13,dark));
+  scene.fog.color.setHSL(lerp(0.56-warm*0.40,0.62,dark),lerp(0.34,0.07,dark),lerp(0.76+clamp(elev,0,1)*0.06,0.15,dark));
   if(anim.sunSprite){
     anim.sunSprite.position.copy(focus).addScaledVector(sunDir,640);
     anim.sunSprite.material.opacity=(1-dark)*0.95;
@@ -25921,10 +26111,10 @@ function updateEnvironment(dt){
   if(anim._lightT<=0){anim._lightT=0.2;
   cars.forEach(function(car){
     if(!car.headlightMats)return;
-    var head=dark>0.32?2.3:0.55;
+    var head=dark>0.32?1.9:0.4;
     car.headlightMats.forEach(function(m){m.emissiveIntensity=head});
     var braking=car===S.driving&&(driveInput.brake||keys.KeyS||keys.ArrowDown);
-    var tail=braking?2.6:(dark>0.32?1.15:0.5);
+    var tail=braking?2.2:(dark>0.32?0.85:0.22);
     car.taillightMats.forEach(function(m){m.emissiveIntensity=tail});
   });
   }
@@ -26043,17 +26233,26 @@ function updateCamera(dt){
   var fx=Math.sin(camYaw),fz=Math.cos(camYaw);
   /* 注視点から希望位置までの線分を細かく調べ、壁の手前で止める */
   var desiredDist=dist;
-  for(var cd=0.7;cd<=desiredDist;cd+=0.35){
-    var cx2=focus.x-fx*cd*Math.cos(camPitch),cz2=focus.z-fz*cd*Math.cos(camPitch);
-    var cy2=focus.y+1.7+Math.sin(camPitch)*cd;
-    var blockedCam=false;
+  function camBlockedAt(px,py,pz){
     for(var ci=0;ci<colliders.length;ci++){
       var cc=colliders[ci];
-      if(cc.h>0&&cy2>cc.h+0.3)continue;   /* 低い物はカメラが上を通れる */
-      if(cx2>cc.minX-0.32&&cx2<cc.maxX+0.32&&cz2>cc.minZ-0.32&&cz2<cc.maxZ+0.32){
-        blockedCam=true;break}
+      /* 屋根の張り出し分まで含めて壁の手前で止める */
+      if(cc.h>0&&py>cc.h+1.1)continue;
+      if(px>cc.minX-0.6&&px<cc.maxX+0.6&&pz>cc.minZ-0.6&&pz<cc.maxZ+0.6)return true;
     }
-    if(blockedCam){dist=Math.max(1.1,cd-0.5);break}
+    /* 木の幹・樹冠や電柱にも入り込まない（circles は幹の当たり判定） */
+    if(py<7.5)for(var cj=0;cj<circles.length;cj++){
+      var cr=circles[cj];
+      var rad=cr.camR||(cr.r>=0.5?cr.r+1.35:cr.r+0.28);
+      var ddx=px-cr.x,ddz=pz-cr.z;
+      if(ddx*ddx+ddz*ddz<rad*rad)return true;
+    }
+    return false;
+  }
+  for(var cd=0.7;cd<=desiredDist;cd+=0.25){
+    var cx2=focus.x-fx*cd*Math.cos(camPitch),cz2=focus.z-fz*cd*Math.cos(camPitch);
+    var cy2=focus.y+1.7+Math.sin(camPitch)*cd;
+    if(camBlockedAt(cx2,cy2,cz2)){dist=Math.max(1.1,cd-0.55);break}
   }
   var tx=focus.x-fx*dist*Math.cos(camPitch);
   var tz=focus.z-fz*dist*Math.cos(camPitch);
@@ -26063,15 +26262,14 @@ function updateCamera(dt){
   camera.position.x=lerp(camera.position.x,tx,k);
   camera.position.y=lerp(camera.position.y,ty,k);
   camera.position.z=lerp(camera.position.z,tz,k);
-  /* 補間の途中でも壁の中に入らない（入ったら安全な目標位置へ寄せる） */
-  for(var cci=0;cci<colliders.length;cci++){
-    var ccc=colliders[cci];
-    if(ccc.h>0&&camera.position.y>ccc.h+0.3)continue;
-    if(camera.position.x>ccc.minX-0.25&&camera.position.x<ccc.maxX+0.25&&
-       camera.position.z>ccc.minZ-0.25&&camera.position.z<ccc.maxZ+0.25){
-      camera.position.x=tx;camera.position.z=tz;
-      camera.position.y=Math.max(camera.position.y,ty);
-      break;
+  /* 補間の途中でも壁・木の中に入らない（入ったら安全な目標位置へ寄せる） */
+  if(camBlockedAt(camera.position.x,camera.position.y,camera.position.z)){
+    camera.position.x=tx;camera.position.z=tz;
+    camera.position.y=Math.max(camera.position.y,ty);
+    if(camBlockedAt(camera.position.x,camera.position.y,camera.position.z)){
+      /* それでも塞がっている場合は注視点の近くまで寄せる */
+      camera.position.x=focus.x-fx*1.2;camera.position.z=focus.z-fz*1.2;
+      camera.position.y=Math.max(ty,focus.y+2.0);
     }
   }
   if(camera.position.y<0.6)camera.position.y=0.6;
@@ -26863,7 +27061,9 @@ function applyQuality(){
   try{localStorage.setItem("ichinoseki-days-quality",S.qualityMode)}catch(e){}
   if(typeof cullList!=="undefined"&&cullList){
     for(var ci2=0;ci2<cullList.length;ci2++){
-      var ce2=cullList[ci2],lim2=(ce2.r||3)<4?q.cullSmall:q.cullMed;
+      var ce2=cullList[ci2];
+      /* 近距離・霧の範囲内では絶対に消さない。全対象とも霧の外でのみ消す */
+      var lim2=q.fog+Math.min(ce2.r||0,45);
       ce2.d2=lim2*lim2;
     }
   }
@@ -27070,7 +27270,7 @@ function guardFreshStart(btn,fn){
     freshArm=true;
     var orig=btn.textContent;
     btn.textContent="セーブを消して最初から？";
-    setTimeout(function(){freshArm=false;btn.textContent=orig},3200);
+    setTimeout(function(){freshArm=false;btn.textContent=orig},9000);
     return;
   }
   freshArm=false;
@@ -27325,9 +27525,22 @@ setTimeout(function(){
                地面レイヤー（renderOrder>0 の道路・横断歩道・区画は道路と一緒に
                常に見せる）、案内マーカー、巨大な面（地面・山・川）。 */
       scene.updateMatrixWorld(true);
+      /* インスタンス・点・線・スプライトは境界球の判定で丸ごと消えることがあるため、
+         視錐台カリングを切る（数は少なく、負荷への影響は小さい） */
+      scene.traverse(function(o){
+        if(o.isInstancedMesh||o.isPoints||o.isLineSegments||o.isSprite)
+          o.frustumCulled=false;
+      });
       scene.traverse(function(o){
         if(o===anim.marker||o===anim.markerRing||o===anim.markerBang||o===anim.jobRing)return;
         var isGroup=!!(o.userData&&o.userData.cullGroup);
+        if(isGroup){
+          /* 入れ子のカリンググループ（電車・車の中の乗客、人の頭など）は親と一緒に
+             表示・非表示する。個別に判定すると、車体だけ消えて乗客が浮く／その逆が起きる */
+          var anc=o.parent,nested=false;
+          while(anc){if(anc.userData&&anc.userData.cullGroup){nested=true;break}anc=anc.parent}
+          if(nested)return;
+        }
         if(!isGroup){
           if(o.isSprite||o.isInstancedMesh)return;
           if(!o.isMesh&&!o.isLineSegments)return;
@@ -27350,9 +27563,12 @@ setTimeout(function(){
           r=bs.radius*(ms>0?ms:1);
           if(r>16)return;
         }else return;
-        var lim=_cq.cullMed;
+        /* 建物・電車（fogCull）は霧の範囲内では必ず表示し、霧の外でのみ消す。
+           それ以外も半径の分だけ余裕を持たせ、中心が遠くても壁が近い物は消さない */
+        var fogCull=true;
+        var lim=_cq.fog+Math.min(r,45);
         /* 中心のずれ（電線のように原点が中心でない物）を覚えて距離判定に使う */
-        cullList.push({o:o,d2:lim*lim,r:r,culled:false,
+        cullList.push({o:o,d2:lim*lim,r:r,culled:false,fogCull:fogCull,
           ox:center.x-o.matrixWorld.elements[12],
           oz:center.z-o.matrixWorld.elements[14]});
       });
