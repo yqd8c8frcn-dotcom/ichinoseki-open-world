@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yqd8c8frcn-dotcom.github.io/ichinoseki-open-world/sitemap.xml
