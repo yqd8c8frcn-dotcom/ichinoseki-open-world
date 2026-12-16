@@ -2292,6 +2292,7 @@ function canvasTex(w,h,draw,repX,repY){
   if(repX){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(repX,repY||repX)}
   return t;
 }
+function texRepeat(tex,rx,ry){var t=tex.clone();t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);return t}
 function noiseOver(ctx,w,h,n,colors,rMin,rMax,alpha){
   for(var i=0;i<n;i++){ctx.globalAlpha=alpha*(0.4+Math.random()*0.6);ctx.fillStyle=colors[i%colors.length];
     var r=rMin+Math.random()*(rMax-rMin);ctx.beginPath();ctx.ellipse(Math.random()*w,Math.random()*h,r,r*0.6,Math.random()*3,0,7);ctx.fill()}
@@ -2302,8 +2303,8 @@ function makeTextures(){
   TEX.grass=canvasTex(512,512,function(x,w,h){x.fillStyle="#5d8f3e";x.fillRect(0,0,w,h);
     noiseOver(x,w,h,900,["#4c7c32","#6da34a","#7db356","#557f36","#8fbf62"],4,26,0.5);
     x.strokeStyle="rgba(40,70,25,.5)";for(var i=0;i<2600;i++){var px=Math.random()*w,py=Math.random()*h;x.beginPath();x.moveTo(px,py);x.lineTo(px+(Math.random()-0.5)*3,py-3-Math.random()*5);x.stroke()}},60,60);
-  TEX.asphalt=canvasTex(256,256,function(x,w,h){x.fillStyle="#3c4045";x.fillRect(0,0,w,h);
-    noiseOver(x,w,h,1400,["#33373c","#474c52","#2e3237","#51565d"],1,4,0.65);
+  TEX.asphalt=canvasTex(256,256,function(x,w,h){x.fillStyle="#46484a";x.fillRect(0,0,w,h);
+    noiseOver(x,w,h,2200,["#3a3c3e","#555759","#313335","#5f6163","#4e4c48"],1,3,0.7);
     x.strokeStyle="rgba(0,0,0,.28)";for(var i=0;i<14;i++){x.beginPath();var px=Math.random()*w;x.moveTo(px,0);x.lineTo(px+(Math.random()-0.5)*40,h);x.stroke()}},1,24);
   TEX.concrete=canvasTex(256,256,function(x,w,h){x.fillStyle="#b7b3aa";x.fillRect(0,0,w,h);
     noiseOver(x,w,h,700,["#a8a49a","#c4c0b6","#9d998f"],2,9,0.5);
@@ -2521,8 +2522,8 @@ function buildTerrain(){
   ground.receiveShadow=true;
   layeredPlane(392,392,new THREE.MeshStandardMaterial({map:TEX.grass,roughness:1}),0,"base",0);
   // 町区画の地面パッチ
-  layeredPlane(120,105,new THREE.MeshStandardMaterial({map:TEX.concrete,color:0xcfc9ba,roughness:1}),-52,"patch",-28);
-  layeredPlane(86,120,new THREE.MeshStandardMaterial({map:TEX.dirt,color:0xbfae8e,roughness:1}),52,"patch",72);
+  layeredPlane(120,105,new THREE.MeshStandardMaterial({map:texRepeat(TEX.concrete,24,21),color:0xcfc9ba,roughness:1}),-52,"patch",-28);
+  layeredPlane(86,120,new THREE.MeshStandardMaterial({map:texRepeat(TEX.dirt,18,24),color:0xbfae8e,roughness:1}),52,"patch",72);
   // 道路
   /* 道路はすべてループ状につながっていて、行き止まりがない */
   roadRects=[
@@ -2544,14 +2545,14 @@ function buildTerrain(){
   ];
   roadRects.forEach(function(r,ri){
     /* 交差点で同じ高さの面同士が重なってちらつかないよう、道路ごとに描画優先度をずらす */
-    layeredPlane(r.w+3.4,r.d+3.4,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),r.x,"sidewalk",r.z,null,ri*0.35);
+    layeredPlane(r.w+3.4,r.d+3.4,new THREE.MeshStandardMaterial({map:texRepeat(TEX.concrete,Math.max(1,(r.w+3.4)/6),Math.max(1,(r.d+3.4)/6)),roughness:0.95}),r.x,"sidewalk",r.z,null,ri*0.35);
     var tex=TEX.asphalt.clone();tex.needsUpdate=true;
     tex.repeat.set(Math.max(1,r.w/11),Math.max(1,r.d/11));
     layeredPlane(r.w,r.d,new THREE.MeshStandardMaterial({map:tex,roughness:0.92}),r.x,"road",r.z,null,ri*0.35);
   });
   // 中央線（インスタンス）
   var dashGeo=new THREE.PlaneGeometry(0.32,2.6);
-  var dashMat=new THREE.MeshBasicMaterial({color:0xf5eeda,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6});
+  var dashMat=new THREE.MeshStandardMaterial({color:0xd8d0b8,roughness:0.9,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6});
   var dashes=[];
   for(var z=-146;z<150;z+=7)if(Math.abs(z-18)>9)dashes.push([0,z,0]);
   for(var x=-144;x<174;x+=7)if(Math.abs(x)>9&&Math.abs(x-riverX(18))>17)dashes.push([x,18,Math.PI/2]);
@@ -2563,7 +2564,7 @@ function buildTerrain(){
   dashMesh.renderOrder=GROUND_LAYERS.marking.order;worldGroup.add(dashMesh);
   // 横断歩道
   [[0,10.5],[0,25.5],[-8.5,18],[8.5,18]].forEach(function(p){
-    for(var i=-2;i<=2;i++)layeredPlane(1.1,4.6,new THREE.MeshBasicMaterial({color:0xf2f2ea}),p[0]+i*1.9,"crosswalk",p[1]);
+    for(var i=-2;i<=2;i++)layeredPlane(1.1,4.6,new THREE.MeshStandardMaterial({color:0xdcdcd4,roughness:0.9}),p[0]+i*1.9,"crosswalk",p[1]);
   });
   buildRiver();buildFields();
 }
@@ -2585,12 +2586,12 @@ function buildRiver(){
   var sand=new THREE.Mesh(stripGeometry(27,-0.10),new THREE.MeshStandardMaterial({map:TEX.sand,roughness:1}));
   sand.receiveShadow=true;worldGroup.add(sand);
   var waterMat=new THREE.ShaderMaterial({transparent:true,
-    uniforms:{uTime:{value:0},uDeep:{value:new THREE.Color(0x14506e)},uShallow:{value:new THREE.Color(0x4fa8c4)},uSun:{value:new THREE.Vector3(0.5,0.8,0.3)}},
+    uniforms:{uTime:{value:0},uDark:{value:0},uDeep:{value:new THREE.Color(0x14506e)},uShallow:{value:new THREE.Color(0x4fa8c4)},uSun:{value:new THREE.Vector3(0.5,0.8,0.3)}},
     vertexShader:"varying vec2 vUv;varying vec3 vW;void main(){vUv=uv;vec4 wp=modelMatrix*vec4(position,1.0);vW=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}",
-    fragmentShader:"uniform float uTime;uniform vec3 uDeep;uniform vec3 uShallow;varying vec2 vUv;varying vec3 vW;"+
+    fragmentShader:"uniform float uTime;uniform float uDark;uniform vec3 uDeep;uniform vec3 uShallow;varying vec2 vUv;varying vec3 vW;"+
     "float wave(vec2 p){return sin(p.x*2.1+uTime*1.6)*0.5+sin(p.y*3.7-uTime*2.2)*0.3+sin((p.x+p.y)*5.3+uTime*3.1)*0.2;}"+
     "void main(){float w=wave(vW.xz*0.55);float sparkle=smoothstep(0.86,1.0,w);"+
-    "vec3 c=mix(uDeep,uShallow,0.5+0.42*w)+sparkle*vec3(0.85,0.92,0.95);"+
+    "vec3 c=mix(uDeep,uShallow,0.5+0.42*w)+sparkle*(1.0-uDark*0.75)*vec3(0.85,0.92,0.95);c=mix(c,c*vec3(0.32,0.40,0.52),uDark);"+
     "float edge=smoothstep(0.0,0.14,vUv.x)*smoothstep(1.0,0.86,vUv.x);"+
     "gl_FragColor=vec4(c,mix(0.72,0.93,edge));}"});
   var water=new THREE.Mesh(stripGeometry(16.5,-0.34),waterMat);worldGroup.add(water);anim.water=waterMat;
@@ -2628,7 +2629,7 @@ function buildRiver(){
   rocks.castShadow=true;worldGroup.add(rocks);worldGroup.add(reeds);
 }
 function fieldPatch(x,z,w,d,tex,color){
-  layeredPlane(w,d,new THREE.MeshStandardMaterial({map:tex,color:color,roughness:0.55}),x,"field",z);
+  layeredPlane(w,d,new THREE.MeshStandardMaterial({map:tex,color:color,roughness:(tex===TEX.rice?0.32:0.95)}),x,"field",z);
   var levee=mat(0x7d9b52,1);
   box(w,0.32,0.8,levee,x,0.14,z-d/2);box(w,0.32,0.8,levee,x,0.14,z+d/2);
   box(0.8,0.32,d,levee,x-w/2,0.14,z);box(0.8,0.32,d,levee,x+w/2,0.14,z);
@@ -3435,7 +3436,7 @@ function buildKonbini(cfg){
   layeredPlane(17,5.5,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),
     x,"plaza",z+dirZ*9);
   [-5.4,-1.8,1.8,5.4].forEach(function(dx){
-    layeredPlane(0.22,4.6,new THREE.MeshBasicMaterial({color:0xf2f2ea}),x+dx,"marking",z+dirZ*9);
+    layeredPlane(0.22,4.6,new THREE.MeshStandardMaterial({color:0xdcdcd4,roughness:0.9}),x+dx,"marking",z+dirZ*9);
   });
   vendingMachine(x+7.2,z+dirZ*6.9,door==="south"?0:Math.PI,accent);
   konbiniStores.push({name:cfg.name,x:x,z:z,counterX:x-4.6,counterZ:z+dirZ*2.2,clerk:cfg.clerk});
@@ -3510,7 +3511,7 @@ function buildMunicipalParking(){
   layeredPlane(24,17,new THREE.MeshStandardMaterial({map:TEX.concrete,color:0xc4c9cc,roughness:0.95}),
     px,"plaza",pz);
   /* 駐車枠：北列・南列の2列、中央が通路（東の出入口へつながる） */
-  var lineMat=new THREE.MeshBasicMaterial({color:0xf2f2ea});
+  var lineMat=new THREE.MeshStandardMaterial({color:0xdcdcd4,roughness:0.9});
   var bayXs=[-25.5,-22.5,-19.5,-16.5,-13.5,-10.5];
   [70.5,81.5].forEach(function(rowZ){
     for(var i=0;i<=bayXs.length;i++)
@@ -3585,7 +3586,7 @@ function buildTown(){
   signPlane("タクシー乗り場",4.8,1.05,"#1d5c43","#ffffff",-46,3.35,-71.2,0);
   layeredPlane(9,3.4,mat(0x2e8b6a,1),-46,"marking",-73.4);
   /* ---- 旧西駅跡（移転して公園になった） ---- */
-  layeredPlane(46,20,new THREE.MeshStandardMaterial({map:TEX.grass,color:0xa8c48a,roughness:1}),-146,"patch",-94);
+  layeredPlane(46,20,new THREE.MeshStandardMaterial({map:texRepeat(TEX.grass,16,7),color:0xa8c48a,roughness:1}),-146,"patch",-94);
   signPlane("旧西駅跡公園",7.5,1.3,"#2e5f43","#ffffff",-146,2.6,-84.5,0);
   cyl(0.07,0.07,2.6,mat(0x8a949c,0.4,0.8),-149.5,1.3,-84.6,worldGroup,8);
   cyl(0.07,0.07,2.6,mat(0x8a949c,0.4,0.8),-142.5,1.3,-84.6,worldGroup,8);
@@ -3732,7 +3733,7 @@ function buildTown(){
     {hollow:true,name:"体育館の中",doorSide:"south",doorW:3.6,ceilH:6.5,
      floorTex:TEX.wood,floorColor:0xd8b88a,wallColor:0xe8e2d2});
   signPlane("体育館",8,1.6,"#4c5a6a","#ffffff",64,5.2,-90.7,0);
-  var courtLine=new THREE.MeshBasicMaterial({color:0xf5f2e8});
+  var courtLine=new THREE.MeshStandardMaterial({color:0xdcd8cc,roughness:0.95});
   layeredPlane(24,0.3,courtLine,64,"marking",-94);layeredPlane(24,0.3,courtLine,64,"marking",-106);
   layeredPlane(0.3,12,courtLine,52,"marking",-100);layeredPlane(0.3,12,courtLine,76,"marking",-100);
   [-10,10].forEach(function(dx){
@@ -3757,7 +3758,7 @@ function buildTown(){
   var gymRoof=cyl(9.4,9.4,34.5,mat(0x7d8f88,0.6,0.35),64,8.2,-100,worldGroup,20);
   gymRoof.rotation.z=Math.PI/2;gymRoof.scale.set(1,0.30,1);gymRoof.position.y=8.35;
   layeredPlane(44,34,new THREE.MeshStandardMaterial({map:TEX.dirt,color:0xc4ab84,roughness:1}),68,"plaza",-36); // 校庭
-  var lineMat=new THREE.MeshBasicMaterial({color:0xf5f2e8});
+  var lineMat=new THREE.MeshStandardMaterial({color:0xdcd8cc,roughness:0.95});
   layeredPlane(40,0.35,lineMat,68,"marking",-48);layeredPlane(40,0.35,lineMat,68,"marking",-24);
   layeredPlane(0.35,24,lineMat,48,"marking",-36);layeredPlane(0.35,24,lineMat,88,"marking",-36);
   // 国旗ポール
@@ -3981,7 +3982,7 @@ function buildExpansion(){
   box(8,0.35,2.4,mat(0x9a7a54,0.9),riverX(58)-9,0.5,58);
   landmarks.push({name:"川辺公園",x:riverX(58)-15,z:58,type:"park",color:"#4fd2e8"});
   /* 東岸公園 */
-  layeredPlane(34,26,new THREE.MeshStandardMaterial({map:TEX.grass,color:0xa8c890,roughness:1}),140,"patch",-72);
+  layeredPlane(34,26,new THREE.MeshStandardMaterial({map:texRepeat(TEX.grass,12,9),color:0xa8c890,roughness:1}),140,"patch",-72);
   signPlane("東岸公園",8,1.5,"#2e8b57","#ffffff",140,3.0,-60,0);
   benchSet(132,-72,0);benchSet(148,-72,Math.PI);
   landmarks.push({name:"東岸公園",x:140,z:-72,type:"park",color:"#7ee787"});
@@ -22720,12 +22721,12 @@ function buildSignals(){
     /* 横断歩道（4方向） */
     [[0,-8.6],[0,8.6]].forEach(function(off){
       for(var i=-2;i<=2;i++)
-        layeredPlane(1.15,4.4,new THREE.MeshBasicMaterial({color:0xf2f2ea}),
+        layeredPlane(1.15,4.4,new THREE.MeshStandardMaterial({color:0xdcdcd4,roughness:0.9}),
           sig.x+i*1.95,"crosswalk",sig.z+off[1]);
     });
     [[-8.6,0],[8.6,0]].forEach(function(off){
       for(var i=-2;i<=2;i++)
-        layeredPlane(4.4,1.15,new THREE.MeshBasicMaterial({color:0xf2f2ea}),
+        layeredPlane(4.4,1.15,new THREE.MeshStandardMaterial({color:0xdcdcd4,roughness:0.9}),
           sig.x+off[0],"crosswalk",sig.z+i*1.95);
     });
      /* 信号機の配置：
@@ -25838,7 +25839,7 @@ function updateMarkersAndPrompt(){
     }
   }else{prompt.style.display="none";shownInteract=null}
 }
-var _moonColor=new THREE.Color(0x8fb4e8),_mtnNight=new THREE.Color(0x141f2a);
+var _moonColor=new THREE.Color(0xaebfd4),_mtnNight=new THREE.Color(0x141f2a);
 var _envSunDir=new THREE.Vector3(),_envMoonDir=new THREE.Vector3();
 function updateEnvironment(dt){
   /* 時間の進行：現実3分でゲーム内1時間（開始前は止めておく） */
@@ -25885,14 +25886,14 @@ function updateEnvironment(dt){
   sun.color.setHSL(0.11-warm*0.05,0.55*warm+0.10,0.72);
   sun.color.lerp(_moonColor,dark*0.85);
   hemi.intensity=(1-dark)*(0.52+clamp(elev,0,1)*0.45)+dark*0.32;
-  hemi.color.setHSL(0.58,0.32,lerp(0.78,0.38,dark));
+  hemi.color.setHSL(0.58,lerp(0.30,0.12,dark),lerp(0.78,0.42,dark));
   if(S.inside)hemi.intensity=Math.max(hemi.intensity,S.inside.home?1.05:1.0);   // 室内照明
   renderer.toneMappingExposure=lerp(1.10,0.88,dark)+warm*0.03;
   if(scene.background){
     scene.background.setHSL(lerp(0.58-warm*0.28,0.65,dark),lerp(0.55,0.50,dark),
       lerp(0.72,0.07,dark));
   }
-  scene.fog.color.setHSL(lerp(0.56-warm*0.40,0.62,dark),0.34,lerp(0.76+clamp(elev,0,1)*0.06,0.13,dark));
+  scene.fog.color.setHSL(lerp(0.56-warm*0.40,0.62,dark),lerp(0.34,0.18,dark),lerp(0.76+clamp(elev,0,1)*0.06,0.13,dark));
   if(anim.sunSprite){
     anim.sunSprite.position.copy(focus).addScaledVector(sunDir,640);
     anim.sunSprite.material.opacity=(1-dark)*0.95;
@@ -25952,7 +25953,7 @@ function updateEnvironment(dt){
     pos.needsUpdate=true;
   }
   if(anim.flag){anim.flag.rotation.y=Math.sin(elapsed*2.2)*0.24;anim.flagDot.rotation.y=anim.flag.rotation.y}
-  if(anim.water)anim.water.uniforms.uTime.value=elapsed;
+  if(anim.water){anim.water.uniforms.uTime.value=elapsed;anim.water.uniforms.uDark.value=dark}
   if(S.started&&dark<0.4&&!S.inside&&!S.driving&&Math.random()<dt*0.14)sfx("chirp");
   // コンパス
   var bearing=(Math.atan2(Math.sin(camYaw),-Math.cos(camYaw))*180/Math.PI+360)%360;
