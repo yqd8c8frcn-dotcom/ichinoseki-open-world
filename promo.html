@@ -148,8 +148,21 @@ html.js-scrollfx .hero img.bg{
 /* Keep the illustration bright; darken mainly behind the copy (left / bottom). */
 .hero .veil{position:absolute;inset:0;background:
   linear-gradient(90deg,rgba(5,16,9,.42) 0%,rgba(5,16,9,.18) 52%,rgba(5,16,9,0) 78%),
-  linear-gradient(180deg,rgba(8,20,12,.18) 0%,rgba(8,20,12,.06) 32%,rgba(8,20,12,.62) 76%,rgba(8,20,12,.86) 100%)}
+  linear-gradient(180deg,rgba(8,20,12,.18) 0%,rgba(8,20,12,.06) 32%,rgba(8,20,12,.48) 76%,rgba(8,20,12,.68) 100%)}
 html.js-scrollfx .hero .veil{opacity:var(--veil-p,0)}
+/* Ease out of the illustration instead of cutting straight to the page:
+   the bottom of the hero melts into the page background over a long
+   gradient, and the sections below keep that same background. The panel
+   (z-index 3) stays crisp above the fade; only the picture dissolves. */
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;
+  height:min(240px,30svh);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--bg) 0%,transparent) 0%,
+    color-mix(in srgb,var(--bg) 32%,transparent) 42%,
+    color-mix(in srgb,var(--bg) 68%,transparent) 72%,
+    var(--bg) 100%);
+}
 
 /* Opening title over the unobstructed illustration (JS scroll effect only). */
 .hero-opening{display:none}
@@ -277,7 +290,9 @@ html.js-scrollfx .hero-caption-wrap{opacity:var(--panel-p,0)}
 }
 
 /* ---------- facts strip ---------- */
-.facts{background:var(--surface);border-bottom:1px solid var(--line)}
+/* Same background as the page (and as the hero's gradient lands on), so
+   there is no white band snapping in right after the illustration. */
+.facts{background:var(--bg)}
 .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
 .fact{padding:18px 14px;text-align:center;border-left:1px solid var(--line)}
 .fact:first-child{border-left:none}
