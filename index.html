@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>3D RPG — 一関オープンワールド</title>
+<title>ICHINOSEKI DAYS — OPEN WORLD RPG</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   @property --bottom-padding{syntax:"<length>";inherits:true;initial-value:0px}
@@ -997,14 +997,14 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
 </div>
 
 <div id="opening">
-  <div id="openingTitle">一関オープンワールド</div>
+  <div id="openingTitle">ICHINOSEKI DAYS</div>
   <div id="openingSub">OPEN WORLD RPG</div>
   <div id="openingSoundHint">タップで音楽が流れます</div>
   <button id="openingSkip">スキップ ▶</button>
 </div>
 <div id="start">
   <div id="startKicker">OPEN WORLD RPG</div>
-  <div id="startTitle">一関オープンワールド</div>
+  <div id="startTitle">ICHINOSEKI DAYS</div>
   <div id="startSub">駅、高校、商店街、リンゴ畑、そして川。町の人と話して、自由に暮らそう。</div>
   <div id="locStatus">岩手県一関市の町で遊べます（マップ固定・位置情報は使いません）</div>
   <div id="saveInfo" style="display:none"></div>
@@ -9545,7 +9545,7 @@ text:x.text.slice(0,2600)}});
 }
 function feedbackText(){
 var d=normalizeFeedbackDraft(S.feedbackDraft),ps=playStats();
-var lines=["【一関オープンワールド／開発者へのメッセージ】",
+var lines=["【ICHINOSEKI DAYS／開発者へのメッセージ】",
 "種類："+d.category,
 "名前："+(d.name.trim()||"（未入力）"),"",
 d.message.trim()||"（本文未入力）"];
@@ -9774,7 +9774,7 @@ $("continueBtn").addEventListener("click",function(){
   var d=pendingSave||loadSaveData();if(!d)return;
   place={name:"一関市",short:"一関",pref:"岩手県",school:"一関第一高等学校",
     station:"一関駅",river:"磐井川",lat:ICHINOSEKI.lat,lon:ICHINOSEKI.lon,isIchinoseki:true};
-  $("startTitle").textContent="一関オープンワールド";
+  $("startTitle").textContent="ICHINOSEKI DAYS";
   $("locStatus").textContent="岩手県一関市の町で再開します。";
   if(currentSeed!==hashSeed(ICHINOSEKI.lat,ICHINOSEKI.lon)||!buildWorld._ichi){
     buildWorld(hashSeed(ICHINOSEKI.lat,ICHINOSEKI.lon));buildWorld._ichi=true;
@@ -10213,14 +10213,14 @@ function validateSaveData(d){
      typeof d.quest!=="number"||!isFinite(d.quest)||
      !d.player||typeof d.player.x!=="number"||!isFinite(d.player.x)||
      typeof d.player.z!=="number"||!isFinite(d.player.z))
-    throw saveCodeError("このコードは一関オープンワールドのセーブデータではないようです。");
+    throw saveCodeError("このコードはICHINOSEKI DAYSのセーブデータではないようです。");
   return d;
 }
 function extractSaveEnvelope(env){
   if(env&&env.v===1&&typeof env.money==="number")
     return{data:sanitizeSaveData(validateSaveData(env)),photosOmitted:false};
   if(!env||env.app!=="ichinoseki-openworld"||env.kind!=="save"||!env.data)
-    throw saveCodeError("このコードは一関オープンワールドのセーブデータではないようです。");
+    throw saveCodeError("このコードはICHINOSEKI DAYSのセーブデータではないようです。");
   if(env.checksum&&env.checksum!==saveChecksum(JSON.stringify(env.data)))
     throw saveCodeError("コードが途中で切れているか、壊れています。最初から最後までコピーできているか確認してください。");
   return{data:sanitizeSaveData(validateSaveData(env.data)),photosOmitted:!!env.photosOmitted};
@@ -10305,7 +10305,7 @@ function refreshExportPane(){
   setScStatus("scExportStatus","");
   encodeSaveCode(data,omitted).then(function(code){
     if(seq!==scExportSeq)return;
-    var block="【一関オープンワールド セーブコード】\n"+
+    var block="【ICHINOSEKI DAYS セーブコード】\n"+
       saveSummaryText(src,omitted)+"\n"+code;
     $("scExportText").value=block;
     $("scCopyBtn").disabled=false;$("scFileBtn").disabled=false;
@@ -10377,7 +10377,7 @@ $("scCopyBtn").addEventListener("click",function(){
 $("scFileBtn").addEventListener("click",function(){
   var text=$("scExportText").value;if(!text)return;
   try{
-    var d=new Date(),name="ichinoseki-save-"+d.getFullYear()+
+    var d=new Date(),name="ichinoseki-days-save-"+d.getFullYear()+
       pad2(d.getMonth()+1)+pad2(d.getDate())+"-"+pad2(d.getHours())+pad2(d.getMinutes())+".txt";
     var url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
     var a=document.createElement("a");a.href=url;a.download=name;a.style.display="none";
@@ -11477,6 +11477,13 @@ if(e.target&&(e.target.id==="fbCategory"||e.target.id==="fbInclude"))saveGame(fa
 id は一度使ったら変えない・再利用しないこと（配信済み判定に使うため）。
 新しいお知らせはゲーム開始後に未読で1回だけ届き、既読状態はセーブに残る。 */
 var DEVELOPER_NOTICES=[
+{id:"2026-12-16-feedback-web3forms",date:"2026年12月16日",
+title:"ゲーム名が「ICHINOSEKI DAYS」になりました",
+body:"ゲームの名前を「ICHINOSEKI DAYS」に変えました。舞台は今までどおり一関の町です。セーブデータもそのまま使えます。\n\n"+
+"あわせて、「開発者へ」の送信先を変えて、ゲーム内でそのまま送れるように直しました。登録やメールアプリを開く必要はありません。\n\n"+
+"・書いて「ゲーム内で開発者へ送信する」を押すだけです。\n"+
+"・送信中・送信完了・送信失敗は必ず画面に表示されます。返事が無くても15秒で失敗表示になり、もう一度送れます。失敗したときは理由も出て、下書きは残ります。\n"+
+"・感想・要望・バグ報告、たくさん送ってもらえると助かります。"},
 {id:"2026-12-16-feedback-ingame-send",date:"2026年12月16日",
 title:"開発者へ、ゲーム内でそのまま送れるようにしました",
 body:"「開発者へ」の送信を、メールアプリに飛ぶ形ではなく、ゲーム内でそのまま送れる形に戻しました。\n\n"+
@@ -18188,22 +18195,18 @@ return;
 }
 feedbackSending=true;
 saveGame(false);
-var subject="【一関オープンワールド】"+S.feedbackDraft.category;
+var subject="【ICHINOSEKI DAYS】"+S.feedbackDraft.category;
 var copyBlock="宛先：ichinoseki-open-world@muse.ai\n件名："+subject+"\n\n"+text;
 var sendBtn=$("fbSendBtn");
 if(sendBtn){sendBtn.disabled=true;sendBtn.textContent="送信中…"}
 var stm=$("fbStatus");
 if(stm){stm.style.color="#7a8794";stm.textContent="送信中です。そのままお待ちください（最大15秒で結果が出ます）…"}
 toast("開発者へ送信中…","#7a8794");
-var psSend=playStats();
-var payload={_subject:subject,subject:subject,
-category:S.feedbackDraft.category,
-name:S.feedbackDraft.name.trim()||"（未入力）",
+/* Web3Formsへそのまま送る。本文(text)には種類・名前・プレイ情報が既に入っている */
+var payload={access_key:"5fb8958f-000c-4080-9b11-302def2af8ef",
+subject:subject,
 message:text,
-play_info:S.feedbackDraft.includeInfo==="yes"
-?("プレイ総時間："+fmtPlayTime(psSend.totalSec)+"／ゲーム内："+S.dayCount+"日目 "+clockText()+"／所持金："+fmtMoney(S.money))
-:"（付けない）",
-_template:"table"};
+from_name:S.feedbackDraft.name.trim()||"ICHINOSEKI DAYSのプレイヤー"};
 var fbSettled=false;
 var fbTimer=null;
 var sendFail=function(reason){
@@ -18220,7 +18223,7 @@ if(fbBox.scrollIntoView)fbBox.scrollIntoView({block:"nearest"});}
 var st=$("fbStatus");
 if(st){st.style.color="#e0261c";
 st.textContent="送信に失敗しました。"+(reason?"（"+reason+"）":"")+
-"通信環境を確認して、もう一度お試しください。初めての送信では、開発者側で有効化が必要な場合があります。下書きは残っています。下の本文をコピーして宛先へ送ることもできます。"}
+"通信環境を確認して、もう一度お試しください。下書きは残っています。下の本文をコピーして宛先へ送ることもできます。"}
 toast("送信に失敗した。下書きは残っている","#ff8a7a");
 };
 var fbCtrl=(typeof AbortController!=="undefined")?new AbortController():null;
@@ -18230,7 +18233,7 @@ fbTimer=setTimeout(function(){
 if(fbCtrl){try{fbCtrl.abort()}catch(e){}}
 sendFail("15秒たっても返事がありませんでした。届いている場合もあります");
 },15000);
-fetch("https://formsubmit.co/ajax/ichinoseki-open-world@muse.ai",{
+fetch("https://api.web3forms.com/submit",{
 method:"POST",
 headers:{"Content-Type":"application/json","Accept":"application/json"},
 signal:fbCtrl?fbCtrl.signal:undefined,
@@ -18270,7 +18273,7 @@ return;
 var copyCat=act==="feedback-copy-history"
 ?((normalizeFeedbackHistory(S.feedbackHistory)[parseInt(arg,10)||0]||{}).category||S.feedbackDraft.category)
 :S.feedbackDraft.category;
-copyTextToClipboard("宛先：ichinoseki-open-world@muse.ai\n件名：【一関オープンワールド】"+copyCat+"\n\n"+text,function(ok){
+copyTextToClipboard("宛先：ichinoseki-open-world@muse.ai\n件名：【ICHINOSEKI DAYS】"+copyCat+"\n\n"+text,function(ok){
 if(act==="feedback-save")showPhoneApp("feedback");
 var st=$("fbStatus");
 if(st){st.style.color=ok?"#1d7a48":"#e0261c";
@@ -24106,7 +24109,7 @@ $("startIchinoseki").addEventListener("click",function(){
   guardFreshStart(this,function(){
   place={name:"一関市",short:"一関",pref:"岩手県",school:"一関第一高等学校",
     station:"一関駅",river:"磐井川",lat:ICHINOSEKI.lat,lon:ICHINOSEKI.lon,isIchinoseki:true};
-  $("startTitle").textContent="一関オープンワールド";
+  $("startTitle").textContent="ICHINOSEKI DAYS";
   if(currentSeed!==hashSeed(ICHINOSEKI.lat,ICHINOSEKI.lon)||!buildWorld._ichi){
     buildWorld(hashSeed(ICHINOSEKI.lat,ICHINOSEKI.lon));buildWorld._ichi=true;
   }
