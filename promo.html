@@ -127,22 +127,6 @@ p{margin:0}
 a{color:var(--green-dark)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
-/* ---------- notice to citizens (unexpected error / delayed start) ---------- */
-.citizen-notice{background:var(--warn-bg);border-bottom:1px solid var(--warn-line);color:var(--warn-ink)}
-.citizen-notice-inner{
-  max-width:1080px;margin:0 auto;
-  /* Right room clears the fixed language switch. */
-  padding:16px 196px 16px 20px;
-  display:flex;gap:14px;align-items:flex-start;
-}
-.citizen-notice svg{flex:none;margin-top:4px}
-.citizen-notice h2{font-size:1.08rem;font-weight:900;margin-bottom:2px}
-.citizen-notice p{font-size:.95rem;line-height:1.7}
-@media (max-width:640px){
-  /* Top room clears the fixed language switch on phones. */
-  .citizen-notice-inner{padding:calc(64px + env(safe-area-inset-top,0px)) 16px 14px;gap:11px}
-}
-
 /* ---------- hero: opening key visual -> scroll reveal ---------- */
 /* Without JS (or with reduced motion) this is simply the current panel screen.
    With JS, the hero becomes a tall scroll track with one sticky screen
@@ -294,13 +278,7 @@ html.js-scrollfx .hero-panel:focus-within{opacity:1;transform:none;pointer-event
 }
 .btn-play:hover{background:var(--cta-dark);transform:translateY(-2px)}
 .btn-play svg{flex:none}
-/* Temporarily under repair: greyed out and not clickable. */
-button.btn-play{border:none;cursor:pointer}
-.btn-play.is-repairing,.btn-play:disabled{
-  background:#8a918c;color:#f2f4f2;box-shadow:none;cursor:not-allowed;
-}
-.btn-play.is-repairing:hover,.btn-play:disabled:hover{background:#8a918c;transform:none}
-.final .url .url-disabled{color:#cfd8cf;text-decoration:line-through;word-break:break-all}
+.cta-note a{color:#ffd166}
 .cta-note{font-size:.88rem;color:#ffffff;text-shadow:0 1px 3px rgba(0,0,0,.8),0 2px 10px rgba(0,0,0,.65)}
 .hero-caption{position:relative;width:fit-content;margin:0 16px 12px auto;padding:3px 11px;border-radius:999px;color:#eef6ea;font-size:.75rem;background:rgba(6,18,10,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .hero-caption-wrap{position:absolute;left:0;right:0;bottom:0;z-index:3;pointer-events:none}
@@ -531,12 +509,11 @@ footer .wrap{display:grid;gap:8px}
   background:color-mix(in srgb,var(--surface) 88%,transparent);
   backdrop-filter:blur(10px);border-top:1px solid var(--line);
 }
-.sticky-cta a,.sticky-cta .sticky-repair{
+.sticky-cta a{
   display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;width:100%;
   background:var(--cta);color:#fff;text-decoration:none;border-radius:12px;border:none;
   font-family:"Zen Maru Gothic","M PLUS 1p",sans-serif;font-weight:900;font-size:1.1rem;
 }
-.sticky-cta .sticky-repair{background:#8a918c;color:#f2f4f2;cursor:not-allowed}
 @media (max-width:720px){ .sticky-cta{display:block} footer{padding-bottom:130px} }
 html.js-scrollfx .sticky-cta:not(.is-visible){display:none}
 @media (max-width:720px){
@@ -582,15 +559,6 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
   <button type="button" data-lang="en" aria-pressed="false">English</button>
 </nav>
 
-<section class="citizen-notice" aria-labelledby="citizen-notice-h">
-  <div class="citizen-notice-inner">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3l4 .5V10.5L3 11z"/><path d="M7 10.5L19 5v13l-12-3.5"/><path d="M9.5 15.2V19a1.8 1.8 0 0 0 3.6 0v-2.6"/></svg>
-    <div>
-      <h2 id="citizen-notice-h">市民のみなさんへ</h2>
-      <p>予期しないエラーが発生しているため、ゲーム開始までもう少し時間がかかりそうです。楽しみに待ってくれているみなさん、本当にごめんなさい。直り次第、このページでお知らせします。</p>
-    </div>
-  </div>
-</section>
 
 <header class="hero">
  <div class="hero-sticky">
@@ -624,11 +592,11 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
       しかもこの町は、まだ完成形じゃありません。遊んで気づいたことが、次のアップデートになります。
     </p>
     <div class="cta-row">
-      <button type="button" class="btn-play is-repairing" disabled aria-disabled="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-        修理中
-      </button>
-      <span class="cta-note">予期しないエラーで、ゲーム開始までもう少し時間がかかりそうです。<br>市民のみなさん、ごめんなさい。</span>
+      <a class="btn-play" href="https://yqd8c8frcn-dotcom.github.io/ichinoseki-open-world/">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.03 1.03 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14z"/></svg>
+        無料で今すぐ遊ぶ
+      </a>
+      <span class="cta-note">スマホ・PCのブラウザでそのまま起動します<br>スマホは横向きがおすすめ。<a href="#fullscreen">全画面で遊ぶ方法はこちら</a></span>
     </div>
    </div>
   </div>
@@ -977,11 +945,11 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
   <div class="final">
     <h2>あなたの希望の街は、ここから育つ。</h2>
     <p>まずは町を歩いてみよう。無料・インストール不要。リンクを開いたら、もう一関の町の中です。遊んで気づいたことを教えてくれたら——あなたのプレイとアドバイスで、あなたの希望の街になるかも！</p>
-    <button type="button" class="btn-play is-repairing" disabled aria-disabled="true">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-      修理中
-    </button>
-    <p class="url">予期しないエラーで、ゲーム開始までもう少し時間がかかりそうです。市民のみなさん、ごめんなさい。</p>
+    <a class="btn-play" href="https://yqd8c8frcn-dotcom.github.io/ichinoseki-open-world/">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.03 1.03 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14z"/></svg>
+      無料で今すぐ遊ぶ
+    </a>
+    <p class="url"><a href="https://yqd8c8frcn-dotcom.github.io/ichinoseki-open-world/">https://yqd8c8frcn-dotcom.github.io/ichinoseki-open-world/</a></p>
     <p class="url">遊んだら、<a href="#advice">アドバイスも送ってみてください</a>。ゲーム内のスマホ「開発者へ」からでもOKです。町が変わるかもしれません。</p>
   </div>
 
@@ -1025,10 +993,10 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
 </footer>
 
 <div class="sticky-cta">
-  <button type="button" class="sticky-repair" disabled aria-disabled="true">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-    修理中
-  </button>
+  <a href="https://yqd8c8frcn-dotcom.github.io/ichinoseki-open-world/">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.03 1.03 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14z"/></svg>
+    無料で今すぐ遊ぶ
+  </a>
 </div>
 
 <script>
@@ -1179,12 +1147,6 @@ var EN_TEXT = {
   "自由なオープンワールド": "free, GTA-like open world",
   "を探している人へ。 舞台は岩手県・一関をイメージした町。歩いて、車を運転して、仕事で稼いで、 人と話して、ときには警察に追われながら——この町で好きなように暮らせる、インストール不要の無料ブラウザゲームです。 しかもこの町は、まだ完成形じゃありません。遊んで気づいたことが、次のアップデートになります。": ". The setting is a town inspired by Ichinoseki, Iwate. Walk, drive, earn money at work, talk to people, and sometimes get chased by the police — live however you like in this free browser game, no installation needed. And this town isn't finished yet. What you notice while playing becomes the next update.",
   "無料で今すぐ遊ぶ": "Play free now",
-  "修理中": "Under repair",
-  "市民のみなさんへ": "To all our citizens",
-  "予期しないエラーが発生しているため、ゲーム開始までもう少し時間がかかりそうです。楽しみに待ってくれているみなさん、本当にごめんなさい。直り次第、このページでお知らせします。": "An unexpected error has come up, so it looks like the game will take a little longer to open. To everyone who has been waiting to play — we are really sorry. We will announce it here as soon as it is fixed.",
-  "予期しないエラーで、ゲーム開始までもう少し時間がかかりそうです。": "An unexpected error means the game will take a little longer to open.",
-  "市民のみなさん、ごめんなさい。": "Citizens, we are sorry.",
-  "予期しないエラーで、ゲーム開始までもう少し時間がかかりそうです。市民のみなさん、ごめんなさい。": "An unexpected error means the game will take a little longer to open. Citizens, we are sorry.",
   "スマホ・PCのブラウザでそのまま起動します": "Launches right in your phone or PC browser",
   "スマホは横向きがおすすめ。": "On phones, landscape is best.",
   "全画面で遊ぶ方法はこちら": "How to play fullscreen",
