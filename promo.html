@@ -347,6 +347,11 @@ section{padding:56px 0 8px}
 .honest h3{font-size:1.12rem;font-weight:900;margin-bottom:10px}
 .honest ul{margin:0;padding-left:1.2em;display:grid;gap:8px;font-size:.95rem}
 
+/* apology note about the English text */
+.en-notice{margin-top:28px;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:18px;padding:20px 24px;color:var(--warn-ink)}
+.en-notice h2{font-size:1.08rem;font-weight:900;margin-bottom:6px}
+.en-notice p{font-size:.95rem}
+
 /* grow together */
 .grow-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:22px;margin-top:28px;align-items:start}
 @media (max-width:820px){.grow-grid{grid-template-columns:1fr}}
@@ -615,6 +620,11 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
 </div>
 
 <main class="wrap">
+
+  <aside class="en-notice" aria-labelledby="en-notice-h">
+    <h2 id="en-notice-h">英語表記についてのお詫び</h2>
+    <p>ゲーム内のスマホを中心に、英語表記にはまだ細かな翻訳の誤りや不自然な表現が残っています。遊んでいて分かりにくいところがあったら、ごめんなさい。見つけたら、このページのアドバイスフォームや、ゲーム内のスマホ「開発者へ」から教えてください。少しずつ直していきます。</p>
+  </aside>
 
   <section aria-labelledby="rec-h">
     <div class="sec-head">
@@ -917,7 +927,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
       </details>
       <details>
         <summary>英語でも遊べますか？</summary>
-        <p>遊べます。このページ右上の「English」を選ぶとこのページが英語になり、「無料で今すぐ遊ぶ」から英語でゲームを開けます。ゲーム内でも設定から日本語／英語を切り替えられ、音声・吹き出し・メッセージも選んだ言語になります。</p>
+        <p>遊べます。このページ右上の「English」を選ぶとこのページが英語になり、「無料で今すぐ遊ぶ」から英語でゲームを開けます。ゲーム内でも設定から日本語／英語を切り替えられ、音声・吹き出し・メッセージも選んだ言語になります。ただし、ゲーム内のスマホを中心に、英語表記にはまだ細かな翻訳の誤りや不自然な表現が残っています。分かりにくいところがあったらごめんなさい。見つけたら教えてください。少しずつ直していきます。</p>
       </details>
       <details>
         <summary>全画面で遊ぶにはどうすればいいですか？</summary>
@@ -1162,6 +1172,8 @@ var EN_TEXT = {
   "岩手県・一関の町": "Ichinoseki, Iwate",
   "育ち方": "How it grows",
   "プレイとアドバイスで変化": "Shaped by play and feedback",
+  "英語表記についてのお詫び": "A note about the English text — sorry",
+  "ゲーム内のスマホを中心に、英語表記にはまだ細かな翻訳の誤りや不自然な表現が残っています。遊んでいて分かりにくいところがあったら、ごめんなさい。見つけたら、このページのアドバイスフォームや、ゲーム内のスマホ「開発者へ」から教えてください。少しずつ直していきます。": "We're sorry: the English text, especially on the in-game phone, still contains some small translation errors and awkward phrasing. Sorry if anything is confusing while you play. If you spot something, please let us know through the feedback form on this page or “To the Developer” on the in-game phone. We'll keep fixing it little by little.",
   "無料オープンワールドゲームを探している人におすすめ": "Recommended if you're looking for a free open-world game",
   "GTAみたいな自由さのあるゲームを買う前に、まず無料のブラウザゲームで「自由に暮らす」楽しさを試してみたい人に。": "For anyone who wants to try the fun of living freely in a free browser game before buying a GTA-like game.",
   "目的を決められず、自由に動き回りたい": "Move freely, without being told what to do",
@@ -1307,7 +1319,7 @@ var EN_TEXT = {
   "スマホでも遊べますか？": "Can I play on my phone?",
   "遊べます。横画面でのプレイを想定して作られています。初回は読み込みがあるので、Wi-Fi環境がおすすめです。PCのブラウザでも遊べます。": "Yes. It's made to be played in landscape. The first load takes a while, so Wi-Fi is recommended. You can also play in a PC browser.",
   "英語でも遊べますか？": "Can I play in English?",
-  "遊べます。このページ右上の「English」を選ぶとこのページが英語になり、「無料で今すぐ遊ぶ」から英語でゲームを開けます。ゲーム内でも設定から日本語／英語を切り替えられ、音声・吹き出し・メッセージも選んだ言語になります。": "Yes. Choose “English” at the top right of this page to switch this page to English, and the “Play free now” button will open the game in English. You can also switch between Japanese and English in the game's settings — the voice, speech bubbles, and messages all follow the language you choose.",
+  "遊べます。このページ右上の「English」を選ぶとこのページが英語になり、「無料で今すぐ遊ぶ」から英語でゲームを開けます。ゲーム内でも設定から日本語／英語を切り替えられ、音声・吹き出し・メッセージも選んだ言語になります。ただし、ゲーム内のスマホを中心に、英語表記にはまだ細かな翻訳の誤りや不自然な表現が残っています。分かりにくいところがあったらごめんなさい。見つけたら教えてください。少しずつ直していきます。": "Yes. Choose “English” at the top right of this page to switch this page to English, and the “Play free now” button will open the game in English. You can also switch between Japanese and English in the game's settings — the voice, speech bubbles, and messages all follow the language you choose. That said, the English text, especially on the in-game phone, still contains some small translation errors and awkward phrasing. Sorry if anything is confusing — if you spot something, please let us know. We'll keep fixing it little by little.",
   "全画面で遊ぶにはどうすればいいですか？": "How do I play fullscreen?",
   "アプリの中で開くと画面が狭くなるので、共有ボタンやメニューからSafariやChromeで開いて、スマホを横向きにするのがおすすめです。ホーム画面に追加してアイコンから開くと、さらに広く表示できます。PCはF11キー（Macはcontrol + command + F）で全画面になります。くわしくは": "If you open it inside an app, the screen gets smaller, so we recommend using the Share button or menu to open it in Safari or Chrome, then turning your phone sideways. Adding it to your home screen and opening it from the icon makes it even bigger. On a PC, press F11 (on a Mac, control + command + F) for fullscreen. For details, see",
   "「全画面で遊ぶには」": "“How to play fullscreen”",
