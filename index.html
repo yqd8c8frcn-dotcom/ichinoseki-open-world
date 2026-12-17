@@ -1087,6 +1087,7 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
   </div>
   <div id="controlsHint">スマホ：左スティックで移動（大きく倒すとダッシュ）／画面ドラッグでカメラ／ボタンで話す・攻撃<br>PC：WASD移動・Shiftで走る・Eで話す・Spaceでジャンプ・Pでスマホ・Vで視点切替<br>車はアクセル・ブレーキ・◀▶長押しで運転。建物はドアから入れる。時間は現実3分＝ゲーム内1時間。</div>
   <div id="privacyNote">天気は一関市の固定座標で現実の天気（Open-Meteo）を取得します。位置情報は取得しません。日付はゲーム内カレンダー（1年目4月1日開始）で進み、天気だけ現実の天気を反映します。時刻は現実3分＝ゲーム内1時間で進みます。セーブデータ（所持金・車・クエスト進捗など）はこの端末のブラウザ内に保存されます。「セーブコード」でSafariなど別の場所へ移すこともできます。</div>
+  <div id="buildStamp" data-no-i18n style="margin-top:8px;font-size:11px;opacity:.65">表示修正版 2026-12-17（距離カリング・動的解像度を廃止）</div>
 </div>
 
 </div>
@@ -2554,9 +2555,9 @@ function buildTerrain(){
   var ground=plane(1500,1500,new THREE.MeshStandardMaterial({map:TEX.grass,color:0x9db98a,roughness:1}),0,-0.25,0);
   ground.receiveShadow=true;
   layeredPlane(392,392,new THREE.MeshStandardMaterial({map:TEX.grass,roughness:1}),0,"base",0);
-  // 町区画の地面パッチ
-  layeredPlane(120,105,new THREE.MeshStandardMaterial({map:texRepeat(TEX.concrete,24,21),color:0xcfc9ba,roughness:1}),-52,"patch",-28);
-  layeredPlane(86,120,new THREE.MeshStandardMaterial({map:texRepeat(TEX.dirt,18,24),color:0xbfae8e,roughness:1}),52,"patch",72);
+  // 町区画の地面は草地（道路だけアスファルト、広場・駐車場だけコンクリート）
+  layeredPlane(120,105,new THREE.MeshStandardMaterial({map:texRepeat(TEX.grass,18,16),color:0xb9cfa0,roughness:1}),-52,"patch",-28);
+  layeredPlane(86,120,new THREE.MeshStandardMaterial({map:texRepeat(TEX.grass,13,18),color:0xaec794,roughness:1}),52,"patch",72);
   // 道路
   /* 道路はすべてループ状につながっていて、行き止まりがない */
   roadRects=[
@@ -2632,7 +2633,8 @@ function buildRiver(){
   function buildBridge(bz,label){
     var bx=riverX(bz);
     box(38,0.7,12.5,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.9}),bx,0.28,bz);
-    applyGroundLayer(plane(38,11,roadMat(TEX.asphalt),bx,0.66,bz),"road",true);
+    /* 橋の上も道路と同じアスファルト（歩道部分だけコンクリートの縁が見える） */
+    applyGroundLayer(plane(38,11,roadMat(texRepeat(TEX.asphalt,7,2)),bx,0.66,bz),"road",true);
     [-5.9,5.9].forEach(function(dz){
       box(38,0.16,0.16,mat(0xdfe6ea,0.35,0.8),bx,1.55,bz+dz);
       box(38,0.12,0.12,mat(0xb9c4ca,0.4,0.8),bx,1.05,bz+dz);
@@ -2692,21 +2694,15 @@ function getFacade(base,cols,rows,band){
 function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
   opts=opts||{};
   var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotY||0;worldGroup.add(g);
-  g.userData.cullGroup=true;   /* 建物は部品ごとではなく全体で遠距離カリングする */
-  g.userData.fogCull=true;     /* ただし霧の範囲内では必ず表示する（壁が消えない保証） */
-  /* 壁素材は両面描画＋弱い発光。裏面カリングや夜の暗さで壁が消えたように見せない */
   var sideTex=getFacade(base,Math.max(2,Math.round(cols*d/w)),rows,band);
   var frontTex=getFacade(base,cols,rows,band);
-  var side=new THREE.MeshStandardMaterial({map:sideTex,roughness:0.88,side:THREE.DoubleSide,
-    emissive:0xffffff,emissiveMap:sideTex,emissiveIntensity:0.20});
-  var front=new THREE.MeshStandardMaterial({map:frontTex,roughness:0.88,side:THREE.DoubleSide,
-    emissive:0xffffff,emissiveMap:frontTex,emissiveIntensity:0.20});
-  var topM=mat(0x8a8d90,1);topM.side=THREE.DoubleSide;
+  var side=new THREE.MeshStandardMaterial({map:sideTex,roughness:0.88});
+  var front=new THREE.MeshStandardMaterial({map:frontTex,roughness:0.88});
+  var topM=mat(0x8a8d90,1);
   if(opts.hollow){
     /* 入れる建物：壁・ドア開口・床・天井を作る（rotY=0 前提） */
     var t=0.45,ceilH=opts.ceilH||Math.min(h-0.2,4.4);
     var inM=mat(opts.wallColor||0xf0e9da,0.95);
-    inM.side=THREE.DoubleSide;inM.emissive=new THREE.Color(opts.wallColor||0xf0e9da);inM.emissiveIntensity=0.16;
     var doorSide=opts.doorSide||"south",doorW=opts.doorW||2.0,doorOff=opts.doorOff||0,doorH=2.6;
     function wallBox(bw,bh,bd,mats,lx,ly,lz,collide){
       var m=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),mats);
@@ -2940,7 +2936,6 @@ function benchSet(x,z,ry){
   var he=rotatedHalfExtents(2.7,0.8,ry||0);
   var pos=placeProp("bench",x,z,he.hw,he.hd);x=pos.x;z=pos.z;
   var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;worldGroup.add(g);
-  g.userData.cullGroup=true;
   box(2.6,0.12,0.62,mat(0x9a7a54,0.9),0,0.52,0,g);
   box(2.6,0.55,0.1,mat(0x9a7a54,0.9),0,0.92,-0.3,g);
   [-1.1,1.1].forEach(function(dx){box(0.12,0.52,0.55,mat(0x4c565e,0.5,0.6),dx,0.26,0,g)});
@@ -3186,7 +3181,6 @@ function vendingMachine(x,z,rotY,color){
   var pos=placeProp("vending",x,z,he.hw,he.hd);x=pos.x;z=pos.z;
   vendingMachines.push({x:x,z:z,rotY:rotY||0});
   var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotY;worldGroup.add(g);
-  g.userData.cullGroup=true;
   box(1.15,1.9,0.75,mat(color,0.35,0.25),0,0.95,0,g);
   var win=box(0.78,1.15,0.05,new THREE.MeshStandardMaterial({color:0xbfe4f2,roughness:0.12,metalness:0.4,emissive:0x9fd4ee,emissiveIntensity:0.55}),-0.1,1.22,0.4,g);
   win.castShadow=false;
@@ -3199,7 +3193,6 @@ function vendingMachine(x,z,rotY,color){
 function streetLamp(x,z){
   var pos=placeProp("lamp",x,z,0.38,0.38);x=pos.x;z=pos.z;
   var g=new THREE.Group();g.position.set(x,0,z);worldGroup.add(g);
-  g.userData.cullGroup=true;   /* 柱・電球・光の輪を一緒に表示・非表示する */
   cyl(0.09,0.12,5.6,mat(0x4c565e,0.45,0.7),0,2.8,0,g,8);
   var arm=box(1.5,0.1,0.1,mat(0x4c565e,0.45,0.7),x<0?0.7:-0.7,5.55,0,g);
   if(!lampBulbMat)lampBulbMat=new THREE.MeshStandardMaterial({color:0xfff6da,emissive:0xffedb8,emissiveIntensity:0.25,roughness:0.3});
@@ -3663,7 +3656,7 @@ function buildTown(){
   var accessAng=Math.atan2(-72-(-46),148-96);
   var accessBase=box(9.5,0.05,59,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),-59,0.025,122);
   accessBase.rotation.y=accessAng;accessBase.castShadow=false;
-  var accessRoad=box(7.5,0.07,59,roadMat(TEX.asphalt),-59,0.04,122);
+  var accessRoad=box(7.5,0.07,59,roadMat(texRepeat(TEX.asphalt,2,11)),-59,0.04,122);
   accessRoad.rotation.y=accessAng;accessRoad.castShadow=false;
   addProp(-70,132,"crate");addProp(-68.6,132,"crate");addProp(-98,132,"barrel");
   landmarks.push({name:westName,x:-84,z:134,type:"station",color:"#ff6b5e"});
@@ -3797,7 +3790,7 @@ function buildTown(){
   });
   var gymRoof=cyl(9.4,9.4,34.5,mat(0x7d8f88,0.6,0.35),64,8.2,-100,worldGroup,20);
   gymRoof.rotation.z=Math.PI/2;gymRoof.scale.set(1,0.30,1);gymRoof.position.y=8.35;
-  layeredPlane(44,34,new THREE.MeshStandardMaterial({map:TEX.dirt,color:0xc4ab84,roughness:1}),68,"plaza",-36); // 校庭
+  layeredPlane(44,34,new THREE.MeshStandardMaterial({map:texRepeat(TEX.sand,14,11),color:0xe2d2ac,roughness:1}),68,"plaza",-36); // 校庭（砂）
   var lineMat=new THREE.MeshStandardMaterial({color:0xdcd8cc,roughness:0.95});
   layeredPlane(40,0.35,lineMat,68,"marking",-48);layeredPlane(40,0.35,lineMat,68,"marking",-24);
   layeredPlane(0.35,24,lineMat,48,"marking",-36);layeredPlane(0.35,24,lineMat,88,"marking",-36);
@@ -3945,7 +3938,6 @@ buildGasStations(); /* ガソリンスタンド2か所（住宅より先に敷�
 function addProp(x,z,kind){
   var pos=placeProp(kind,x,z,0.68,0.68);x=pos.x;z=pos.z;
   var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rng()*0.8;worldGroup.add(g);
-  g.userData.cullGroup=true;
   if(kind==="crate"){
     var c=box(1.05,1.05,1.05,new THREE.MeshStandardMaterial({map:TEX.wood,roughness:0.95}),0,0.53,0,g);
     box(1.12,0.14,1.12,mat(0x6d5436,0.95),0,1.02,0,g);
@@ -4073,12 +4065,12 @@ function buildPark(){
   }
   var STEEL=0x8a949c,RED=0xc1272d,BLUE=0x2b6cb0,YEL=0xf2b03a,
       GREEN=0x2e8b57,ORANGE=0xe07a1e,PURPLE=0x7a4a9a,WOOD=0x9a7a54;
-  /* ---- 地面：芝生の縁＋土の広場＋園路 ---- */
+  /* ---- 地面：芝生＋園路（遊具の下だけ砂地） ---- */
   layeredPlane(x2-x1,z2-z1,
     new THREE.MeshStandardMaterial({map:ptex(TEX.grass,7,7),color:0xa8c890,roughness:1}),
     cx,"patch",cz);
   layeredPlane(18.6,17.6,
-    new THREE.MeshStandardMaterial({map:ptex(TEX.dirt,7,7),color:0xcbb28a,roughness:1}),
+    new THREE.MeshStandardMaterial({map:ptex(TEX.grass,6,6),color:0x9fca7e,roughness:1}),
     cx,"field",cz,null,1);
   /* 遊具の下は砂地（落下時のクッション） */
   layeredPlane(7.6,5.6,
@@ -5495,7 +5487,6 @@ function createCar(color,opts){
   var g=new THREE.Group();
   var inner=new THREE.Group();g.add(inner);g=inner; // 車体の傾きは inner に付ける
   var outer=inner.parent;
-  outer.userData.cullGroup=true;   /* 車は全体で遠距離カリングする */
   var paint=new THREE.MeshStandardMaterial({color:color,roughness:modelKey==="kei"?0.55:0.42,metalness:modelKey==="kei"?0.15:0.22,
     emissive:color,emissiveIntensity:0.07});
   var bodyY=model.wheelR+0.27;
@@ -5826,19 +5817,14 @@ pc.fuel=Math.round(pc.fuelMax*0.8*10)/10;
   function makeTrain(){
     var train=new THREE.Group();var cars=[];
     for(var car=0;car<3;car++){
-      /* 車両ごとにカリングする。編成グループは原点に置いたまま車両だけが動くため、
-         編成単位で判定すると電車の現在位置と無関係に消えたり残ったりしていた */
-      var cg=new THREE.Group();cg.userData.cullGroup=true;cg.userData.fogCull=true;
+      var cg=new THREE.Group();
       train.add(cg);cars.push(cg);
-      var bodyMat=new THREE.MeshStandardMaterial({color:0xe8edf0,roughness:0.45,metalness:0.15,
-        side:THREE.DoubleSide,emissive:0xe8edf0,emissiveIntensity:0.13});
+      var bodyMat=new THREE.MeshStandardMaterial({color:0xe8edf0,roughness:0.45,metalness:0.15});
       var lowerM=roundedBox(18,1.75,2.95,0.20,bodyMat);
       lowerM.position.y=1.47;lowerM.castShadow=true;cg.add(lowerM);
       box(18,0.62,2.95,bodyMat,0,3.40,0,cg);
       [-8.88,8.88].forEach(function(ex){box(0.25,3.1,2.95,bodyMat,ex,2.15,0,cg)});
-      var stripe=box(18.02,0.62,2.97,new THREE.MeshStandardMaterial({color:0x2e8b6a,roughness:0.45,metalness:0.15,
-        side:THREE.DoubleSide,emissive:0x2e8b6a,emissiveIntensity:0.15}),0,1.55,0,cg);
-      stripe.frustumCulled=false;lowerM.frustumCulled=false;
+      var stripe=box(18.02,0.62,2.97,new THREE.MeshStandardMaterial({color:0x2e8b6a,roughness:0.45,metalness:0.15}),0,1.55,0,cg);
       var glassM=new THREE.MeshStandardMaterial({color:0x9fc4d8,roughness:0.08,metalness:0.4,
         transparent:true,opacity:0.30,depthWrite:false});
       [-1.46,1.46].forEach(function(gz){
@@ -5911,7 +5897,6 @@ pc.fuel=Math.round(pc.fuelMax*0.8*10)/10;
 function createPerson(opts){
   opts=opts||{};
   var g=new THREE.Group();g.rotation.order="YXZ";
-  g.userData.cullGroup=true;   /* 体と名前ラベルを一緒に表示・非表示する */
   var skin=mat(opts.skin||0xf0c8a0,0.62);
   var topM=mat(opts.top||0x3a6ea8,0.82),bottomM=mat(opts.bottom||0x33404e,0.88);
   var hairM=mat(opts.hair||0x2c2118,0.9);
@@ -21254,7 +21239,7 @@ if(act==="ignore-msg"){
   if(act==="lang-mode"){setLanguage(arg);return}
   if(act==="quality-mode"){
     S.qualityMode=(arg==="saver"?"saver":arg==="low"?"low":"high");
-    _batteryOverride=true;dynPr=1;
+    _batteryOverride=true;
     applyQuality();saveGame(false);showPhoneApp("settings");
     toast("画質を"+(S.qualityMode==="saver"?"省電力":S.qualityMode==="low"?"低画質":"高画質")+"にした","#4fd2e8");
     return;
@@ -21753,7 +21738,10 @@ function updateTrain(dt){
       var sCar=sCenter+(ci-1)*19;
       var q=trackPointAt(sCar);
       cg.position.set(q.x,0.32,q.z);
-      cg.rotation.y=Math.atan2(-q.tz,q.tx);
+      /* 向きは車両の両端（±8m）を結ぶ線で決め、カーブで車体が線路から
+         はみ出して脇の物にめり込まないようにする */
+      var qa=trackPointAt(sCar-8),qb=trackPointAt(sCar+8);
+      cg.rotation.y=Math.atan2(-(qb.z-qa.z),qb.x-qa.x);
       if(ci===1)train.center={x:cg.position.x,z:cg.position.z,fx:q.tx,fz:q.tz};
     });
     var dPlayer=Math.hypot(player.group.position.x-train.center.x,
@@ -21829,20 +21817,17 @@ function updateTrain(dt){
     for(var ti=0;ti<anim.trains.length;ti++){
       var trn=anim.trains[ti];
       if(trn.speed<3||p.y>=1.6)continue;
-      for(var ci2=0;ci2<trn.cars.length;ci2++){
-        var cp=trn.cars[ci2].position;
-        var dd=Math.hypot(p.x-cp.x,p.z-cp.z);
-        if(dd<3.6){
-          player.trainHitCd=elapsed+2;
-          var pushA=Math.atan2(p.x-cp.x,p.z-cp.z);
-          p.x+=Math.sin(pushA)*4.5;p.z+=Math.cos(pushA)*4.5;
-          resolveCollisions(p,0.5);p.y=groundHeightAt(p.x,p.z);
-          S.hp=clamp(S.hp-25,0,100);
-          addShake(0.8);sfx("hit");hurtFlash();
-          toast("電車にぶつかった！　線路には入らないで","#ff8a7a");updateHUD();
-          if(S.hp<=0)hospitalTransport("電車にぶつかって倒れた");
-          return;
-        }
+      var tm4=minTrainSampleDist(p.x,p.z,trn);
+      if(tm4.d<TRAIN_R+0.5){
+        player.trainHitCd=elapsed+2;
+        var pushA=Math.atan2(p.x-tm4.x,p.z-tm4.z);
+        p.x+=Math.sin(pushA)*4.5;p.z+=Math.cos(pushA)*4.5;
+        resolveCollisions(p,0.5);p.y=groundHeightAt(p.x,p.z);
+        S.hp=clamp(S.hp-25,0,100);
+        addShake(0.8);sfx("hit");hurtFlash();
+        toast("電車にぶつかった！　線路には入らないで","#ff8a7a");updateHUD();
+        if(S.hp<=0)hospitalTransport("電車にぶつかって倒れた");
+        return;
       }
     }
   }
@@ -22377,8 +22362,13 @@ function busNextStopIndex(sv){
 function placeBus(bus){
   var q=busPointAt(bus.s);
   bus.group.position.set(q.x+q.fz*bus.laneShift,0,q.z-q.fx*bus.laneShift);
-  bus.group.rotation.y=Math.atan2(q.fx,q.fz);
-  bus.heading=Math.atan2(q.fx,q.fz);
+  /* 向きは車体の前後（±4m）を結ぶ線で決める。交差点で一瞬に向きが変わって
+     車体が角の建物・電柱をなぎ倒すような壁抜けを防ぐ */
+  var qa=busPointAt(bus.s-4),qb=busPointAt(bus.s+4);
+  var hx=qb.x-qa.x,hz=qb.z-qa.z;
+  if(hx*hx+hz*hz<0.01){hx=q.fx;hz=q.fz}
+  bus.group.rotation.y=Math.atan2(hx,hz);
+  bus.heading=Math.atan2(hx,hz);
 }
 function busDistToStop(bus,stopIdx){
   return ((BUS.stopS[stopIdx]-bus.s)%BUS.total+BUS.total)%BUS.total;
@@ -22506,10 +22496,11 @@ function updateBus(dt){
     bus.wheels.forEach(function(w){w.rotation.x+=bus.speed*dt/0.48});
     /* 歩行者との接触 */
     if(S.started&&!S.riding&&!S.driving&&bus.speed>3&&(player.busHitCd||0)<elapsed){
-      var pp=player.group.position,bp2=bus.group.position;
-      if(Math.hypot(pp.x-bp2.x,pp.z-bp2.z)<3.4&&pp.y<1.6){
+      var pp=player.group.position;
+      var bm3=minBusSampleDist(bus,pp.x,pp.z);
+      if(bm3.d<BUS_R+0.5&&pp.y<1.6){
         player.busHitCd=elapsed+2;
-        var pushA=Math.atan2(pp.x-bp2.x,pp.z-bp2.z);
+        var pushA=Math.atan2(pp.x-bm3.x,pp.z-bm3.z);
         pp.x+=Math.sin(pushA)*4;pp.z+=Math.cos(pushA)*4;
         resolveCollisions(pp,0.5);
         S.hp=clamp(S.hp-18,0,100);
@@ -22719,8 +22710,8 @@ function updatePopulation(dt){
   populationTimer-=dt;
   if(populationTimer>0||!player)return;
   populationTimer=1;
-  var qualityFactor=[1,0.82,0.58,0.38][S.quality]||1;
-  var factor=activityFactor()*qualityFactor;
+  /* 人数・台数は時間帯だけで決める。画質で減らさない（人がいない・車が無い状態を防ぐ） */
+  var factor=activityFactor();
   var pp=player.group.position;
   /* 歩行者（群衆プール） */
   var crowd=npcs.filter(function(n){return n.crowd});
@@ -22731,7 +22722,7 @@ var should=n.crowdRank<targetCrowd&&npcOutNow(n);
     if(n===S.dialogueNpc||n.pairWith)should=true;
     if(should===n.activeCrowd||changed>=3)return;
     var d=Math.hypot(n.group.position.x-pp.x,n.group.position.z-pp.z);
-    if(d<55)return;   /* 近くで急に消えたり現れたりしない */
+    if(!should&&d<55)return;   /* 近くで急に消えない。現れる方は近くでも必ず出す */
     n.activeCrowd=should;
     n.group.visible=should;
     if(should){n.group.position.set(n.homeX,0,n.homeZ);n.state="idle";n.timer=rr(0.5,3)}
@@ -22744,7 +22735,7 @@ var targetTraffic=factor<=0.05?1:Math.max(2,Math.round(traffic.length*factor));
     var should=(c.trafficRank||0)<targetTraffic;
     if(should===!c.inactive||changed>=3)return;
     var d=Math.hypot(c.group.position.x-pp.x,c.group.position.z-pp.z);
-    if(d<75)return;   /* 近くの車は点滅させない */
+    if(!should&&d<75)return;   /* 近くの車は消さない。現れる方は近くでも必ず出す */
     c.inactive=!should;
     c.group.visible=should;
     if(should)c.speed=c.cruise*0.7;
@@ -22848,7 +22839,7 @@ function buildSignals(){
       circles.push({x:px,z:pz,r:0.42});
     }
     function vehicleHead(axis,face,hx,hz){
-      var head=new THREE.Group();head.userData.cullGroup=true;
+      var head=new THREE.Group();
       head.position.set(hx,5.6,hz);
       head.rotation.y=face;
       box(2.42,0.88,0.16,mat(0xf2f2ea,0.55,0.1),0,0,-0.14,head);
@@ -22867,7 +22858,7 @@ function buildSignals(){
     }
     function pedHead(axis,face,px,pz){
       signalPole(px,pz,3.1);
-      var head=new THREE.Group();head.userData.cullGroup=true;
+      var head=new THREE.Group();
       head.position.set(px+Math.sin(face)*0.2,2.75,pz+Math.cos(face)*0.2);
       head.rotation.y=face;
       box(1.04,1.58,0.14,mat(0xf2f2ea,0.55,0.1),0,0,-0.13,head);
@@ -24319,6 +24310,27 @@ function minBusSampleDist(bus,x,z){
   }
   return{d:best,x:bx,z:bz};
 }
+/* 電車の車体も円の列で近似する（中心だけだと車両の端が壁抜けしていた） */
+var TRAIN_SAMPLES=[-7.5,-3.75,0,3.75,7.5],TRAIN_R=1.5;
+function minTrainSampleDist(x,z,onlyTrain){
+  var best=1e9,bx=0,bz=0;
+  if(!anim.trains)return{d:best,x:bx,z:bz};
+  for(var ti=0;ti<anim.trains.length;ti++){
+    if(onlyTrain&&anim.trains[ti]!==onlyTrain)continue;
+    var cars=anim.trains[ti].cars;
+    for(var ci=0;ci<cars.length;ci++){
+      var cg=cars[ci],cp=cg.position;
+      if(Math.abs(cp.x-x)>13||Math.abs(cp.z-z)>13)continue;
+      var fx=Math.cos(cg.rotation.y),fz=-Math.sin(cg.rotation.y);
+      for(var si=0;si<TRAIN_SAMPLES.length;si++){
+        var sx=cp.x+fx*TRAIN_SAMPLES[si],sz=cp.z+fz*TRAIN_SAMPLES[si];
+        var d=Math.hypot(x-sx,z-sz);
+        if(d<best){best=d;bx=sx;bz=sz}
+      }
+    }
+  }
+  return{d:best,x:bx,z:bz};
+}
 function carSamplePos(car,off){
   var p=car.group.position;
   return{x:p.x+Math.sin(car.heading)*off,z:p.z+Math.cos(car.heading)*off};
@@ -24401,6 +24413,12 @@ function resolveCarCollisions(car){
           }
         }
       }
+      /* 電車（踏切でもすり抜けない） */
+      var tm=minTrainSampleDist(sx,sz),tMinD=CAR_R+TRAIN_R;
+      if(tm.d<tMinD&&tm.d>0.0001){
+        push((sx-tm.x)/tm.d*(tMinD-tm.d),(sz-tm.z)/tm.d*(tMinD-tm.d));
+        s=carSamplePos(car,CAR_SAMPLES[si]);sx=s.x;sz=s.z;
+      }
       /* 他の車 */
       for(var k=0;k<cars.length;k++){
         var other=cars[k];
@@ -24461,6 +24479,17 @@ function resolveVsCars(pos,radius,excludeCar){
       pos.x+=bux*bPush;pos.z+=bnz*bPush;
       hit=true;
       if(bPush>depth){depth=bPush;nx=bux;nz=bnz}
+    }
+  }
+  /* 電車の車体からも押し出す（ホームは線路中心から5m以上あるので乗車には影響しない） */
+  if(!(S.riding&&S.riding.kind==="train")){
+    var tm2=minTrainSampleDist(pos.x,pos.z),tMin2=TRAIN_R+radius;
+    if(tm2.d<tMin2&&tm2.d>0.0001){
+      var tPush=tMin2-tm2.d;
+      pos.x+=(pos.x-tm2.x)/tm2.d*tPush;
+      pos.z+=(pos.z-tm2.z)/tm2.d*tPush;
+      hit=true;
+      if(tPush>depth){depth=tPush;nx=(pos.x-tm2.x)/tm2.d;nz=(pos.z-tm2.z)/tm2.d}
     }
   }
   return{hit:hit,car:hitCar,nx:nx,nz:nz,depth:depth};
@@ -26988,13 +27017,13 @@ function drawMinimap(){
 }
 
 /* ============================== 画質（手動選択・Wi-Fiでないときだけ自動で低） ============================== */
+/* 画質で変えるのは解像度・影・霧の距離・fps上限だけ。
+   物を消す処理（距離カリング・人数や草の間引き）は入れない。全て常時表示する。 */
 var QUALITY=[
-  /* cullSmall/cullMed は同じ値にする。部品ごとに消える距離が違うと、電柱だけ消えて
-     電線・明かりが残る、人の体だけ消えて名前が浮く、といった壊れ方をしていた。 */
-  {label:"高画質",pr:1.6,shadow:2048,grass:1,fog:430,fps:60,shadowEvery:1,cullSmall:235,cullMed:235,fx:1},
-  {label:"中画質",pr:1.35,shadow:1024,grass:0.6,fog:340,fps:60,shadowEvery:2,cullSmall:205,cullMed:205,fx:0.7},
-  {label:"低画質",pr:1.15,shadow:1024,grass:0.35,fog:275,fps:45,shadowEvery:2,cullSmall:180,cullMed:180,fx:0.5},
-  {label:"省電力",pr:0.85,shadow:512,grass:0.2,fog:235,fps:30,shadowEvery:4,cullSmall:155,cullMed:155,fx:0.3}
+  {label:"高画質",pr:1.6,shadow:2048,fog:430,fps:60,shadowEvery:1},
+  {label:"中画質",pr:1.35,shadow:1024,fog:340,fps:60,shadowEvery:2},
+  {label:"低画質",pr:1.15,shadow:1024,fog:275,fps:45,shadowEvery:2},
+  {label:"省電力",pr:0.85,shadow:512,fog:235,fps:30,shadowEvery:4}
 ];
 /* 電池残量が少ないときは自動で省電力（設定で選び直すとその選択を優先） */
 var _batteryLow=false,_batteryOverride=false;
@@ -27040,8 +27069,9 @@ var _appliedQualityKey="";
 function applyQuality(){
   S.quality=effectiveQualityIndex();
   var q=QUALITY[S.quality];
-  var pr=Math.min(window.devicePixelRatio||1,q.pr)*
-    (typeof dynPr!=="undefined"?dynPr:1);
+  var pr=Math.min(window.devicePixelRatio||1,q.pr);
+  /* GPUが無い環境（ソフトウェア描画）だけ解像度をさらに下げる。実機の表示は変えない */
+  if(typeof IS_SOFTWARE_GL!=="undefined"&&IS_SOFTWARE_GL)pr=Math.min(pr,0.6);
   var ls=logicalSize();
   /* 同じ画質・同じサイズ・同じ解像度なら何もしない。setPixelRatio/setSize は
      描画バッファを作り直すので、resize のたびに呼ぶと画面全体が一瞬点滅する。 */
@@ -27057,21 +27087,7 @@ function applyQuality(){
     sun.shadow.mapSize.set(q.shadow,q.shadow);
     if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
   }
-  if(anim.grass)anim.grass.count=Math.floor(anim.grassFull*q.grass);
   try{localStorage.setItem("ichinoseki-days-quality",S.qualityMode)}catch(e){}
-  if(typeof cullList!=="undefined"&&cullList){
-    for(var ci2=0;ci2<cullList.length;ci2++){
-      var ce2=cullList[ci2];
-      /* 近距離・霧の範囲内では絶対に消さない。全対象とも霧の外でのみ消す */
-      var lim2=q.fog+Math.min(ce2.r||0,45);
-      ce2.d2=lim2*lim2;
-    }
-  }
-  [anim.precip,anim.petals].forEach(function(pts){
-    if(!pts||!pts.geometry||!pts.geometry.attributes.position)return;
-    var full=pts.geometry.attributes.position.count;
-    pts.geometry.setDrawRange(0,Math.max(0,Math.floor(full*q.fx)));
-  });
   var el=$("quality");
   if(el)el.textContent="画質："+q.label+
     ((_batteryLow&&!_batteryOverride&&S.qualityMode!=="saver")?"（電池残量のため自動）":
@@ -27325,8 +27341,8 @@ $("startIchinoseki").addEventListener("click",function(){
    （以前はdtを0.05秒で頭打ちにしていたため、低fpsで全体がスローモーション
    になっていた）。描画は1フレームに1回だけ行う。 */
 var mmTimer=0,hudTimer=0,saveTimer=0,lastFrameTime=performance.now(),frameCount=0;
-var simAcc=0,promptTimer=0,ambientAcc=0,preStartAcc=0,cullList=null,cullTimer=0;
-var dynPr=1,dynWorkEmaMs=8,dynTimer=0,nextRenderAt=0;
+var simAcc=0,promptTimer=0,ambientAcc=0,preStartAcc=0;
+var nextRenderAt=0;
 function stepSimulation(dt){
 if(!S.started){
   preStartAcc+=dt;
@@ -27415,6 +27431,7 @@ function frame(){
   var _q=QUALITY[S.quality]||QUALITY[0];
   var _fpsCap=_q.fps||60;
   if(!S.started)_fpsCap=Math.min(_fpsCap,30);
+  if(typeof IS_SOFTWARE_GL!=="undefined"&&IS_SOFTWARE_GL)_fpsCap=Math.min(_fpsCap,12);
   else if(S.panelOpen&&S.quality>=2)_fpsCap=Math.min(_fpsCap,20);
   /* 次回描画時刻をスケジュールして間隔を均す（前回からの経過だけで判定すると
      わずかなジッタで1フレーム飛んで、点滅・カクつきに見えた） */
@@ -27441,25 +27458,8 @@ function frame(){
     handleCrash(err,"frame");
   }
   if(steps===0&&frameCount>2)return;
-  /* 重いときに描画だけ間引くと、シミュレーションは進むのに絵が止まって
-     点滅して見えるので間引かない。負荷は動的解像度側で下げる。 */
-  cullTimer-=frameDt;
-  if(cullList&&cullTimer<=0){
-    cullTimer=S.quality>=3?1.0:0.6;
-    var cx=camera.position.x,cz=camera.position.z;
-    for(var ci=0;ci<cullList.length;ci++){
-      var ce=cullList[ci],mw=ce.o.matrixWorld.elements;
-      var dx=mw[12]+(ce.ox||0)-cx,dz=mw[14]+(ce.oz||0)-cz,dd=dx*dx+dz*dz;
-      /* 自分が隠したものだけを戻す。他の処理が消したもの（NPCの名前ラベル・傘・
-         価格表示など）を勝手に再表示すると、0.6秒ごとに1フレームだけ光って
-         画面全体が点滅して見えていた。境界では20%のヒステリシスで出入りを防ぐ。 */
-      if(ce.culled){
-        if(dd<ce.d2){ce.culled=false;ce.o.visible=true}
-      }else if(dd>ce.d2*1.44&&ce.o.visible){
-        ce.culled=true;ce.o.visible=false;
-      }
-    }
-  }   /* 120Hz等で状態が進んでいない描画は省く */
+  /* 距離カリングはしない。全ての物を常時表示する（軽量化より表示の完全性を優先）。
+     画面外の物を省く視錐台カリングだけは three.js の標準動作に任せる。 */
   if(frameCount%((QUALITY[S.quality]||QUALITY[0]).shadowEvery||2)===0)
     renderer.shadowMap.needsUpdate=true;
   try{
@@ -27468,31 +27468,8 @@ function frame(){
   }catch(err){
     handleCrash(err,"render");
   }
-  /* 動的解像度：重い端末では描画解像度だけを下げて速度を保つ（設定は変えない）。
-     判定はフレーム間隔ではなく実際の処理時間（シミュレーション＋描画）で行う。
-     間隔で判定すると fps 上限に張り付いて下がり続け、setPixelRatio のたびに
-     描画バッファが作り直されて画面全体が点滅していた。変更は2.5秒に1回まで、
-     1回の変化も小さくして、上下に振れないよう判定に幅を持たせる。 */
-  if(frameDt>0){
-    var workMs=performance.now()-frameStart;
-    dynWorkEmaMs=dynWorkEmaMs*0.94+workMs*0.06;
-    dynTimer+=frameDt;
-    if(dynTimer>2.5){
-      dynTimer=0;
-      var q=QUALITY[S.quality]||QUALITY[0];
-      var _targetMs=1000/(q.fps||60);
-      var nextPr=dynPr;
-      if(dynWorkEmaMs>_targetMs*1.12&&dynPr>0.55)nextPr=Math.max(0.55,dynPr-0.1);
-      else if(dynWorkEmaMs<_targetMs*0.5&&dynPr<1)nextPr=Math.min(1,dynPr+0.08);
-      if(Math.abs(nextPr-dynPr)>0.01){
-        dynPr=nextPr;
-        var _pr=Math.min(window.devicePixelRatio||1,q.pr)*dynPr;
-        renderer.setPixelRatio(_pr);
-        var _ls=logicalSize();
-        _appliedQualityKey=S.quality+"|"+_ls.w+"x"+_ls.h+"|"+_pr.toFixed(3);
-      }
-    }
-  }
+  /* 動的解像度は使わない。解像度は画質設定の値で固定する
+     （setPixelRatio のたびに描画バッファが作り直されて画面が点滅していたため）。 */
 }
 /* 初回読み込み：町の構築を分割してブラウザに描画の機会を与え、
    進捗を表示する（固まったように見せない・ボタンは準備完了まで無効） */
@@ -27511,68 +27488,14 @@ setTimeout(function(){
     if(hint)hint.textContent=origHint;
     var ls=$("locStatus");
     if(ls)ls.textContent="岩手県一関市の町で遊べます（マップ固定・位置情報は使いません）";
-    _appliedQualityKey="";applyQuality();   /* 世界構築後に草・カリング距離まで確実に反映する */
-    try{
-      cullList=[];
-      var _cq=QUALITY[S.quality]||QUALITY[0];
-      /* 遠距離カリングの対象は「まとまり」単位だけにする。
-         以前は部品ごとに消していたため、人の体だけ消えて名前が浮く、電柱だけ
-         消えて電線・明かりが残る、横断歩道だけ消えて道路が壊れて見える、と
-         いった表示の壊れ方が起きていた。
-         対象: userData.cullGroup のグループ（人・建物・車・街灯など全体）、
-               worldGroup 直下の単体メッシュ／電線（電柱・看板・木など）。
-         除外: スプライト（名前ラベル・光の輪は親グループと一緒に消える）、
-               地面レイヤー（renderOrder>0 の道路・横断歩道・区画は道路と一緒に
-               常に見せる）、案内マーカー、巨大な面（地面・山・川）。 */
-      scene.updateMatrixWorld(true);
-      /* インスタンス・点・線・スプライトは境界球の判定で丸ごと消えることがあるため、
-         視錐台カリングを切る（数は少なく、負荷への影響は小さい） */
-      scene.traverse(function(o){
-        if(o.isInstancedMesh||o.isPoints||o.isLineSegments||o.isSprite)
-          o.frustumCulled=false;
-      });
-      scene.traverse(function(o){
-        if(o===anim.marker||o===anim.markerRing||o===anim.markerBang||o===anim.jobRing)return;
-        var isGroup=!!(o.userData&&o.userData.cullGroup);
-        if(isGroup){
-          /* 入れ子のカリンググループ（電車・車の中の乗客、人の頭など）は親と一緒に
-             表示・非表示する。個別に判定すると、車体だけ消えて乗客が浮く／その逆が起きる */
-          var anc=o.parent,nested=false;
-          while(anc){if(anc.userData&&anc.userData.cullGroup){nested=true;break}anc=anc.parent}
-          if(nested)return;
-        }
-        if(!isGroup){
-          if(o.isSprite||o.isInstancedMesh)return;
-          if(!o.isMesh&&!o.isLineSegments)return;
-          if(o.parent!==worldGroup)return;      /* 部品は親グループ側で扱う */
-          if(o.renderOrder>0)return;            /* 道路・横断歩道などの地面レイヤー */
-        }
-        var center=new THREE.Vector3(),r=3;
-        if(isGroup){
-          var bb=new THREE.Box3().setFromObject(o);
-          if(bb.isEmpty())return;
-          bb.getCenter(center);
-          r=bb.getSize(new THREE.Vector3()).length()/2;
-          if(r>60)return;                       /* 大きすぎる建物群は消さない */
-        }else if(o.geometry){
-          if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();
-          var bs=o.geometry.boundingSphere;
-          if(!bs)return;
-          center.copy(bs.center).applyMatrix4(o.matrixWorld);
-          var ms=Math.max(o.scale.x,o.scale.y,o.scale.z);
-          r=bs.radius*(ms>0?ms:1);
-          if(r>16)return;
-        }else return;
-        /* 建物・電車（fogCull）は霧の範囲内では必ず表示し、霧の外でのみ消す。
-           それ以外も半径の分だけ余裕を持たせ、中心が遠くても壁が近い物は消さない */
-        var fogCull=true;
-        var lim=_cq.fog+Math.min(r,45);
-        /* 中心のずれ（電線のように原点が中心でない物）を覚えて距離判定に使う */
-        cullList.push({o:o,d2:lim*lim,r:r,culled:false,fogCull:fogCull,
-          ox:center.x-o.matrixWorld.elements[12],
-          oz:center.z-o.matrixWorld.elements[14]});
-      });
-    }catch(e){cullList=null}
+    _appliedQualityKey="";applyQuality();   /* 世界構築後に画質を確実に反映する */
+    /* 距離カリングは完全に無効。全ての物を常時表示する。
+       インスタンス・点・線・スプライトは境界球が実体を覆わないため
+       視錐台カリングを切り、丸ごと消えることがないようにする。 */
+    scene.traverse(function(o){
+      if(o.isInstancedMesh||o.isPoints||o.isLineSegments||o.isSprite)
+        o.frustumCulled=false;
+    });
     lastFrameTime=performance.now();
     frame();
     /* クラッシュ後の自動再起動なら、セーブデータから続きを自動で再開する */
