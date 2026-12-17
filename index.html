@@ -14,10 +14,16 @@
     --safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px);
     --phys-bottom:max(var(--safe-b),var(--bottom-padding,0px));
     --edge-bottom:min(var(--phys-bottom),96px)}
-  /* ゲーム全体の入れ物。縦画面ではこれごと90度回して横画面として表示する */
-  #stage{position:fixed;inset:0;overflow:hidden;background:#0b1620}
+  /* HUDの入れ物。縦画面ではこれだけを90度回して横画面として表示する。
+     WebGLキャンバス(#game)は回転する要素の外に置く。iOS Safariでは
+     CSS回転した祖先の中のWebGLキャンバスが欠けて描画され、地面や建物が
+     消えて空だけになることがあるため。3D側の回転は投影行列で行う。 */
+  #stage{position:fixed;inset:0;overflow:hidden;background:transparent;z-index:1;pointer-events:none}
+  #stage button,#stage input,#stage textarea,#stage select,#stage a,
+  #stage .panel,#stage #start,#stage #opening,#stage #phoneWrap,
+  #stage #dialogue,#stage #minimapWrap,#stage #joyBase,#stage #cameraHud{pointer-events:auto}
   html,body{margin:0;height:100%;overflow:hidden;background:#0b1620;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
-  #game{position:fixed;inset:0;touch-action:none}
+  #game{position:fixed;inset:0;touch-action:none;z-index:0}
   #game canvas{display:block}
   .hud{position:fixed;z-index:10;pointer-events:none}
   /* top-left : place + mission */
@@ -794,8 +800,8 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
 <script data-goatcounter="https://ichinoseki-days.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="opening">
-<div id="stage">
 <div id="game"></div>
+<div id="stage">
 <div id="errBox"></div>
 
 <div class="hud" id="placeBox">
@@ -1087,7 +1093,7 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
   </div>
   <div id="controlsHint">スマホ：左スティックで移動（大きく倒すとダッシュ）／画面ドラッグでカメラ／ボタンで話す・攻撃<br>PC：WASD移動・Shiftで走る・Eで話す・Spaceでジャンプ・Pでスマホ・Vで視点切替<br>車はアクセル・ブレーキ・◀▶長押しで運転。建物はドアから入れる。時間は現実3分＝ゲーム内1時間。</div>
   <div id="privacyNote">天気は一関市の固定座標で現実の天気（Open-Meteo）を取得します。位置情報は取得しません。日付はゲーム内カレンダー（1年目4月1日開始）で進み、天気だけ現実の天気を反映します。時刻は現実3分＝ゲーム内1時間で進みます。セーブデータ（所持金・車・クエスト進捗など）はこの端末のブラウザ内に保存されます。「セーブコード」でSafariなど別の場所へ移すこともできます。</div>
-  <div id="buildStamp" data-no-i18n style="margin-top:8px;font-size:11px;opacity:.65">表示修正版 2026-12-17（距離カリング・動的解像度を廃止）</div>
+  <div id="buildStamp" data-no-i18n style="margin-top:8px;font-size:11px;opacity:.65">表示修正版 2026-12-17b（スマホ横向き表示・電車の壁を根本修正）</div>
 </div>
 
 </div>
@@ -2271,13 +2277,32 @@ try{
 }catch(e){}
 if(IS_SOFTWARE_GL)S.quality=3;
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,IS_SOFTWARE_GL?1.1:_savedQualityMode==="saver"?0.85:1.6));
-var _ls0=logicalSize();renderer.setSize(_ls0.w,_ls0.h);
+/* キャンバスは物理画面そのままの大きさにする（回転は投影行列側）。
+   論理サイズ（縦画面では幅と高さを入れ替えたもの）でsetSizeすると、
+   回転表示のときに描画範囲がずれて地面・建物が欠ける。 */
+renderer.setSize(window.innerWidth,window.innerHeight);
 renderer.shadowMap.autoUpdate=false;
 if(IS_SOFTWARE_GL)renderer.shadowMap.enabled=false;
 var scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0xcfe4f2,120,430);
-/* nearを少し離して深度精度を上げ、遠くの地面・壁の重なりちらつき（Zファイティング）を減らす */
-var camera=new THREE.PerspectiveCamera(58,1,0.55,760);
+/* nearは壁に近づいたときに壁が欠けない距離、farは霧の先まで。
+   比率を抑えて深度精度を保ち、地面・壁の重なりちらつきを減らす */
+var _ls0=logicalSize();
+var camera=new THREE.PerspectiveCamera(58,_ls0.w/_ls0.h,0.25,610);
+/* 縦画面（横向き回転表示）では、キャンバス自体は回さず投影行列を90度回して
+   3D画面だけを横向きにする。HUDのCSS回転と向きを合わせる：
+   通常（stage rotate(90deg)）は投影を-90度、反転時は+90度回す。 */
+var _camUpdateProjection=camera.updateProjectionMatrix.bind(camera);
+camera.updateProjectionMatrix=function(){
+  _camUpdateProjection();
+  if(isPortraitRotated()){
+    var flip=document.body.classList.contains("flip");
+    var rot=new THREE.Matrix4().makeRotationZ(flip?Math.PI/2:-Math.PI/2);
+    camera.projectionMatrix.premultiply(rot);
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+  }
+};
+camera.updateProjectionMatrix();
 if(!IS_SOFTWARE_GL&&THREE.RoomEnvironment&&THREE.PMREMGenerator){
   var pmrem=new THREE.PMREMGenerator(renderer);
   scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
@@ -2438,7 +2463,9 @@ anim.riverPhase=0;
 var roadRects=[];
 function plane(w,d,material,x,y,z,parent){
   var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),material);
-  m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.receiveShadow=true;(parent||worldGroup).add(m);return m;
+  m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.receiveShadow=true;
+  m.frustumCulled=false;   /* 地面・道路は視錐台判定で丸ごと消えないようにする */
+  (parent||worldGroup).add(m);return m;
 }
 /* 地面レイヤー：高さ・描画順・ポリゴンオフセットを一括管理してZファイティングを防ぐ。
    下から base(地面) < patch(区画) < sidewalk(歩道) < field/plaza(畑・広場)
@@ -5493,11 +5520,12 @@ function createCar(color,opts){
   var body=roundedBox(model.bodyW,model.bodyH,model.bodyL,0.16,paint);body.position.y=bodyY;body.castShadow=true;body.frustumCulled=false;g.add(body);
   var nose=roundedBox(model.bodyW-0.08,model.bodyH*0.68,0.95,0.14,paint);
   nose.position.set(0,bodyY-0.09,model.bodyL/2+0.16);nose.castShadow=true;g.add(nose);
-  var glass=new THREE.MeshStandardMaterial({color:0x18262f,roughness:0.18,metalness:0.55,
-    transparent:true,opacity:0.84,depthWrite:false});
+  /* 窓は不透明（外から運転手が壁越しに見えない。車内一人称では裏面が
+     描かれないので外が見える） */
+  var glass=new THREE.MeshStandardMaterial({color:0x18262f,roughness:0.18,metalness:0.55});
   var cabinY=bodyY+model.bodyH/2+model.cabinH/2-0.07;
   var cabin=roundedBox(model.bodyW-0.24,model.cabinH,model.cabinL,0.18,glass);
-  cabin.position.set(0,cabinY,-0.18);cabin.castShadow=true;cabin.renderOrder=3;g.add(cabin);
+  cabin.position.set(0,cabinY,-0.18);cabin.castShadow=true;cabin.frustumCulled=false;g.add(cabin);
   /* 運転手と同乗者（交通・タクシー・パトカー） */
   if(opts.traffic||opts.taxi||opts.police){
     var driver=makePassengerFigure(opts.taxi?0x274b73:opts.police?0x274b73:null);
@@ -5825,11 +5853,14 @@ pc.fuel=Math.round(pc.fuelMax*0.8*10)/10;
       box(18,0.62,2.95,bodyMat,0,3.40,0,cg);
       [-8.88,8.88].forEach(function(ex){box(0.25,3.1,2.95,bodyMat,ex,2.15,0,cg)});
       var stripe=box(18.02,0.62,2.97,new THREE.MeshStandardMaterial({color:0x2e8b6a,roughness:0.45,metalness:0.15}),0,1.55,0,cg);
-      var glassM=new THREE.MeshStandardMaterial({color:0x9fc4d8,roughness:0.08,metalness:0.4,
-        transparent:true,opacity:0.30,depthWrite:false});
+      /* 窓は不透明な濃いガラスにして、外から乗客が壁越しに見えないようにする。
+         片面だけの板なので、車内（一人称）からは裏面が描かれず外が見える。 */
+      var glassM=new THREE.MeshStandardMaterial({color:0x24333d,roughness:0.08,metalness:0.55});
       [-1.46,1.46].forEach(function(gz){
-        var gl=box(17.5,0.85,0.06,glassM,0,2.72,gz,cg);
-        gl.castShadow=false;gl.renderOrder=4;
+        var gl=new THREE.Mesh(new THREE.PlaneGeometry(17.5,0.85),glassM);
+        gl.position.set(0,2.72,gz);
+        if(gz<0)gl.rotation.y=Math.PI;
+        gl.castShadow=false;gl.frustumCulled=false;cg.add(gl);
         for(var px=-8;px<=8.01;px+=2.285)box(0.22,0.85,0.14,bodyMat,px,2.72,gz,cg);
       });
       /* 車内：床・ロングシート・乗客 */
@@ -21437,12 +21468,22 @@ function processPhoto(canvas,filter){
 function capturePhoto(){
   if(!renderer||!player)return;
   var src=renderer.domElement;
-  var w=Math.min(1280,Math.max(960,src.width));
-  var h=Math.max(360,Math.round(w*src.height/Math.max(1,src.width)));
+  /* 縦画面の回転表示ではキャンバス内の絵が横向きなので、写真は横長に戻す */
+  var rotated=isPortraitRotated();
+  var sw=rotated?src.height:src.width,sh=rotated?src.width:src.height;
+  var w=Math.min(1280,Math.max(960,sw));
+  var h=Math.max(360,Math.round(w*sh/Math.max(1,sw)));
   var c=document.createElement("canvas");c.width=w;c.height=h;
   var cctx=c.getContext("2d");
   cctx.imageSmoothingEnabled=true;cctx.imageSmoothingQuality="high";
-  cctx.drawImage(src,0,0,w,h);
+  if(rotated){
+    if(document.body.classList.contains("flip")){
+      cctx.translate(w,0);cctx.rotate(Math.PI/2);
+    }else{
+      cctx.translate(0,h);cctx.rotate(-Math.PI/2);
+    }
+    cctx.drawImage(src,0,0,h,w);
+  }else cctx.drawImage(src,0,0,w,h);
   processPhoto(c,photoFilter);
   var img;
   try{img=c.toDataURL("image/jpeg",0.88)}catch(e){toast("写真の保存に失敗した","#ff8a7a");return}
@@ -22258,15 +22299,19 @@ function createBusMesh(){
   box(2.6,0.42,9.6,paint,0,3.02,0,g);
   box(2.6,2.5,0.22,paint,0,1.85,-4.70,g);
   box(2.64,0.55,9.64,mat(0xf2f4f6,0.5),0,0.85,0,g);
-  var winM=new THREE.MeshStandardMaterial({color:0x9fc4d8,roughness:0.08,metalness:0.4,
-    transparent:true,opacity:0.30,depthWrite:false});
+  /* 窓は不透明な濃いガラス（外から乗客が壁越しに見えない。片面の板なので
+     車内からは裏面が描かれず外が見える） */
+  var winM=new THREE.MeshStandardMaterial({color:0x24333d,roughness:0.08,metalness:0.55});
   [-1.29,1.29].forEach(function(gx){
-    var gl2=box(0.06,1.0,8.8,winM,gx,2.45,0,g);
-    gl2.castShadow=false;gl2.renderOrder=4;
+    var gl2=new THREE.Mesh(new THREE.PlaneGeometry(8.8,1.0),winM);
+    gl2.position.set(gx,2.45,0);
+    gl2.rotation.y=gx>0?Math.PI/2:-Math.PI/2;
+    gl2.castShadow=false;gl2.frustumCulled=false;g.add(gl2);
     for(var pz=-4;pz<=4.01;pz+=1.6)box(0.12,1.0,0.16,paint,gx,2.45,pz,g);
   });
-  var shield=box(2.3,1.0,0.06,winM,0,2.45,4.78,g);
-  shield.castShadow=false;shield.renderOrder=4;
+  var shield=new THREE.Mesh(new THREE.PlaneGeometry(2.3,1.0),winM);
+  shield.position.set(0,2.45,4.78);
+  shield.castShadow=false;shield.frustumCulled=false;g.add(shield);
   /* 車内：運転手と乗客 */
   box(2.4,0.10,9.2,mat(0x4a5258,0.9),0,0.62,0,g);
   var busDriver=makePassengerFigure(0x274b73);
@@ -27074,14 +27119,18 @@ function applyQuality(){
   if(typeof IS_SOFTWARE_GL!=="undefined"&&IS_SOFTWARE_GL)pr=Math.min(pr,0.6);
   var ls=logicalSize();
   /* 同じ画質・同じサイズ・同じ解像度なら何もしない。setPixelRatio/setSize は
-     描画バッファを作り直すので、resize のたびに呼ぶと画面全体が一瞬点滅する。 */
-  var key=S.quality+"|"+ls.w+"x"+ls.h+"|"+pr.toFixed(3);
+     描画バッファを作り直すので、resize のたびに呼ぶと画面全体が一瞬点滅する。
+     キーには物理サイズと向きも入れる（縦⇄横で論理サイズが同じでも
+     キャンバスの実寸と投影の回転が変わるため）。 */
+  var key=S.quality+"|"+window.innerWidth+"x"+window.innerHeight+"|"+
+    (isPortraitRotated()?(document.body.classList.contains("flip")?"pf":"p"):"l")+
+    "|"+pr.toFixed(3);
   if(key===_appliedQualityKey)return;
   _appliedQualityKey=key;
   renderer.setPixelRatio(pr);
-  renderer.setSize(ls.w,ls.h);
+  renderer.setSize(window.innerWidth,window.innerHeight);
   camera.aspect=ls.w/ls.h;
-  camera.far=q.fog+260;camera.updateProjectionMatrix();
+  camera.far=q.fog+180;camera.updateProjectionMatrix();
   scene.fog.far=q.fog;scene.fog.near=q.fog*0.28;
   if(sun.shadow.mapSize.x!==q.shadow){
     sun.shadow.mapSize.set(q.shadow,q.shadow);
@@ -27102,7 +27151,7 @@ function applyQualitySoon(){
   clearTimeout(_resizeT);_resizeT=setTimeout(applyQuality,220);
 }
 window.addEventListener("resize",applyQualitySoon);
-window.addEventListener("orientationchange",function(){setTimeout(applyQuality,60)});
+window.addEventListener("orientationchange",function(){applyQuality();setTimeout(applyQuality,60);setTimeout(applyQuality,350)});
 if(window.visualViewport)window.visualViewport.addEventListener("resize",applyQualitySoon);
 
 /* ============================== 開始・横画面案内 ============================== */
@@ -27318,6 +27367,7 @@ this.classList.add("selected");this.setAttribute("aria-pressed","true");
 $("startBtn").addEventListener("click",function(){guardFreshStart(this,startGame)});
 function toggleFlip(){
   document.body.classList.toggle("flip");
+  if(typeof camera!=="undefined")camera.updateProjectionMatrix();
   joyPointer=null;joyVec.x=0;joyVec.y=0;camPointers={};lastPinch=0;
   joyKnob.style.transform="translate(-50%,-50%)";joyBase.classList.remove("dash");
 }
