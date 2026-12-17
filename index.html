@@ -1094,7 +1094,7 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
   </div>
   <div id="controlsHint">スマホ：左スティックで移動（大きく倒すとダッシュ）／画面ドラッグでカメラ／ボタンで話す・攻撃<br>PC：WASD移動・Shiftで走る・Eで話す・Spaceでジャンプ・Pでスマホ・Vで視点切替<br>車はアクセル・ブレーキ・◀▶長押しで運転。建物はドアから入れる。時間は現実3分＝ゲーム内1時間。</div>
   <div id="privacyNote">天気は一関市の固定座標で現実の天気（Open-Meteo）を取得します。位置情報は取得しません。日付はゲーム内カレンダー（1年目4月1日開始）で進み、天気だけ現実の天気を反映します。時刻は現実3分＝ゲーム内1時間で進みます。セーブデータ（所持金・車・クエスト進捗など）はこの端末のブラウザ内に保存されます。「セーブコード」でSafariなど別の場所へ移すこともできます。</div>
-  <div id="buildStamp" data-no-i18n style="margin-top:8px;font-size:11px;opacity:.65">安定版 2026-12-17c（自動再起動を廃止・エラーでも止まらない）</div>
+  <div id="buildStamp" data-no-i18n style="margin-top:8px;font-size:11px;opacity:.65">安定版 2026-12-17d（真っ黒画面の自動復旧）</div>
 </div>
 
 </div>
@@ -1962,6 +1962,7 @@ function showFriendlyError(err){
 var CRASH_AUTO_KEY="openworld-rpg-crash-auto-continue-v1";
 var _errTimes=[],_errConsecutive=0,_errBoxPersistent=false,_errBoxSnoozeUntil=0;
 var _glContextLost=false,_glDegraded=false,_glLostTimer=null,_glBoxShown=false;
+var _glLostAt=0,_glRestoreTimers=[],_glRecreateCount=0,_glRecreateAttempts=0,_glNextRecreateAt=0;
 /* 旧版の自動再起動の記録が残っていても二度と使わない */
 try{sessionStorage.removeItem("openworld-rpg-crash-restarts-v1")}catch(e){}
 function isBenignError(err){
@@ -2033,22 +2034,37 @@ function handleCrash(err,source){
    再発を防ぐ（人・車・建物などの表示は減らさない）。 */
 function handleGlContextLost(e){
   try{e.preventDefault()}catch(err){}
-  _glContextLost=true;_glDegraded=true;
+  if(_glContextLost)return;
+  _glContextLost=true;_glDegraded=true;_glLostAt=Date.now();
   try{console.error("WebGL context lost")}catch(err){}
-  _glBoxShown=true;
-  showManualReloadBox("画面の描画が一時的に止まったよ。自動で戻るのを待っているところ（再起動はしないよ）。"+
-    "しばらく待っても戻らないときは、手動で再読み込みしてね。");
+  /* iPhone等では待っていても自動復帰しないことがあり、そのままだと
+     景色だけ真っ黒でスマホ等のUIだけ出せる状態になる。
+     まず復帰を試み、戻らなければ描画エンジンだけ作り直す。
+     ページの再読み込みはしないので、ゲームの状態はそのまま残る。 */
+  _glRestoreTimers.forEach(clearTimeout);_glRestoreTimers=[];
+  [700,2200,4500].forEach(function(ms){
+    _glRestoreTimers.push(setTimeout(function(){
+      if(!_glContextLost)return;
+      try{
+        var ext=renderer.getContext().getExtension("WEBGL_lose_context");
+        if(ext)ext.restoreContext();
+      }catch(err){}
+    },ms));
+  });
+  _glRestoreTimers.push(setTimeout(function(){
+    if(_glContextLost)recreateRenderer();
+  },6500));
   if(_glLostTimer)clearTimeout(_glLostTimer);
   _glLostTimer=setTimeout(function(){
-    if(_glContextLost&&_glBoxShown&&_errBoxPersistent){
-      var b=document.getElementById("errBox");
-      if(b&&b.firstChild)b.firstChild.textContent=
-        "画面の描画がまだ戻っていないよ。手動で再読み込みすると、セーブデータから続きを再開できるよ。";
+    if(_glContextLost){
+      _glBoxShown=true;
+      showManualReloadBox("画面の描画がまだ戻っていないよ。手動で再読み込みすると、セーブデータから続きを再開できるよ。");
     }
-  },12000);
+  },14000);
 }
 function handleGlContextRestored(){
-  _glContextLost=false;
+  _glContextLost=false;_glRecreateAttempts=0;
+  _glRestoreTimers.forEach(clearTimeout);_glRestoreTimers=[];
   if(_glLostTimer){clearTimeout(_glLostTimer);_glLostTimer=null}
   _errTimes=[];_errConsecutive=0;
   if(_glBoxShown){
@@ -2292,28 +2308,98 @@ function workWindowLabel(win){
 }
 
 /* ============================== three 初期化 ============================== */
-var _softwareGLPre=false;
-try{
-  var _probe=document.createElement("canvas").getContext("webgl2")||
-    document.createElement("canvas").getContext("webgl");
-  if(_probe){
-    var _dbg=_probe.getExtension("WEBGL_debug_renderer_info");
-    var _rn=_dbg?String(_probe.getParameter(_dbg.UNMASKED_RENDERER_WEBGL)):"";
-    _softwareGLPre=/swiftshader|llvmpipe|software|angle \(google/i.test(_rn);
-    var _lose=_probe.getExtension("WEBGL_lose_context");
-    if(_lose)_lose.loseContext();
-  }
-}catch(e){}
 var _savedQualityMode="";try{_savedQualityMode=localStorage.getItem("ichinoseki-days-quality")||""}catch(e){}
-var renderer=new THREE.WebGLRenderer({antialias:!_softwareGLPre&&_savedQualityMode!=="saver",
-  powerPreference:_savedQualityMode==="saver"?"low-power":"high-performance"});
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
+var _isCoarsePointer=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);
+/* スマホでは予備のWebGLコンテキストを作らない。iPhoneではコンテキスト数が
+   限られ、余分に作って捨てるだけで本命の描画が止まる（真っ黒になる）ことが
+   ある。PCではソフトウェア描画かどうかを先に調べて負荷を落とす。 */
+var _softwareGLPre=false;
+if(!_isCoarsePointer){
+  try{
+    var _probe=document.createElement("canvas").getContext("webgl2")||
+      document.createElement("canvas").getContext("webgl");
+    if(_probe){
+      var _dbg=_probe.getExtension("WEBGL_debug_renderer_info");
+      var _rn=_dbg?String(_probe.getParameter(_dbg.UNMASKED_RENDERER_WEBGL)):"";
+      _softwareGLPre=/swiftshader|llvmpipe|software|angle \(google/i.test(_rn);
+      var _lose=_probe.getExtension("WEBGL_lose_context");
+      if(_lose)_lose.loseContext();
+    }
+  }catch(e){}
+}
+function makeRenderer(light){
+  var tries=light
+    ?[{antialias:false,powerPreference:"low-power"},{antialias:false}]
+    :[{antialias:!_softwareGLPre&&_savedQualityMode!=="saver",
+       powerPreference:_savedQualityMode==="saver"?"low-power":"high-performance"},
+      {antialias:false,powerPreference:"low-power"},{antialias:false}];
+  var lastErr=null;
+  for(var i=0;i<tries.length;i++){
+    try{return new THREE.WebGLRenderer(tries[i])}catch(e){lastErr=e}
+  }
+  throw lastErr||new Error("WebGL unavailable");
+}
+function setupRenderer(r){
+  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  r.shadowMap.autoUpdate=false;
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.08;
+  r.outputColorSpace=THREE.SRGBColorSpace;
+  r.setClearColor(0x8fc3e8,1);   /* 何があっても真っ黒にはしない */
+  r.domElement.addEventListener("webglcontextlost",handleGlContextLost);
+  r.domElement.addEventListener("webglcontextrestored",handleGlContextRestored);
+  return r;
+}
+var renderer=setupRenderer(makeRenderer(false));
 $("game").appendChild(renderer.domElement);
-renderer.domElement.addEventListener("webglcontextlost",handleGlContextLost);
-renderer.domElement.addEventListener("webglcontextrestored",handleGlContextRestored);
-var IS_SOFTWARE_GL=_softwareGLPre;
+/* コンテキストが戻らないときの最終手段：キャンバスと描画エンジンだけ
+   新しく作り直して同じ町を描き直す。再読み込みしないので状態は残る。
+   解像度と影は落として再発を防ぐ（物は消さない）。 */
+function recreateRenderer(){
+  if(!_glContextLost)return;
+  /* 失敗しても毎フレーム作り直し続けない。間隔を空け、回数にも上限を付ける */
+  if(Date.now()<_glNextRecreateAt)return;
+  _glNextRecreateAt=Date.now()+8000;
+  if(++_glRecreateAttempts>4){
+    _glBoxShown=true;
+    showManualReloadBox("画面の描画が戻らなかったよ。手動で再読み込みすると、セーブデータから続きを再開できるよ。");
+    return;
+  }
+  try{
+    var old=renderer;
+    /* 旧コンテキストを先に確実に手放す（スマホのコンテキスト数制限対策） */
+    try{
+      var _ext=old.getContext().getExtension("WEBGL_lose_context");
+      if(_ext)_ext.loseContext();
+    }catch(e){}
+    if(old&&old.domElement&&old.domElement.parentNode)
+      old.domElement.parentNode.removeChild(old.domElement);
+    var fresh=setupRenderer(makeRenderer(true));
+    fresh.setPixelRatio(1);
+    fresh.setSize(window.innerWidth,window.innerHeight);
+    $("game").appendChild(fresh.domElement);
+    renderer=fresh;
+    _glRecreateCount++;_glRecreateAttempts=0;
+    if(typeof scene!=="undefined"&&scene)scene.environment=null;
+    if(typeof sun!=="undefined"&&sun&&sun.shadow)sun.shadow.map=null;
+    _glContextLost=false;
+    _glRestoreTimers.forEach(clearTimeout);_glRestoreTimers=[];
+    if(_glLostTimer){clearTimeout(_glLostTimer);_glLostTimer=null}
+    if(_glBoxShown){
+      _glBoxShown=false;_errBoxPersistent=false;
+      var b=document.getElementById("errBox");
+      if(b)b.style.display="none";
+    }
+    if(typeof _appliedQualityKey!=="undefined")_appliedQualityKey="";
+    if(typeof applyQuality==="function")applyQuality();
+    renderer.shadowMap.needsUpdate=true;
+    if(typeof toast==="function")toast("画面を復旧した（安定のため解像度だけ少し下げた）","#7ee787");
+  }catch(err){
+    try{console.error("renderer recreate failed",err)}catch(e){}
+    _glBoxShown=true;
+    showManualReloadBox("画面の描画が戻らなかったよ。手動で再読み込みすると、セーブデータから続きを再開できるよ。");
+  }
+}
+var IS_SOFTWARE_GL=false;
 try{
   var glCtx=renderer.getContext();
   var dbg=glCtx.getExtension("WEBGL_debug_renderer_info");
@@ -2321,14 +2407,14 @@ try{
   IS_SOFTWARE_GL=/swiftshader|llvmpipe|software|angle \(google/i.test(rendererName);
 }catch(e){}
 if(IS_SOFTWARE_GL)S.quality=3;
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,IS_SOFTWARE_GL?1.1:_savedQualityMode==="saver"?0.85:1.6));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,IS_SOFTWARE_GL?1.1:_savedQualityMode==="saver"?0.85:_isCoarsePointer?1.3:1.6));
 /* キャンバスは物理画面そのままの大きさにする（回転は投影行列側）。
    論理サイズ（縦画面では幅と高さを入れ替えたもの）でsetSizeすると、
    回転表示のときに描画範囲がずれて地面・建物が欠ける。 */
 renderer.setSize(window.innerWidth,window.innerHeight);
-renderer.shadowMap.autoUpdate=false;
 if(IS_SOFTWARE_GL)renderer.shadowMap.enabled=false;
 var scene=new THREE.Scene();
+scene.background=new THREE.Color(0x8fc3e8);
 scene.fog=new THREE.Fog(0xcfe4f2,120,430);
 /* nearは壁に近づいたときに壁が欠けない距離、farは霧の先まで。
    比率を抑えて深度精度を保ち、地面・壁の重なりちらつきを減らす */
@@ -2385,7 +2471,7 @@ $("btnView").addEventListener("click",function(){setFirstPerson(!S.firstPerson)}
 /* ============================== テクスチャ生成 ============================== */
 function canvasTex(w,h,draw,repX,repY){
   var c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);
-  var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+  var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=_isCoarsePointer?4:8;
   if(repX){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(repX,repY||repX)}
   return t;
 }
@@ -12229,7 +12315,8 @@ function applySave(d){
   S.carOwned=!!d.carOwned;S.carColor=d.carColor;
   S.quest=d.quest;S.apples=d.apples||0;S.questDone=!!d.questDone;
   S.captures=d.captures||0;S.escapes=d.escapes||0;
-  S.gameMin=(d.gameMin!=null?d.gameMin:600);S.dayCount=d.dayCount||1;S.lastPhase="";
+  S.gameMin=(typeof d.gameMin==="number"&&isFinite(d.gameMin))?((d.gameMin%1440)+1440)%1440:600;
+  S.dayCount=(typeof d.dayCount==="number"&&isFinite(d.dayCount)&&d.dayCount>=1)?Math.floor(d.dayCount):1;S.lastPhase="";
   S.homeMealAt=d.homeMealAt==null?-99999:d.homeMealAt;
   S.homeBathAt=d.homeBathAt==null?-99999:d.homeBathAt;
   S.studyCount=d.studyCount||0;
@@ -12248,7 +12335,7 @@ function applySave(d){
   S.absenceNoticeDay=d.absenceNoticeDay||0;S.absenceMsgDay=d.absenceMsgDay||0;S.schoolMsg=(d.schoolMsg&&typeof d.schoolMsg==="object")?d.schoolMsg:{morningDay:0,afterDay:0,classDay:0,classChatDay:0,weekendDay:0};S.orders=d.orders||[];
   S.furniture=d.furniture||{};S.fish=d.fish||{};S.rod=!!d.rod;S.festivalCount=d.festivalCount||0;
   setSoundVolume(d.soundVol==null?0.8:d.soundVol,!!d.muted,false);
-  S.qualityMode=(d.qualityMode==="saver"?"saver":d.qualityMode==="low"?"low":"high");
+  S.qualityMode=(d.qualityMode==="saver"||d.qualityMode==="low"||d.qualityMode==="high")?d.qualityMode:S.qualityMode;
   if(typeof applyQuality==="function"){try{applyQuality()}catch(e){}}
   S.sub.found={};S.sub.cleared={};
   SUBEVENTS.forEach(function(def){
@@ -12665,7 +12752,7 @@ boughtDay:num(c.boughtDay,0,0,100000),
     escapes:Math.floor(num(d.escapes,0,0,100000)),
     gameMin:num(d.gameMin,600,0,1439.99),dayCount:Math.max(1,Math.floor(num(d.dayCount,1,1,100000))),
     firstPerson:bool(d.firstPerson),
-    soundVol:num(d.soundVol,0.8,0,1),muted:bool(d.muted),qualityMode:(d.qualityMode==="saver"?"saver":d.qualityMode==="low"?"low":"high"),
+    soundVol:num(d.soundVol,0.8,0,1),muted:bool(d.muted),qualityMode:((d.qualityMode==="saver"||d.qualityMode==="low"||d.qualityMode==="high")?d.qualityMode:((window.matchMedia&&matchMedia("(pointer:coarse)").matches)?"low":"high")),
     homeMealAt:num(d.homeMealAt,-99999,-99999,1e12),
     homeBathAt:num(d.homeBathAt,-99999,-99999,1e12),
     studyCount:Math.floor(num(d.studyCount,0,0,1000000)),
@@ -23833,7 +23920,7 @@ joyBase.addEventListener("pointermove",function(e){if(e.pointerId===joyPointer)j
   });
 });
 /* カメラドラッグ・ピンチ */
-var canvas=renderer.domElement,lastPinch=0;
+var canvas=$("game"),lastPinch=0;   /* キャンバスを作り直しても操作が効くよう入れ物に付ける */
 canvas.addEventListener("pointerdown",function(e){
   camPointers[e.pointerId]={x:e.clientX,y:e.clientY};
   canvas.setPointerCapture(e.pointerId);
@@ -27161,6 +27248,7 @@ function applyQuality(){
   S.quality=effectiveQualityIndex();
   var q=QUALITY[S.quality];
   var pr=Math.min(window.devicePixelRatio||1,q.pr);
+  if(_isCoarsePointer)pr=Math.min(pr,1.3);   /* スマホは解像度を抑えて描画停止（真っ黒）を防ぐ */
   if(_glDegraded)pr=Math.min(pr,1);   /* コンテキスト喪失後は解像度だけ落として再発を防ぐ */
   /* GPUが無い環境（ソフトウェア描画）だけ解像度をさらに下げる。実機の表示は変えない */
   if(typeof IS_SOFTWARE_GL!=="undefined"&&IS_SOFTWARE_GL)pr=Math.min(pr,0.6);
@@ -27179,7 +27267,7 @@ function applyQuality(){
   camera.aspect=ls.w/ls.h;
   camera.far=q.fog+180;camera.updateProjectionMatrix();
   scene.fog.far=q.fog;scene.fog.near=q.fog*0.28;
-  var shadowSize=_glDegraded?Math.min(q.shadow,1024):q.shadow;
+  var shadowSize=(_glDegraded||_isCoarsePointer)?Math.min(q.shadow,1024):q.shadow;
   if(sun.shadow.mapSize.x!==shadowSize){
     sun.shadow.mapSize.set(shadowSize,shadowSize);
     if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
@@ -27204,6 +27292,15 @@ function applyQualitySoon(){
 window.addEventListener("resize",applyQualitySoon);
 window.addEventListener("orientationchange",function(){applyQuality();setTimeout(applyQuality,60);setTimeout(applyQuality,350)});
 if(window.visualViewport)window.visualViewport.addEventListener("resize",applyQualitySoon);
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)return;
+  applyQualitySoon();
+  try{
+    if(!_glContextLost&&renderer.getContext().isContextLost())
+      handleGlContextLost({preventDefault:function(){}});
+    else if(_glContextLost&&Date.now()-_glLostAt>3000)recreateRenderer();
+  }catch(e){}
+});
 
 /* ============================== 開始・横画面案内 ============================== */
 function tryLandscape(){
@@ -27529,7 +27626,21 @@ function frame(){
   requestAnimationFrame(frame);
   var now=performance.now();
   if(document.hidden){lastFrameTime=now;return}
-  if(_glContextLost){lastFrameTime=now;return}   /* 復帰まで静かに待つ（再読み込みしない） */
+  if(_glContextLost){
+    lastFrameTime=now;
+    /* タイマーが止められていても、一定時間戻らなければここで作り直す */
+    if(Date.now()-_glLostAt>6500&&_glLostAt>0)recreateRenderer();
+    return;
+  }
+  /* イベントが来ないままコンテキストだけ死んでいる場合の検出（真っ黒対策） */
+  if((frameCount&31)===0){
+    try{
+      if(renderer.getContext().isContextLost()){
+        handleGlContextLost({preventDefault:function(){}});
+        lastFrameTime=now;return;
+      }
+    }catch(e){}
+  }
   /* フレームレート上限：高画質60 / 低画質45 / 省電力30fps。
      スマホ画面を開いている間と開始前はさらに落とす。 */
   var _q=QUALITY[S.quality]||QUALITY[0];
