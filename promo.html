@@ -278,6 +278,13 @@ html.js-scrollfx .hero-panel:focus-within{opacity:1;transform:none;pointer-event
 }
 .btn-play:hover{background:var(--cta-dark);transform:translateY(-2px)}
 .btn-play svg{flex:none}
+/* Temporarily under repair: greyed out and not clickable. */
+button.btn-play{border:none;cursor:pointer}
+.btn-play.is-repairing,.btn-play:disabled{
+  background:#8a918c;color:#f2f4f2;box-shadow:none;cursor:not-allowed;
+}
+.btn-play.is-repairing:hover,.btn-play:disabled:hover{background:#8a918c;transform:none}
+.final .url .url-disabled{color:#cfd8cf;text-decoration:line-through;word-break:break-all}
 .cta-note{font-size:.88rem;color:#ffffff;text-shadow:0 1px 3px rgba(0,0,0,.8),0 2px 10px rgba(0,0,0,.65)}
 .hero-caption{position:relative;width:fit-content;margin:0 16px 12px auto;padding:3px 11px;border-radius:999px;color:#eef6ea;font-size:.75rem;background:rgba(6,18,10,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .hero-caption-wrap{position:absolute;left:0;right:0;bottom:0;z-index:3;pointer-events:none}
@@ -508,11 +515,12 @@ footer .wrap{display:grid;gap:8px}
   background:color-mix(in srgb,var(--surface) 88%,transparent);
   backdrop-filter:blur(10px);border-top:1px solid var(--line);
 }
-.sticky-cta a{
-  display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;
-  background:var(--cta);color:#fff;text-decoration:none;border-radius:12px;
+.sticky-cta a,.sticky-cta .sticky-repair{
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;width:100%;
+  background:var(--cta);color:#fff;text-decoration:none;border-radius:12px;border:none;
   font-family:"Zen Maru Gothic","M PLUS 1p",sans-serif;font-weight:900;font-size:1.1rem;
 }
+.sticky-cta .sticky-repair{background:#8a918c;color:#f2f4f2;cursor:not-allowed}
 @media (max-width:720px){ .sticky-cta{display:block} footer{padding-bottom:130px} }
 html.js-scrollfx .sticky-cta:not(.is-visible){display:none}
 @media (max-width:720px){
@@ -590,11 +598,11 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
       しかもこの町は、まだ完成形じゃありません。遊んで気づいたことが、次のアップデートになります。
     </p>
     <div class="cta-row">
-      <a class="btn-play" href="https://yqd8c8frcn-dotcom.github.io/ichinoseki-open-world/" target="_blank" rel="noopener">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-        無料で今すぐ遊ぶ
-      </a>
-      <span class="cta-note">スマホ・PCのブラウザでそのまま起動します<br>スマホは横向きがおすすめ。<a href="#fullscreen" style="color:#ffd166;font-weight:700">全画面で遊ぶ方法はこちら</a></span>
+      <button type="button" class="btn-play is-repairing" disabled aria-disabled="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        修理中
+      </button>
+      <span class="cta-note">現在修理中のため、プレイできません。<br>再開までしばらくお待ちください。</span>
     </div>
    </div>
   </div>
@@ -943,11 +951,11 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
   <div class="final">
     <h2>あなたの希望の街は、ここから育つ。</h2>
     <p>まずは町を歩いてみよう。無料・インストール不要。リンクを開いたら、もう一関の町の中です。遊んで気づいたことを教えてくれたら——あなたのプレイとアドバイスで、あなたの希望の街になるかも！</p>
-    <a class="btn-play" href="https://yqd8c8frcn-dotcom.github.io/ichinoseki-open-world/" target="_blank" rel="noopener">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-      無料で今すぐ遊ぶ
-    </a>
-    <p class="url">プレイURL：<a href="https://yqd8c8frcn-dotcom.github.io/ichinoseki-open-world/" target="_blank" rel="noopener">https://yqd8c8frcn-dotcom.github.io/ichinoseki-open-world/</a></p>
+    <button type="button" class="btn-play is-repairing" disabled aria-disabled="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      修理中
+    </button>
+    <p class="url">現在修理中のため、プレイできません。再開までしばらくお待ちください。</p>
     <p class="url">遊んだら、<a href="#advice">アドバイスも送ってみてください</a>。ゲーム内のスマホ「開発者へ」からでもOKです。町が変わるかもしれません。</p>
   </div>
 
@@ -991,10 +999,10 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
 </footer>
 
 <div class="sticky-cta">
-  <a href="https://yqd8c8frcn-dotcom.github.io/ichinoseki-open-world/" target="_blank" rel="noopener">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-    無料で今すぐ遊ぶ
-  </a>
+  <button type="button" class="sticky-repair" disabled aria-disabled="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    修理中
+  </button>
 </div>
 
 <script>
@@ -1145,6 +1153,10 @@ var EN_TEXT = {
   "自由なオープンワールド": "free, GTA-like open world",
   "を探している人へ。 舞台は岩手県・一関をイメージした町。歩いて、車を運転して、仕事で稼いで、 人と話して、ときには警察に追われながら——この町で好きなように暮らせる、インストール不要の無料ブラウザゲームです。 しかもこの町は、まだ完成形じゃありません。遊んで気づいたことが、次のアップデートになります。": ". The setting is a town inspired by Ichinoseki, Iwate. Walk, drive, earn money at work, talk to people, and sometimes get chased by the police — live however you like in this free browser game, no installation needed. And this town isn't finished yet. What you notice while playing becomes the next update.",
   "無料で今すぐ遊ぶ": "Play free now",
+  "修理中": "Under repair",
+  "現在修理中のため、プレイできません。": "The game is currently under repair and cannot be played.",
+  "再開までしばらくお待ちください。": "Please wait until it reopens.",
+  "現在修理中のため、プレイできません。再開までしばらくお待ちください。": "The game is currently under repair and cannot be played. Please wait until it reopens.",
   "スマホ・PCのブラウザでそのまま起動します": "Launches right in your phone or PC browser",
   "スマホは横向きがおすすめ。": "On phones, landscape is best.",
   "全画面で遊ぶ方法はこちら": "How to play fullscreen",
