@@ -291,6 +291,7 @@ body:not(.started) #quality,body:not(.started) #prompt,body:not(.started) #speed
 body:not(.started) #steerBtns,body:not(.started) #pedalBtns,body:not(.started) #rideText,
 body:not(.started) #dialogue{display:none!important}
   #errBox{position:fixed;z-index:99;left:12px;right:12px;top:12px;background:#5c1414;color:#fff;padding:12px 16px;border-radius:10px;font-size:13px;display:none;white-space:pre-wrap;pointer-events:none}
+  #errBox button{pointer-events:auto}
   button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
   button:disabled{opacity:.55}
   .abtn,.chip,.choice,.buy,.closeBtn{touch-action:manipulation}
@@ -1093,7 +1094,7 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
   </div>
   <div id="controlsHint">スマホ：左スティックで移動（大きく倒すとダッシュ）／画面ドラッグでカメラ／ボタンで話す・攻撃<br>PC：WASD移動・Shiftで走る・Eで話す・Spaceでジャンプ・Pでスマホ・Vで視点切替<br>車はアクセル・ブレーキ・◀▶長押しで運転。建物はドアから入れる。時間は現実3分＝ゲーム内1時間。</div>
   <div id="privacyNote">天気は一関市の固定座標で現実の天気（Open-Meteo）を取得します。位置情報は取得しません。日付はゲーム内カレンダー（1年目4月1日開始）で進み、天気だけ現実の天気を反映します。時刻は現実3分＝ゲーム内1時間で進みます。セーブデータ（所持金・車・クエスト進捗など）はこの端末のブラウザ内に保存されます。「セーブコード」でSafariなど別の場所へ移すこともできます。</div>
-  <div id="buildStamp" data-no-i18n style="margin-top:8px;font-size:11px;opacity:.65">表示修正版 2026-12-17b（スマホ横向き表示・電車の壁を根本修正）</div>
+  <div id="buildStamp" data-no-i18n style="margin-top:8px;font-size:11px;opacity:.65">安定版 2026-12-17c（自動再起動を廃止・エラーでも止まらない）</div>
 </div>
 
 </div>
@@ -1939,7 +1940,9 @@ function setLanguage(l){
 
 var _errShownAt=0,_errHideTimer=null;
 function showFriendlyError(err){
-  try{console.error(err)}catch(e){}
+  if(Date.now()-(typeof _errLoggedAt!=="undefined"?_errLoggedAt:0)>2000){
+    try{console.error(err)}catch(e){}}
+  if(typeof _errBoxPersistent!=="undefined"&&_errBoxPersistent)return;
   var now=Date.now();
   if(now-_errShownAt<8000)return;
   _errShownAt=now;
@@ -1950,21 +1953,17 @@ function showFriendlyError(err){
   if(_errHideTimer)clearTimeout(_errHideTimer);
   _errHideTimer=setTimeout(function(){b.style.display="none"},4500);
 }
-/* クラッシュ時の自動リスタート：エラーが起きたらセーブして再読み込みし、
-   セーブデータから続きを自動で再開する。短時間に繰り返す場合は
-   無限ループにならないよう止めて案内を出す（記録はタブを閉じるまで保持）。 */
-var CRASH_LOG_KEY="openworld-rpg-crash-restarts-v1";
+/* エラー時の扱い：自動では絶対に再読み込みしない。
+   以前はエラー1回でセーブ→再読み込み→続きから再開していたため、
+   同じ状態で同じエラーが起きると「接続→エラー→リスタート」を
+   断続的に繰り返してしまった（再開先のセーブが原因の状態そのもの）。
+   今はその場で遊び続けられるようにし、繰り返す場合だけ
+   手動再読み込みのボタンを出す（押すかどうかはプレイヤーが決める）。 */
 var CRASH_AUTO_KEY="openworld-rpg-crash-auto-continue-v1";
-var _crashRestarting=false,_crashStopped=false;
-function crashRestartLog(){
-  try{
-    var raw=sessionStorage.getItem(CRASH_LOG_KEY);
-    var arr=raw?JSON.parse(raw):[];
-    if(!Array.isArray(arr))return[];
-    var now=Date.now();
-    return arr.filter(function(t){return typeof t==="number"&&now-t<120000});
-  }catch(e){return[]}
-}
+var _errTimes=[],_errConsecutive=0,_errBoxPersistent=false,_errBoxSnoozeUntil=0;
+var _glContextLost=false,_glDegraded=false,_glLostTimer=null,_glBoxShown=false;
+/* 旧版の自動再起動の記録が残っていても二度と使わない */
+try{sessionStorage.removeItem("openworld-rpg-crash-restarts-v1")}catch(e){}
 function isBenignError(err){
   var msg=String((err&&err.message)||err||"");
   var name=String((err&&err.name)||"");
@@ -1973,52 +1972,96 @@ function isBenignError(err){
   if(name==="AbortError"||name==="NotAllowedError")return true;
   return false;
 }
-function showCrashStopped(){
-  _crashStopped=true;
-  try{sessionStorage.removeItem(CRASH_AUTO_KEY)}catch(e){}
-  var b=document.getElementById("errBox");
-  if(!b)return;
-  if(_errHideTimer)clearTimeout(_errHideTimer);
-  b.style.display="block";
-  b.innerHTML="ごめんね、不具合が繰り返し起きているため、自動再起動を止めました。"+
-    "セーブデータは残っています。少し時間をおいてから手動で再読み込みするか、"+
-    "ブラウザを再起動して開き直してみてください。直らない場合は、"+
-    "スマホの「開発者へ」から状況を教えてください。"+
-    '<div style="margin-top:10px"><button id="crashReloadBtn" '+
-    'style="background:#ffd23f;color:#201a00;border:none;border-radius:999px;'+
-    'padding:9px 18px;font-weight:900;font-size:13px;cursor:pointer">手動で再読み込みする</button></div>';
-  var btn=document.getElementById("crashReloadBtn");
-  if(btn)btn.addEventListener("click",function(){
-    try{sessionStorage.removeItem(CRASH_LOG_KEY);
-      sessionStorage.setItem(CRASH_AUTO_KEY,"1")}catch(e){}
-    location.reload();
-  });
-}
-function handleCrash(err,source){
-  try{console.error("crash",source,err)}catch(e){}
-  if(_crashRestarting||_crashStopped)return;
-  if(isBenignError(err)){showFriendlyError(err);return}
-  var log=crashRestartLog();
-  if(log.length>=3){showCrashStopped();return}
-  _crashRestarting=true;
-  log.push(Date.now());
-  try{
-    sessionStorage.setItem(CRASH_LOG_KEY,JSON.stringify(log));
-    sessionStorage.setItem(CRASH_AUTO_KEY,"1");
-  }catch(e){}
-  /* 続きから再開できるよう、今の状態をセーブしてから再起動する */
+function noteFrameOk(){_errConsecutive=0}
+function manualReload(){
+  /* 続きから再開できるよう、今の状態をセーブしてから再読み込みする */
   try{
     if(typeof S!=="undefined"&&S&&S.started&&!S.saveOff&&
        typeof saveGame==="function")saveGame(false);
   }catch(e){}
+  try{sessionStorage.setItem(CRASH_AUTO_KEY,"1")}catch(e){}
+  location.reload();
+}
+function showManualReloadBox(msg){
+  if(_errBoxPersistent||Date.now()<_errBoxSnoozeUntil)return;
   var b=document.getElementById("errBox");
-  if(b){
-    if(_errHideTimer)clearTimeout(_errHideTimer);
-    b.style.display="block";
-    b.textContent="ごめんね、不具合が起きたので自動で再起動します。"+
-      "セーブデータから続きを再開します…";
+  if(!b)return;
+  _errBoxPersistent=true;
+  if(_errHideTimer)clearTimeout(_errHideTimer);
+  b.style.display="block";
+  b.innerHTML=msg+
+    '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'+
+    '<button id="crashReloadBtn" '+
+    'style="background:#ffd23f;color:#201a00;border:none;border-radius:999px;'+
+    'padding:9px 18px;font-weight:900;font-size:13px;cursor:pointer">手動で再読み込みする</button>'+
+    '<button id="crashDismissBtn" '+
+    'style="background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;'+
+    'padding:9px 18px;font-weight:800;font-size:13px;cursor:pointer">そのまま続ける</button></div>';
+  var btn=document.getElementById("crashReloadBtn");
+  if(btn)btn.addEventListener("click",manualReload);
+  var dis=document.getElementById("crashDismissBtn");
+  if(dis)dis.addEventListener("click",function(){
+    _errBoxPersistent=false;_glBoxShown=false;
+    _errTimes=[];_errConsecutive=0;
+    _errBoxSnoozeUntil=Date.now()+120000;
+    b.style.display="none";
+  });
+}
+var _errLoggedAt=0;
+function handleCrash(err,source){
+  /* 同じエラーが毎フレーム起きても、ログ出力自体で重くならないよう間引く */
+  var _nowLog=Date.now();
+  if(_nowLog-_errLoggedAt>2000){_errLoggedAt=_nowLog;
+    try{console.error("error",source,err)}catch(e){}}
+  if(isBenignError(err)){showFriendlyError(err);return}
+  var now=Date.now();
+  _errTimes.push(now);
+  _errTimes=_errTimes.filter(function(t){return now-t<60000});
+  if(source==="frame"||source==="render")_errConsecutive++;
+  /* 町の構築で失敗した・同じエラーが延々と続く場合だけ、手動再読み込みを案内する。
+     それ以外は短いお知らせだけ出して、そのまま遊び続けられるようにする。 */
+  if(source==="build"||_errConsecutive>=240||_errTimes.length>=300){
+    showManualReloadBox("ごめんね、不具合が繰り返し起きているよ。"+
+      "自動では再起動しないので、このまま遊び続けても大丈夫。"+
+      "動きがおかしいままなら、手動で再読み込みするとセーブデータから続きを再開できるよ。");
+    return;
   }
-  setTimeout(function(){location.reload()},900);
+  showFriendlyError(err);
+}
+/* WebGLコンテキスト喪失（GPUメモリ不足など）：再読み込みせず、
+   ブラウザが自動で復帰させるのを待つ。復帰後は解像度と影だけ落として
+   再発を防ぐ（人・車・建物などの表示は減らさない）。 */
+function handleGlContextLost(e){
+  try{e.preventDefault()}catch(err){}
+  _glContextLost=true;_glDegraded=true;
+  try{console.error("WebGL context lost")}catch(err){}
+  _glBoxShown=true;
+  showManualReloadBox("画面の描画が一時的に止まったよ。自動で戻るのを待っているところ（再起動はしないよ）。"+
+    "しばらく待っても戻らないときは、手動で再読み込みしてね。");
+  if(_glLostTimer)clearTimeout(_glLostTimer);
+  _glLostTimer=setTimeout(function(){
+    if(_glContextLost&&_glBoxShown&&_errBoxPersistent){
+      var b=document.getElementById("errBox");
+      if(b&&b.firstChild)b.firstChild.textContent=
+        "画面の描画がまだ戻っていないよ。手動で再読み込みすると、セーブデータから続きを再開できるよ。";
+    }
+  },12000);
+}
+function handleGlContextRestored(){
+  _glContextLost=false;
+  if(_glLostTimer){clearTimeout(_glLostTimer);_glLostTimer=null}
+  _errTimes=[];_errConsecutive=0;
+  if(_glBoxShown){
+    _glBoxShown=false;_errBoxPersistent=false;
+    var b=document.getElementById("errBox");
+    if(b)b.style.display="none";
+  }
+  try{
+    if(typeof _appliedQualityKey!=="undefined")_appliedQualityKey="";
+    if(typeof applyQuality==="function")applyQuality();
+    if(typeof renderer!=="undefined"&&renderer)renderer.shadowMap.needsUpdate=true;
+    if(typeof toast==="function")toast("画面が戻ったよ（安定のため解像度だけ少し下げた）","#7ee787");
+  }catch(err){}
 }
 window.addEventListener("error",function(e){
   handleCrash(e.error||e.message||e.type,"error")});
@@ -2257,6 +2300,8 @@ try{
     var _dbg=_probe.getExtension("WEBGL_debug_renderer_info");
     var _rn=_dbg?String(_probe.getParameter(_dbg.UNMASKED_RENDERER_WEBGL)):"";
     _softwareGLPre=/swiftshader|llvmpipe|software|angle \(google/i.test(_rn);
+    var _lose=_probe.getExtension("WEBGL_lose_context");
+    if(_lose)_lose.loseContext();
   }
 }catch(e){}
 var _savedQualityMode="";try{_savedQualityMode=localStorage.getItem("ichinoseki-days-quality")||""}catch(e){}
@@ -2266,8 +2311,8 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 $("game").appendChild(renderer.domElement);
-renderer.domElement.addEventListener("webglcontextlost",function(e){
-  e.preventDefault();handleCrash(new Error("WebGL context lost"),"webgl")});
+renderer.domElement.addEventListener("webglcontextlost",handleGlContextLost);
+renderer.domElement.addEventListener("webglcontextrestored",handleGlContextRestored);
 var IS_SOFTWARE_GL=_softwareGLPre;
 try{
   var glCtx=renderer.getContext();
@@ -2306,6 +2351,7 @@ camera.updateProjectionMatrix();
 if(!IS_SOFTWARE_GL&&THREE.RoomEnvironment&&THREE.PMREMGenerator){
   var pmrem=new THREE.PMREMGenerator(renderer);
   scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+  pmrem.dispose();
 }
 var hemi=new THREE.HemisphereLight(0xbfd9ee,0x5d7a4a,0.85);scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xfff2d8,2.6);
@@ -18247,7 +18293,7 @@ body:"Q. お金がなくなった\n"+
 "Q. 燃料切れで車が止まった\n"+
 "A. 止まったまま運転画面の「出張給油」ボタン（10L・出張料込み¥3,500）を押すか、降りて歩いてガソリンスタンドへ。燃料切れの車は呼び出しもできません。残量が少なくなったら早めに給油を。\n\n"+
 "Q. 不具合で画面が止まった／真っ暗になった\n"+
-"A. エラーが起きると自動で再起動して、セーブデータから続きを再開します。短時間に繰り返す場合は自動再起動を止めて案内を出すので、手動で再読み込みするかブラウザを開き直してください。\n\n"+
+"A. エラーが起きても自動では再起動しません。そのまま遊び続けられます。繰り返し起きる場合は案内が出るので、動きがおかしいままなら「手動で再読み込みする」を押してください。セーブデータから続きを再開できます。\n\n"+
 "Q. お店に入れない\n"+
 "A. 営業時間外か定休日かもしれません。看板や地図で営業時間と定休日を確認。コンビニは24時間・年中無休、駅も年中無休です。学校は土日休校です。\n\n"+
 "Q. 体調が悪い\n"+
@@ -27115,6 +27161,7 @@ function applyQuality(){
   S.quality=effectiveQualityIndex();
   var q=QUALITY[S.quality];
   var pr=Math.min(window.devicePixelRatio||1,q.pr);
+  if(_glDegraded)pr=Math.min(pr,1);   /* コンテキスト喪失後は解像度だけ落として再発を防ぐ */
   /* GPUが無い環境（ソフトウェア描画）だけ解像度をさらに下げる。実機の表示は変えない */
   if(typeof IS_SOFTWARE_GL!=="undefined"&&IS_SOFTWARE_GL)pr=Math.min(pr,0.6);
   var ls=logicalSize();
@@ -27124,7 +27171,7 @@ function applyQuality(){
      キャンバスの実寸と投影の回転が変わるため）。 */
   var key=S.quality+"|"+window.innerWidth+"x"+window.innerHeight+"|"+
     (isPortraitRotated()?(document.body.classList.contains("flip")?"pf":"p"):"l")+
-    "|"+pr.toFixed(3);
+    "|"+pr.toFixed(3)+(_glDegraded?"|g":"");
   if(key===_appliedQualityKey)return;
   _appliedQualityKey=key;
   renderer.setPixelRatio(pr);
@@ -27132,8 +27179,9 @@ function applyQuality(){
   camera.aspect=ls.w/ls.h;
   camera.far=q.fog+180;camera.updateProjectionMatrix();
   scene.fog.far=q.fog;scene.fog.near=q.fog*0.28;
-  if(sun.shadow.mapSize.x!==q.shadow){
-    sun.shadow.mapSize.set(q.shadow,q.shadow);
+  var shadowSize=_glDegraded?Math.min(q.shadow,1024):q.shadow;
+  if(sun.shadow.mapSize.x!==shadowSize){
+    sun.shadow.mapSize.set(shadowSize,shadowSize);
     if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
   }
   try{localStorage.setItem("ichinoseki-days-quality",S.qualityMode)}catch(e){}
@@ -27144,7 +27192,10 @@ function applyQuality(){
 }
 try{
   var _conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
-  if(_conn&&_conn.addEventListener)_conn.addEventListener("change",function(){applyQuality()});
+  var _connT=null;
+  if(_conn&&_conn.addEventListener)_conn.addEventListener("change",function(){
+    /* 接続種別が短時間に行き来しても画質を切り替え続けないよう、落ち着いてから反映する */
+    clearTimeout(_connT);_connT=setTimeout(applyQuality,4000)});
 }catch(e){}
 var _resizeT=null;
 function applyQualitySoon(){
@@ -27400,45 +27451,47 @@ if(!S.started){
   dt=preStartAcc;preStartAcc=0;
 }
 elapsed+=dt;
-    if(S.driving)updateDriving(dt);else if(player)updatePlayer(dt);
-    updateInside();
-    updateNPCs(dt);
-    updatePark(dt);
-    updateTrafficAndTrain(dt);
-    updateTrain(dt);
-    updateTaxi(dt);
-    updateBus(dt);
-    updateGun(dt);
+    try{if(S.driving)updateDriving(dt);else if(player)updatePlayer(dt);}catch(err){handleCrash(err,"frame")}
+    try{updateInside();}catch(err){handleCrash(err,"frame")}
+    try{updateNPCs(dt);}catch(err){handleCrash(err,"frame")}
+    try{updatePark(dt);}catch(err){handleCrash(err,"frame")}
+    try{updateTrafficAndTrain(dt);}catch(err){handleCrash(err,"frame")}
+    try{updateTrain(dt);}catch(err){handleCrash(err,"frame")}
+    try{updateTaxi(dt);}catch(err){handleCrash(err,"frame")}
+    try{updateBus(dt);}catch(err){handleCrash(err,"frame")}
+    try{updateGun(dt);}catch(err){handleCrash(err,"frame")}
     /* 周辺システムは15Hzで十分。移動・当たり判定・時計は毎ステップ進める */
     ambientAcc+=dt;
     if(ambientAcc>=(S.quality>=3?1/8:S.quality===2?1/10:1/15)){
       var adt=ambientAcc;ambientAcc=0;
-      updateRoute(adt);
-      updateSubEvent(adt);
-      updateNightCrime(adt);
-      updateTracers(adt);
-      updateNpcTransitSpawner(adt);
-      updateSignals(adt);
-      updatePopulation(adt);
-      updateCrimeProfile(adt);
-      updateLife(adt);
-      updateMessages(adt);
-      updateCarSummon(adt);
-      updateHealth(adt);
-      updateWeatherFx(adt);
-      updateAmbient(adt);
-      updateChatter(adt);
-      updateTv(adt);
+      try{updateRoute(adt);}catch(err){handleCrash(err,"frame")}
+      try{updateSubEvent(adt);}catch(err){handleCrash(err,"frame")}
+      try{updateNightCrime(adt);}catch(err){handleCrash(err,"frame")}
+      try{updateTracers(adt);}catch(err){handleCrash(err,"frame")}
+      try{updateNpcTransitSpawner(adt);}catch(err){handleCrash(err,"frame")}
+      try{updateSignals(adt);}catch(err){handleCrash(err,"frame")}
+      try{updatePopulation(adt);}catch(err){handleCrash(err,"frame")}
+      try{updateCrimeProfile(adt);}catch(err){handleCrash(err,"frame")}
+      try{updateLife(adt);}catch(err){handleCrash(err,"frame")}
+      try{updateMessages(adt);}catch(err){handleCrash(err,"frame")}
+      try{updateCarSummon(adt);}catch(err){handleCrash(err,"frame")}
+      try{updateHealth(adt);}catch(err){handleCrash(err,"frame")}
+      try{updateWeatherFx(adt);}catch(err){handleCrash(err,"frame")}
+      try{updateAmbient(adt);}catch(err){handleCrash(err,"frame")}
+      try{updateChatter(adt);}catch(err){handleCrash(err,"frame")}
+      try{updateTv(adt);}catch(err){handleCrash(err,"frame")}
     }
     promptTimer-=dt;
-    if(promptTimer<=0){promptTimer=S.quality>=3?0.14:S.quality===2?0.1:0.07;updateMarkersAndPrompt()}
-    else updateMarkerVisuals();
-    updateEnvironment(dt);
-    updateCamera(dt);
+    try{
+      if(promptTimer<=0){promptTimer=S.quality>=3?0.14:S.quality===2?0.1:0.07;updateMarkersAndPrompt()}
+      else updateMarkerVisuals();
+    }catch(err){handleCrash(err,"frame")}
+    try{updateEnvironment(dt);}catch(err){handleCrash(err,"frame")}
+    try{updateCamera(dt);}catch(err){handleCrash(err,"frame")}
     mmTimer-=dt;
     if(mmTimer<=0){
       mmTimer=S.quality>=3?0.35:S.quality===2?0.25:0.15;
-      if(S.started&&!S.panelOpen)drawMinimap();
+      if(S.started&&!S.panelOpen){try{drawMinimap()}catch(err){handleCrash(err,"frame")}}
     }
     hudTimer-=dt;
 if(hudTimer<=0){hudTimer=S.quality>=3?0.5:0.25;
@@ -27476,6 +27529,7 @@ function frame(){
   requestAnimationFrame(frame);
   var now=performance.now();
   if(document.hidden){lastFrameTime=now;return}
+  if(_glContextLost){lastFrameTime=now;return}   /* 復帰まで静かに待つ（再読み込みしない） */
   /* フレームレート上限：高画質60 / 低画質45 / 省電力30fps。
      スマホ画面を開いている間と開始前はさらに落とす。 */
   var _q=QUALITY[S.quality]||QUALITY[0];
@@ -27488,7 +27542,7 @@ function frame(){
   var _interval=1000/_fpsCap;
   if(now<nextRenderAt-1)return;
   nextRenderAt=(now-nextRenderAt>_interval)?now+_interval:nextRenderAt+_interval;
-  updatePlayTime();
+  try{updatePlayTime()}catch(err){handleCrash(err,"frame")}
   frameCount++;
   var frameDt=(now-lastFrameTime)/1000;lastFrameTime=now;
   if(!(frameDt>0))frameDt=0;
@@ -27496,6 +27550,7 @@ function frame(){
   simAcc+=frameDt;
   var steps=0;
   var frameStart=performance.now();
+  var _simOk=true,_renderOk=true;
   try{
     while(simAcc>=1/60&&steps<24){
       stepSimulation(1/60);
@@ -27504,10 +27559,11 @@ function frame(){
     }
     if(simAcc>0.25)simAcc=0.25;   /* 処理落ちが続くときは借金を捨てて固まらないようにする */
   }catch(err){
+    _simOk=false;
     simAcc=0;
     handleCrash(err,"frame");
   }
-  if(steps===0&&frameCount>2)return;
+  if(steps===0&&frameCount>2&&_simOk)return;
   /* 距離カリングはしない。全ての物を常時表示する（軽量化より表示の完全性を優先）。
      画面外の物を省く視錐台カリングだけは three.js の標準動作に任せる。 */
   if(frameCount%((QUALITY[S.quality]||QUALITY[0]).shadowEvery||2)===0)
@@ -27516,8 +27572,10 @@ function frame(){
     renderer.render(scene,camera);
     if(S.photoPending){S.photoPending=false;capturePhoto()}
   }catch(err){
+    _renderOk=false;
     handleCrash(err,"render");
   }
+  if(_simOk&&_renderOk)noteFrameOk();
   /* 動的解像度は使わない。解像度は画質設定の値で固定する
      （setPixelRatio のたびに描画バッファが作り直されて画面が点滅していたため）。 */
 }
@@ -27548,14 +27606,14 @@ setTimeout(function(){
     });
     lastFrameTime=performance.now();
     frame();
-    /* クラッシュ後の自動再起動なら、セーブデータから続きを自動で再開する */
+    /* 手動再読み込み・言語切替のあとなら、セーブデータから続きを自動で再開する */
     try{
       if(sessionStorage.getItem(CRASH_AUTO_KEY)==="1"){
         sessionStorage.removeItem(CRASH_AUTO_KEY);
         if(pendingSave){
           setTimeout(function(){
             if(!S.started)$("continueBtn").click();
-            toast("自動で再起動して、セーブデータから続きを再開した","#7ee787");
+            toast("セーブデータから続きを再開した","#7ee787");
           },350);
         }
       }
