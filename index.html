@@ -1399,6 +1399,8 @@ Object.assign(I18N_EXTRA,{
 "Titles affect how townspeople treat you. Good titles bring politer greetings, faster affinity gains, and slightly lower shop prices. Bad titles make people wary, slow affinity gains, and raise shop prices.",
 "悪い称号は付いていません。犯罪・迷惑行為・延滞・無断欠席・危険運転・仕事の辞め癖で付きます。":
 "You have no bad titles. They come from crime, nuisance behavior, late fees, unexcused absences, reckless driving, and quitting jobs.",
+"過去の悪い称号は記録として残っていますが、今は警戒されていません。善行を積むと称号の数値も下がっていきます。":
+"Your past bad titles remain on record, but nobody is wary of you now. Good deeds will bring those numbers down too.",
 "いつも町のためにありがとうございます":"Thank you for everything you do for the town",
 "あなたの活躍、うわさになってますよ":"Word of what you've done is going around town",
 "あまり近づかないでください":"Please don't come any closer","警戒してますからね":"I'm keeping an eye on you",
@@ -1427,8 +1429,8 @@ Object.assign(I18N_EXTRA,{
 "· With many good titles, townspeople greet you more politely, affinity rises faster, and shop prices drop slightly.",
 "【マイナスの称号】犯罪（要注意人物→町の厄介者→危険人物→指名手配級→町の恐怖）、迷惑行為、借金・延滞、サボり、危険運転、仕事放棄の6分野。":
 "[Negative titles] Six fields: crime (Person of Interest → Town Troublemaker → Dangerous Person → Most-Wanted Level → Terror of the Town), nuisance behavior, debt and late fees, skipping, reckless driving, and quitting jobs.",
-"・悪い称号が付くと街の人に警戒され、好感度が上がりにくく、店の値段も高くなります。善行や真面目な暮らしで信頼を取り戻しましょう。":
-"· Bad titles make townspeople wary, slow affinity gains, and raise shop prices. Earn trust back through good deeds and an honest life."
+"・悪い称号が付くと街の人に警戒され、好感度が上がりにくく、店の値段も高くなります。善行や真面目な暮らしで信頼を取り戻しましょう。犯罪指数が下がって「善良な市民」に戻れば、過去の称号で警戒されることはなくなります。":
+"· Bad titles make townspeople wary, slow affinity gains, and raise shop prices. Earn trust back through good deeds and an honest life. Once your crime score drops back to “good citizen”, past titles no longer make anyone wary of you."
 });
 
 /* ---- 英語表記の細かな誤訳修正（スマホ内中心：用語統一・主語・ボタン表記） ---- */
@@ -9734,18 +9736,23 @@ tiers:[[10,"運動好き"],[30,"トレーニー"],[70,"筋トレの達人"],[140
 {id:"explore",label:"探索",unit:"種発見",value:function(){return subProgress().found},
 tiers:[[4,"町歩き好き"],[8,"探索者"],[12,"町の探検家"],[14,"発見の達人"],[16,"一関を知り尽くした者"]]}
 ];
+/* マイナスの称号は「今の状態」で判定する。以前は生涯累計（借金は過去最高額）
+   だったため、一度付くと二度と消えず、犯罪指数が下がって「善良な市民」に
+   戻っても「町の迷惑者」などと警戒され続けた。善行・返済・出席・仕事で
+   数値が下がり、称号も外れるようにする。 */
+function goodDeedCount(){return (S.crimeProfile&&S.crimeProfile.goodDeeds)||0}
 var NEGATIVE_TITLES=[
 {id:"crime",label:"犯罪",unit:"点",value:function(){return Math.round(S.crimeProfile.score||0)},
 tiers:[[12,"要注意人物"],[30,"町の厄介者"],[50,"危険人物"],[70,"指名手配級"],[90,"町の恐怖"]]},
-{id:"nuisance",label:"迷惑行為",unit:"回",value:function(){return (S.photoOffenses||0)+crimeCountOf("damage")+crimeCountOf("photo")},
+{id:"nuisance",label:"迷惑行為",unit:"回",value:function(){return Math.max(0,(S.photoOffenses||0)+crimeCountOf("damage")+crimeCountOf("photo")-goodDeedCount())},
 tiers:[[3,"迷惑な人"],[8,"町の迷惑者"],[18,"トラブルメーカー"],[35,"厄介者筆頭"],[60,"町の災難"]]},
-{id:"debt",label:"借金・延滞",unit:"円",value:function(){currentDebtYen();return records().peakDebt},
+{id:"debt",label:"借金・延滞",unit:"円",value:function(){return Math.floor(currentDebtYen())},
 tiers:[[300,"支払い遅れ気味"],[1000,"延滞常習者"],[2000,"借金まみれ"],[3500,"取り立て注意"],[6000,"町の借金王"]]},
-{id:"skip",label:"サボり",unit:"回",value:function(){return records().unexcusedAbsences},
+{id:"skip",label:"サボり",unit:"回",value:function(){return Math.max(0,records().unexcusedAbsences-Math.floor((S.schoolStreak||0)/3))},
 tiers:[[3,"サボり気味"],[7,"サボり魔"],[15,"欠席常習者"],[30,"姿を見せない人"],[50,"伝説のサボり屋"]]},
-{id:"driveBad",label:"危険運転",unit:"回",value:function(){return crimeCountOf("signal")+crimeCountOf("damage")},
+{id:"driveBad",label:"危険運転",unit:"回",value:function(){return Math.max(0,crimeCountOf("signal")+crimeCountOf("damage")-goodDeedCount())},
 tiers:[[5,"荒い運転"],[15,"危険ドライバー"],[35,"暴走気味"],[70,"街道の恐怖"],[120,"指名手配ドライバー"]]},
-{id:"jobQuit",label:"仕事放棄",unit:"回",value:function(){return records().jobQuits},
+{id:"jobQuit",label:"仕事放棄",unit:"回",value:function(){return Math.max(0,records().jobQuits-Math.floor(records().jobsDone/10))},
 tiers:[[2,"仕事が続かない人"],[4,"転職魔"],[7,"辞め癖の人"],[12,"仕事放棄常習者"],[20,"伝説の辞め屋"]]}
 ];
 function titleTierOf(def){
@@ -9762,7 +9769,13 @@ var pos=activityTitleStates(),neg=negativeTitleStates();
 var posSum=0,posBest=null;
 pos.forEach(function(s){posSum+=s.tier;if(s.tier>0&&(!posBest||s.tier>posBest.tier))posBest=s});
 var negTier=0,negWorst=null;
-neg.forEach(function(s){if(s.tier>negTier){negTier=s.tier;negWorst=s}});
+/* 犯罪指数が下がって「善良な市民」に戻っている間は、過去の犯罪・迷惑行為・
+   危険運転の称号では警戒されない（挨拶・好感度・値段に響かない）。
+   借金・延滞など今も続いているものだけが対応に響く。 */
+var forgiven=(typeof crimeLevel==="function"&&crimeLevel()===0);
+neg.forEach(function(s){
+if(forgiven&&(s.def.id==="crime"||s.def.id==="nuisance"||s.def.id==="driveBad"))return;
+if(s.tier>negTier){negTier=s.tier;negWorst=s}});
 return{posSum:posSum,posBest:posBest,negTier:negTier,negWorst:negWorst,
 affinityMult:clamp(1+Math.min(0.30,posSum*0.01)-negTier*0.12,0.30,1.30),
 priceMult:1+negTier*0.04-Math.min(0.05,posSum*0.002)};
@@ -9804,15 +9817,19 @@ return '<div class="tx-row"><span>'+esc(s.def.label)+
 }).join("");
 }
 var rep=reputationInfo();
+var negStates=negativeTitleStates();
+var anyNeg=negStates.some(function(s){return s.tier>0});
 var effect="称号は街の人の対応に反映されます。良い称号が多いと挨拶が丁寧になり、好感度が上がりやすく、店の値段も少し安くなります。悪い称号が付くと警戒され、好感度が上がりにくく、店の値段も高くなります。";
 return '<div class="ph-card"><p class="ph-h">活動ごとの称号</p>'+
 rows(activityTitleStates(),false)+
 '<p style="font-size:12.5px;color:#4a5864;line-height:1.65;margin:8px 0 0">'+effect+"</p></div>"+
 '<div class="ph-card"><p class="ph-h">マイナスの称号</p>'+
-rows(negativeTitleStates(),true)+
+rows(negStates,true)+
 '<p style="font-size:12.5px;color:#4a5864;line-height:1.65;margin:8px 0 0">'+
 (rep.negTier>0
 ?"今は「"+esc(rep.negWorst.current)+"」として警戒されています。善行や真面目な暮らしで犯罪指数を下げ、延滞料金を払い、無断欠席をなくすと、少しずつ信頼を取り戻せます。"
+:anyNeg
+?"過去の悪い称号は記録として残っていますが、今は警戒されていません。善行を積むと称号の数値も下がっていきます。"
 :"悪い称号は付いていません。犯罪・迷惑行為・延滞・無断欠席・危険運転・仕事の辞め癖で付きます。")+
 "</p></div>";
 }
@@ -21256,7 +21273,7 @@ body:"Q. お金がなくなった\n"+
 "【活動ごとの称号】夜の犯罪者撃退（町の見回り→自警団→夜の守護者→夜警の英雄→一関の夜明け）、仕事、勉強、釣り、慈善、運転、友達作り、イベント参加、写真、食事、運動、探索の12分野。\n"+
 "・良い称号が多いと、街の人の挨拶が丁寧になり、好感度が上がりやすく、店の値段も少し安くなります。\n\n"+
 "【マイナスの称号】犯罪（要注意人物→町の厄介者→危険人物→指名手配級→町の恐怖）、迷惑行為、借金・延滞、サボり、危険運転、仕事放棄の6分野。\n"+
-"・悪い称号が付くと街の人に警戒され、好感度が上がりにくく、店の値段も高くなります。善行や真面目な暮らしで信頼を取り戻しましょう。"},
+"・悪い称号が付くと街の人に警戒され、好感度が上がりにくく、店の値段も高くなります。善行や真面目な暮らしで信頼を取り戻しましょう。犯罪指数が下がって「善良な市民」に戻れば、過去の称号で警戒されることはなくなります。"},
 {id:"election",icon:"選",color:"#b01e1e",title:"選挙・市長・カレンダー",sub:"30日ごとの市長選挙とイベント",
  body:"・市民は1,000人。市長選挙は30日ごとで、投票日の7日前から選挙期間です。\n"+
  "・18歳から選挙権、20歳から立候補できます。投票は学校の体育館です。\n"+
