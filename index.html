@@ -177,14 +177,45 @@
   /* 銃砲店：銃ごとの画像付きカード */
   #gunPanel{width:min(520px,calc(var(--sw)*0.94))}
   .gunRow{flex-direction:column;align-items:stretch;gap:8px;padding:14px 4px}
-  .gunArt{height:98px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.16);
-    background:radial-gradient(120% 150% at 50% 0%,#33445a 0%,#1c2836 55%,#121c28 100%)}
+  /* 画像枠は銃の長さに合わせた横長比率。固定高さだと短い銃が小さく、
+     長い銃は上下に余白が出てばらつくため、比率でそろえる。
+     台座は中間の明るさにして、黒い銃も淡い色の銃も輪郭が立つようにする */
+  .gunArt{aspect-ratio:3/1;max-height:168px;border-radius:10px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.16);padding:8px;box-sizing:border-box;
+    background:radial-gradient(120% 150% at 50% 0%,#7d92a8 0%,#52687c 55%,#35485c 100%)}
+  .gunArt.short{aspect-ratio:2.15/1}
   .gunArt svg{display:block;width:100%;height:100%}
-  /* 実写（背景透明の切り抜き）は明るめの台座に大きく見せる。黒い銃でも輪郭が立つ */
-  .gunArt:has(img.gunImg){height:154px;padding:8px;box-sizing:border-box;
-    background:radial-gradient(120% 150% at 50% 0%,#aebfd0 0%,#71869c 55%,#4c5f73 100%)}
   .gunArt img.gunImg{display:block;width:100%;height:100%;object-fit:contain;
     filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+  /* 散弾銃の画像は淡い青灰色で台座に溶けるため、少し締めて見せる */
+  .gunArt img.gunImg-shotgun{filter:drop-shadow(0 6px 8px rgba(0,0,0,.45)) contrast(1.3) brightness(.88) saturate(1.25)}
+  /* 武器ホイール：素手・木刀・所持している銃を円形に並べて選ぶ */
+  #weaponWheel{position:fixed;inset:0;z-index:44;display:none;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at center,rgba(6,12,20,.42) 0%,rgba(6,12,20,.78) 100%)}
+  #weaponWheelRing{position:relative;width:min(calc(var(--sw)*0.94),calc(var(--sh)*0.94),480px);
+    aspect-ratio:1/1;border-radius:50%;
+    background:radial-gradient(circle,transparent 0 31%,rgba(10,20,32,.55) 32%,rgba(10,20,32,.55) 49%,transparent 50%);
+    border:1px solid rgba(255,255,255,.18)}
+  .ww-item{position:absolute;left:50%;top:50%;width:104px;min-height:62px;padding:6px 6px 5px;
+    transform:translate(-50%,-50%);background:rgba(10,20,32,.88);color:#fff;
+    border:1.5px solid rgba(255,255,255,.4);border-radius:14px;cursor:pointer;
+    font-family:inherit;font-weight:800;font-size:12.5px;line-height:1.3;text-align:center;
+    box-shadow:0 6px 18px rgba(0,0,0,.5);touch-action:manipulation}
+  .ww-item:active{background:rgba(255,210,63,.5)}
+  .ww-item.current{border-color:#ffd23f;background:rgba(64,50,4,.92);color:#ffe89a}
+  /* 将来の武器追加用の空きスロット */
+  .ww-item.ww-empty{border-style:dashed;border-color:rgba(255,255,255,.28);font-size:11px;
+    background:rgba(10,20,32,.45);color:rgba(255,255,255,.55);cursor:default;box-shadow:none}
+  .ww-item.ww-empty:active{background:rgba(10,20,32,.45)}
+  .ww-item img{display:block;width:100%;height:34px;object-fit:contain;margin:0 auto 2px;
+    filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+  .ww-item .ww-sub{display:block;font-size:10px;font-weight:700;opacity:.85;margin-top:1px}
+  #weaponWheelCenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:104px;height:104px;border-radius:50%;background:rgba(10,20,32,.9);color:#fff;
+    border:1.5px solid rgba(255,255,255,.45);cursor:pointer;font-family:inherit;
+    font-weight:800;font-size:12.5px;line-height:1.45;padding:8px;touch-action:manipulation}
+  #weaponWheelCenter .ww-cur{display:block;color:#ffd23f;font-size:14px;overflow-wrap:anywhere}
+  #weaponWheelCenter .ww-close{display:block;font-size:10.5px;opacity:.85;margin-top:3px}
   .gunHead{display:flex;align-items:baseline;gap:10px}
   .gunHead .nm{flex:1;min-width:0;font-weight:800;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
   .gunHead .pr{color:#7ee787;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -742,6 +773,11 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
     padding:8px 16px;font-size:13px;font-weight:800;min-height:38px;cursor:pointer;backdrop-filter:blur(5px);white-space:nowrap}
   #btnSound:active{background:rgba(255,210,63,.8);color:#201a00}
   #btnSound.muted{background:rgba(120,40,34,.85)}
+  #btnView,#btnSound{transition:bottom .18s ease,right .18s ease}
+  /* 銃装備中は「構える」が増えてアクションボタン群が1段高くなるため、
+     視点・音量ボタンをその上へ逃がして重ならないようにする */
+  body.gun-equipped #btnView{bottom:calc(var(--edge-bottom) + 242px)}
+  body.gun-equipped #btnSound{bottom:calc(var(--edge-bottom) + 288px)}
   body:not(.started) #btnSound{display:none}
   #volRange{width:100%;height:36px;accent-color:#1d6fd1}
   /* 横画面（回転表示含む）：右下ボタン群の上。速度計は左下ハンドルの上へ逃がして重ねない。
@@ -751,6 +787,9 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
       padding:6px 13px;font-size:12px;min-height:34px}
     #btnSound{bottom:calc(var(--edge-bottom) + 174px);right:calc(var(--safe-r) + 14px);
       padding:6px 13px;font-size:12px;min-height:34px}
+    /* 銃装備中：ボタン群の上へ。右端のままだとミニマップと重なるため左へ寄せる */
+    body.gun-equipped #btnView{bottom:calc(var(--edge-bottom) + 194px);right:calc(var(--safe-r) + 118px)}
+    body.gun-equipped #btnSound{bottom:calc(var(--edge-bottom) + 236px);right:calc(var(--safe-r) + 118px)}
     /* 運転中：速度・耐久・燃料は左下ハンドルの上、画面の左端に寄せる。
        半透明の黒い箱では囲わない。バーは小さくせず（150px×8pxのまま）、
        文字の影とバーの縁取りだけで明るい景色の上でも読めるようにする */
@@ -787,6 +826,11 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
     body.flip #btnView{right:calc(var(--safe-t) + 14px)}
     body:not(.flip) #btnSound{right:calc(min(var(--phys-bottom),96px) + 14px)}
     body.flip #btnSound{right:calc(var(--safe-t) + 14px)}
+    /* 銃装備中は回転表示でもボタン群・ミニマップを避けて左へ寄せる */
+    body:not(.flip).gun-equipped #btnView{right:calc(min(var(--phys-bottom),96px) + 118px)}
+    body.flip.gun-equipped #btnView{right:calc(var(--safe-t) + 118px)}
+    body:not(.flip).gun-equipped #btnSound{right:calc(min(var(--phys-bottom),96px) + 118px)}
+    body.flip.gun-equipped #btnSound{right:calc(var(--safe-t) + 118px)}
     /* 回転表示でも速度・耐久・燃料は左端に寄せ、右端指定を打ち消す */
     body:not(.flip) #speedo{left:calc(var(--safe-t) + 10px);right:auto}
     body.flip #speedo{left:calc(min(var(--phys-bottom),96px) + 10px);right:auto}
@@ -926,6 +970,12 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
   <div id="dlgChoices"></div>
   <div id="dlgScrollHint">↕ スライドして下の選択肢も見られる</div>
   <div id="dlgNext">タップ / E で次へ ▼</div>
+</div>
+
+<div id="weaponWheel" role="dialog" aria-label="武器ホイール">
+  <div id="weaponWheelRing">
+    <button id="weaponWheelCenter" type="button"><span class="ww-cur"></span><span class="ww-close">タップで閉じる</span></button>
+  </div>
 </div>
 
 <div class="panel" id="shopPanel">
@@ -1124,7 +1174,7 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
     <button class="ghostBtn" id="langBtn" data-no-i18n>English</button>
     <button class="ghostBtn" id="deleteSaveBtn" style="display:none">セーブ削除</button>
   </div>
-  <div id="controlsHint">スマホ：左スティックで移動（大きく倒すとダッシュ）／画面ドラッグでカメラ／ボタンで話す・攻撃<br>PC：WASD移動・マウス移動だけで視点操作・Shiftで走る・Eで話す・Spaceでジャンプ・Pでスマホ・Iで持ち物・Qで武器・Oで目的・Vで視点切替<br>車はアクセル・ブレーキ・◀▶長押しで運転。建物はドアから入れる。時間は現実3分＝ゲーム内1時間。</div>
+  <div id="controlsHint">スマホ：左スティックで移動（大きく倒すとダッシュ）／画面ドラッグでカメラ／ボタンで話す・攻撃<br>PC：WASD移動・マウス移動だけで視点操作・Shiftで走る・Eで話す・Spaceでジャンプ・Pでスマホ・Iで持ち物・Qで武器ホイール・Oで目的・Vで視点切替<br>車はアクセル・ブレーキ・◀▶長押しで運転。建物はドアから入れる。時間は現実3分＝ゲーム内1時間。</div>
   <div id="privacyNote">天気は現実の天気ではなく、ゲーム内カレンダー（1年目4月1日開始）の季節に合わせて決まります。冬は雪が積もり、夕方は空の色が時間とともに移り変わります。位置情報は取得しません。時刻は現実3分＝ゲーム内1時間で進みます。セーブデータ（所持金・車・クエスト進捗など）は4つのスロットに分かれてこの端末のブラウザ内に保存されます。「セーブコード」でSafariなど別の場所へ移すこともできます。</div>
 </div>
 
@@ -1731,7 +1781,8 @@ Object.assign(I18N_EXTRA,{
 /* 遊び方ガイド */
 "操作方法":"Controls","移動・カメラ・話す・車の運転":"Movement, camera, talking, driving",
 "・Pでスマホ、Vで一人称／三人称の視点切替。":"· Press P to open your phone, V to switch between first- and third-person views.",
-"・Pでスマホ、Iで持ち物、Qで武器の出し入れ、Oで目的を選ぶ、Vで一人称／三人称の視点切替。":"· Press P for your phone, I for your items, Q to draw/stow your weapon, O for objectives, V to switch between first- and third-person views.",
+"・Pでスマホ、Iで持ち物、Qで武器ホイール（素手・木刀・銃を切り替え）、Oで目的を選ぶ、Vで一人称／三人称の視点切替。":"· Press P for your phone, I for your items, Q for the weapon wheel (switch between bare hands, wooden sword, and guns), O for objectives, V to switch between first- and third-person views.",
+"武器ホイール":"Weapon Wheel","空きスロット":"Empty slot","将来の武器用":"For future weapons","武器をしまう":"Put weapon away","武器をしまった":"Put the weapon away","素手":"Bare hands","近距離":"Melee","予備弾":"Spare ammo","タップで閉じる":"Tap to close","銃をしまって木刀に持ち替えられる":"Stow the gun and switch to the wooden sword",
 "・車に近づいて乗るボタン。アクセル・ブレーキ・◀▶長押しで運転します。":
 "· Go up to a car and press Get In. Drive with the accelerator, brake, and holding ◀ ▶.",
 "駅前公園で遊ぶ":"Playing at Station-front Park",
@@ -9288,9 +9339,12 @@ function updateHUD(){
   for(var i=0;i<5;i++)stars+='<span class="'+(i<S.wanted?"on":"")+'">★</span>';
   $("wanted").innerHTML=stars;
   var _eg=(typeof equippedGun==="function")?equippedGun():null;
+  var _hasGun=(typeof GUNS!=="undefined")&&GUNS.some(function(g){return gunsState().owned[g.id]});
   $("chipWeapon").textContent=_eg?("武器："+_eg.name+"（残弾 "+gunsState().mag+"）")
-    :(S.weapon?("武器：木刀"+(S.equipped?"（装備中）":"")):"武器：なし");
+    :(S.equipped?"武器：木刀（装備中）"
+      :((S.weapon||_hasGun)?"武器：素手":"武器：なし"));
   var _aim=$("btnAim");if(_aim)_aim.style.display=_eg?"":"none";
+  document.body.classList.toggle("gun-equipped",!!_eg);
   $("btnAttack").textContent=_eg?"撃つ":"攻撃";
   updateConditionHUD();
   $("placeName").textContent=place.name;
@@ -10273,6 +10327,7 @@ if(anim.myCar){anim.myCar.group.visible=true;anim.myCar.fuel=anim.myCar.fuelMax}
           {name:"あなた",text:"（木刀を入手した！　攻撃ボタンで振れる）"}
         ],function(){
           reward(1200,"ミッション報酬");
+          if(equippedGun())equipGun(null);
           S.weapon=true;S.equipped=true;if(player)player.bat.visible=true;
           setQuest(4);toast("武器「木刀」を入手した","#ffd23f");
         });
@@ -10526,7 +10581,8 @@ function closePanels(force){
     return false;
   }
   S.panelOpen=false;phoneDeleteArm=false;phoneSaveSlotArm=0;
-  ["shopPanel","itemPanel","objectivePanel","policePanel","mapPanel","notePanel","sellPanel","vendingPanel","saveCodePanel","libraryPanel","bookPanel","konbiniPanel","gunPanel","phoneWrap"].forEach(function(id){$(id).style.display="none"});
+  if(typeof weaponWheelOpen!=="undefined")weaponWheelOpen=false;
+  ["shopPanel","itemPanel","objectivePanel","policePanel","mapPanel","notePanel","sellPanel","vendingPanel","saveCodePanel","libraryPanel","bookPanel","konbiniPanel","gunPanel","phoneWrap","weaponWheel"].forEach(function(id){$(id).style.display="none"});
   return true;
 }
 document.querySelectorAll("[data-close]").forEach(function(b){
@@ -10639,7 +10695,7 @@ function renderShop(){
   });
   if(!S.weapon){
     rows.appendChild(shopRow("木刀","装備して攻撃できる武器",2500,function(){
-      buy(2500,function(){S.weapon=true;S.equipped=true;if(player)player.bat.visible=true;toast("木刀を入手した","#ffd23f")},"木刀を購入");
+      buy(2500,function(){if(equippedGun())equipGun(null);S.weapon=true;S.equipped=true;if(player)player.bat.visible=true;toast("木刀を入手した","#ffd23f")},"木刀を購入");
     }));
   }
   if(S.carOwned){
@@ -10783,15 +10839,24 @@ if(it.hp)S.hp=clamp(S.hp+it.hp,0,100);
       (isEq?"装備中（残弾 "+gsInv.mag+"）":"しまってある")+
       "／予備弾薬 "+AMMO_TYPES[g.ammo].name+" "+(gsInv.ammo[g.ammo]||0)+"発",
       isEq?"しまう":"装備する",function(){
+        if(!isEq&&gunEquipBlocked(g)){
+          toast("許可証がないため装備できない。銃砲店で再取得しよう","#ffb03a");return;
+        }
         equipGun(isEq?null:g.id);saveGame(false);updateHUD();renderItems();
         toast(isEq?g.name+"をしまった":g.name+"を装備した");
       });
   });
   row("武器："+(S.weapon?"木刀":"なし"),
-    S.weapon?(S.equipped?"装備中。攻撃ボタンで振れる":"装備していない"):"クエストや店で入手できる",
+    S.weapon?(S.equipped?"装備中。攻撃ボタンで振れる"
+      :(gsInv.equipped?"銃をしまって木刀に持ち替えられる":"装備していない"))
+      :"クエストや店で入手できる",
     S.weapon?(S.equipped?"外す":"装備する"):null,function(){
-      S.equipped=!S.equipped;if(player)player.bat.visible=S.equipped;
-      updateHUD();renderItems();
+      S.equipped=!S.equipped;
+      /* 銃を持ったまま木刀を装備したら、銃はしまう（両方持てない） */
+      if(S.equipped&&equippedGun())equipGun(null);
+      if(player)player.bat.visible=S.equipped;
+      saveGame(false);updateHUD();renderItems();
+      toast(S.equipped?"木刀を装備した":"木刀をしまった");
     });
   var ownedCars=cars.filter(function(c){return c.owned&&c.group.visible});
   if(!ownedCars.length)row("車：なし","クエスト報酬やカーディーラーで入手できる",null,null);
@@ -10812,13 +10877,128 @@ if(it.hp)S.hp=clamp(S.hp+it.hp,0,100);
 }
 $("chipObjective").addEventListener("click",function(){if(S.started&&!S.dialogue)openObjectivePanel()});
 $("chipItems").addEventListener("click",function(){if(S.started&&!S.dialogue)openItems()});
+/* ============================== 武器ホイール ==============================
+   武器チップ／Qキーで開き、素手・木刀・所持している銃を円形に並べて選ぶ。
+   木刀と銃は排他：どちらかを選ぶともう一方は自動でしまう。 */
+var weaponWheelOpen=false;
+/* ホイールの固定スロット数。素手＋木刀＋銃10種＝12枠を基本とし、
+   まだ持っていない分は空きスロットとして表示する。
+   新しい武器をGUNS等に追加して入手すれば、自動で空きスロットに入る
+   （武器が12種を超えたら枠もその分だけ増える）。 */
+var WEAPON_WHEEL_SLOTS=12;
+function weaponWheelItems(){
+  var items=[{kind:"none",name:"素手",sub:"武器をしまう"}];
+  if(S.weapon)items.push({kind:"bat",name:"木刀",sub:"近距離"});
+  var gs=gunsState();
+  GUNS.forEach(function(g){
+    if(gs.owned[g.id])items.push({kind:"gun",id:g.id,name:g.name,
+      sub:gunEquipBlocked(g)?"許可証が必要":"予備弾 "+(gs.ammo[g.ammo]||0)+"発",
+      img:GUN_IMAGE_SRC[g.id]});
+  });
+  return items;
+}
+function currentWeaponKey(){
+  var g=equippedGun();
+  if(g)return "gun:"+g.id;
+  return S.equipped?"bat":"none";
+}
+function selectWeapon(item){
+  var cur=currentWeaponKey();
+  var key=item.kind==="gun"?"gun:"+item.id:item.kind;
+  if(key!==cur){
+    if(item.kind==="gun"&&gunEquipBlocked(gunById(item.id))){
+      closeWeaponWheel();
+      toast("許可証がないため装備できない。銃砲店で再取得しよう","#ffb03a");
+      return;
+    }
+    if(item.kind==="gun"){
+      equipGun(item.id); /* 木刀はequipGun側でしまう */
+      toast(item.name+"を装備した");
+    }else if(item.kind==="bat"){
+      if(equippedGun())equipGun(null); /* 銃をしまってから木刀を持つ */
+      S.equipped=true;if(player&&player.bat)player.bat.visible=true;
+      toast("木刀を装備した");
+    }else{
+      if(equippedGun())equipGun(null);
+      S.equipped=false;if(player&&player.bat)player.bat.visible=false;
+      toast("武器をしまった");
+    }
+    saveGame(false);updateHUD();
+  }
+  closeWeaponWheel();
+}
+function openWeaponWheel(){
+  if(!S.started||S.dialogue||S.interrogating||S.driving)return;
+  var items=weaponWheelItems();
+  if(items.length<2){toast("武器を持っていない。クエストや店で入手しよう","#ffb03a");return}
+  if(!closePanels())return; /* 職務質問中などは開かない */
+  $("weaponWheel").style.display="flex"; /* スロット幅を測るため先に表示する */
+  var ring=$("weaponWheelRing");
+  ring.querySelectorAll(".ww-item").forEach(function(el){el.remove()});
+  var cur=currentWeaponKey();
+  var curName="素手";
+  items.forEach(function(it){if((it.kind==="gun"?"gun:"+it.id:it.kind)===cur)curName=it.name});
+  ring.querySelector(".ww-cur").textContent=curName;
+  /* 固定スロット数で円周上に等間隔配置（上から時計回り）。
+     所持武器が枠に満たない分は、将来の武器用の空きスロットとして残す */
+  var slots=Math.max(WEAPON_WHEEL_SLOTS,items.length);
+  var ringW=ring.clientWidth||Math.min(window.innerWidth,window.innerHeight)*0.94;
+  var chord=2*(ringW*0.38)*Math.sin(Math.PI/slots);
+  var itemW=Math.max(62,Math.min(104,chord-6));
+  for(var i=0;i<slots;i++){
+    var it=items[i]||null;
+    var ang=(-90+i*360/slots)*Math.PI/180;
+    var btn=document.createElement("button");
+    btn.type="button";
+    btn.className="ww-item"+(it?((it.kind==="gun"?"gun:"+it.id:it.kind)===cur?" current":""):" ww-empty");
+    btn.style.left=(50+38*Math.cos(ang))+"%";
+    btn.style.top=(50+38*Math.sin(ang))+"%";
+    btn.style.width=itemW+"px";
+    if(itemW<84){btn.style.fontSize="11px";btn.style.minHeight="54px"}
+    if(!it){
+      btn.disabled=true;
+      btn.appendChild(document.createTextNode("空きスロット"));
+      var esub=document.createElement("span");esub.className="ww-sub";esub.textContent="将来の武器用";
+      btn.appendChild(esub);
+      ring.appendChild(btn);
+      continue;
+    }
+    if(it.img){
+      var img=document.createElement("img");
+      img.src=it.img;img.alt="";img.decoding="async";
+      if(itemW<84)img.style.height="24px";
+      img.addEventListener("error",function(){img.remove()});
+      btn.appendChild(img);
+    }
+    btn.appendChild(document.createTextNode(it.name));
+    var sub=document.createElement("span");sub.className="ww-sub";sub.textContent=it.sub;
+    btn.appendChild(sub);
+    (function(item){
+      btn.addEventListener("click",function(ev){ev.stopPropagation();selectWeapon(item)});
+    })(it);
+    ring.appendChild(btn);
+  }
+  $("weaponWheel").style.display="flex";
+  weaponWheelOpen=true;S.panelOpen=true;
+}
+function closeWeaponWheel(){
+  if(!weaponWheelOpen)return;
+  $("weaponWheel").style.display="none";
+  weaponWheelOpen=false;S.panelOpen=false;
+}
+$("weaponWheel").addEventListener("click",function(){closeWeaponWheel()});
+$("weaponWheelCenter").addEventListener("click",function(ev){ev.stopPropagation();closeWeaponWheel()});
+window.addEventListener("keydown",function(e){
+  if(!weaponWheelOpen)return;
+  if(e.code==="Escape"){closeWeaponWheel();return}
+  var m=/^Digit([1-9])$/.exec(e.code||"");
+  if(m){
+    var items=weaponWheelItems(),idx=Number(m[1])-1;
+    if(items[idx])selectWeapon(items[idx]);
+  }
+});
 $("chipWeapon").addEventListener("click",function(){
-  if(equippedGun()){equipGun(null);saveGame(false);updateHUD();toast("銃をしまった（持ち物から装備し直せる）");return}
-  var ownedGun=GUNS.filter(function(g){return gunsState().owned[g.id]})[0];
-  if(ownedGun){equipGun(ownedGun.id);saveGame(false);updateHUD();toast(ownedGun.name+"を装備した");return}
-  if(!S.weapon){toast("武器を持っていない。クエストや店で入手しよう","#ffb03a");return}
-  S.equipped=!S.equipped;if(player)player.bat.visible=S.equipped;updateHUD();
-  toast(S.equipped?"木刀を装備した":"木刀をしまった");
+  if(weaponWheelOpen)closeWeaponWheel();else openWeaponWheel();
 });
 
 /* ============================== 図書館（貸出・延滞・読書） ============================== */
@@ -11036,9 +11216,14 @@ var AMMO_TYPES={
 };
 function gunsState(){
   if(!S.guns||typeof S.guns!=="object")
-    S.guns={owned:{},ammo:{pellet:0,shell:0,bullet:0,rifle:0},equipped:null,mag:0,license:false};
+    S.guns={owned:{},ammo:{pellet:0,shell:0,bullet:0,rifle:0},equipped:null,mag:0,license:false,
+      gunCrimes:0,licenseRevocations:0};
   if(!S.guns.owned)S.guns.owned={};
   if(!S.guns.ammo)S.guns.ammo={pellet:0,shell:0,bullet:0,rifle:0};
+  /* 旧セーブには無い項目を補う（銃犯罪の回数と許可証の剥奪回数） */
+  if(typeof S.guns.gunCrimes!=="number"||!isFinite(S.guns.gunCrimes))S.guns.gunCrimes=0;
+  if(typeof S.guns.licenseRevocations!=="number"||!isFinite(S.guns.licenseRevocations))
+    S.guns.licenseRevocations=0;
   return S.guns;
 }
 function gunById(id){
@@ -11074,6 +11259,40 @@ function licenseCheck(){
   return{ok:true};
 }
 var LICENSE_FEE=5000;
+/* 許可証の手数料。剥奪されるたびに再取得費が1.3倍ずつ増える
+   （初回¥5,000 → ¥6,500 → ¥8,450 → ¥10,985 → …） */
+function licenseFee(){
+  return Math.round(LICENSE_FEE*Math.pow(1.3,gunsState().licenseRevocations||0));
+}
+/* 銃犯罪をこの回数繰り返すと許可証が剥奪される */
+var GUN_CRIME_LIMIT=3;
+/* 許可証が要る銃は、許可証が無い（剥奪中など）間は装備できない */
+function gunEquipBlocked(g){return !!(g&&g.license&&!gunsState().license)}
+function revokeLicense(quiet){
+  var gs=gunsState();
+  if(!gs.license)return false;
+  gs.license=false;
+  gs.licenseRevocations=(gs.licenseRevocations||0)+1;
+  gs.gunCrimes=0;
+  /* 許可証が要る銃を持っていたらしまう（所持自体は残るが、再取得まで装備できない） */
+  var eg=equippedGun();
+  if(eg&&eg.license)equipGun(null);
+  if(!quiet)toast("銃犯罪を繰り返したため、所持許可証が剥奪された。再取得費は"+
+    fmtMoney(licenseFee())+"になる","#ff5040");
+  saveGame(false);updateHUD();
+  return true;
+}
+/* 銃を使った犯罪1件を数える。許可証を持っている間だけ数え、
+   GUN_CRIME_LIMIT回に達したら剥奪する */
+function recordGunCrime(){
+  var gs=gunsState();
+  if(!gs.license)return;
+  gs.gunCrimes=(gs.gunCrimes||0)+1;
+  if(gs.gunCrimes>=GUN_CRIME_LIMIT){revokeLicense(false);return}
+  toast("銃犯罪 "+gs.gunCrimes+"/"+GUN_CRIME_LIMIT+"回。"+
+    GUN_CRIME_LIMIT+"回で許可証が剥奪される","#ffb03a");
+  saveGame(false);
+}
 function openGunShop(){if(!requireShopOpen("銃砲店 磐井アームズ"))return;renderGunShop();openPanel("gunPanel")}
 function statBar(label,val,max,display,color1,color2){
   var pct=Math.round(clamp((Number(val)||0)/max,0,1)*100);
@@ -11106,7 +11325,8 @@ var GUN_IMAGE_SRC={
 };
 function gunArt(g,forceArt){
   var imgSrc=forceArt?"":GUN_IMAGE_SRC[g.id];
-  if(imgSrc)return '<img class="gunImg" src="'+esc(imgSrc)+'" alt="'+esc(g.name)+'">';
+  if(imgSrc)return '<img class="gunImg gunImg-'+esc(g.id)+'" src="'+esc(imgSrc)+
+    '" alt="'+esc(g.name)+'" decoding="async">';
   var ink="#232a33",body="#3a424c",light="#8d9aa8",dark="#161c24",
       wood="#8a5a33",woodD="#6e4525",orange="#ff7a1a";
   var art={
@@ -11250,12 +11470,18 @@ function gunRow(g,title,descHtml,priceText,btns){
   row.innerHTML='<div class="gunArt"></div>'+
     '<div class="gunHead"><div class="nm"></div><div class="pr"></div></div>'+
     '<div class="gunBody"></div><div class="rowBtns"></div>';
+  /* 拳銃系は横長比率の枠だと小さく見えるため、枠の比率を銃に合わせる */
+  if(["airgun","revolver","pistol","golden"].indexOf(g.id)>=0)
+    row.querySelector(".gunArt").classList.add("short");
   row.querySelector(".gunArt").innerHTML=gunArt(g);
-  /* 画像が読み込めなかったら、壊れたアイコンのままにせず仮イラストに差し替える */
+  /* 画像が読み込めなかったら、壊れたアイコンのままにせず仮イラストに差し替える。
+     キャッシュ済みの失敗はerrorイベントが来ないことがあるため完了状態も見る */
   var gunImg=row.querySelector("img.gunImg");
-  if(gunImg)gunImg.addEventListener("error",function(){
-    row.querySelector(".gunArt").innerHTML=gunArt(g,true);
-  });
+  if(gunImg){
+    var swapArt=function(){row.querySelector(".gunArt").innerHTML=gunArt(g,true)};
+    gunImg.addEventListener("error",swapArt);
+    if(gunImg.complete&&gunImg.naturalWidth===0)swapArt();
+  }
   row.querySelector(".nm").textContent=title;
   row.querySelector(".pr").textContent=priceText;
   row.querySelector(".gunBody").innerHTML=descHtml;
@@ -11276,17 +11502,25 @@ function renderGunShop(){
   $("gunSub").innerHTML=shopHoursLabel("銃砲店 磐井アームズ")+"。銃の所持は許可制です。所持許可証：<b>"+(gs.license?"あり":"なし")+"</b>"+
     "／年齢 "+S.age+"歳／信頼度 "+trustScore()+
     "／犯罪プロファイル「"+crimeLevelName()+"」<br>"+
+    (gs.license?"銃犯罪 "+(gs.gunCrimes||0)+"/"+GUN_CRIME_LIMIT+"回（"+
+      GUN_CRIME_LIMIT+"回で許可証が剥奪されます）<br>":"")+
+    (gs.licenseRevocations?"許可証の剥奪歴 "+gs.licenseRevocations+
+      "回。再取得費は剥奪のたびに1.3倍になります<br>":"")+
     "<span style='opacity:.85'>市街地での発砲や人への発砲は犯罪です。撃つなら東岸の射撃場（銃砲店の南）か、正当防衛のときだけ。</span>";
   var rows=$("gunRows");rows.innerHTML="";
   if(!gs.license){
-    rows.appendChild(libraryRow("銃の所持許可証を申請する",
-      lc.ok?"安全講習を受けて許可証を取得する（手数料"+fmtMoney(LICENSE_FEE)+"）":lc.reason,
-      fmtMoney(LICENSE_FEE),[
+    var fee=licenseFee();
+    rows.appendChild(libraryRow(gs.licenseRevocations?"銃の所持許可証を再取得する":"銃の所持許可証を申請する",
+      lc.ok?"安全講習を受けて許可証を"+(gs.licenseRevocations?"再取得":"取得")+
+        "する（手数料"+fmtMoney(fee)+
+        (gs.licenseRevocations?"／剥奪歴"+gs.licenseRevocations+"回のため通常の"+
+          Math.round(Math.pow(1.3,gs.licenseRevocations)*100)/100+"倍":"")+"）":lc.reason,
+      fmtMoney(fee),[
       {label:"申請",cls:"buy",action:function(){
         if(!requireShopOpen("銃砲店 磐井アームズ")){closePanels();return}
         var c=licenseCheck();
         if(!c.ok){toast(c.reason,"#ffb03a");return}
-        if(S.money<LICENSE_FEE){toast("お金が足りない","#ff8a7a");return}
+        if(S.money<licenseFee()){toast("お金が足りない","#ff8a7a");return}
         closePanels();
         showDialogue([
           {name:"店員・黒田さん",text:"許可証の申請ですね。まず安全講習です。質問に答えてください。"},
@@ -11295,8 +11529,10 @@ function renderGunShop(){
           {label:"射撃場や正当防衛のときだけ",action:function(){
             showDialogue([{name:"店員・黒田さん",text:"正解です。では、許可証なしで銃を持ち歩くと？"}],null,[
               {label:"警察に没収され、罰金の対象になる",action:function(){
-                S.money-=LICENSE_FEE;recordTx("銃の所持許可証 手数料",-LICENSE_FEE);
-                gunsState().license=true;saveGame(false);updateHUD();sfx("quest");
+                var feeNow=licenseFee();
+                S.money-=feeNow;recordTx("銃の所持許可証 手数料",-feeNow);
+                gunsState().license=true;gunsState().gunCrimes=0;
+                saveGame(false);updateHUD();sfx("quest");
                 showDialogue([{name:"店員・黒田さん",text:"よくできました。許可証を発行します。責任を持って扱ってくださいね。"}]);
                 toast("銃の所持許可証を取得した！","#7ee787");
               }},
@@ -11346,6 +11582,9 @@ function renderGunShop(){
       }});
     }else{
       btns.push({label:isEq?"装備中":"装備する",cls:"buy",action:function(){
+        if(!isEq&&gunEquipBlocked(g)){
+          toast("許可証がないため装備できない。まず許可証を再取得しよう","#ffb03a");return;
+        }
         equipGun(isEq?null:g.id);saveGame(false);updateHUD();renderGunShop();
       }});
       btns.push({label:"売る（"+fmtMoney(Math.round(g.price*0.5))+"）",cls:"",action:function(){
@@ -11630,6 +11869,7 @@ function updateGunHud(){
   $("btnAttack").textContent=g?"撃つ":"攻撃";
   var aim=$("btnAim");
   if(aim)aim.style.display=g?"":"none";
+  document.body.classList.toggle("gun-equipped",!!g);
   var chip=$("chipWeapon");
   if(chip&&g){
     var gs=gunsState();
@@ -12089,6 +12329,7 @@ function fireGun(){
     }
   });
   var legal=atShootingRange();
+  var gunCrime=false; /* この1発で銃犯罪になったか（許可証剥奪の回数判定用） */
   if(hitSomething){
     var t=hitSomething.target;
     if(hitSomething.kind==="criminal"){
@@ -12101,6 +12342,7 @@ function fireGun(){
     }else if(hitSomething.kind==="npc"){
       sfx("hit");
       t.state="flee";t.timer=6;t.fleeFrom={x:pp.x,z:pp.z};
+      gunCrime=true;
       if(t.role==="police"){
         addCrime(5,"警察官への発砲");
         showDialogue([{name:t.name,text:"撃たれた！　応援を要請する！"}]);
@@ -12118,16 +12360,17 @@ function fireGun(){
       t.hp-=Math.max(1,Math.round(g.dmg/25));
       if(t.hp<=0&&t.alive){
         t.alive=false;t.group.visible=false;t.respawn=180;sfx("break");
-        if(!legal)addCrime(1,"器物損壊（発砲）");
+        if(!legal){addCrime(1,"器物損壊（発砲）");gunCrime=true}
       }
     }else if(hitSomething.kind==="car"){
       damageCar(t,g.dmg);
-      if(!t.owned&&!legal)addCrime(2,"車への発砲");
+      if(!t.owned&&!legal){addCrime(2,"車への発砲");gunCrime=true}
       else if(t.owned)toast("自分の車を撃ってしまった…","#ffb03a");
     }
   }
   /* 市街地での発砲そのものも犯罪（目撃・警察が近いとき） */
   if(!legal&&g.tier>=2){
+    gunCrime=true;
     var witnessed=npcs.some(function(n){
       return n.group.visible&&Math.hypot(n.group.position.x-pp.x,n.group.position.z-pp.z)<26;
     })||police.some(function(pol){
@@ -12141,6 +12384,8 @@ function fireGun(){
   if(gs.mag===0&&(gs.ammo[g.ammo]||0)>0){
     gunReloadT=1.2;toast("リロード中…","#ffd23f");
   }
+  /* 銃犯罪は1発につき1件として数える（3回で許可証剥奪） */
+  if(gunCrime)recordGunCrime();
   updateGunHud();saveGame(false);
 }
 function updateGun(dt){
@@ -12204,11 +12449,11 @@ function updateGun(dt){
       }else if(crimeLevel()>=2&&g2.tier>=2){
         var gs3=gunsState();
         delete gs3.owned[g2.id];equipGun(null);
-        gs3.license=false;
+        revokeLicense(true); /* 剥奪回数に数え、再取得費も1.3倍になる */
         recordCrime("許可証取消・銃の没収",1);
         saveGame(false);updateHUD();
         showDialogue([
-          {name:"警察官",text:"犯罪プロファイルが高いため、所持許可は取り消しです。銃を没収します。"}
+          {name:"警察官",text:"犯罪プロファイルが高いため、所持許可は取り消しです。銃を没収します。再取得費は"+fmtMoney(licenseFee())+"になります。"}
         ]);
       }else{
         showDialogue([
@@ -13908,7 +14153,7 @@ function doDate(npc,kind){
   advanceGameTime(kind==="walk"?60:90);
   addAffinity(npc,10);
   npc.followUntil=absMin()+120;
-  if(S.lover===npc.name||S.spouse===npc.name)onPartnerEstablished();
+  /* デートのたびに恋人成立時の歓迎メッセージを送らない（連投の原因になる） */
   var lines={
     meal:["美味しいね。こうして一緒に食べるの、楽しいな。","ごちそうさま。今度は私がおごるね。"],
     walk:["川辺の風が気持ちいいね。","夕方の景色、きれいだね。また歩こう。"],
@@ -15696,7 +15941,9 @@ boughtDay:num(c.boughtDay,0,0,100000),
       bullet:Math.floor(num(gunsIn.ammo&&gunsIn.ammo.bullet,0,0,100000)),
       rifle:Math.floor(num(gunsIn.ammo&&gunsIn.ammo.rifle,0,0,100000))},
     equipped:gunIds.indexOf(gunsIn.equipped)>=0&&gunsOwned[gunsIn.equipped]?gunsIn.equipped:null,
-    mag:Math.floor(num(gunsIn.mag,0,0,200)),license:bool(gunsIn.license)};
+    mag:Math.floor(num(gunsIn.mag,0,0,200)),license:bool(gunsIn.license),
+    gunCrimes:Math.floor(num(gunsIn.gunCrimes,0,0,1000)),
+    licenseRevocations:Math.floor(num(gunsIn.licenseRevocations,0,0,100))};
   var msgTextHist={};
   if(d.msgTextHist&&typeof d.msgTextHist==="object")
     Object.keys(d.msgTextHist).slice(0,30).forEach(function(id){
@@ -18881,8 +19128,6 @@ var PARTNER_FLAVOR={
   morita:[["train","駅であなたを見かけると嬉しくなるんだ♥"],
           ["partner","電車の窓から見る景色、今度一緒に見ようね。"]]
 };
-var PARTNER_BURST=["ねえ、聞いてる？♥","あとね、もう一つ言いたいことがあって…",
-  "返信、待ってるね♥","あなたのことが大好きだよ♥","今度会ったら、ぎゅってしたいな。"];
 function partnerCandidates(th,welcome){
   var ctx=msgContext(),c=[];
   function add(list,weight){
@@ -18909,7 +19154,8 @@ function threadMidConversation(th){
   if(S.msgPending&&S.msgPending.some(function(p){return p.id===th.id&&p.seq>0}))
     return true; /* 返信待ちの間は新しい話題を送らない */
   var un=conversationEnded(th)?null:unansweredInfo(th);
-  if(un&&un.min<180)return true; /* 相手の質問・誘いに未返信 */
+  /* 恋人は未返信の間、新しい話題を重ねない（返信か6時間経過まで待つ） */
+  if(un&&un.min<(isPartnerThread(th)?360:180))return true; /* 相手の質問・誘いに未返信 */
   var pair=lastChatPair(th.id);
   var lastAbs=Math.max(pair.them?pair.them.abs:0,pair.me?pair.me.abs:0);
   return lastAbs>0&&absMin()-lastAbs<20&&!conversationEnded(th);
@@ -18936,22 +19182,7 @@ function sendPartnerMessage(welcome){
   if(!welcome&&threadCooled(th)&&S.msgChase[th.id]&&S.msgChase[th.id].finalSent)return;
   var cand=pickCandidate(th,partnerCandidates(th,welcome));
   if(cand)deliverMessage(th,cand.text,cand.topic,"partner");
-  /* ときどき連投（2〜3通続けて届く） */
-  var r=Math.random(),extra=welcome?1:(r<0.18?2:r<0.55?1:0);
-  for(var i=0;i<extra;i++){
-    (function(idx){
-      setTimeout(function(){
-        if(!S.started||!partnerName())return;
-        var t2=threadById(partnerThreadId());
-        if(!t2)return;
-        /* 間に返信が来ていたら、前の話題の連投は止める */
-        var pair2=lastChatPair(t2.id);
-        if(pair2.me&&pair2.them&&pair2.me.abs>=pair2.them.abs)return;
-        var text=PARTNER_BURST[Math.floor(Math.random()*PARTNER_BURST.length)];
-        deliverMessage(t2,text,"partner","partner",true);
-      },4500+idx*5200+Math.random()*2500);
-    })(i);
-  }
+  /* 連投はしない。1回につき1通だけ送り、次はschedulePartnerの間隔を空ける */
 }
 function avoidQuietHours(abs){
   var day=Math.floor(abs/1440),min=abs-day*1440;
@@ -18963,7 +19194,8 @@ function scheduleGeneral(fromAbs){
   S.msgSchedule.nextAt=avoidQuietHours((fromAbs||absMin())+msgRand(170,360));
 }
 function schedulePartner(fromAbs){
-  var base=S.spouse?msgRand(30,70):msgRand(40,85);
+  /* 恋人からの連絡は数時間に1通程度。短い間隔だと連投に感じられるため長めに空ける */
+  var base=S.spouse?msgRand(120,240):msgRand(150,300);
   var h=hourNow();
   if(h>=23||h<5)base*=1.8;
   S.msgSchedule.nextPartnerAt=(fromAbs||absMin())+base;
@@ -19329,7 +19561,7 @@ function chaseProfile(th){
   var prof;
   if(isStaffThread(th))return{first:720,repeat:1440,max:1};
   if(isPartnerThread(th))
-    prof=S.spouse?{first:35,repeat:50,max:4}:{first:45,repeat:65,max:3};
+    prof=S.spouse?{first:120,repeat:200,max:2}:{first:150,repeat:240,max:2};
   else if(p==="せっかち")prof={first:50,repeat:70,max:3};
   else if(p==="社交的")prof={first:95,repeat:130,max:3};
   else if(p==="明るい")prof={first:130,repeat:190,max:2};
@@ -21351,7 +21583,7 @@ body:"\n"+
 "・建物はドアに近づいて入るボタンで中に入れます。\n\n"+
 "\n"+
 "・WASDで移動、Shiftで走る、Eで話す、Spaceでジャンプ。\n"+
-"・Pでスマホ、Iで持ち物、Qで武器の出し入れ、Oで目的を選ぶ、Vで一人称／三人称の視点切替。\n\n"+
+"・Pでスマホ、Iで持ち物、Qで武器ホイール（素手・木刀・銃を切り替え）、Oで目的を選ぶ、Vで一人称／三人称の視点切替。\n\n"+
 "\n"+
 "・車に近づいて乗るボタン。アクセル・ブレーキ・◀▶長押しで運転します。\n"+
 "・ぶつけると車が傷みます。修理はカーディーラーで。\n"+
@@ -21412,7 +21644,8 @@ body:"・悪いことをすると手配度（★）が上がり、警察が追�
 "・犯罪指数は時間経過と善行で下がります。指名手配中でも、信号を守って渡る・赤信号で待つ・プレゼントを渡す・待ち合わせの約束を守るといった小さな良い行動で少しずつ下がります（同じ行動は1日に数えられる回数に上限があります）。\n"+
 "・手配度（★）は実際に悪いことをしたときだけ上がります。犯罪指数が高いだけでは付きません。罰金を払って精算すると犯罪指数も下がります。歩行者の信号無視は注意だけで、犯罪にはなりません。\n"+
 "・銃は東岸の銃砲店で。エアガンは16歳から許可証なし、散弾銃・猟銃は18歳以上で許可証が必要、拳銃などは20歳以上で信頼度も必要です。\n"+
-"・合法に撃てるのは射撃場と正当防衛のときだけ。市街地での発砲は重い犯罪です。"},
+"・合法に撃てるのは射撃場と正当防衛のときだけ。市街地での発砲は重い犯罪です。\n"+
+"・銃を使った犯罪を3回繰り返すと所持許可証が剥奪され、許可証が要る銃は装備できなくなります。再取得費は剥奪のたびに1.3倍ずつ増えます（初回¥5,000→¥6,500→¥8,450→…）。"},
 {id:"health",icon:"健",color:"#2e8b6a",title:"体調・健康",sub:"雨と夜更かしに注意。悪くなったら病院へ",
 body:"・雨に長時間当たったり夜更かしが続くと、少しずつ体調が悪くなります。体調が悪いとスタミナ回復が遅くなります。\n"+
 "・傘をさす、暖かい場所で休む、早めに寝る、で防げます。\n"+
