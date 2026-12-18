@@ -22,15 +22,15 @@
   .hud{position:fixed;z-index:10;pointer-events:none}
   /* top-left : place + mission */
   #placeBox{top:calc(var(--safe-t) + 10px);left:calc(var(--safe-l) + 12px);max-width:min(320px,calc(var(--sw)*0.44))}
-  #placeName{font-size:20px;font-weight:800;letter-spacing:.04em;text-shadow:0 2px 8px rgba(0,0,0,.65);font-style:italic;line-height:1.25;overflow-wrap:anywhere}
-  #placeSub{font-size:11px;opacity:.92;text-shadow:0 1px 5px rgba(0,0,0,.7);margin-top:1px;line-height:1.35;overflow-wrap:anywhere}
+  #placeName{display:inline-block;font-size:20px;font-weight:900;letter-spacing:.04em;color:#fff;background:rgba(8,18,28,.58);border:1px solid rgba(255,255,255,.24);border-radius:10px;padding:3px 10px;text-shadow:0 2px 8px rgba(0,0,0,.85);font-style:italic;line-height:1.25;overflow-wrap:anywhere;backdrop-filter:blur(3px)}
+  #placeSub{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:rgba(8,18,28,.52);border-radius:8px;padding:2px 8px;text-shadow:0 1px 5px rgba(0,0,0,.9);margin-top:4px;line-height:1.35;overflow-wrap:anywhere}
   #mission{margin-top:8px;background:linear-gradient(135deg,rgba(8,18,28,.78),rgba(8,18,28,.55));border-left:4px solid #ffd23f;padding:8px 11px 9px;border-radius:0 10px 10px 0;backdrop-filter:blur(6px)}
   #missionLabel{font-size:10px;letter-spacing:.28em;color:#ffd23f;font-weight:700}
   #missionTitle{font-size:15px;font-weight:800;margin:2px 0 1px}
   #missionText{font-size:12px;line-height:1.45;opacity:.95;overflow-wrap:anywhere}
   #missionTitle{line-height:1.35;overflow-wrap:anywhere}
   #jobText{font-size:11.5px;color:#9be7ff;margin-top:4px;display:none;line-height:1.4;overflow-wrap:anywhere}
-  #bars{margin-top:8px;width:min(170px,calc(var(--sw)*0.30))}
+  #bars{margin-top:8px;width:min(184px,calc(var(--sw)*0.34));background:rgba(8,18,28,.55);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:7px 10px 8px;backdrop-filter:blur(3px)}
   .bar{height:8px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-radius:5px;overflow:hidden;margin-top:4px}
   .bar>i{display:block;height:100%;transition:width .25s}
   #hpFill{background:linear-gradient(90deg,#37d67a,#a6f06a);width:100%}
@@ -44,9 +44,9 @@
   #conditionFx.on{animation:conditionPulse 3.4s ease-in-out infinite}
   @keyframes conditionPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(.82)}}
   @media (prefers-reduced-motion:reduce){#conditionFx.on{animation:none}}
-  .barLabel{font-size:9px;letter-spacing:.14em;text-shadow:0 1px 4px #000;overflow-wrap:anywhere;line-height:1.25}
+  .barLabel{font-size:9.5px;font-weight:900;letter-spacing:.14em;color:#fff;text-shadow:0 1px 4px #000,0 0 6px rgba(0,0,0,.9);overflow-wrap:anywhere;line-height:1.25}
   /* top-right : wanted / money / minimap */
-  #rightBox{top:calc(var(--safe-t) + 10px);right:calc(var(--safe-r) + 12px);text-align:right;max-width:calc(var(--sw)*0.34)}
+  #rightBox{top:calc(var(--safe-t) + 10px);right:calc(var(--safe-r) + 12px);text-align:right;max-width:calc(var(--sw)*0.40);display:flex;flex-direction:column;align-items:flex-end}
   #wanted{font-size:21px;letter-spacing:3px;color:#3d4b57;text-shadow:0 2px 6px rgba(0,0,0,.6);height:26px}
   #wanted .on{color:#ffd23f}
   #money{font-size:min(21px,calc(var(--sw)*0.042));max-width:100%;font-weight:800;color:#7ee787;text-shadow:0 2px 8px rgba(0,0,0,.75);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -57,7 +57,7 @@
   .map-zoom-row{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
   .map-zoom-row button{background:#173f57;color:#fff;border:1px solid rgba(255,255,255,.35);
     border-radius:999px;padding:8px 16px;font-size:13px;font-weight:800;min-height:40px;cursor:pointer}
-  #quality{font-size:10px;opacity:.85;text-shadow:0 1px 4px #000;margin-top:4px;line-height:1.35;overflow-wrap:anywhere}
+  #quality{font-size:11px;font-weight:900;color:#fff;white-space:nowrap;background:rgba(8,18,28,.62);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:3px 10px;text-shadow:0 1px 4px #000;margin-top:5px;line-height:1.35;backdrop-filter:blur(3px)}
   /* compass */
   #compass{top:calc(var(--safe-t) + 8px);left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;letter-spacing:.08em;text-shadow:0 2px 6px #000;white-space:nowrap;max-width:34%;text-align:center;background:rgba(8,18,28,.45);border-radius:999px;padding:2px 12px}
   #compass b{color:#ffd23f;font-size:13px}
@@ -116,7 +116,7 @@
   #fadeText{font-size:19px;font-weight:800;letter-spacing:.14em;text-align:center;line-height:1.8;padding:0 24px}
   #toast{left:50%;top:calc(var(--safe-t) + 46px);transform:translateX(-50%);background:rgba(8,18,28,.92);border-left:4px solid #7ee787;padding:10px 18px;border-radius:8px;font-size:14.5px;font-weight:700;display:none;text-align:center;line-height:1.45;overflow-wrap:anywhere;max-width:min(440px,calc(var(--sw)*0.46));max-height:calc(var(--sh)*0.34);overflow-y:auto;box-shadow:0 8px 26px rgba(0,0,0,.5);pointer-events:none}
   /* dialogue */
-  #dialogue{left:50%;transform:translateX(-50%);bottom:calc(var(--edge-bottom) + 18px);width:min(640px,calc(var(--sw)*0.94));max-height:calc(var(--sh)*0.88);flex-direction:column;background:linear-gradient(180deg,rgba(10,20,32,.92),rgba(10,20,32,.85));border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:14px 18px 12px;display:none;pointer-events:auto;cursor:pointer;backdrop-filter:blur(8px);z-index:30}
+  #dialogue{left:50%;transform:translateX(-50%);bottom:calc(var(--edge-bottom) + 18px);width:min(640px,calc(var(--sw)*0.94));max-height:calc(var(--sh)*0.88);flex-direction:column;background:linear-gradient(180deg,rgba(10,20,32,.92),rgba(10,20,32,.85));border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:14px 18px 12px;display:none;pointer-events:auto;cursor:pointer;backdrop-filter:blur(8px);z-index:43}
   #dlgName{color:#ffd23f;font-weight:800;font-size:14px;letter-spacing:.06em;flex:0 0 auto}
   #dlgText{font-size:16px;line-height:1.65;margin-top:4px;min-height:52px;flex:0 1 auto;overflow-y:auto}
   #dlgNext{text-align:right;font-size:11px;opacity:.8;letter-spacing:.15em;flex:0 0 auto}
@@ -288,6 +288,11 @@ justify-content:center;color:#fff;font-size:19px;font-weight:900}
   #openingSoundHint{margin-top:16px;background:rgba(10,16,24,.72);color:#ffe9c9;
     border:1px solid rgba(255,233,201,.55);border-radius:999px;padding:8px 18px;
     font-size:14px;font-weight:800;animation:opFade 2.2s .7s ease both}
+  .versionTag{display:inline-block;margin-top:10px;font-size:12px;font-weight:900;
+    letter-spacing:.14em;color:#dff2ff;background:rgba(8,18,30,.58);
+    border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:4px 12px;
+    text-shadow:0 1px 4px rgba(0,0,0,.85)}
+  #startVersion{margin:0 0 0 12px;vertical-align:2px;letter-spacing:.08em}
   #openingSkip{pointer-events:auto;margin-top:14px;background:rgba(10,16,24,.72);color:#fff;
     border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 22px;
     font-size:15px;font-weight:800;cursor:pointer}
@@ -335,14 +340,14 @@ body:not(.started) #dialogue{display:none!important}
     #missionTitle{font-size:13px}
     #missionText{font-size:10.5px;line-height:1.4}
     #jobText{font-size:10.5px}
-    #bars{width:112px;margin-top:5px}
+    #bars{width:132px;margin-top:5px;padding:6px 8px 7px}
     .bar{height:6px}
-    #rightBox{width:196px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;column-gap:10px}
+    #rightBox{width:216px;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:center;column-gap:10px}
     #wanted{order:1;font-size:15px;height:19px;letter-spacing:2px}
     #money{order:2;font-size:16px}
     #minimapWrap{order:3;flex:0 0 auto;width:88px;height:88px;margin-top:4px}
     #clock{order:4;font-size:11px;margin-top:3px;padding:2px 8px}
-    #quality{order:5;font-size:9.5px;margin-top:3px}
+    #quality{order:5;flex:0 0 auto;width:max-content;margin-left:auto;font-size:10px;margin-top:4px}
     #compass{font-size:11px}
     #joyBase{width:96px;height:96px;left:calc(var(--safe-l) + 16px);bottom:calc(var(--edge-bottom) + 14px)}
     #joyKnob{width:44px;height:44px}
@@ -1126,11 +1131,12 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
 <div id="opening">
   <div id="openingTitle">ICHINOSEKI DAYS</div>
   <div id="openingSub">OPEN WORLD RPG</div>
+  <div class="versionTag">Ver. 2026.12.19</div>
   <div id="openingSoundHint">タップで音楽が流れます</div>
   <button id="openingSkip">スキップ ▶</button>
 </div>
 <div id="start">
-  <div id="startKicker">OPEN WORLD RPG</div>
+  <div id="startKicker">OPEN WORLD RPG<span class="versionTag" id="startVersion">Ver. 2026.12.19</span></div>
   <div id="startTitle">ICHINOSEKI DAYS</div>
   <div id="startSub">駅、高校、商店街、公園、リンゴ畑、そして川。町の人と話して、自由に暮らそう。</div>
   <div id="locStatus">岩手県一関市の町で遊べます（マップ固定・位置情報は使いません）</div>
@@ -3124,11 +3130,11 @@ function signTex(text,bg,fg){
 function labelSprite(text,color,scale){
   text=trText(text);
   var t=canvasTex(512,128,function(x,w,h){
-    x.fillStyle="rgba(8,18,28,.72)";var r=34;x.beginPath();x.roundRect(56,18,w-112,h-36,r);x.fill();
+    x.fillStyle="rgba(8,18,28,.78)";var r=38;x.beginPath();x.roundRect(18,14,w-36,h-28,r);x.fill();
     x.strokeStyle=color||"#ffd23f";x.lineWidth=5;x.stroke();
     x.fillStyle="#fff";
-    var fs=52;x.font="800 "+fs+"px 'Hiragino Sans','Noto Sans JP',sans-serif";
-    while(x.measureText(text).width>w-140&&fs>22){fs-=3;x.font="800 "+fs+"px 'Hiragino Sans','Noto Sans JP',sans-serif"}
+    var fs=56;x.font="800 "+fs+"px 'Hiragino Sans','Noto Sans JP',sans-serif";
+    while(x.measureText(text).width>w-92&&fs>22){fs-=3;x.font="800 "+fs+"px 'Hiragino Sans','Noto Sans JP',sans-serif"}
     x.textAlign="center";x.textBaseline="middle";x.fillText(text,w/2,h/2+2);
   });
   var m=new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false});
@@ -3136,6 +3142,27 @@ function labelSprite(text,color,scale){
   var sc=(scale||3.4)*0.78*(LANG==="en"&&text.length>11?1.28:1);
   sp.scale.set(sc,sc/4,1);
   (anim.labels=anim.labels||[]).push(sp);return sp;
+}
+/* 名前ラベルが画面端で切れないよう、投影位置に応じてスプライトの
+   アンカー（center）をずらして画面内へ寄せる。 */
+var _labelV=null;
+function clampLabelToScreen(sp,wx,wy,wz){
+  if(!sp||typeof camera==="undefined"||!camera)return;
+  if(!_labelV)_labelV=new THREE.Vector3();
+  _labelV.set(wx,wy,wz);
+  var dist=camera.position.distanceTo(_labelV);
+  _labelV.project(camera);
+  if(_labelV.z>1||_labelV.z<-1){sp.center.set(0.5,0.5);return}
+  var tanH=Math.tan(camera.fov*Math.PI/360);
+  var halfH=(sp.scale.y/2)/Math.max(0.1,dist*tanH);
+  var halfW=halfH*(sp.scale.x/sp.scale.y)/Math.max(0.2,camera.aspect);
+  var tx=Math.max(-1+halfW,Math.min(1-halfW,_labelV.x));
+  var ty=Math.max(-1+halfH,Math.min(1-halfH,_labelV.y));
+  var shiftX=(tx-_labelV.x)*dist*tanH*camera.aspect;
+  var shiftY=(ty-_labelV.y)*dist*tanH;
+  sp.center.set(
+    Math.max(0.02,Math.min(0.98,0.5-shiftX/sp.scale.x)),
+    Math.max(0.02,Math.min(0.98,0.5-shiftY/sp.scale.y)));
 }
 function mat(color,rough,metal,map){return new THREE.MeshStandardMaterial({color:color,roughness:rough==null?0.85:rough,metalness:metal||0,map:map||null})}
 function box(w,h,d,material,x,y,z,parent,shadow){
@@ -3641,7 +3668,22 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
     /* 入れる建物：壁・ドア開口・床・天井を作る（rotY=0 前提） */
     var t=0.45,ceilH=opts.ceilH||Math.min(h-0.2,4.4);
     var inM=mat(opts.wallColor||0xf0e9da,0.95);
-    var doorSide=opts.doorSide||"south",doorW=opts.doorW||2.0,doorOff=opts.doorOff||0,doorH=2.35;
+    var doorSide=opts.doorSide||"south",doorW=opts.doorW||2.0,doorOff=opts.doorOff||0;
+    /* 広い自動ドアは背丈に合わせて高くする（幅だけ広くて低い扉に見えないように） */
+    var doorH=doorW>=3?2.75:2.35;
+    /* 壁セグメントごとに正面テクスチャを切り出して貼る。全体を1枚に
+       引き伸ばすと窓の実寸感が崩れて扉まわりが歪んで見えるため。 */
+    function facadeMat(baseMat,total,seg,left,bottom,segH){
+      var m=baseMat.clone();
+      if(baseMat.map){
+        m.map=baseMat.map.clone();
+        m.map.wrapS=m.map.wrapT=THREE.ClampToEdgeWrapping;
+        m.map.repeat.set(Math.max(0.01,seg/total),Math.max(0.01,segH/h));
+        m.map.offset.set(left/total,bottom/h);
+        m.map.needsUpdate=true;
+      }
+      return m;
+    }
     function wallBox(bw,bh,bd,mats,lx,ly,lz,collide){
       var m=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),mats);
       m.position.set(lx,ly,lz);m.castShadow=true;m.receiveShadow=true;g.add(m);
@@ -3651,30 +3693,30 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
     /* 南壁（+z が正面） */
     if(doorSide==="south"){
       var segW=(w-doorW)/2;
-      wallBox(segW,h,t,[inM,inM,topM,topM,front,inM],doorOff-(doorW/2+segW/2),h/2,d/2-t/2,true);
-      wallBox(segW,h,t,[inM,inM,topM,topM,front,inM],doorOff+(doorW/2+segW/2),h/2,d/2-t/2,true);
-      wallBox(doorW,h-doorH,t,[inM,inM,topM,topM,front,inM],doorOff,doorH+(h-doorH)/2,d/2-t/2,false);
+      wallBox(segW,h,t,[inM,inM,topM,topM,facadeMat(front,w,segW,0,0,h),inM],doorOff-(doorW/2+segW/2),h/2,d/2-t/2,true);
+      wallBox(segW,h,t,[inM,inM,topM,topM,facadeMat(front,w,segW,segW+doorW,0,h),inM],doorOff+(doorW/2+segW/2),h/2,d/2-t/2,true);
+      wallBox(doorW,h-doorH,t,[inM,inM,topM,topM,facadeMat(front,w,doorW,segW,doorH,h-doorH),inM],doorOff,doorH+(h-doorH)/2,d/2-t/2,false);
     }else wallBox(w,h,t,[inM,inM,topM,topM,front,inM],0,h/2,d/2-t/2,true);
     /* 北壁 */
     if(doorSide==="north"){
       var segW2=(w-doorW)/2;
-      wallBox(segW2,h,t,[inM,inM,topM,topM,inM,front],doorOff-(doorW/2+segW2/2),h/2,-d/2+t/2,true);
-      wallBox(segW2,h,t,[inM,inM,topM,topM,inM,front],doorOff+(doorW/2+segW2/2),h/2,-d/2+t/2,true);
-      wallBox(doorW,h-doorH,t,[inM,inM,topM,topM,inM,front],doorOff,doorH+(h-doorH)/2,-d/2+t/2,false);
+      wallBox(segW2,h,t,[inM,inM,topM,topM,inM,facadeMat(front,w,segW2,0,0,h)],doorOff-(doorW/2+segW2/2),h/2,-d/2+t/2,true);
+      wallBox(segW2,h,t,[inM,inM,topM,topM,inM,facadeMat(front,w,segW2,segW2+doorW,0,h)],doorOff+(doorW/2+segW2/2),h/2,-d/2+t/2,true);
+      wallBox(doorW,h-doorH,t,[inM,inM,topM,topM,inM,facadeMat(front,w,doorW,segW2,doorH,h-doorH)],doorOff,doorH+(h-doorH)/2,-d/2+t/2,false);
     }else wallBox(w,h,t,[inM,inM,topM,topM,inM,front],0,h/2,-d/2+t/2,true);
     /* 西壁（-x が正面の店用） */
     if(doorSide==="west"){
       var segD=(d-doorW)/2;
-      wallBox(t,h,segD,[inM,side,topM,topM,inM,inM],-w/2+t/2,h/2,doorOff-(doorW/2+segD/2),true);
-      wallBox(t,h,segD,[inM,side,topM,topM,inM,inM],-w/2+t/2,h/2,doorOff+(doorW/2+segD/2),true);
-      wallBox(t,h-doorH,doorW,[inM,side,topM,topM,inM,inM],-w/2+t/2,doorH+(h-doorH)/2,doorOff,false);
+      wallBox(t,h,segD,[inM,facadeMat(side,d,segD,0,0,h),topM,topM,inM,inM],-w/2+t/2,h/2,doorOff-(doorW/2+segD/2),true);
+      wallBox(t,h,segD,[inM,facadeMat(side,d,segD,segD+doorW,0,h),topM,topM,inM,inM],-w/2+t/2,h/2,doorOff+(doorW/2+segD/2),true);
+      wallBox(t,h-doorH,doorW,[inM,facadeMat(side,d,doorW,segD,doorH,h-doorH),topM,topM,inM,inM],-w/2+t/2,doorH+(h-doorH)/2,doorOff,false);
     }else wallBox(t,h,d,[inM,side,topM,topM,inM,inM],-w/2+t/2,h/2,0,true);
     /* 東壁 */
     if(doorSide==="east"){
       var segD2=(d-doorW)/2;
-      wallBox(t,h,segD2,[side,inM,topM,topM,inM,inM],w/2-t/2,h/2,doorOff-(doorW/2+segD2/2),true);
-      wallBox(t,h,segD2,[side,inM,topM,topM,inM,inM],w/2-t/2,h/2,doorOff+(doorW/2+segD2/2),true);
-      wallBox(t,h-doorH,doorW,[side,inM,topM,topM,inM,inM],w/2-t/2,doorH+(h-doorH)/2,doorOff,false);
+      wallBox(t,h,segD2,[facadeMat(side,d,segD2,0,0,h),inM,topM,topM,inM,inM],w/2-t/2,h/2,doorOff-(doorW/2+segD2/2),true);
+      wallBox(t,h,segD2,[facadeMat(side,d,segD2,segD2+doorW,0,h),inM,topM,topM,inM,inM],w/2-t/2,h/2,doorOff+(doorW/2+segD2/2),true);
+      wallBox(t,h-doorH,doorW,[facadeMat(side,d,doorW,segD2,doorH,h-doorH),inM,topM,topM,inM,inM],w/2-t/2,doorH+(h-doorH)/2,doorOff,false);
     }else wallBox(t,h,d,[side,inM,topM,topM,inM,inM],w/2-t/2,h/2,0,true);
     /* 床・天井・照明パネル */
     var floorM=new THREE.MeshStandardMaterial({map:opts.floorTex||TEX.wood,color:opts.floorColor||0xd8c4a4,roughness:0.85});
@@ -3697,12 +3739,15 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
       box(0.16,doorH,0.6,frameM,doorOff-doorW/2,doorH/2,d/2-t/2,g);
       box(0.16,doorH,0.6,frameM,doorOff+doorW/2,doorH/2,d/2-t/2,g);
       box(doorW+0.3,0.18,0.6,frameM,doorOff,doorH+0.06,d/2-t/2,g);
-      if(doorW>=3){ /* 自動ドア（開いた状態） */
+      if(doorW>=3){ /* 自動ドア（開いた状態。壁の外側のレール上に置く） */
         var glassM=new THREE.MeshStandardMaterial({color:0xa8d4e8,roughness:0.12,metalness:0.4,transparent:true,opacity:0.55});
-        box(doorW/2,doorH-0.1,0.08,glassM,doorOff-doorW*0.79,(doorH-0.1)/2,d/2-t/2,g,false);
-        box(doorW/2,doorH-0.1,0.08,glassM,doorOff+doorW*0.79,(doorH-0.1)/2,d/2-t/2,g,false);
+        box(doorW/2-0.06,doorH-0.1,0.08,glassM,doorOff-doorW*0.72,(doorH-0.1)/2,d/2+0.10,g,false);
+        box(doorW/2-0.06,doorH-0.1,0.08,glassM,doorOff+doorW*0.72,(doorH-0.1)/2,d/2+0.10,g,false);
+        box(doorW+0.8,0.14,0.16,frameM,doorOff,doorH-0.03,d/2+0.10,g);
+        box(0.09,doorH-0.1,0.12,frameM,doorOff-doorW*0.47,(doorH-0.1)/2,d/2+0.10,g);
+        box(0.09,doorH-0.1,0.12,frameM,doorOff+doorW*0.47,(doorH-0.1)/2,d/2+0.10,g);
       }else{
-        var leaf=box(doorW-0.12,doorH-0.08,0.09,mat(0x7a5c40,0.65),0,0,0,g);
+        var leaf=box(Math.min(doorW-0.12,1.2),doorH-0.08,0.09,mat(0x7a5c40,0.65),0,0,0,g);
         leaf.position.set(doorOff-doorW/2+0.35,(doorH-0.08)/2,d/2-t-0.55);
         leaf.rotation.y=1.15;
       }
@@ -3714,10 +3759,13 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
       box(doorW+0.3,0.18,0.6,frameM,doorOff,doorH+0.06,-d/2+t/2,g);
       if(doorW>=3){
         var glassM2=new THREE.MeshStandardMaterial({color:0xa8d4e8,roughness:0.12,metalness:0.4,transparent:true,opacity:0.55});
-        box(doorW/2,doorH-0.1,0.08,glassM2,doorOff-doorW*0.79,(doorH-0.1)/2,-d/2+t/2,g,false);
-        box(doorW/2,doorH-0.1,0.08,glassM2,doorOff+doorW*0.79,(doorH-0.1)/2,-d/2+t/2,g,false);
+        box(doorW/2-0.06,doorH-0.1,0.08,glassM2,doorOff-doorW*0.72,(doorH-0.1)/2,-d/2-0.10,g,false);
+        box(doorW/2-0.06,doorH-0.1,0.08,glassM2,doorOff+doorW*0.72,(doorH-0.1)/2,-d/2-0.10,g,false);
+        box(doorW+0.8,0.14,0.16,frameM,doorOff,doorH-0.03,-d/2-0.10,g);
+        box(0.09,doorH-0.1,0.12,frameM,doorOff-doorW*0.47,(doorH-0.1)/2,-d/2-0.10,g);
+        box(0.09,doorH-0.1,0.12,frameM,doorOff+doorW*0.47,(doorH-0.1)/2,-d/2-0.10,g);
       }else{
-        var leaf3=box(doorW-0.12,doorH-0.08,0.09,mat(0x7a5c40,0.65),0,0,0,g);
+        var leaf3=box(Math.min(doorW-0.12,1.2),doorH-0.08,0.09,mat(0x7a5c40,0.65),0,0,0,g);
         leaf3.position.set(doorOff+doorW/2-0.35,(doorH-0.08)/2,-d/2+t+0.55);
         leaf3.rotation.y=-1.15;
       }
@@ -3727,18 +3775,36 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
       box(0.6,doorH,0.16,frameM,w/2-t/2,doorH/2,doorOff-doorW/2,g);
       box(0.6,doorH,0.16,frameM,w/2-t/2,doorH/2,doorOff+doorW/2,g);
       box(0.6,0.18,doorW+0.3,frameM,w/2-t/2,doorH+0.06,doorOff,g);
-      var leaf4=box(0.09,doorH-0.08,doorW-0.12,mat(0x7a5c40,0.65),0,0,0,g);
-      leaf4.position.set(w/2-t-0.55,(doorH-0.08)/2,doorOff+doorW/2-0.35);
-      leaf4.rotation.y=1.15;
+      if(doorW>=3){
+        var glassM3=new THREE.MeshStandardMaterial({color:0xa8d4e8,roughness:0.12,metalness:0.4,transparent:true,opacity:0.55});
+        box(0.08,doorH-0.1,doorW/2-0.06,glassM3,w/2+0.10,(doorH-0.1)/2,doorOff-doorW*0.72,g,false);
+        box(0.08,doorH-0.1,doorW/2-0.06,glassM3,w/2+0.10,(doorH-0.1)/2,doorOff+doorW*0.72,g,false);
+        box(0.16,0.14,doorW+0.8,frameM,w/2+0.10,doorH-0.03,doorOff,g);
+        box(0.12,doorH-0.1,0.09,frameM,w/2+0.10,(doorH-0.1)/2,doorOff-doorW*0.47,g);
+        box(0.12,doorH-0.1,0.09,frameM,w/2+0.10,(doorH-0.1)/2,doorOff+doorW*0.47,g);
+      }else{
+        var leaf4=box(0.09,doorH-0.08,Math.min(doorW-0.12,1.2),mat(0x7a5c40,0.65),0,0,0,g);
+        leaf4.position.set(w/2-t-0.55,(doorH-0.08)/2,doorOff+doorW/2-0.35);
+        leaf4.rotation.y=1.15;
+      }
       plane(1.1,doorW+0.8,mat(0x4a5a6a,1),w/2-0.9,0.085,doorOff,g);
     }else{
       doorX=x-w/2;doorZ=z+doorOff;
       box(0.6,doorH,0.16,frameM,-w/2+t/2,doorH/2,doorOff-doorW/2,g);
       box(0.6,doorH,0.16,frameM,-w/2+t/2,doorH/2,doorOff+doorW/2,g);
       box(0.6,0.18,doorW+0.3,frameM,-w/2+t/2,doorH+0.06,doorOff,g);
-      var leaf2=box(0.09,doorH-0.08,doorW-0.12,mat(0x7a5c40,0.65),0,0,0,g);
-      leaf2.position.set(-w/2+t+0.55,(doorH-0.08)/2,doorOff-doorW/2+0.35);
-      leaf2.rotation.y=-1.15;
+      if(doorW>=3){
+        var glassM4=new THREE.MeshStandardMaterial({color:0xa8d4e8,roughness:0.12,metalness:0.4,transparent:true,opacity:0.55});
+        box(0.08,doorH-0.1,doorW/2-0.06,glassM4,-w/2-0.10,(doorH-0.1)/2,doorOff-doorW*0.72,g,false);
+        box(0.08,doorH-0.1,doorW/2-0.06,glassM4,-w/2-0.10,(doorH-0.1)/2,doorOff+doorW*0.72,g,false);
+        box(0.16,0.14,doorW+0.8,frameM,-w/2-0.10,doorH-0.03,doorOff,g);
+        box(0.12,doorH-0.1,0.09,frameM,-w/2-0.10,(doorH-0.1)/2,doorOff-doorW*0.47,g);
+        box(0.12,doorH-0.1,0.09,frameM,-w/2-0.10,(doorH-0.1)/2,doorOff+doorW*0.47,g);
+      }else{
+        var leaf2=box(0.09,doorH-0.08,Math.min(doorW-0.12,1.2),mat(0x7a5c40,0.65),0,0,0,g);
+        leaf2.position.set(-w/2+t+0.55,(doorH-0.08)/2,doorOff-doorW/2+0.35);
+        leaf2.rotation.y=-1.15;
+      }
       plane(1.1,doorW+0.8,mat(0x4a5a6a,1),-w/2+0.9,0.085,doorOff,g);
     }
     /* ドア上の壁（まぐさ）は歩行判定が無いので、カメラだけは通さない */
@@ -3843,6 +3909,18 @@ function footprintViolations(fp,indoor){
     if(Math.abs(fp.x-riverX(fp.z))<10.5)v+=3;
     if(fp.x>185||fp.x<-176||Math.abs(fp.z)>176)v+=3;   /* 東の境界は185（東岸通りの東側歩道まで） */
   }
+  /* 扉の前後（出入りと自動ドアの可動域）に物を置かない。
+     植栽が扉や壁にめり込む原因になるため強めに避ける。 */
+  for(i=0;i<interiors.length;i++){
+    r=interiors[i];
+    if(r.doorSide==="south"||r.doorSide==="north"){
+      if(Math.abs(fp.x-r.doorX)<fp.hw+r.doorW/2+0.3&&
+         Math.abs(fp.z-r.doorZ)<fp.hd+1.0)v+=3;
+    }else{
+      if(Math.abs(fp.z-r.doorZ)<fp.hd+r.doorW/2+0.3&&
+         Math.abs(fp.x-r.doorX)<fp.hw+1.0)v+=3;
+    }
+  }
   return v;
 }
 function registerFootprint(kind,x,z,hw,hd){
@@ -3911,10 +3989,11 @@ function benchSet(x,z,ry,exact){
   return g;
 }
 function plantPot(x,z){
-  var pos=placeProp("plant",x,z,0.52,0.52);x=pos.x;z=pos.z;
+  var pos=placeProp("plant",x,z,0.62,0.62);x=pos.x;z=pos.z;
   cyl(0.34,0.27,0.55,mat(0xb26a4a,0.9),x,0.28,z,worldGroup,12);
-  var leaf=new THREE.Mesh(new THREE.IcosahedronGeometry(0.55,1),mat(0x3f7a3a,1));
-  leaf.position.set(x,1.05,z);leaf.castShadow=true;worldGroup.add(leaf);
+  var leaf=new THREE.Mesh(new THREE.IcosahedronGeometry(0.5,1),mat(0x3f7a3a,1));
+  leaf.scale.y=0.92;
+  leaf.position.set(x,1.02,z);leaf.castShadow=true;worldGroup.add(leaf);
   circles.push({x:x,z:z,r:0.45});
 }
 function house(x,z,rotY,presetW,presetD){
@@ -4365,12 +4444,17 @@ function buildPlatformShelter(cx,len,name,cz){
   var roofM=mat(0x51606e,0.55,0.4);
   box(len,0.22,4.6,roofM,cx,4.35,cz+0.4);
   box(len,0.5,0.18,mat(0x2e5f7a,0.6),cx,4.02,cz+2.55);
+  addCamBox(cx,cz+0.4,len,4.6,4.12,4.58);
+  addCamBox(cx,cz+2.55,len,0.4,3.68,4.36);
   for(var x=cx-len/2+2;x<=cx+len/2-1;x+=8){
     cyl(0.11,0.13,3.35,mat(0x5c686f,0.4,0.7),x,2.67,cz-1.6,worldGroup,8);
     circles.push({x:x,z:cz-1.6,r:0.32});
+    addCamCyl(x,cz-1.6,0.22,1.0,4.35);
   }
   signPlane(name,7.5,1.25,"#173f57","#ffffff",cx,3.15,cz+1.4,0);
   signPlane(name,7.5,1.25,"#173f57","#ffffff",cx,3.15,cz-0.6,Math.PI);
+  addCamBox(cx,cz+1.4,7.5,0.35,2.42,3.88);
+  addCamBox(cx,cz-0.6,7.5,0.35,2.42,3.88);
   /* ホームのベンチ */
   [-len/4,len/4].forEach(function(dx){
     box(3.2,0.14,0.75,mat(0x8b6a48,0.9),cx+dx,1.48,cz-1.2);
@@ -4491,9 +4575,11 @@ signPlane("24時間セルフ給油",7,0.95,"#ffffff","#b01e1e",def.x,2.45,faceZ,
 box(16.4,0.32,9.4,mat(0xf6f0e4,0.7),def.x,4.55,def.pumpZ);
 box(16.4,0.55,0.35,mat(0xe07a1e,0.6),def.x,4.35,
 def.pumpZ+(def.signRot?-4.7:4.7));
+addCamBox(def.x,def.pumpZ,16.4,9.4,4.28,4.82);
 [-7,7].forEach(function(dx){[-3.6,3.6].forEach(function(dz){
 cyl(0.22,0.22,4.4,mat(0x8a949c,0.4,0.7),def.x+dx,2.2,def.pumpZ+dz,worldGroup,10);
 addCollider(def.x+dx,def.pumpZ+dz,0.55,0.55,4.4);
+addCamCyl(def.x+dx,def.pumpZ+dz,0.32,0,4.55);
 registerFootprint("pole",def.x+dx,def.pumpZ+dz,0.4,0.4);
 })});
 /* 給油機 */
@@ -4514,6 +4600,8 @@ pumps.push({x:px,z:def.pumpZ});
 cyl(0.09,0.09,3.4,mat(0x8a949c,0.4,0.7),def.signX,1.7,def.signZ,worldGroup,8);
 signPlane("レギュラー ¥"+FUEL_PRICE+"/L",6,1.15,"#26313c","#ffd23f",
 def.signX,3.35,def.signZ,def.signRot);
+addCamOBB(def.signX,def.signZ,3.05,0.18,def.signRot,2.68,4.02);
+addCamCyl(def.signX,def.signZ,0.18,0,3.4);
 registerFootprint("sign",def.signX,def.signZ,0.35,0.35);
 var label=labelSprite("ガソリンスタンド","#ffb03a",3.2);
 label.position.set(def.x,8.2,def.pumpZ);worldGroup.add(label);
@@ -4587,9 +4675,11 @@ function buildTown(){
     look:{top:0x6a5a4a,bottom:0x3a3f45,hat:"cap",hatColor:0x5c5248}});
   signPlane(place.station,13,2.1,"#173f57","#ffffff",-34,7.3,-87.1,0);
   box(34,0.35,5.5,mat(0x7a8894,0.5,0.5),-34,3.6,-84.5);           // 駅前ひさし
+  addCamBox(-34,-84.5,34,5.5,3.32,3.88);
   [-48,-40,-28,-20].forEach(function(x){
     cyl(0.14,0.14,3.6,mat(0x5c686f,0.4,0.7),x,1.8,-82.4,worldGroup,8);
     registerFootprint("pole",x,-82.4,0.3,0.3);
+    addCamCyl(x,-82.4,0.24,0,3.6);
   });
   layeredPlane(68,17,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,68,17,6),roughness:0.95}),-34,"plaza",-80); // 駅前広場（東西に拡幅）
   // ホームと線路（西へカーブして南下し、リンゴ畑の新駅へ）
@@ -4685,12 +4775,17 @@ function buildTown(){
   /* 東岸駅ホームの屋根・駅名標・階段（南北両端） */
   box(4.6,0.22,24,mat(0x51606e,0.55,0.4),140.6,4.35,37);
   box(0.18,0.5,24,mat(0x2e5f7a,0.6),142.8,4.02,37);
+  addCamBox(140.6,37,4.6,24,4.12,4.58);
+  addCamBox(142.8,37,0.4,24,3.68,4.36);
   for(var ez=27;ez<=51;ez+=8){
     cyl(0.11,0.13,3.35,mat(0x5c686f,0.4,0.7),139.2,2.67,ez,worldGroup,8);
     circles.push({x:139.2,z:ez,r:0.32});
+    addCamCyl(139.2,ez,0.22,1.0,4.35);
   }
   signPlane("東岸駅",7.5,1.25,"#173f57","#ffffff",142.4,3.15,37,Math.PI/2);
   signPlane("東岸駅",7.5,1.25,"#173f57","#ffffff",138.9,3.15,37,-Math.PI/2);
+  addCamBox(142.4,37,0.35,7.5,2.42,3.88);
+  addCamBox(138.9,37,0.35,7.5,2.42,3.88);
   benchSet(140.2,28,Math.PI/2);benchSet(140.2,40,Math.PI/2);
   for(var si2=0;si2<5;si2++){
     var sh=1-(si2+0.5)/5;
@@ -4719,6 +4814,7 @@ function buildTown(){
      floorTex:TEX.wood,floorColor:0xe0c8a0,wallColor:0xf2ecdc});
   signPlane(place.school,24,2.7,"#5c2d22","#ffe9c9",72,13.2,-52.7,0);
   box(12,0.4,5,mat(0x8a949c,0.5,0.4),72,3.6,-51.2);               // 玄関ひさし
+  addCamBox(72,-51.2,12,5,3.3,3.9);
   /* 学校の内装：下駄箱・教室（机と黒板）・図書コーナー */
   furn(62.8,-55.3,7.5,0.9,1.35,0x9a8a76);furn(81.2,-55.3,7.5,0.9,1.35,0x9a8a76);
   signPlane("黒板　今日の目標：集中して取り組もう",9,2.0,"#2e4a3a","#e8f2e8",48.65,2.3,-62,Math.PI/2);
@@ -4875,8 +4971,12 @@ buildGasStations(); /* ガソリンスタンド2か所（住宅より先に敷�
   /* 乗り場の看板（南側は道路の出入りを塞がないよう開けておく） */
   cyl(0.07,0.07,3.2,mat(0x8a949c,0.4,0.8),-51,1.6,-65.55,worldGroup,8);
   signPlane("タクシー乗り場",4.8,1.05,"#1d5c43","#ffffff",-51,3.35,-65.55,Math.PI);
+  addCamBox(-51,-65.55,4.8,0.35,2.72,3.98);
+  addCamCyl(-51,-65.55,0.18,0,3.2);
   cyl(0.07,0.07,3.2,mat(0x8a949c,0.4,0.8),-34,1.6,-65.55,worldGroup,8);
   signPlane("バスのりば",4.8,1.05,"#2456a6","#ffffff",-34,3.35,-65.55,Math.PI);
+  addCamBox(-34,-65.55,4.8,0.35,2.72,3.98);
+  addCamCyl(-34,-65.55,0.18,0,3.2);
   /* ---- リンゴ畑の納屋・倉庫 ---- */
   building(-80,58,15,10,6,"#cbb59a",4,1,0x7a4a3a,0);
   /* カーディーラー（中に入れる。販売車は南の駐車場） */
@@ -4915,8 +5015,11 @@ buildGasStations(); /* ガソリンスタンド2か所（住宅より先に敷�
   /* ---- 神社（川の東岸） ---- */
   var shrineX=riverX(-34)+22;
   var toriiMat=mat(0xb23a2e,0.7);
-  [-2.2,2.2].forEach(function(dx){cyl(0.34,0.4,6.4,toriiMat,shrineX+dx,3.2,-34,worldGroup,12)});
+  [-2.2,2.2].forEach(function(dx){cyl(0.34,0.4,6.4,toriiMat,shrineX+dx,3.2,-34,worldGroup,12);
+    addCamCyl(shrineX+dx,-34,0.48,0,6.4)});
   box(7.6,0.55,0.7,toriiMat,shrineX,6.7,-34);box(6.2,0.45,0.6,toriiMat,shrineX,5.1,-34);
+  addCamBox(shrineX,-34,7.6,0.8,6.32,7.08);
+  addCamBox(shrineX,-34,6.2,0.7,4.78,5.42);
   building(shrineX,-46,9,8,4.6,"#e2d6c0",3,1,0x4a3a30,0);
   landmarks.push({name:"川辺神社",x:shrineX,z:-38,type:"shrine",color:"#ff8a7a"});
   /* ---- 街灯・電柱・ベンチ・バス停 ---- */
@@ -4948,6 +5051,8 @@ buildGasStations(); /* ガソリンスタンド2か所（住宅より先に敷�
   [[-12,-76],[10,26],[-12,8],[40,-30]].forEach(function(p){benchSet(p[0],p[1],0)});
   cyl(0.07,0.07,3.1,mat(0x8a949c,0.4,0.8),8.8,1.55,-44,worldGroup,8);
   signPlane("バスのりば",2.3,0.85,"#2e6a4a","#ffffff",8.8,3.15,-44,Math.PI);
+  addCamBox(8.8,-44,2.3,0.35,2.62,3.68);
+  addCamCyl(8.8,-44,0.18,0,3.1);
   vendingMachine(-14,-84,0,0xc1272d);vendingMachine(44,-28,Math.PI,0x2b6cb0);
 }
 function addProp(x,z,kind){
@@ -8936,7 +9041,7 @@ function updateChatter(dt){
 function addNPC(def){
   var person=createPerson(def.look);
   person.group.position.set(def.x,0,def.z);
-  var label=labelSprite(def.name,def.role==="police"?"#5b8cff":"#ffd23f",2.35);
+  var label=labelSprite(def.name,def.role==="police"?"#5b8cff":"#ffd23f",2.8);
   label.userData.visManaged=true; /* 表示はNPC側（26m以内）で管理。ラベル距離判定と競合させない */
   label.position.y=2.42;person.group.add(label);
   var hash=0;for(var hi=0;hi<def.name.length;hi++)hash+=def.name.charCodeAt(hi)*(hi+3);
@@ -10080,16 +10185,52 @@ function releaseDialogueNpc(){
   }
   npc.prevState=null;
 }
+/* パネルや会話の表示状態と内部フラグがずれていると、プロンプトだけ
+   消えて会話が開かないように見える。表示されていないものは解除する。 */
+function anyPanelVisible(){
+  var ids=["shopPanel","itemPanel","objectivePanel","policePanel","mapPanel",
+    "notePanel","sellPanel","vendingPanel","saveCodePanel","libraryPanel",
+    "bookPanel","konbiniPanel","gunPanel","phoneWrap","weaponWheel"];
+  for(var i=0;i<ids.length;i++){
+    var el=$(ids[i]);
+    if(el&&el.style.display&&el.style.display!=="none")return true;
+  }
+  return false;
+}
+function healStaleUiState(){
+  if(S.panelOpen&&!anyPanelVisible()){
+    S.panelOpen=false;
+    if(typeof weaponWheelOpen!=="undefined")weaponWheelOpen=false;
+  }
+  var pp=$("policePanel");
+  if(S.interrogating&&(!pp||!pp.style.display||pp.style.display==="none"))
+    S.interrogating=false;
+  var dlg=$("dialogue");
+  if(S.dialogue&&(!dlg||!dlg.style.display||dlg.style.display==="none")){
+    S.dialogue=null;
+    if(S.dialogueNpc&&!dialogueReleaseTimer){
+      dialogueReleaseTimer=setTimeout(function(){
+        dialogueReleaseTimer=null;
+        if(!S.dialogue)releaseDialogueNpc();
+      },0);
+    }
+  }
+}
 function showDialogue(lines,onEnd,choices,npc){
   if(dialogueReleaseTimer){clearTimeout(dialogueReleaseTimer);dialogueReleaseTimer=null}
+  if(!Array.isArray(lines)||!lines.length||!lines[0]||typeof lines[0].text!=="string")
+    lines=[{name:npc?npc.name:"",text:"こんにちは。"}];
   if(npc)setDialogueNpc(npc);
   S.dialogue={lines:lines,idx:0,onEnd:onEnd||null,choices:choices||null};
   dialogueOpenedAt=performance.now();
-  $("dialogue").style.display="flex";renderDialogue();sfx("talk");
+  var dlg=$("dialogue");
+  dlg.style.display="flex";dlg.style.visibility="visible";dlg.style.opacity="1";
+  renderDialogue();sfx("talk");
 }
 function renderDialogue(){
   var d=S.dialogue;if(!d)return;
   var line=d.lines[d.idx];
+  if(!line){closeDialogue();return}
   $("dlgName").textContent=line.name;$("dlgText").textContent=line.text;
   if(S.dialogueNpc&&player&&line.name!=="あなた"&&
      (line.name===S.dialogueNpc.name||line.name===npcShortName(S.dialogueNpc)||
@@ -10109,7 +10250,11 @@ function renderDialogue(){
     ch.className=d.choices.length>6?"many":"";
     d.choices.forEach(function(c){
       var b=document.createElement("button");b.className="choice";b.textContent=c.label;
-      b.addEventListener("click",function(ev){ev.stopPropagation();closeDialogue();if(c.action)c.action()});
+      b.addEventListener("click",function(ev){
+        ev.stopPropagation();
+        if(performance.now()-dialogueOpenedAt<450)return;
+        closeDialogue();if(c.action)c.action();
+      });
       ch.appendChild(b);
     });
     ch.scrollTop=0;
@@ -10244,6 +10389,7 @@ function jobChoices(npc){
   return null;
 }
 function talkTo(npc){
+  healStaleUiState();
   if(S.dialogue||S.panelOpen||S.interrogating)return;
   /* プロンプト表示直後に時間帯・交通の都合で消えていても、目の前の相手とは話せる */
   if(npc.transit)npc.transit=null;
@@ -12073,7 +12219,7 @@ function updatePlayerWeaponPose(dt){
    銃は構え＋発砲の反動が見えるようにする。壁際でも消えないよう深度テストは切る。 */
 var fpRoot=null,fpRig=null,fpArmR=null,fpArmL=null,fpBat=null,fpBatGhost=null,fpGun=null,fpFlash=null;
 var fpGunId="__none",fpRecoil=0,fpPunchSide=0,fpBobPhase=0;
-var fpBaseR={x:0.26,y:-0.25,z:-0.60},fpBaseL={x:-0.26,y:-0.27,z:-0.60};
+var fpBaseR={x:0.32,y:-0.38,z:-0.76},fpBaseL={x:-0.32,y:-0.40,z:-0.76};
 var fpSupportBlend=0;
 var FP_GUN_YAW=0.04;   /* 三人称と同じく銃口をわずかに内側へ向ける */
 /* 銃モデルのローカル点（握り・添え手）を一人称のカメラ座標へ変換する */
@@ -12106,16 +12252,23 @@ function fpFix(obj,order){
 }
 function fpMakeArm(side){   /* side: 1=右 -1=左。原点は拳、前腕は画面下へ伸びる */
   var g=new THREE.Group();
-  var sleeve=fpMat(0x1f6fb2,0.85),skin=fpMat(0xf0c8a0,0.62);
-  var fore=new THREE.Mesh(new THREE.CapsuleGeometry(0.058,0.34,4,10),sleeve);
+  /* 大きな白い塊に見えないよう、肌色を落として発光を弱め、全体を小さくする。
+     拳の中心（原点）は武器の握り位置に合わせたまま。 */
+  var sleeve=fpMat(0x1a5a8c,0.85),skin=fpMat(0xc98f5f,0.62);
+  var fore=new THREE.Mesh(new THREE.CapsuleGeometry(0.052,0.30,4,10),sleeve);
   fore.position.set(side*0.055,-0.10,0.21);fore.rotation.x=1.12;fore.rotation.z=side*-0.18;g.add(fore);
-  var cuff=new THREE.Mesh(new THREE.CapsuleGeometry(0.052,0.07,4,10),skin);
+  var cuff=new THREE.Mesh(new THREE.CapsuleGeometry(0.046,0.07,4,10),skin);
   cuff.position.set(side*0.018,-0.035,0.075);cuff.rotation.x=1.12;g.add(cuff);
-  var fist=new THREE.Mesh(new THREE.SphereGeometry(0.076,14,12),skin);
-  fist.scale.set(1,0.92,1.18);g.add(fist);
-  var thumb=new THREE.Mesh(new THREE.SphereGeometry(0.034,10,8),skin);
-  thumb.position.set(side*-0.055,0.028,-0.035);g.add(thumb);
+  var fist=new THREE.Mesh(new THREE.SphereGeometry(0.070,14,12),skin);
+  fist.scale.set(0.94,0.88,1.14);g.add(fist);
+  var thumb=new THREE.Mesh(new THREE.SphereGeometry(0.030,10,8),skin);
+  thumb.position.set(side*-0.052,0.026,-0.035);g.add(thumb);
   fpFix(g,1000);fore.renderOrder=990;cuff.renderOrder=995;
+  fore.material.emissiveIntensity=0.16;
+  cuff.material.emissiveIntensity=0.10;
+  fist.material.emissiveIntensity=0.10;
+  thumb.material.emissiveIntensity=0.10;
+  g.scale.setScalar(0.60);
   return g;
 }
 function buildFpViewModel(){
@@ -12173,10 +12326,10 @@ function updateFpViewModel(dt){
   var aim=!!gun&&gunAiming,longGun=!!gun&&!spec.short;
   var tR=gun?(aim?{x:0.04,y:-0.19,z:-0.68}
                  :{x:spec.short?0.28:0.24,y:spec.short?-0.27:-0.30,z:longGun?-0.66:-0.62})
-        :hasBat?{x:0.30,y:-0.26,z:-0.60}:{x:0.26,y:-0.25,z:-0.58};
+        :hasBat?{x:0.30,y:-0.26,z:-0.60}:{x:0.32,y:-0.38,z:-0.76};
   var tL=hasBat?{x:-0.27,y:-0.29,z:-0.58}
        :(gun&&gunReloadT>0)?{x:-0.10,y:-0.34,z:-0.50}   /* リロード中は左手を弾倉の方へ */
-       :{x:-0.26,y:-0.27,z:-0.58};
+       :{x:-0.32,y:-0.40,z:-0.76};
   var k=clamp(dt*10,0,1);
   fpBaseR.x=lerp(fpBaseR.x,tR.x,k);fpBaseR.y=lerp(fpBaseR.y,tR.y,k);fpBaseR.z=lerp(fpBaseR.z,tR.z,k);
   fpSupportBlend=lerp(fpSupportBlend,
@@ -12221,7 +12374,7 @@ function updateFpViewModel(dt){
     }else{
       var s=Math.pow(Math.sin(t*Math.PI),0.75);
       var punch=fpPunchSide?offL:offR,other=fpPunchSide?offR:offL;
-      punch.x=(fpPunchSide?0.20:-0.20)*s;punch.y=0.15*s;punch.z=-0.36*s;punch.rx=-0.30*s;
+      punch.x=(fpPunchSide?0.16:-0.16)*s;punch.y=0.15*s;punch.z=-0.30*s;punch.rx=-0.30*s;
       other.y=-0.05*s;other.z=0.08*s;
     }
   }
@@ -17795,7 +17948,19 @@ body:"銃まわりを作り直しました。\n\n"+
 "・ゲーム内で持つ銃が、種類ごとに違う形になりました。エアガンはマカロフ型の短いスライドと茶色いグリップ、リボルバーは回転シリンダー、散弾銃は木製銃床とポンプ、猟銃と狙撃銃はスコープ付き（狙撃銃は二脚と長い銃身）、短機関銃は長い直線マガジン、アサルトライフルは曲がったマガジン、軽機関銃は大容量ボックスマガジンと二脚、黄金の拳銃は金色です。\n"+
 "・銃砲店の紹介画面で、エアガンの画像が実写（背景を切り抜いた写真）に変わりました。他の銃も1つずつ実写に差し替えていく予定です。\n"+
 "・性能は銃ごとにバーグラフで表示します。威力・連射・射程・装弾数・精度の5項目で、色分けしてあります。散弾銃の威力は「60×6発」のように弾数込みで表示します。\n\n"+
-"見た目も性能も、銃ごとに選ぶ楽しみが増えたはずです。気づいたことがあれば教えてください。"}
+"見た目も性能も、銃ごとに選ぶ楽しみが増えたはずです。気づいたことがあれば教えてください。"},
+{id:"2026-12-19-talk-camera-hud",date:"2026年12月19日",
+title:"会話・カメラ・表示の不具合を直しました（Ver. 2026.12.19）",
+body:"ご指摘のあったところを直しました。\n\n"+
+"・駅前などでNPCに話しかけても会話が開かないことがある問題を直しました。\n"+
+"・駅前のひさしやホームの屋根、バス・タクシーのりばの看板にカメラがめり込まないようにしました。\n"+
+"・開始直後に未読件数がずれて見える問題を直しました。\n"+
+"・画質表示が半分隠れて見える問題と、左上の地名・体力などの白文字が明るい景色で読みにくい問題を直しました。\n"+
+"・一人称の手が大きく白く見える問題を直し、小さく自然な色にしました。\n"+
+"・大きな建物の扉の高さとガラス扉の位置を見直し、植栽が扉にめり込まないようにしました。\n"+
+"・NPCの名前ラベルが画面の端で切れないようにしました。\n"+
+"・タイトル画面にバージョン（Ver. 2026.12.19）を表示するようにしました。\n\n"+
+"気づいたことがあれば、スマホの「開発者へ」から教えてください。"}
 ];
 function developerThread(){
 return{id:"developer",name:"開発者",short:"開発者",npcName:null,color:"#173f57",
@@ -17856,9 +18021,12 @@ function unreadCount(){
   /* バッジ・ホームの案内・メッセージ一覧の合計を必ず一致させるため、
      一覧に表示されるスレッドだけを数える（恋人が変わる等で一覧から
      消えた旧スレッドの未読が残っていると、件数が1件ずれる原因になる） */
-  var n=0;
+  var n=0,seen={};
   try{
-    chatThreads().forEach(function(th){n+=unreadInThread(th.id)});
+    chatThreads().forEach(function(th){
+      if(seen[th.id])return;seen[th.id]=true;
+      n+=unreadInThread(th.id);
+    });
   }catch(e){
     Object.keys(S.phoneChat||{}).forEach(function(id){n+=unreadInThread(id)});
   }
@@ -24001,7 +24169,6 @@ if(app==="health"){
       '<button class="ph-btn plain" data-app="photos">アルバムに戻る</button></div>';
   }
   if(app==="messages"){
-    var totalUnread=unreadCount();
     var rows=chatThreads().map(function(th){
       var extra=S.phoneChat[th.id]||[];
       var lastMsg=extra.length?extra[extra.length-1]:null;
@@ -24017,6 +24184,7 @@ if(aDev!==bDev)return aDev?-1:1;
 if(a.partner!==b.partner)return a.partner?-1:1;if((a.unread>0)!==(b.unread>0))return a.unread>0?-1:1;
       return b.lastAbs-a.lastAbs;
     });
+    var totalUnread=rows.reduce(function(sum,r){return sum+r.unread},0);
     var html='<div class="ph-page">';
     if(totalUnread)
       html+='<div class="ph-card" style="background:#fff4f2"><p style="margin:0;font-size:13.5px;font-weight:800;color:#c2181c">✉ 未読メッセージが'+totalUnread+'件あります</p></div>';
@@ -25918,6 +26086,9 @@ function buildBusSystem(){
     cyl(0.07,0.07,3.4,mat(0x5c686f,0.4,0.7),stop.sx,1.7,stop.sz,worldGroup,8);
     signPlane("バス停　"+stop.name,4.4,1.0,"#2e8b6a","#ffffff",stop.sx,2.72,stop.sz,
       Math.atan2(stop.x-stop.sx,stop.z-stop.sz));
+    addCamOBB(stop.sx,stop.sz,2.25,0.18,
+      Math.atan2(stop.x-stop.sx,stop.z-stop.sz),2.12,3.32);
+    addCamCyl(stop.sx,stop.sz,0.18,0,3.4);
     /* 駅前バス停のベンチはバスロータリーの待合エプロン内にそのまま置く */
     benchSet(stop.sx+(stop.sx<stop.x?-1.6:1.6),stop.sz+(stop.sz<stop.z?-1.6:1.6),
       Math.atan2(stop.x-stop.sx,stop.z-stop.sz),i===0);
@@ -27882,7 +28053,9 @@ function nearestInteract(){
   return best;
 }
 function doInteract(){
-  if(!S.started||S.panelOpen)return;
+  if(!S.started)return;
+  healStaleUiState();
+  if(S.panelOpen)return;
   initAudio();
   if(S.dialogue){advanceDialogue();return}
   var it=null;
@@ -27936,7 +28109,13 @@ function doInteract(){
   else if(it.type==="parkDrink")parkDrink();
   else if(it.type==="npc"){
     if(S.sub&&S.sub.active&&S.sub.active.stage===1&&S.sub.active.targetNpc===it.npc)completeDeliverSubEvent();
-    else talkTo(it.npc);
+    else{
+      talkTo(it.npc);
+      healStaleUiState();
+      if(!S.dialogue&&!S.panelOpen&&!S.interrogating)
+        showDialogue(genericLines(it.npc),null,
+          it.npc.role==="police"?[{label:"やめる",action:null}]:socialChoices(it.npc),it.npc);
+    }
   }
   else if(it.type==="car"){if(it.car.buyable)buyCarDialogue(it.car);else enterCar(it.car)}
 }
@@ -28973,6 +29152,7 @@ function updateNPCs(dt){
     var p=n.group.position;
     var dPlayer=Math.hypot(p.x-pp.x,p.z-pp.z);
     n.label.visible=dPlayer<26&&!(n.speakingUntil&&n.speakingUntil>elapsed);
+    if(n.label.visible)clampLabelToScreen(n.label,p.x,p.y+n.label.position.y,p.z);
     n._simAcc=(n._simAcc||0)+stepDt;
     var farNpc=dPlayer>(S.quality>=3?42:S.quality===2?55:68)&&n.role!=="police"&&n!==S.dialogueNpc&&!n.transit&&
       !(n.followUntil&&n.followUntil>absMin())&&
@@ -30008,6 +30188,7 @@ function updateMarkersAndPrompt(){
     });
   }
   // プロンプト
+  healStaleUiState();
   var prompt=$("prompt");
   if(S.started&&!S.driving&&!S.riding&&!S.dialogue&&!S.panelOpen&&!S.interrogating){
     var it=nearestInteract();
@@ -31488,7 +31669,9 @@ function startGame(){
 sfx("quest");
 initHealth();
 if(freshStart&&tutorialActive()&&!tutorialState().welcomed)showTutorialGuide();
-setTimeout(function(){deliverDeveloperNotices()},2600);
+/* 開始直後のHUDとスマホの未読数がずれないよう、お知らせは
+   遅延させず開始処理の中で配信してバッジを確定させる */
+deliverDeveloperNotices();updatePhoneBadge();
 /* 選んだスロットをすぐ作る（新規開始直後に閉じても、ほかのスロットと混ざらない） */
 var createdSave=saveGame(false);
 if(freshStart&&!createdSave){
