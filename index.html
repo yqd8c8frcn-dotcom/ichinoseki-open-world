@@ -1167,6 +1167,25 @@ Object.assign(I18N_EXTRA,{
 "仕事で開く遊び":"Activities unlocked by work","あとでね":"Maybe later","引き受ける":"Accept",
 "断る":"Decline","やめる":"Cancel"
 });
+Object.assign(I18N_EXTRA,{
+/* 恋人：手を繋ぐ／お泊まり */
+"♥ 手を繋ぐ（並んで歩く）":"♥ Hold hands (walk side by side)",
+"♥ 手を離す":"♥ Let go of their hand",
+"🏠 お泊まりに誘う（夕方15時〜・準備¥800）":"🏠 Invite for a sleepover (from 3 PM, ¥800 prep)",
+"🏠 お泊まりの約束済み（自宅のベッドへ）":"🏠 Sleepover planned (go to your bed at home)",
+"とお泊まりする（夜を一緒に過ごす）":" — sleepover together (spend the evening together)",
+"🎬 映画を見る（90分）":"🎬 Watch a movie (90 min)",
+"🍰 お菓子パーティー＆ゲーム（60分）":"🍰 Snacks & games party (60 min)",
+"⭐ 星空を眺めて語る（60分）":"⭐ Stargaze and talk (60 min)",
+"☔ 窓辺で雨音を聞きながら語る（60分）":"☔ Talk by the window, listening to the rain (60 min)",
+"🌙 おやすみなさい（朝7時まで眠る）":"🌙 Good night (sleep until 7 AM)",
+"お泊まりの準備（食材・お菓子）":"Sleepover prep (food & snacks)",
+"手、あったかいね♥":"Your hand is warm ♥",
+"このまま歩こう♥":"Let's keep walking like this ♥",
+"離さないでね♥":"Don't let go ♥",
+"並んで歩くの、幸せだな♥":"Walking side by side makes me happy ♥",
+"また繋ごうね♥":"Let's hold hands again ♥"
+});
 /* ---- 英語表記の総点検（スマホ内を中心に用語統一・誤訳修正） ---- */
 Object.assign(I18N_EXTRA,{
 /* アプリ名・タイトル（短く統一。タイトルの途中改行も防ぐ） */
@@ -2629,7 +2648,7 @@ health:{condition:100,rainMin:0,awakeSinceAbs:0,lastSleepMin:0,lastSleepEndAbs:0
   photos:[],photoOffenses:0,cameraMode:false,photoPending:false,studyXp:0,tvChannel:0,
   crimeProfile:{counts:{shoplift:0,assault:0,carTheft:0,signal:0,photo:0,damage:0,other:0},
     score:0,goodDeeds:0,lastDecayAbs:0},
-  affinity:{},lover:null,spouse:null,age:17,gender:null,droppedOut:false,ttsOn:true,bond:{events:{},lastGift:{},lastReceived:{},giftsGiven:0,giftsReceived:0,promise:null,photos:0},meetSync:{log:{},promises:[],thanksDay:{}},call:{plan:null,trust:{},incoming:null,nextIncomingAt:0},
+  affinity:{},lover:null,spouse:null,age:17,gender:null,droppedOut:false,ttsOn:true,bond:{events:{},lastGift:{},lastReceived:{},giftsGiven:0,giftsReceived:0,promise:null,photos:0,sleepover:null,handHolds:0,sleepovers:0},meetSync:{log:{},promises:[],thanksDay:{}},call:{plan:null,trust:{},incoming:null,nextIncomingAt:0},
   academic:{"地理":0,"倫理":0,"国語":0,"英語":0},lastSchoolDay:0,schoolStreak:0,schoolScold:false,
   absenceNoticeDay:0,absenceMsgDay:0,schoolMsg:{morningDay:0,afterDay:0,classDay:0,classChatDay:0,weekendDay:0},orders:[],pet:{owned:false,name:"ミケ",hunger:70,happiness:50,escaped:false,lastFeedAbs:0},
   tutorial:{welcomed:false,moved:false,looked:false,checked:false,done:false},
@@ -9109,6 +9128,11 @@ function applyNpcPose(n,speed,dt){
     n.person.legL.rotation.x=-1.25;n.person.legR.rotation.x=-1.25;
     n.person.armL.rotation.x=-0.25;n.person.armR.rotation.x=-0.25;
     if(n.routine&&n.routine.sitHeading!=null)n.heading=n.routine.sitHeading;
+  }else if(n.handHold&&!umbrellaOpen&&n.followUntil&&n.followUntil>absMin()&&
+      typeof isPartnerNpc==="function"&&isPartnerNpc(n)){
+    /* 手を繋ぐ：プレイヤー側（左手）を寄せる */
+    n.person.armR.rotation.z=0.55;
+    n.person.armR.rotation.x=Math.sin(n.person.phase||0)*0.22;
   }else if(n.waveUntil>elapsed){
     n.person.armR.rotation.x=-2.55+Math.sin(elapsed*10)*0.35;
     n.person.armR.rotation.z=-0.25;
@@ -12390,7 +12414,7 @@ car.hp=car.maxHp;car.fuel=car.fuelMax;updateCarDamageVisual(car);
 
 
 /* ============================== 自宅での行動 ============================== */
-function sleepFor(minutes,label){
+function sleepFor(minutes,label,extra){
   if(S.sleeping)return;
   S.sleeping=true;closeDialogue();
   var sleptNight=minutes>=240&&(hourNow()>=16.5||hourNow()<5);
@@ -12431,7 +12455,9 @@ function sleepFor(minutes,label){
     $("fadeText").textContent=S.dayCount+"日目 "+clockText()+"（"+phaseName()+"）に目覚めた";
     setTimeout(function(){
       ov.style.opacity="0";S.sleeping=false;
-      var lines=[{name:"あなた",text:"（よく眠れた。"+(full?"HPとスタミナが全回復した":"体が少し軽くなった")+
+      if(extra&&typeof extra.onWake==="function")extra.onWake();
+      var lines=(extra&&extra.wakeLines)?extra.wakeLines.slice():
+        [{name:"あなた",text:"（よく眠れた。"+(full?"HPとスタミナが全回復した":"体が少し軽くなった")+
         (conditionBeforeSleep<82?"。体調も少し回復した（"+conditionLabel()+"）":"")+"）"}];
       notes.forEach(function(n){lines.push({name:"あなた",text:"（"+n+"）"})});
       if(isNight())lines.push({name:"あなた",text:"（まだ夜だ。外は犯罪に巻き込まれやすいから気をつけよう）"});
@@ -12449,6 +12475,9 @@ function homeInteract(id){
       {label:"3時間だけ仮眠する",action:function(){sleepFor(180,"3時間の仮眠")}}
     ];
     if(h<17.5)choices.push({label:"夕方18時まで寝る",action:function(){sleepFor(18*60-S.gameMin,"夕方まで眠る")}});
+    var soNpc=(typeof sleepoverPartner==="function")?sleepoverPartner():null;
+    if(soNpc)choices.unshift({label:"♥ "+soNpc.name+"とお泊まりする（夜を一緒に過ごす）",
+      action:function(){startSleepover(soNpc)}});
     choices.push({label:"やめる",action:null});
     showDialogue([{name:"ベッド",text:"自分のベッドだ。今は"+S.dayCount+"日目 "+clockText()+"（"+phaseName()+"）。どうする？"}],null,choices);
   }else if(id==="desk"){
@@ -12887,10 +12916,17 @@ function normalizeBond(d){
   if(d.promise&&typeof d.promise==="object"&&typeof d.promise.name==="string")
     promise={name:d.promise.name.slice(0,60),
       day:Math.max(0,Math.floor(Number(d.promise.day)||0))};
+  var sleepover=null;
+  if(d.sleepover&&typeof d.sleepover==="object"&&typeof d.sleepover.name==="string")
+    sleepover={name:d.sleepover.name.slice(0,60),
+      day:Math.max(0,Math.floor(Number(d.sleepover.day)||0))};
   return{events:obj(d.events),lastGift:obj(d.lastGift),lastReceived:obj(d.lastReceived),
     giftsGiven:Math.max(0,Math.floor(Number(d.giftsGiven)||0)),
     giftsReceived:Math.max(0,Math.floor(Number(d.giftsReceived)||0)),
-    promise:promise,photos:Math.max(0,Math.floor(Number(d.photos)||0))};
+    promise:promise,photos:Math.max(0,Math.floor(Number(d.photos)||0)),
+    sleepover:sleepover,
+    handHolds:Math.max(0,Math.floor(Number(d.handHolds)||0)),
+    sleepovers:Math.max(0,Math.floor(Number(d.sleepovers)||0))};
 }
 function bondState(){if(!S.bond||typeof S.bond!=="object")S.bond=normalizeBond(null);return S.bond}
 function npcHash(name){var h=0;for(var i=0;i<name.length;i++)h+=name.charCodeAt(i)*(i+7);return h}
@@ -13007,6 +13043,7 @@ function maybeReceiveGift(npc,chance){
 }
 function isFollowing(npc){return !!(npc.followUntil&&npc.followUntil>absMin())}
 function startAccompany(npc){
+  npc.handHold=false;
   npc.followUntil=absMin()+180;
   npc.followBondAt=absMin()+30;
   npc.followCommentAt=elapsed+rr(25,50);
@@ -13016,6 +13053,7 @@ function startAccompany(npc){
   S.stamina=clamp(S.stamina+20,0,S.maxStamina);
 }
 function endAccompany(npc){
+  npc.handHold=false;
   var p=personProfile(npc);
   var farewell=crimeLevel()>=2?crimeConcernLine(npc,true):
     pickBondLine(npc,["今日は楽しかった！　また一緒に遊ぼうね。",
@@ -13032,6 +13070,167 @@ function endAccompany(npc){
   scheduleEventThanks(npc,"accompany");
   maybeReceiveGift(npc,0.4);
   saveGame(false);updateHUD();
+}
+/* ============================== 恋人・配偶者：手を繋ぐ／お泊まり ============================== */
+function isPartnerNpc(npc){
+  return !!npc&&(S.lover===npc.name||S.spouse===npc.name);
+}
+function isHandHolding(npc){
+  return !!(npc&&npc.handHold&&isFollowing(npc)&&isPartnerNpc(npc));
+}
+function toggleHandHold(npc){
+  if(isHandHolding(npc)){
+    npc.handHold=false;
+    showDialogue([
+      {name:"あなた",text:"（そっと手を離した）"},
+      {name:npc.name,text:"また繋ごうね♥"}]);
+    saveGame(false);updateHUD();
+    return;
+  }
+  if(!isFollowing(npc))startAccompany(npc);
+  npc.handHold=true;
+  bondState().handHolds=(bondState().handHolds||0)+1;
+  var key="hand|"+S.dayCount+"|"+npc.name,gain=0;
+  if(!bondState().events[key]){bondState().events[key]=1;gain=3;addAffinity(npc,3)}
+  sfx("talk");
+  showDialogue([
+    {name:"あなた",text:"（"+npc.name+"と手を繋いだ）"},
+    {name:npc.name,text:pickBondLine(npc,[
+      "えへへ、あったかいね♥　このまま歩こう。",
+      "ドキドキする…でも、うれしい♥",
+      "離さないでね？　一緒に歩くの、好きだよ♥"])+
+      (gain?"（好感度+"+gain+"）":"")}]);
+  saveGame(false);updateHUD();
+}
+/* 手を繋いでいる間、プレイヤーの右腕を相手側へ寄せる（武器装備中・乗車中は除く） */
+function applyHandHoldPlayerPose(){
+  if(!player||!player.person||S.driving||S.riding)return;
+  if(S.equipped||(typeof equippedGun==="function"&&equippedGun()))return;
+  var name=S.spouse||S.lover;if(!name)return;
+  var npc=npcByName(name);
+  if(!isHandHolding(npc)||!npc.group||npc.withPlayerVehicle)return;
+  var d=Math.hypot(npc.group.position.x-player.group.position.x,
+    npc.group.position.z-player.group.position.z);
+  if(d>2.2)return;
+  player.person.armL.rotation.z=-0.55;
+  player.person.armL.rotation.x=Math.sin(player.person.phase||0)*0.22;
+}
+var SLEEPOVER_COST=800;
+function sleepoverInviteValid(){
+  var so=bondState().sleepover;
+  if(!so)return false;
+  if(S.lover!==so.name&&S.spouse!==so.name)return false;
+  return so.day===S.dayCount||(so.day===S.dayCount-1&&hourNow()<3);
+}
+function sleepoverPartner(){
+  if(!sleepoverInviteValid())return null;
+  return npcByName(bondState().sleepover.name);
+}
+function inviteSleepover(npc){
+  var doneKey="sleepover|"+S.dayCount+"|"+npc.name;
+  if(bondState().events[doneKey]){
+    showDialogue([{name:npc.name,text:"今日はもうお泊まりしたね。また今度、一緒に映画見よう♥"}]);
+    return;
+  }
+  if(sleepoverInviteValid()&&bondState().sleepover.name===npc.name){
+    showDialogue([{name:npc.name,text:"今夜はお泊まりの約束だね♥　自宅のベッドのところで始めよう。"}]);
+    return;
+  }
+  var h=hourNow();
+  if(h<15||h>=22.5){
+    showDialogue([{name:npc.name,text:"お泊まり？　うれしい♥　夕方15時から誘ってね。今夜、自宅で映画でも見よう。"}]);
+    return;
+  }
+  if(S.money<SLEEPOVER_COST){
+    showDialogue([{name:"あなた",text:"（お泊まりの準備代"+fmtMoney(SLEEPOVER_COST)+"が足りない…食材とお菓子を買いたい）"}]);
+    return;
+  }
+  S.money-=SLEEPOVER_COST;
+  recordTx("お泊まりの準備（食材・お菓子）",-SLEEPOVER_COST);
+  bondState().sleepover={name:npc.name,day:S.dayCount};
+  /* 翌朝まで一緒にいる（自宅までついてくる） */
+  npc.followUntil=absMin()+(1440-S.gameMin+9*60);
+  npc.followBondAt=absMin()+30;
+  npc.followCommentAt=elapsed+rr(25,50);
+  if(npc.transit)endNpcTransit(npc,false);
+  cancelPair(npc);
+  sfx("quest");
+  toast("今夜は"+npc.name+"とお泊まり♥　自宅のベッドで開始","#ff9ecb");
+  showDialogue([
+    {name:"あなた",text:"今夜、うちにお泊まりしない？　映画見たり、ご飯作ったりしよう。"},
+    {name:npc.name,text:"いいの？　やった♥　パジャマ持ってくね。自宅のベッドのところで始めよう！"}]);
+  saveGame(false);updateHUD();
+}
+function startSleepover(npc){
+  if(!npc||!sleepoverInviteValid())return;
+  bondState().sleepover=null;
+  bondState().events["sleepover|"+S.dayCount+"|"+npc.name]=1;
+  bondState().sleepovers=(bondState().sleepovers||0)+1;
+  bondState().photos++;
+  npc.handHold=false;
+  npc.followUntil=absMin()+(1440-S.gameMin+10*60);
+  if(npc.group)npc.group.position.set(HOME_POS.x-1.4,0,HOME_POS.z-1.4);
+  addAffinity(npc,12);
+  if(typeof addTrust==="function")addTrust(npc.name,5);
+  sfx("quest");
+  var prof=personProfile(npc);
+  var w=weatherFor(0).cond.label;
+  showDialogue([
+    {name:npc.name,text:"おじゃまします♥　パジャマに着替えたよ。夕ごはん、一緒に作ろう！"},
+    {name:"あなた",text:"（一緒に夕ごはんを作って食べた。"+prof.fav+"も用意した）"},
+    {name:npc.name,text:"美味しい！　さて、夜はどう過ごす？"}],null,[
+    {label:"🎬 映画を見る（90分）",action:function(){
+      advanceGameTime(90);addAffinity(npc,4);
+      sleepoverSleep(npc,[
+        {name:npc.name,text:"この映画、ずっと見たかったんだ。隣で見られて幸せ♥"},
+        {name:"あなた",text:"（毛布をかけて、のんびり映画を楽しんだ）"}]);
+    }},
+    {label:"🍰 お菓子パーティー＆ゲーム（60分）",action:function(){
+      advanceGameTime(60);addAffinity(npc,4);
+      S.stamina=clamp(S.stamina+20,0,S.maxStamina);
+      sleepoverSleep(npc,[
+        {name:npc.name,text:"お菓子食べながらゲーム対決！　負けないよ〜♥"},
+        {name:"あなた",text:"（笑いすぎてお腹が痛い。楽しい夜だ）"}]);
+    }},
+    {label:(w==="雨"||w==="雪")?"☔ 窓辺で雨音を聞きながら語る（60分）":"⭐ 星空を眺めて語る（60分）",
+      action:function(){
+      advanceGameTime(60);addAffinity(npc,4);
+      sleepoverSleep(npc,[
+        {name:npc.name,text:(w==="雨"||w==="雪")?
+          "雨の音、落ち着くね。こうしてゆっくり話せるの、いいな♥":
+          "星、きれい…。"+prof.spot+"の空も好きだけど、今夜は特別だね♥"},
+        {name:"あなた",text:"（将来の話や、町の話をゆっくり語った）"}]);
+    }}]);
+  saveGame(false);updateHUD();
+}
+function sleepoverSleep(npc,eveningLines){
+  var prof=personProfile(npc);
+  var lines=eveningLines.concat([
+    {name:"あなた",text:"（布団を2つ並べて、おやすみの挨拶をした）"},
+    {name:npc.name,text:"おやすみなさい♥　いい夢見てね。明日は朝ごはん作るからね。"}]);
+  showDialogue(lines,null,[
+    {label:"🌙 おやすみなさい（朝7時まで眠る）",action:function(){
+      var h=hourNow();
+      var toMorning=h<7?(7*60-S.gameMin):(1440-S.gameMin+7*60);
+      sleepFor(toMorning,npc.name+"とお泊まり♥",{
+        wakeLines:[
+          {name:npc.name,text:"おはよう♥　よく眠れた？　朝ごはん作ったよ。"+prof.fav+"もあるよ！"},
+          {name:"あなた",text:"（一緒に朝ごはんを食べた。お泊まり、楽しかった。好感度が上がった）"},
+          {name:npc.name,text:"またお泊まりしようね♥　今日も一緒に過ごそう。"}],
+        onWake:function(){
+          npc.handHold=false;
+          npc.followUntil=absMin()+150;
+          npc.followBondAt=absMin()+30;
+          npc.followCommentAt=elapsed+rr(25,50);
+          if(npc.group){
+            npc.group.position.set(HOME_POS.x+3.4,0,HOME_POS.z-2.2);
+            npc.group.visible=true;
+          }
+          npc.withPlayerVehicle=false;
+          changeCondition(6);
+          sfx("quest");
+        }});
+    }}]);
 }
 function seasonEventDef(){
   var season=seasonOf().name;
@@ -13236,6 +13435,14 @@ function socialChoices(npc){
   }
   if(isRomanceable(npc)&&aff>=30&&S.spouse!==npc.name)
     choices.push({label:"デートに誘う",action:function(){dateMenu(npc)}});
+  if(isPartnerNpc(npc)){
+    choices.push({label:isHandHolding(npc)?"♥ 手を離す":"♥ 手を繋ぐ（並んで歩く）",
+      action:function(){toggleHandHold(npc)}});
+    choices.push({label:(sleepoverInviteValid()&&bondState().sleepover.name===npc.name)?
+        "🏠 お泊まりの約束済み（自宅のベッドへ）":
+        "🏠 お泊まりに誘う（夕方15時〜・準備¥"+SLEEPOVER_COST+"）",
+      action:function(){inviteSleepover(npc)}});
+  }
   if(isRomanceable(npc)&&aff>=60&&!S.lover&&!S.spouse)
     choices.push({label:"告白する",action:function(){
       S.lover=npc.name;addAffinity(npc,10);sfx("quest");onPartnerEstablished();
@@ -28192,6 +28399,7 @@ function updatePlayer(dt){
   }
   player.group.rotation.y=player.heading;
   updatePlayerWeaponPose(dt);
+  if(typeof applyHandHoldPlayerPose==="function")applyHandHoldPlayerPose();
   // リンゴ拾い
   applePickups.forEach(function(a){
     if(!a.active)return;
@@ -28578,20 +28786,34 @@ function updateNPCs(dt){
       }
       var fd=Math.hypot(p.x-pp.x,p.z-pp.z);
       if(fd>60){p.set(pp.x+2.2,0,pp.z+1.2);fd=2.5}
-      if(fd>2.6){
+      if(n.handHold&&isPartnerNpc(n)){
+        /* 手を繋ぐ：プレイヤーの右隣に並んで歩く */
+        var hh=player?player.heading:0;
+        var tx=pp.x-Math.cos(hh)*0.85,tz=pp.z+Math.sin(hh)*0.85;
+        var td=Math.hypot(p.x-tx,p.z-tz);
+        if(td>0.4){
+          var hspeed=td>14?6.2:td>6?4.4:td>2?3.4:2.7;
+          speed=moveToward(n,tx,tz,hspeed,dt)>=0?n.speed:0;
+        }else{
+          n.speed=0;speed=0;
+          n.heading=angleLerp(n.heading,hh,dt*8);
+        }
+      }else if(fd>2.6){
         var fspeed=fd>14?6.2:fd>6?4.4:2.7;
         speed=moveToward(n,pp.x,pp.z,fspeed,dt)>=0?n.speed:0;
       }else{
         n.speed=0;speed=0;
         n.heading=angleLerp(n.heading,Math.atan2(pp.x-p.x,pp.z-p.z),dt*6);
       }
-      /* 一緒にいる時間で少しずつ仲良くなる */
+      /* 一緒にいる時間で少しずつ仲良くなる（手を繋いでいると少し早い） */
       if(!n.followBondAt)n.followBondAt=absMin()+30;
-      if(absMin()>=n.followBondAt){n.followBondAt=absMin()+30;addAffinity(n,1)}
+      if(absMin()>=n.followBondAt){n.followBondAt=absMin()+30;addAffinity(n,n.handHold?2:1)}
       if(!n.followCommentAt)n.followCommentAt=elapsed+rr(25,50);
       if(elapsed>=n.followCommentAt&&fd<9){
         n.followCommentAt=elapsed+rr(35,70);
-        showNpcBubble(n,hangoutBubbleLine(n),3);
+        showNpcBubble(n,(n.handHold&&isPartnerNpc(n))?pickBondLine(n,[
+          "手、あったかいね♥","このまま歩こう♥","離さないでね♥",
+          "並んで歩くの、幸せだな♥"]):hangoutBubbleLine(n),3);
       }
       animatePerson(n.person,speed,dt,elapsed);
       applyNpcPose(n,speed,dt);
