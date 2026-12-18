@@ -1449,6 +1449,15 @@ Object.assign(I18N_EXTRA,{
 "支持率":"Approval","開校中":"School open","休校日":"School closed",
 "タクシーの配車をキャンセル":"Cancel taxi","タクシーは走行中です":"Taxi on its way",
 "バス（町内循環・3台運行）":"Bus (town loop · 3 buses running)",
+"リンゴ畑駅前のバスと、リンゴの木を直しました":"Fixed the Apple Orchard Station bus and the apple trees",
+"リンゴ畑駅前のバスが、線路とホームを斜めに貫通してバス停に停まっていたのを直しました。斜めの変な道路も取り除きました。":
+"Fixed the bus at Apple Orchard Station cutting diagonally through the tracks and platform to reach its stop. The odd diagonal road is gone too.",
+"バスはリンゴ畑通りの踏切を渡って南環状通りへ回り、駅前広場の東側で折り返して停まります。バス停の標識とベンチも広場側へ移しました。":
+"The bus now crosses at the Ringobata-dori level crossing, follows the South Ring Road, and turns around on the east side of the station plaza to stop. The bus stop sign and bench moved to the plaza side too.",
+"リンゴ畑で木が表示されず、落ちたリンゴだけが見えていたのも直しました。町の中心から離れると木や草などがまとめて消えてしまう表示判定を直したので、畑でも木がちゃんと見えます。":
+"Also fixed the apple orchard trees not showing, leaving only fallen apples visible. A display check that hid trees, grass and similar objects far from the town center has been fixed, so the trees show properly in the orchard now.",
+"まだおかしいところがあれば、スマホの「開発者へ」から教えてください。":
+"If anything still looks wrong, please let me know from \"To the Developer\" on your phone.",
 "発":"dep.","川辺公園":"Riverside Park",
 "商店街・鈴木さんの店":"Shopping Street — Ms. Suzuki's shop",
 "環状線は通常運行です。時刻表はスマホの交通アプリでご確認ください。":
@@ -4557,14 +4566,10 @@ function buildTown(){
   buildPlatformShelter(-84,36,westName,133);
   buildPlatformStairs(-52,1,133);buildPlatformStairs(-116,-1,133);
   signPlane("リンゴ畑へ →",5.2,1.0,"#2e5f43","#ffffff",-58,2.4,130.2,0);
-  /* 駅へのアクセス道路（リンゴ畑前から斜めに） */
-  var accessAng=Math.atan2(-72-(-46),148-96);
-  var accessBase=box(9.5,0.05,59,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),-59,0.025,122);
-  accessBase.rotation.y=accessAng;accessBase.castShadow=false;
-  var accessRoad=box(7.5,0.07,59,new THREE.MeshStandardMaterial({map:TEX.asphalt,roughness:0.92}),-59,0.04,122);
-  accessRoad.rotation.y=accessAng;accessRoad.castShadow=false;
-  /* 木箱・樽は駅舎の西側に置く。ホーム上(z=132)に置くと配置回避で
-     駅への斜めのアクセス道路の上へずれて、道を塞いでいた */
+  /* 駅へのアクセスはリンゴ畑通り(x=-46)の踏切を渡って南環状通り(z=150)を
+     西へ進む既存の道路だけを使う。以前あった斜めのアクセス道路は線路と
+     ホーム東端を貫通していたため取り除いた（バス・タクシーの経路も同じ） */
+  /* 木箱・樽は駅舎の西側に置く（ホーム上には置かない） */
   addProp(-101,143,"crate");addProp(-99.3,143,"crate");addProp(-102.7,143,"barrel");
   landmarks.push({name:westName,x:-84,z:134,type:"station",color:"#ff6b5e"});
   /* ---- 南町駅（環状線・南側の新駅） ---- */
@@ -6645,7 +6650,7 @@ function buildVegetation(){
   var appleTrees=[];
   for(var ax=-108;ax<=-52;ax+=8)for(var az=68;az<=116;az+=8){
     if(az>=88&&az<=104)continue;                 /* 南通り(z=96)を横切らない */
-    var adx=ax-(-46),adz=az-96;                  /* リンゴ畑駅への斜めのアクセス道路 */
+    var adx=ax-(-46),adz=az-96;                  /* 駅側の空き地には植えない（見通しを残す） */
     var at=clamp((adx*(-26)+adz*52)/(26*26+52*52),0,1);
     if(Math.hypot(ax-(-46-26*at),az-(96+52*at))<6.5)continue;
     appleTrees.push([ax+rr(-0.8,0.8),az+rr(-0.8,0.8)]);
@@ -16956,6 +16961,13 @@ if(e.target&&(e.target.id==="fbCategory"||e.target.id==="fbInclude"))saveGame(fa
 id は一度使ったら変えない・再利用しないこと（配信済み判定に使うため）。
 新しいお知らせはゲーム開始後に未読で1回だけ届き、既読状態はセーブに残る。 */
 var DEVELOPER_NOTICES=[
+{id:"2026-12-19-orchard-bus-apple-tree-fix",date:"2026年12月19日",
+title:"リンゴ畑駅前のバスと、リンゴの木を直しました",
+body:"一関市民の皆さん、{greeting}。開発者です。\n\n"+
+"リンゴ畑駅前のバスが、線路とホームを斜めに貫通してバス停に停まっていたのを直しました。斜めの変な道路も取り除きました。\n\n"+
+"バスはリンゴ畑通りの踏切を渡って南環状通りへ回り、駅前広場の東側で折り返して停まります。バス停の標識とベンチも広場側へ移しました。\n\n"+
+"リンゴ畑で木が表示されず、落ちたリンゴだけが見えていたのも直しました。町の中心から離れると木や草などがまとめて消えてしまう表示判定を直したので、畑でも木がちゃんと見えます。\n\n"+
+"まだおかしいところがあれば、スマホの「開発者へ」から教えてください。"},
 {id:"2026-12-18-marker-blink-fix",date:"2026年12月18日",
 title:"黄色い目的地マークの点滅を直しました",
 body:"一関市民の皆さん、{greeting}。開発者です。\n\n"+
@@ -24928,7 +24940,7 @@ var TAXI_NODES={north:[0,-150],a:[0,-78],b:[0,18],c:[0,96],south:[0,150],
   westOuterN:[-148,-78],eastBankN:[176,-78],eastBankS:[176,96],
   farmNorth:[-46,-78],farmSouth:[-46,150],homeRoad:[-46,48]};
 var TAXI_EDGES=[["north","a"],["a","shop"],["shop","b"],["b","c"],["c","south"],
-  ["hosp","station"],["station","police"],["police","a"],["farm","orchardSt"],
+  ["hosp","station"],["station","police"],["police","a"],
   ["a","f"],["f","school"],["school","g"],["westEnd","d"],["d","b"],["b","dealer"],
   ["d","farm"],["farm","e"],["e","c"],["c","east96"],
   /* 環状道路（ループ） */
@@ -24942,6 +24954,7 @@ var TAXI_EDGES=[["north","a"],["a","shop"],["shop","b"],["b","c"],["c","south"],
   ["eastBankS","east96"],["farmNorth","station"],["farmNorth","d"],
   ["dealer","g"],   /* 同じ東西道の途中。無いとバスが学校前でUターンして戻る */
   ["d","homeRoad"],["homeRoad","farm"],["e","farmSouth"],["farmSouth","south"],
+  /* リンゴ畑駅へは踏切→南環状通り経由のみ。線路を斜めに貫通する近道は作らない */
   ["farmSouth","orchardSt"],["g","b"]];
 function taxiDestinations(){
   return[
@@ -25325,7 +25338,7 @@ var BUS_STOPS=[
   {name:"病院前",x:-68,z:-78,sx:-68,sz:-73.4},
   {name:"西環状通り",x:-118,z:-30,sx:-113.4,sz:-30},
   {name:"リンゴ畑前",x:-46,z:90,sx:-41.4,sz:90},
-  {name:"リンゴ畑駅前",x:-72,z:148,sx:-66.5,sz:144.5},
+  {name:"リンゴ畑駅前",x:-66,z:147,sx:-60.5,sz:140.8},  /* 南環状通りから駅前広場東側で折り返して停車。標識は広場側 */
   {name:"南環状通り",x:0,z:150,sx:0,sz:145.4},
   {name:"南通り・東",x:68,z:96,sx:68,sz:101.4},
   {name:"カーディーラー前",x:84,z:18,sx:84,sz:23.6},
@@ -30359,8 +30372,6 @@ function drawBigMap(cv){
     ctx.fillStyle="#454b52";
     ctx.fillRect(X(r.x-r.w/2),Y(r.z-r.d/2),r.w*scale,r.d*scale);
   });
-  ctx.strokeStyle="#454b52";ctx.lineWidth=7.5*scale;ctx.lineCap="round";
-  ctx.beginPath();ctx.moveTo(X(-46),Y(96));ctx.lineTo(X(-72),Y(148));ctx.stroke();
   drawTrackLine(ctx,X,Y,4.6);
   drawRouteLine(ctx,X,Y,jobRoutePts,"#4fd2e8",4,[10,7]);
   drawRouteLine(ctx,X,Y,navRoutePts,"#c77dff",5,[2,7]);
@@ -30604,8 +30615,6 @@ function drawMinimap(){
     else{mm.moveTo(X(r.x-r.w/2),Y(r.z));mm.lineTo(X(r.x+r.w/2),Y(r.z))}
     mm.stroke();mm.setLineDash([]);
   });
-  mm.strokeStyle="#454b52";mm.lineWidth=7.5*scale;mm.lineCap="round";
-  mm.beginPath();mm.moveTo(X(-46),Y(96));mm.lineTo(X(-72),Y(148));mm.stroke();
   drawRouteLine(mm,X,Y,jobRoutePts,"#4fd2e8",3.4,[7,6]);
   drawRouteLine(mm,X,Y,navRoutePts,"#c77dff",4,[2,6]);
   drawRouteLine(mm,X,Y,routePts,"#ffd23f",4.2,null);
@@ -31277,6 +31286,11 @@ setTimeout(function(){
       var labelSet=new Set(anim.labels||[]);
       scene.traverse(function(o){
         if(!o.isMesh&&!o.isSprite)return;
+        /* InstancedMesh（木・草・枕木・リンゴの実など）は町中に散らばっていて
+           原点(0,0)からの距離では判定できない。対象にすると中心から115m以上
+           離れた場所で全部消える（リンゴ畑で木だけ消えて実が落ちて見えた）。
+           1回の描画で済むので距離カリングせず、視錐台カリングに任せる */
+        if(o.isInstancedMesh)return;
         if(o===anim.marker||o===anim.markerRing||o===anim.jobRing||labelSet.has(o)||(o.userData&&o.userData.visManaged))return;
         var r=3;
         if(o.isSprite)r=Math.max(o.scale.x,o.scale.y);
