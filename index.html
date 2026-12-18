@@ -2022,7 +2022,7 @@ var S={started:false,money:1200,hp:100,stamina:100,maxStamina:100,gymDay:0,gymGa
   weapon:false,equipped:false,carOwned:false,carColor:0xc1272d,wanted:0,wantedTimer:0,crimeReason:"",
 quest:0,apples:0,job:null,jobDoneDay:0,jobDoneCount:0,driving:null,dialogue:null,dialogueNpc:null,lastKnownPos:null,policeSeen:false,panelOpen:false,runHeld:false,running:false,exhausted:false,
   quality:0,qualityMode:((window.matchMedia&&matchMedia("(pointer:coarse)").matches)?"low":"high"),gameMin:600,policeCooldown:0,npcCrimeTimer:38,interrogating:false,questDone:false,
-  captures:0,escapes:0,lastPoliceLine:-1,inside:null,fleeTime:0,warned:false,shotToastT:0,carHpRatio:null,sub:{active:null,found:{},cleared:{},timer:24,lastId:null},
+  captures:0,escapes:0,wantedApologyPaid:true,lastPoliceLine:-1,inside:null,fleeTime:0,warned:false,shotToastT:0,carHpRatio:null,sub:{active:null,found:{},cleared:{},timer:24,lastId:null},
   dayCount:1,firstPerson:false,tx:[],phoneLikes:{},phonePosts:[],snsReplies:{},snsPending:[],phoneChat:{},phoneChatUsed:{},msgBaseReactions:{},msgSchedule:{nextAt:0,nextPartnerAt:0,seq:0},msgPending:[],msgChase:{},msgOptHist:{},msgTextHist:{},jobs:{status:{},appliedDay:{},pending:[],shifts:{},earned:0,guideId:null,regularId:null,attendance:null},guns:{owned:{},ammo:{pellet:0,shell:0,bullet:0,rifle:0},equipped:null,mag:0,license:false},navDest:null,msgChase:{},msgOptHist:{},
    devNoticeDelivered:{},
 playStats:{totalSec:0,sessionSec:0,longestSessionSec:0,sessions:0,firstPlayedAt:0,lastPlayedAt:0},
@@ -11996,7 +11996,7 @@ function collectSave(){
       station:place.station,river:place.river,lat:place.lat,lon:place.lon,isIchinoseki:place.isIchinoseki},
     money:S.money,hp:S.hp,stamina:S.stamina,maxStamina:S.maxStamina,gymDay:S.gymDay,gymGainToday:S.gymGainToday,items:S.items,weapon:S.weapon,equipped:S.equipped,
     carOwned:S.carOwned,carColor:S.carColor,quest:S.quest,apples:S.apples,questDone:S.questDone,
-    captures:S.captures,escapes:S.escapes,gameMin:S.gameMin,dayCount:S.dayCount,firstPerson:S.firstPerson,
+    captures:S.captures,escapes:S.escapes,wantedApologyPaid:!!S.wantedApologyPaid,gameMin:S.gameMin,dayCount:S.dayCount,firstPerson:S.firstPerson,
     wanted:S.wanted,crimeReason:S.crimeReason,wantedTimer:S.wantedTimer,
     lastKnownPos:S.lastKnownPos,policeCooldown:S.policeCooldown,
     soundVol:S.soundVol,muted:S.muted,qualityMode:S.qualityMode,homeMealAt:S.homeMealAt,homeBathAt:S.homeBathAt,studyCount:S.studyCount,
@@ -12035,6 +12035,22 @@ function saveGame(manual){
     return false;
   }
 }
+/* 手配度バグのお詫び金：この修正より前のセーブで再開した市民に1回だけ支給。
+   新規ゲームは対象外（S初期値で支給済み扱い）。支給済みフラグはセーブと
+   セーブコードの両方に残るので、再開や引っ越しで二重に支給されない。 */
+function grantWantedApology(){
+  if(S.wantedApologyPaid)return;
+  S.wantedApologyPaid=true;
+  var amount=15000;
+  S.money+=amount;recordTx("開発者からのお詫び金",amount);
+  /* バグで自動で付いた手配と、膨らんだ犯罪指数もここで解消する */
+  if(S.crimeReason==="指名手配"){S.wanted=0;S.crimeReason="";S.wantedTimer=0;S.lastKnownPos=null}
+  if(S.crimeProfile&&S.crimeProfile.score>29)S.crimeProfile.score=29;
+  updateHUD();saveGame(false);
+  setTimeout(function(){
+    toast("開発者からお詫び金"+fmtMoney(amount)+"が届いた。手配度バグでご迷惑をおかけしました","#7ee787");
+  },1600);
+}
 function loadSaveData(){
   try{
     var raw=localStorage.getItem(SAVE_KEY);if(!raw)return null;
@@ -12059,6 +12075,7 @@ function applySave(d){
   S.carOwned=!!d.carOwned;S.carColor=d.carColor;
   S.quest=d.quest;S.apples=d.apples||0;S.questDone=!!d.questDone;
   S.captures=d.captures||0;S.escapes=d.escapes||0;
+  S.wantedApologyPaid=!!d.wantedApologyPaid;   /* 旧セーブには無い＝未支給 */
   S.gameMin=(d.gameMin!=null?d.gameMin:600);S.dayCount=d.dayCount||1;S.lastPhase="";
   S.homeMealAt=d.homeMealAt==null?-99999:d.homeMealAt;
   S.homeBathAt=d.homeBathAt==null?-99999:d.homeBathAt;
@@ -12205,6 +12222,7 @@ $("continueBtn").addEventListener("click",function(){
   }
   applySave(d);
   startGame();
+  grantWantedApology();
   toast("つづきから再開した。所持金 "+fmtMoney(S.money)+
     (S.wanted>0?"。手配度 "+"★".repeat(S.wanted)+" のまま再開（警察に気をつけて）":""),
     S.wanted>0?"#ff8a7a":"#ffd23f");
@@ -12491,6 +12509,7 @@ boughtDay:num(c.boughtDay,0,0,100000),
     questDone:bool(d.questDone),
     captures:Math.floor(num(d.captures,0,0,100000)),
     escapes:Math.floor(num(d.escapes,0,0,100000)),
+    wantedApologyPaid:bool(d.wantedApologyPaid),
     gameMin:num(d.gameMin,600,0,1439.99),dayCount:Math.max(1,Math.floor(num(d.dayCount,1,1,100000))),
     firstPerson:bool(d.firstPerson),
     soundVol:num(d.soundVol,0.8,0,1),muted:bool(d.muted),qualityMode:(d.qualityMode==="saver"?"saver":d.qualityMode==="low"?"low":"high"),
@@ -13925,6 +13944,19 @@ if(e.target&&(e.target.id==="fbCategory"||e.target.id==="fbInclude"))saveGame(fa
 id は一度使ったら変えない・再利用しないこと（配信済み判定に使うため）。
 新しいお知らせはゲーム開始後に未読で1回だけ届き、既読状態はセーブに残る。 */
 var DEVELOPER_NOTICES=[
+{id:"2026-12-18-wanted-fix-apology",date:"2026年12月18日",
+title:"手配度バグの修正と、お詫び金のお知らせ",
+body:"一関市民の皆さん、{greeting}。開発者です。\n\n"+
+"何もしていないのに手配度が勝手に付き、すぐ捕まって罰金を取られ続けるバグを直しました。本当にごめんなさい。\n\n"+
+"【原因】犯罪指数が高い（指名手配）状態だと、手配度（★）が自動で★2に戻り続ける仕組みになっていました。捕まって罰金を払っても犯罪指数は下がらなかったので、またすぐ手配されて罰金を取られる、という無限ループでした。\n\n"+
+"【直したこと】\n"+
+"・指名手配（犯罪指数が高い）だけでは手配度が付かなくなりました。手配度は実際に悪いことをしたときだけ上がります。\n"+
+"・罰金を払って精算すると、犯罪指数も下がるようになりました。\n"+
+"・犯罪指数の自然な下がり方を速くしました。\n"+
+"・歩行者の信号無視は注意だけになりました。止まっているときや歩道を歩いているだけでは犯罪になりません。\n"+
+"・夜間に手配度がランダムで余分に上がることもなくなりました。\n\n"+
+"【お詫び金】この修正より前のセーブデータで再開した市民の皆さんに、お詫びとして15,000円を1回だけお送りしました。バグで付いていた手配と膨らんだ犯罪指数も、再開時に解消しています。\n\n"+
+"まだおかしいところがあれば、スマホの「開発者へ」から教えてください。ご迷惑をおかけして、本当にすみませんでした。"},
 {id:"2026-12-17-display-error-apology",date:"2026年12月17日",
 title:"表示エラーのお詫びと原因について",
 body:"一関市民の皆さん、{greeting}。開発者です。\n\n"+
@@ -18071,6 +18103,7 @@ body:"・悪いことをすると手配度（★）が上がり、警察が追�
 "・犯罪の記録はスマホの「記録」アプリ（犯罪プロファイル）に残ります。記録が悪いと銃の許可が下りません。\n"+
 "・犯罪指数が高いと、信頼が浅い人は警戒してあしらいますが、信頼している人や一緒に遊んでいる人は心配して声をかけてくれます。\n"+
 "・犯罪指数は時間経過と善行で下がります。指名手配中でも、信号を守って渡る・赤信号で待つ・プレゼントを渡す・待ち合わせの約束を守るといった小さな良い行動で少しずつ下がります（同じ行動は1日に数えられる回数に上限があります）。\n"+
+"・手配度（★）は実際に悪いことをしたときだけ上がります。犯罪指数が高いだけでは付きません。罰金を払って精算すると犯罪指数も下がります。歩行者の信号無視は注意だけで、犯罪にはなりません。\n"+
 "・銃は東岸の銃砲店で。エアガンは16歳から許可証なし、散弾銃・猟銃は18歳以上で許可証が必要、拳銃などは20歳以上で信頼度も必要です。\n"+
 "・合法に撃てるのは射撃場と正当防衛のときだけ。市街地での発砲は重い犯罪です。"},
 {id:"health",icon:"健",color:"#2e8b6a",title:"体調・健康",sub:"雨と夜更かしに注意。悪くなったら病院へ",
@@ -18109,7 +18142,7 @@ body:"・スマホの「電話」アプリから、友達や恋人、お店の�
 body:"Q. お金がなくなった\n"+
 "A. 日雇いバイト（1日3回まで）とクエストが基本です。求人アプリで探しましょう。車を持っていれば売る手もあります。\n\n"+
 "Q. 警察に追われている\n"+
-"A. 家に入ると手配度（★）は消えます。犯罪指数（指名手配かどうか）は、信号を守る・人を助ける・約束を守る等の小さな良い行動でも少しずつ下がります。\n\n"+
+"A. 家に入ると手配度（★）は消えます。何もしていないのに手配度が付くことはありません。犯罪指数（指名手配かどうか）は、時間経過・罰金の精算・信号を守る等の小さな良い行動で少しずつ下がります。\n\n"+
 "Q. 車を遠くに置いてきた／壊れた\n"+
 "A. スマホの「マイカー」から呼び出せます（200円〜1,500円）。壊れているときは呼べないので、現地で修理を。\n\n"+
 "Q. 燃料切れで車が止まった\n"+
@@ -20324,7 +20357,7 @@ if(app==="health"){
     var advice=level===0?"警察も町の人も穏やかに対応してくれます。仕事の紹介も受けやすい状態です。"
       :level===1?"少し警戒されています。店の値段がわずかに上がっています。"
       :level===2?"警察の巡回が増え、職務質問されやすくなっています。町の人は警戒して逃げることもあります。店の値段も上がっています。"
-      :"指名手配状態です。警察が積極的に追ってきます。でも、信号を守る・人を助ける・約束を守るといった小さな良い行動でも犯罪指数は少しずつ下がります。家に入ると手配度（★）は消えます。";
+      :"指名手配状態です。警察官に職務質問されやすくなりますが、何もしていないのに手配度（★）が付くことはありません。信号を守る・人を助ける・約束を守るといった小さな良い行動でも犯罪指数は少しずつ下がります。";
     return '<div class="ph-page"><div class="ph-card"><p class="ph-h">現在の評価</p>'+
       '<div style="font-size:24px;font-weight:900;color:'+(level>=2?"#e0261c":level===1?"#c9930a":"#1d9e5f")+'">'+
       crimeLevelName()+"</div>"+
@@ -22826,10 +22859,14 @@ setSignalLamp(head.lamps.green,st==="green");
           waited||policeSeen?2:1);
         sig._playerWaitedAt=0;
       }
-      if(st==="red"&&(S.signalWarnCd||0)<elapsed){
-        S.signalWarnCd=elapsed+18;
+      /* 止まっている、歩道を歩いているだけでは信号無視にしない。
+         車で速度を出して赤信号の交差点へ入ったときだけ犯罪になる。
+         歩行者は注意だけで、手配度も犯罪指数も上がらない。 */
+      var movingFast=S.driving?Math.abs(S.driving.speed)>2.5:(player.speed||0)>1.2;
+      if(st==="red"&&movingFast&&(S.signalWarnCd||0)<elapsed){
+        S.signalWarnCd=elapsed+30;
         var policeNear=police.some(function(pol){
-          return Math.hypot(pol.group.position.x-pp.x,pol.group.position.z-pp.z)<48;
+          return Math.hypot(pol.group.position.x-pp.x,pol.group.position.z-pp.z)<32;
         });
         if(policeNear){
           sfx("whistle");
@@ -22838,7 +22875,6 @@ setSignalLamp(head.lamps.green,st==="green");
             toast("警察官「赤信号ですよ！　止まってください」","#ff8a7a");
           }else{
             toast("警察官「歩行者も信号を守ってくださいね」","#ffb03a");
-            if(Math.random()<0.35)addCrime(1,"歩行者の信号無視");
           }
         }else{
           toast("赤信号だ。車に気をつけて渡ろう","#ffb03a");
@@ -22974,21 +23010,20 @@ function smallGoodDeed(kind,label,amount){
 }
 function updateCrimeProfile(dt){
   var cp=S.crimeProfile;
-  /* 時間経過で少しずつ下がる（ゲーム内1時間ごとに-2） */
+  /* 時間経過で少しずつ下がる（ゲーム内1時間ごとに-5） */
   var nowAbs=absMin();
   if(cp.lastDecayAbs===0)cp.lastDecayAbs=nowAbs;
   var hours=Math.floor((nowAbs-cp.lastDecayAbs)/60);
   if(hours>0){
-    cp.score=Math.max(0,cp.score-hours*2);
+    cp.score=Math.max(0,cp.score-hours*5);
     cp.lastDecayAbs+=hours*60;
   }
   var level=crimeLevel();
-  /* 指名手配：手配度が下がりきらない */
-  if(level>=3&&S.started&&S.wanted<2&&!S.interrogating&&!(S.inside&&S.inside.home)&&(S.wantedGraceUntil||0)<elapsed){
-    S.wanted=2;S.crimeReason="指名手配";
-    toast("指名手配中！　警察が積極的に追ってくる","#ff5040");
-    updateHUD();
-  }
+  /* 指名手配（犯罪指数が高い）だけでは手配度（★）は付かない。
+     以前はここで自動的に★2に戻り続け、捕まって罰金を払っても
+     すぐ再び手配されて罰金を取り続けられる無限ループになっていた。
+     手配度は実際に悪いことをしたときだけ上がる。指数が高い間は
+     下の職務質問のされやすさと、町の人の警戒だけが残る。 */
   /* 警戒対象以上：警察官が近くにいると職務質問されやすい */
   if(level>=2&&S.started&&S.wanted===0&&!S.dialogue&&!S.riding&&!S.driving&&
      (S.profileStopCd||0)<elapsed){
@@ -23023,12 +23058,10 @@ function addCrime(stars,reason){
     }
   }
   var before=S.wanted;
-  var nightExtra=isNight()&&stars>=1&&Math.random()<0.4;
-  if(nightExtra)stars+=1;   // 夜間は警察の対応が厳しい
   S.wanted=clamp(S.wanted+stars,0,5);
   S.crimeReason=reason;S.wantedTimer=0;
   if(S.wanted>before){
-    toast("警察に通報された！（"+reason+"）手配度 "+"★".repeat(S.wanted)+(nightExtra?"（夜間のため対応が厳しい）":""),"#ff8a7a");
+    toast("警察に通報された！（"+reason+"）手配度 "+"★".repeat(S.wanted),"#ff8a7a");
     sfx("whistle");
   }
   updateHUD();
@@ -23098,7 +23131,12 @@ function startInterrogation(officer){
     var impoundNote=impoundDrivingCar();
     var paid=Math.min(S.money,pay);S.money-=paid;recordTx("罰金",-paid);
     S.wanted=0;S.crimeReason="";S.policeCooldown=6;S.lastKnownPos=null;
-    var msg=label+"。罰金"+fmtMoney(paid)+(impoundNote?"。"+impoundNote:"");
+    /* 罰金を払って精算したら犯罪指数も下がる（払い続けるループ防止） */
+    var scoreBefore=Math.round(S.crimeProfile.score);
+    S.crimeProfile.score=Math.max(0,S.crimeProfile.score-20);
+    var msg=label+"。罰金"+fmtMoney(paid)+(impoundNote?"。"+impoundNote:"")+
+      (scoreBefore>0?"。犯罪指数も下がった（"+scoreBefore+"→"+
+        Math.round(S.crimeProfile.score)+"・"+crimeLevelName()+"）":"");
     if(paid<pay)msg+="（所持金が足りない分は反省文で許してもらった）";
     toast(msg,"#ffb03a");updateHUD();
   }
@@ -23125,6 +23163,7 @@ function startInterrogation(officer){
     choice("事情を説明する","うまく伝われば警告だけで済むかもしれない",function(){
       if(Math.random()<0.5){
         S.wanted=0;S.crimeReason="";S.policeCooldown=6;S.lastKnownPos=null;
+        S.crimeProfile.score=Math.max(0,S.crimeProfile.score-8);
         if(S.driving)exitCar(true);
         toast(officer.name+"「……分かった。今回は警告だけだ。気をつけなさい」","#7ee787");
         updateHUD();
@@ -24751,6 +24790,7 @@ function policeCapture(){
   var impoundNote=impoundDrivingCar();
   var fee=Math.min(S.money,1000+S.wanted*500);
   S.money-=fee;recordTx("罰金",-fee);S.wanted=0;S.crimeReason="";S.fleeTime=0;S.warned=false;S.lastKnownPos=null;
+  S.crimeProfile.score=Math.max(0,S.crimeProfile.score-20);
   S.hp=60;S.stamina=S.maxStamina;S.policeCooldown=8;S.captures++;
   var box=null;
   landmarks.forEach(function(l){if(l.type==="police")box=l});
