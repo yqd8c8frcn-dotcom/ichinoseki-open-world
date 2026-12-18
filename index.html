@@ -17960,6 +17960,13 @@ body:"ご指摘のあったところを直しました。\n\n"+
 "・大きな建物の扉の高さとガラス扉の位置を見直し、植栽が扉にめり込まないようにしました。\n"+
 "・NPCの名前ラベルが画面の端で切れないようにしました。\n"+
 "・タイトル画面にバージョン（Ver. 2026.12.19）を表示するようにしました。\n\n"+
+"気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-19-bus-route",date:"2026年12月19日",
+title:"バスがリンゴ畑駅前に停まるよう路線を直しました",
+body:"バスの路線全体を確認して直しました。\n\n"+
+"・カーディーラー前の停車位置が反対車線側になっていて、バスが余分に一周してから停まっていたため、リンゴ畑駅前などへなかなか来なくなっていました。停車位置を路線の順番どおりに決めるよう直し、13のバス停すべてに順番に停まるようになりました。\n"+
+"・バス停の標識の前で待っている人を障害物扱いして、バスが手前で止まってしまう問題を直しました。標識の前で待っていれば、バスはそのまま停まります。\n"+
+"・リンゴ畑駅前のバス停の標識とベンチを、バスが実際に停まる位置のすぐそば（駅前広場の東側）へ移しました。\n\n"+
 "気づいたことがあれば、スマホの「開発者へ」から教えてください。"}
 ];
 function developerThread(){
@@ -25963,7 +25970,7 @@ var BUS_STOPS=[
   {name:"病院前",x:-68,z:-78,sx:-68,sz:-73.4},
   {name:"西環状通り",x:-118,z:-30,sx:-113.4,sz:-30},
   {name:"リンゴ畑前",x:-46,z:90,sx:-41.4,sz:90},
-  {name:"リンゴ畑駅前",x:-66,z:147,sx:-60.5,sz:140.8},  /* 南環状通りから駅前広場東側で折り返して停車。標識は広場側 */
+  {name:"リンゴ畑駅前",x:-66,z:147,sx:-61.8,sz:143.9},  /* 南環状通りから駅前広場東側で折り返して停車。標識は停車位置のすぐ北東の広場側 */
   {name:"南環状通り",x:0,z:150,sx:0,sz:145.4},
   {name:"南通り・東",x:68,z:96,sx:68,sz:101.4},
   {name:"カーディーラー前",x:84,z:18,sx:84,sz:23.6},
@@ -26114,20 +26121,23 @@ function buildBusSystem(){
     BUS.cum.push(BUS.cum[j-1]+Math.hypot(b.x-a.x,b.z-a.z));
   }
   BUS.total=BUS.cum[BUS.cum.length-1];
-  /* 各バス停の路線上の位置。円弧の細かい点に引っ張られないよう、
-     元の車線点（停留所に最も近い折れ点）に最も近い地点を停車位置にする */
+  /* 各バス停の路線上の位置は、停留所の順番どおりに路線を前へたどって決める。
+     全体から最も近い点を探すと、カーディーラー前（84,18）のように
+     往路（z=15.1）と復路（z=20.9）の両方が同じ距離にある停留所で
+     復路側を拾ってしまい、停車順が路線順とずれてバスが余分に一周し、
+     リンゴ畑駅前などへなかなか来なくなる。順番に探し、同距離なら
+     先に来る側（進行方向の車線）を選ぶ小さな距離ペナルティを付ける */
+  var stopSearchFrom=0;
   BUS_STOPS.forEach(function(stop,i){
-    var anchor=rawRoute[0],ad=1e18;
-    rawRoute.forEach(function(pt){
-      var d=dist2(pt.x,pt.z,stop.x,stop.z);
-      if(d<ad){ad=d;anchor=pt}
-    });
-    var best=0,bd=1e18;
+    var best=stopSearchFrom,bestScore=1e18;
     BUS.route.forEach(function(pt,k){
-      var d=dist2(pt.x,pt.z,anchor.x,anchor.z);
-      if(d<bd){bd=d;best=BUS.cum[k]}
+      var sv=BUS.cum[k];
+      if(sv<stopSearchFrom-0.01)return;
+      var score=Math.hypot(pt.x-stop.x,pt.z-stop.z)+(sv-stopSearchFrom)*0.002;
+      if(score<bestScore){bestScore=score;best=sv}
     });
     BUS.stopS[i]=best;
+    stopSearchFrom=best;
   });
   /* 3台が等間隔で巡回 */
   BUS.buses=[];
@@ -26237,8 +26247,20 @@ function updateBus(dt){
           var sp=busSamplePos(o,off);checkAhead(sp.x,sp.z);
         });
       });
-      npcs.forEach(function(n){if(n.role!=="cat")checkAhead(n.group.position.x,n.group.position.z)});
-      if(!S.riding&&!S.driving)checkAhead(player.group.position.x,player.group.position.z);
+      /* 次のバス停の標識のそばで待っている人は、バスが停まるための相手なので
+         障害物扱いしない。標識は車線のすぐ脇にあるため、待っていると
+         バスが手前で止まって停車位置まで来られなくなっていた */
+      var nextStopDef=BUS_STOPS[bus.nextStop];
+      function waitingAtNextStop(ox,oz){
+        return distStop<30&&Math.hypot(ox-nextStopDef.sx,oz-nextStopDef.sz)<4.2;
+      }
+      npcs.forEach(function(n){
+        if(n.role!=="cat"&&!waitingAtNextStop(n.group.position.x,n.group.position.z))
+          checkAhead(n.group.position.x,n.group.position.z);
+      });
+      if(!S.riding&&!S.driving&&
+         !waitingAtNextStop(player.group.position.x,player.group.position.z))
+        checkAhead(player.group.position.x,player.group.position.z);
       if(signalStopAhead(bp.x,bp.z,q.fx,q.fz))target=0;
       if(blocked){
         target=0;bus.blockedT+=dt;
