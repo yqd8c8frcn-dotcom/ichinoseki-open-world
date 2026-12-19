@@ -554,6 +554,108 @@ section{padding:56px 0 8px}
 .advice-status.is-error{color:#b3261e}
 @media (prefers-color-scheme: dark){ .advice-status.is-error{color:#ff9d8a} }
 .advice-ingame{margin-top:18px;background:var(--surface2);border-radius:12px;padding:14px 16px;font-size:.93rem}
+.talk-link{margin-top:14px;font-size:.93rem}
+
+/* talk corner: public questions and developer answers, built into the page */
+.talk-box{margin-top:28px;max-width:860px}
+.talk-form .field{margin-bottom:16px}
+.talk-form label{display:block;font-weight:700;margin-bottom:6px}
+.talk-form label .opt{color:var(--muted);font-weight:500;font-size:.85rem;margin-left:6px}
+.talk-form input[type="text"],.talk-form textarea,
+.talk-reply-form input[type="text"],.talk-reply-form textarea,
+.talk-dev input[type="text"],.talk-dev input[type="password"]{
+  width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;
+  background:var(--surface2);color:var(--ink);font:inherit;line-height:1.6;
+}
+.talk-form textarea{resize:vertical;min-height:110px}
+.talk-reply-form textarea{resize:vertical;min-height:84px}
+.talk-form input[type="text"]:focus,.talk-form textarea:focus,
+.talk-reply-form input[type="text"]:focus,.talk-reply-form textarea:focus,
+.talk-dev input[type="text"]:focus,.talk-dev input[type="password"]:focus{
+  outline:2px solid var(--green);outline-offset:1px;border-color:var(--green);
+}
+.talk-form-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.talk-count{color:var(--muted);font-size:.85rem;margin-left:auto}
+.talk-note{color:var(--muted);font-size:.88rem;margin-top:16px;line-height:1.7}
+.talk-status{margin-top:14px;font-weight:700;min-height:1.75em}
+.talk-status.is-sending{color:var(--muted)}
+.talk-status.is-success{color:var(--green-dark)}
+.talk-status.is-error{color:#b3261e}
+@media (prefers-color-scheme: dark){ .talk-status.is-error{color:#ff9d8a} }
+.talk-hp{display:none}
+.talk-list-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.talk-list-head h3{font-size:1.12rem;font-weight:900}
+.talk-list-count{color:var(--muted);font-size:.88rem}
+.btn-talk-reload{
+  margin-left:auto;min-height:44px;padding:8px 16px;border-radius:999px;cursor:pointer;
+  border:2px solid var(--line);background:var(--surface);color:var(--ink);
+  font-family:"Zen Maru Gothic","M PLUS 1p",sans-serif;font-weight:700;font-size:.9rem;
+}
+.btn-talk-reload:hover{border-color:var(--green)}
+.talk-list-status{color:var(--muted);margin-top:16px;font-size:.95rem}
+.talk-list{display:grid;gap:16px;margin-top:18px}
+.talk-thread{background:var(--surface2);border-radius:16px;padding:18px}
+.talk-post{display:flex;gap:12px;align-items:flex-start}
+.talk-avatar{
+  flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  font-family:"Zen Maru Gothic","M PLUS 1p",sans-serif;font-weight:900;font-size:.95rem;color:#fff;
+}
+.talk-post-main{min-width:0;flex:1}
+.talk-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.talk-name{font-weight:800;word-break:break-all}
+.talk-time{color:var(--muted);font-size:.8rem}
+.talk-dev-badge{
+  background:var(--green);color:#fff;font-size:.72rem;font-weight:900;
+  padding:2px 9px;border-radius:999px;line-height:1.5;
+}
+@media (prefers-color-scheme: dark){ .talk-dev-badge{color:#0e1a12} }
+.talk-body{margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.talk-replies{display:grid;gap:14px;margin:16px 0 0 50px}
+.talk-reply{background:var(--surface);border-radius:14px;padding:14px 16px}
+.talk-reply.is-dev{background:var(--chip)}
+.talk-actions{margin:12px 0 0 50px}
+.btn-talk-reply{
+  min-height:44px;padding:8px 18px;border-radius:999px;cursor:pointer;
+  border:2px solid var(--green);background:transparent;color:var(--green-dark);
+  font-family:"Zen Maru Gothic","M PLUS 1p",sans-serif;font-weight:900;font-size:.92rem;
+}
+.btn-talk-reply:hover{background:var(--green);color:#fff}
+@media (prefers-color-scheme: dark){ .btn-talk-reply:hover{color:#0e1a12} }
+.talk-reply-form{margin:14px 0 0 50px;display:grid;gap:10px}
+.talk-reply-form[hidden]{display:none}
+.talk-reply-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn-talk-send{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  background:var(--green);color:#fff;border:none;cursor:pointer;
+  font-family:"Zen Maru Gothic","M PLUS 1p",sans-serif;font-weight:900;font-size:.98rem;
+  padding:10px 26px;border-radius:12px;
+}
+@media (prefers-color-scheme: dark){ .btn-talk-send{color:#0e1a12} }
+.btn-talk-send:disabled{opacity:.6;cursor:wait}
+.btn-talk-cancel{
+  min-height:48px;padding:10px 18px;border-radius:12px;cursor:pointer;
+  border:2px solid var(--line);background:var(--surface);color:var(--ink);
+  font-family:"Zen Maru Gothic","M PLUS 1p",sans-serif;font-weight:700;font-size:.92rem;
+}
+@media (max-width:560px){
+  .talk-thread{padding:16px 14px}
+  .talk-replies,.talk-actions,.talk-reply-form{margin-left:14px}
+  .talk-avatar{width:34px;height:34px}
+}
+.talk-dev-toggle{
+  margin-top:26px;padding:6px 2px;border:none;background:none;cursor:pointer;
+  color:var(--muted);font:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;
+  min-height:44px;
+}
+.talk-dev{margin-top:10px;background:var(--surface2);border-radius:14px;padding:18px;font-size:.92rem}
+.talk-dev[hidden]{display:none}
+.talk-dev h3{font-size:1rem;font-weight:900;margin-bottom:8px}
+.talk-dev p{margin-top:8px;color:var(--muted);line-height:1.7}
+.talk-dev .field{margin-top:14px}
+.talk-dev label{display:block;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.talk-dev-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.talk-dev-status{font-weight:700;color:var(--green-dark)}
+.talk-dev code{word-break:break-all;font-size:.82rem}
 
 /* features */
 .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
@@ -899,6 +1001,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6"/></svg>
           このページからアドバイスを送る
         </a>
+        <p class="talk-link">みんなに見える形で開発者に聞きたい人は、<a href="#talk">「開発者に聞いてみよう」</a>へどうぞ。</p>
       </div>
       <div class="card">
         <h3 style="font-size:1.12rem;font-weight:900;margin-bottom:16px">実際に、声から生まれたもの</h3>
@@ -951,6 +1054,84 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
       <p class="advice-status" id="advice-status" role="status" aria-live="polite"></p>
       <p class="advice-ingame">ゲームで遊んでいる途中なら、<b>ゲーム内のスマホ「開発者へ」</b>からも同じように送れます。遊びながら気づいたことは、その場でどうぞ。</p>
     </form>
+  </section>
+
+  <section id="talk" aria-labelledby="talk-h">
+    <div class="sec-head">
+      <h2 id="talk-h">開発者に聞いてみよう</h2>
+      <p>ゲームの質問も、意見も、感想も。ここに書いて投稿すると、そのままこのページに残って、みんなが読めます。開発者もここで答えます。登録はいりません。</p>
+    </div>
+    <div class="talk-box card">
+      <form class="talk-form" id="talk-form">
+        <div class="field">
+          <label for="talk-name">お名前<span class="opt">任意</span></label>
+          <input type="text" id="talk-name" name="name" maxlength="24" autocomplete="nickname" placeholder="例：いちのせき市民">
+        </div>
+        <div class="field">
+          <label for="talk-message">質問・意見・感想</label>
+          <textarea id="talk-message" name="message" rows="4" maxlength="500" required placeholder="例：バスはどこで乗れますか？／こんな場所があったらいいな／この前、警察に捕まりました"></textarea>
+        </div>
+        <div class="talk-hp" aria-hidden="true">
+          <label for="talk-check">この欄には記入しないでください</label>
+          <input type="text" id="talk-check" name="talk-check" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="talk-form-row">
+          <button type="submit" class="btn-send" id="talk-submit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>
+            投稿する
+          </button>
+          <span class="talk-count" id="talk-count">0 / 500</span>
+        </div>
+        <p class="talk-status" id="talk-status" role="status" aria-live="polite"></p>
+        <p class="talk-note">投稿は公開され、このページに残ります。本名・住所・学校名などの個人情報は書かないでください。投稿は原則として取り消せません。個人的に伝えたいことは、上のアドバイスフォームからどうぞ。</p>
+      </form>
+
+      <div class="talk-list-head">
+        <h3>みんなの質問と回答</h3>
+        <span class="talk-list-count" id="talk-list-count"></span>
+        <button type="button" class="btn-talk-reload" id="talk-reload">最新の投稿を読み直す</button>
+      </div>
+      <p class="talk-list-status" id="talk-list-status" role="status" aria-live="polite"></p>
+      <div class="talk-list" id="talk-list"></div>
+      <noscript><p class="talk-list-status">投稿欄の表示にはJavaScriptが必要です。上のアドバイスフォームはそのまま使えます。</p></noscript>
+
+      <button type="button" class="talk-dev-toggle" id="talk-dev-toggle" aria-expanded="false" aria-controls="talk-dev">開発者の方はこちら</button>
+      <div class="talk-dev" id="talk-dev" hidden>
+        <h3>開発者用</h3>
+        <div id="talk-dev-setup">
+          <p>開発者の回答には「本人」バッジが付きます。バッジを付けるには、最初に一度だけ、開発者用の鍵を作ってください。</p>
+          <p>下のボタンで鍵を作ると、秘密の文字列と公開用の文字列が表示されます。秘密の文字列は自分だけが分かる場所に保存し、誰にも見せないでください。公開用の文字列だけをClaudeに伝えてください。ページに登録されると、バッジ付きで答えられるようになります。</p>
+          <div class="talk-dev-row">
+            <button type="button" class="btn-talk-send" id="talk-dev-generate">開発者用の鍵を作る</button>
+          </div>
+          <div class="field" id="talk-dev-secret-field" hidden>
+            <label for="talk-dev-secret">秘密の文字列（保存して、誰にも見せない）</label>
+            <input type="password" id="talk-dev-secret" readonly autocomplete="off">
+            <div class="talk-dev-row">
+              <button type="button" class="btn-talk-cancel" id="talk-dev-secret-show">表示する</button>
+              <button type="button" class="btn-talk-cancel" id="talk-dev-secret-copy">コピーする</button>
+            </div>
+          </div>
+          <div class="field" id="talk-dev-public-field" hidden>
+            <label for="talk-dev-public">公開用の文字列（Claudeに伝えるのはこちらだけ）</label>
+            <input type="text" id="talk-dev-public" readonly autocomplete="off">
+            <div class="talk-dev-row">
+              <button type="button" class="btn-talk-cancel" id="talk-dev-public-copy">コピーする</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="talk-dev-key">秘密の文字列を貼って、開発者として答える</label>
+          <input type="password" id="talk-dev-key" autocomplete="off" placeholder="nsec1...">
+        </div>
+        <div class="talk-dev-row">
+          <button type="button" class="btn-talk-send" id="talk-dev-enable">開発者モードにする</button>
+          <button type="button" class="btn-talk-cancel" id="talk-dev-disable" hidden>開発者モードをやめる</button>
+          <span class="talk-dev-status" id="talk-dev-status" role="status" aria-live="polite"></span>
+        </div>
+        <p>秘密の文字列は、このページを開いている間だけ使われます。閉じれば消えます。</p>
+      </div>
+    </div>
   </section>
 
   <section aria-labelledby="feat-h">
@@ -1526,6 +1707,32 @@ var EN_TEXT = {
   "ゲームで遊んでいる途中なら、": "While you're playing, you can also send it the same way from",
   "ゲーム内のスマホ「開発者へ」": "“To the Developer” on the in-game phone",
   "からも同じように送れます。遊びながら気づいたことは、その場でどうぞ。": ". If you notice something while playing, send it on the spot.",
+  "みんなに見える形で開発者に聞きたい人は、": "Want to ask the developer where everyone can see it? Head to",
+  "「開発者に聞いてみよう」": "“Ask the Developer”",
+  "へどうぞ。": ".",
+  "開発者に聞いてみよう": "Ask the Developer",
+  "ゲームの質問も、意見も、感想も。ここに書いて投稿すると、そのままこのページに残って、みんなが読めます。開発者もここで答えます。登録はいりません。": "Questions, opinions, and impressions about the game — write here and post, and it stays on this page for everyone to read. The developer answers here, too. No registration needed.",
+  "質問・意見・感想": "Your question, opinion, or impression",
+  "例：バスはどこで乗れますか？／こんな場所があったらいいな／この前、警察に捕まりました": "e.g. Where can I catch the bus? / I wish there were a place like this / The police caught me the other day",
+  "この欄には記入しないでください": "Leave this field empty",
+  "投稿する": "Post",
+  "投稿は公開され、このページに残ります。本名・住所・学校名などの個人情報は書かないでください。投稿は原則として取り消せません。個人的に伝えたいことは、上のアドバイスフォームからどうぞ。": "Posts are public and stay on this page. Please don't write personal information such as your real name, address, or school. Posts generally can't be taken back. For something private, use the feedback form above.",
+  "みんなの質問と回答": "Everyone's questions and answers",
+  "最新の投稿を読み直す": "Reload latest posts",
+  "投稿欄の表示にはJavaScriptが必要です。上のアドバイスフォームはそのまま使えます。": "JavaScript is needed to show the posting area. The feedback form above still works.",
+  "開発者の方はこちら": "For the developer",
+  "開発者用": "Developer",
+  "開発者の回答には「本人」バッジが付きます。バッジを付けるには、最初に一度だけ、開発者用の鍵を作ってください。": "Developer answers carry a “Verified” badge. To enable the badge, create a developer key once, the first time.",
+  "下のボタンで鍵を作ると、秘密の文字列と公開用の文字列が表示されます。秘密の文字列は自分だけが分かる場所に保存し、誰にも見せないでください。公開用の文字列だけをClaudeに伝えてください。ページに登録されると、バッジ付きで答えられるようになります。": "The button below creates a key and shows a secret string and a public string. Save the secret string somewhere only you know, and never show it to anyone. Tell Claude only the public string. Once it's registered on this page, you can answer with the badge.",
+  "開発者用の鍵を作る": "Create a developer key",
+  "秘密の文字列（保存して、誰にも見せない）": "Secret string (save it, show it to no one)",
+  "表示する": "Show",
+  "コピーする": "Copy",
+  "公開用の文字列（Claudeに伝えるのはこちらだけ）": "Public string (only this one goes to Claude)",
+  "秘密の文字列を貼って、開発者として答える": "Paste the secret string to answer as the developer",
+  "開発者モードにする": "Turn on developer mode",
+  "開発者モードをやめる": "Turn off developer mode",
+  "秘密の文字列は、このページを開いている間だけ使われます。閉じれば消えます。": "The secret string is only used while this page is open. Close the page and it's gone.",
   "GTAみたいな自由さで、一関の町でできること": "What you can do in Ichinoseki, with GTA-like freedom",
   "ブラウザゲームなのに、「自由」だけじゃなく暮らしの仕組みまで入っています。": "It's a browser game, but it has the systems of everyday life, not just “freedom.”",
   "歩く・車を運転する": "Walk and drive",
@@ -1747,16 +1954,754 @@ function applyLang(lang){
   });
   renderStyle(currentStyleKey);
   try {
-    var url = new URL(window.location.href);
-    if (lang === "en") url.searchParams.set("lang", "en");
-    else url.searchParams.delete("lang");
-    window.history.replaceState(null, "", url.toString());
+    var params = new URLSearchParams(window.location.search);
+    if (lang === "en") params.set("lang", "en");
+    else params.delete("lang");
+    var query = params.toString();
+    window.history.replaceState(null, "",
+      window.location.pathname + (query ? "?" + query : "") + window.location.hash);
   } catch (e) { /* sandboxed frame: language still applies for this visit */ }
 }
 document.querySelectorAll(".lang-switch button").forEach(function(b){
   b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
 });
 if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
+</script>
+<script>
+/* ---------- talk corner: ask the developer ----------
+   Posts are signed in the browser and stored on free public Nostr relays
+   (no account, no ads, no server of our own). Everyone reads the same
+   posts back from several relays, so a post stays on this page.
+   Developer answers are signed with the developer's own key; only the
+   public key registered below gets the developer badge, so nobody can
+   impersonate the developer by typing the name. */
+(function(){
+  var TALK_TAG = "ichinoseki-days-talk";
+  var TALK_RELAYS = [
+    "wss://yabu.me",
+    "wss://nos.lol",
+    "wss://relay.damus.io",
+    "wss://relay.primal.net",
+    "wss://relay.nostr.wirednet.jp"
+  ];
+  /* Developer's public key (hex). Set once the developer generates a key
+     in the developer panel below and shares only the public string. */
+  var DEV_PUBKEY = "";
+  /* Moderation: add a post id or author public key here to hide it. */
+  var BLOCKED_IDS = [];
+  var BLOCKED_PUBKEYS = [];
+
+  var STR = {
+    ja: {
+      notLoaded: "下までスクロールすると、みんなの投稿が表示されます。",
+      loading: "投稿を読み込んでいます…",
+      empty: "まだ投稿がありません。最初の質問を書いてみませんか？",
+      loadError: "投稿を読み込めませんでした。通信環境を確認して、「最新の投稿を読み直す」を押してみてください。",
+      questions: function(n){ return "質問 " + n + "件"; },
+      anonymous: "匿名",
+      devName: "開発者",
+      devBadge: "本人",
+      visitor: "（来訪者）",
+      reply: "返信する",
+      closeReply: "閉じる",
+      replyName: "お名前（任意）",
+      replyPlaceholder: "返信を書く",
+      sendReply: "返信を投稿する",
+      cancel: "やめる",
+      enterMessage: "質問・意見・感想を入力してください。",
+      enterReply: "返信を入力してください。",
+      posting: "投稿中です。そのまま少しお待ちください。",
+      posted: "投稿しました。下に表示されます。ありがとうございます！",
+      postError: "投稿できませんでした。通信環境を確認して、もう一度お試しください。入力した内容はそのまま残っています。",
+      tooFast: "少し間をあけてから、もう一度投稿してください。",
+      show: "表示する",
+      hide: "隠す",
+      copied: "コピーしました",
+      devKeyMade: "鍵を作りました。秘密の文字列を保存し、公開用の文字列だけをClaudeに伝えてください。",
+      devBadKey: "秘密の文字列が正しくないようです。もう一度確認してください。",
+      devNotRegistered: "まだページに登録されていません。公開用の文字列をClaudeに伝えてください：",
+      devMismatch: "この鍵は、ページに登録された開発者の鍵と違います。",
+      devOn: "開発者モードです。投稿と返信に「本人」バッジが付きます。",
+      devOff: "開発者モードをやめました。"
+    },
+    en: {
+      notLoaded: "Scroll down and everyone's posts will appear.",
+      loading: "Loading posts…",
+      empty: "No posts yet. Why not write the first question?",
+      loadError: "Couldn't load posts. Check your connection and try “Reload latest posts.”",
+      questions: function(n){ return n + (n === 1 ? " question" : " questions"); },
+      anonymous: "Anonymous",
+      devName: "Developer",
+      devBadge: "Verified",
+      visitor: " (visitor)",
+      reply: "Reply",
+      closeReply: "Close",
+      replyName: "Your name (optional)",
+      replyPlaceholder: "Write a reply",
+      sendReply: "Post reply",
+      cancel: "Cancel",
+      enterMessage: "Please enter your question, opinion, or impression.",
+      enterReply: "Please enter your reply.",
+      posting: "Posting. Please wait a moment.",
+      posted: "Posted! It appears below. Thank you!",
+      postError: "Couldn't post. Check your connection and try again. What you wrote is still here.",
+      tooFast: "Please wait a little before posting again.",
+      show: "Show",
+      hide: "Hide",
+      copied: "Copied",
+      devKeyMade: "Key created. Save the secret string, and tell Claude only the public string.",
+      devBadKey: "That secret string doesn't look right. Please check it again.",
+      devNotRegistered: "Not registered on this page yet. Tell Claude this public string: ",
+      devMismatch: "This key doesn't match the developer key registered on this page.",
+      devOn: "Developer mode is on. Your posts and replies carry the Verified badge.",
+      devOff: "Developer mode is off."
+    }
+  };
+  function talkLang(){
+    return (typeof currentLang !== "undefined" && currentLang === "en") ? "en" : "ja";
+  }
+  function t(key){ return STR[talkLang()][key]; }
+
+  var form = document.getElementById("talk-form");
+  if (!form) return;
+  var nameInput = document.getElementById("talk-name");
+  var messageInput = document.getElementById("talk-message");
+  var honeypot = document.getElementById("talk-check");
+  var submitBtn = document.getElementById("talk-submit");
+  var statusEl = document.getElementById("talk-status");
+  var countEl = document.getElementById("talk-count");
+  var listEl = document.getElementById("talk-list");
+  var listStatusEl = document.getElementById("talk-list-status");
+  var listCountEl = document.getElementById("talk-list-count");
+  var reloadBtn = document.getElementById("talk-reload");
+  var section = document.getElementById("talk");
+
+  var events = {};        /* id -> event */
+  var sessionEvents = []; /* own posts, re-sent to relays that connect late */
+  var sockets = [];       /* {url, ws, open, attempts, intentional} */
+  var okWaiters = {};     /* event id -> resolve(ok) */
+  var started = false;
+  var libPromise = null;
+  var visitorSk = null;
+  var devSk = null;
+  var devMode = false;
+  var lastPostAt = 0;
+  var sending = false;
+  var sawEose = false;
+  var openReplyId = null;
+
+  function setStatus(text, kind){
+    statusEl.textContent = text || "";
+    statusEl.className = "talk-status" + (kind ? " is-" + kind : "");
+  }
+  function updateCount(){
+    countEl.textContent = messageInput.value.length + " / 500";
+  }
+  messageInput.addEventListener("input", updateCount);
+  updateCount();
+  listStatusEl.textContent = t("notLoaded");
+
+  function loadLib(){
+    if (window.NostrTools) return Promise.resolve(window.NostrTools);
+    if (libPromise) return libPromise;
+    libPromise = new Promise(function(resolve, reject){
+      var s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/nostr-tools@1.17.0/lib/nostr.bundle.js";
+      s.integrity = "sha384-GwmNxV/GnZt+zRBR/Hhtu5D4MKfbxeJSApW44ARryGYtj3MFheHMFgiEZ7tVnrln";
+      s.crossOrigin = "anonymous";
+      s.onload = function(){
+        if (window.NostrTools) resolve(window.NostrTools);
+        else reject(new Error("lib missing"));
+      };
+      s.onerror = function(){ libPromise = null; reject(new Error("lib load failed")); };
+      document.head.appendChild(s);
+    });
+    return libPromise;
+  }
+
+  function sanitizeName(raw){
+    var name = String(raw || "").replace(/[\u0000-\u001f\u007f]/g, "").trim();
+    if (name.length > 24) name = name.slice(0, 24);
+    return name;
+  }
+  function tagValue(ev, key){
+    for (var i = 0; i < ev.tags.length; i++){
+      if (ev.tags[i][0] === key && typeof ev.tags[i][1] === "string") return ev.tags[i][1];
+    }
+    return "";
+  }
+  function parentIdOf(ev){
+    var last = "";
+    for (var i = 0; i < ev.tags.length; i++){
+      if (ev.tags[i][0] === "e" && typeof ev.tags[i][1] === "string"){
+        if (ev.tags[i][3] === "reply") return ev.tags[i][1];
+        last = ev.tags[i][1];
+      }
+    }
+    return last;
+  }
+  function isDev(ev){ return !!DEV_PUBKEY && ev.pubkey === DEV_PUBKEY; }
+  function displayName(ev){
+    if (isDev(ev)) return t("devName");
+    var name = sanitizeName(tagValue(ev, "name")) || t("anonymous");
+    if (/開発者|管理人|運営|公式|制作チーム|developer|admin/i.test(name)) name += t("visitor");
+    return name;
+  }
+
+  function ingest(ev){
+    if (!ev || typeof ev !== "object" || events[ev.id]) return false;
+    if (ev.kind !== 1 || typeof ev.content !== "string") return false;
+    var content = ev.content.trim();
+    if (!content || content.length > 1000) return false;
+    if (/nsec1[ac-hj-np-z02-9]{58}/.test(content)) return false;
+    if (typeof ev.created_at !== "number") return false;
+    var now = Math.floor(Date.now() / 1000);
+    if (ev.created_at < 1700000000 || ev.created_at > now + 600) return false;
+    if (!Array.isArray(ev.tags) || tagValue(ev, "t") !== TALK_TAG) return false;
+    if (BLOCKED_IDS.indexOf(ev.id) !== -1) return false;
+    if (BLOCKED_PUBKEYS.indexOf(ev.pubkey) !== -1) return false;
+    var NT = window.NostrTools;
+    if (!NT) return false;
+    try {
+      if (!NT.validateEvent(ev)) return false;
+      if (NT.getEventHash(ev) !== ev.id) return false;
+      if (!NT.verifySignature(ev)) return false;
+    } catch (e) { return false; }
+    events[ev.id] = ev;
+    return true;
+  }
+
+  function connectRelay(entry){
+    var ws;
+    try { ws = new WebSocket(entry.url); } catch (e) { return; }
+    entry.ws = ws;
+    entry.open = false;
+    entry.intentional = false;
+    ws.onopen = function(){
+      entry.open = true;
+      entry.attempts = 0;
+      try {
+        ws.send(JSON.stringify(["REQ", "talk", { kinds: [1], "#t": [TALK_TAG], limit: 200 }]));
+        sessionEvents.forEach(function(ev){ ws.send(JSON.stringify(["EVENT", ev])); });
+      } catch (e) { /* relay will be retried on close */ }
+    };
+    ws.onmessage = function(msg){
+      var data;
+      try { data = JSON.parse(msg.data); } catch (e) { return; }
+      if (!Array.isArray(data)) return;
+      if (data[0] === "EVENT" && data[2]) {
+        if (ingest(data[2])) renderList();
+      } else if (data[0] === "EOSE") {
+        sawEose = true;
+        renderList();
+      } else if (data[0] === "OK" && okWaiters[data[1]]) {
+        var resolve = okWaiters[data[1]];
+        if (data[2]) { delete okWaiters[data[1]]; resolve(true); }
+      }
+    };
+    ws.onclose = function(){
+      entry.open = false;
+      if (!entry.intentional && started && entry.attempts < 3) {
+        entry.attempts += 1;
+        setTimeout(function(){ if (started) connectRelay(entry); }, 6000 * entry.attempts);
+      }
+    };
+    ws.onerror = function(){ try { ws.close(); } catch (e) {} };
+  }
+
+  function start(){
+    if (started) return loadLib();
+    started = true;
+    if (!Object.keys(events).length) listStatusEl.textContent = t("loading");
+    return loadLib().then(function(){
+      sockets = TALK_RELAYS.map(function(url){
+        var entry = { url: url, ws: null, open: false, attempts: 0, intentional: false };
+        connectRelay(entry);
+        return entry;
+      });
+      setTimeout(function(){
+        if (!sawEose && !Object.keys(events).length &&
+            !sockets.some(function(s){ return s.open; })) {
+          listStatusEl.textContent = t("loadError");
+        }
+      }, 10000);
+    }).catch(function(){
+      started = false;
+      listStatusEl.textContent = t("loadError");
+      throw new Error("talk lib unavailable");
+    });
+  }
+
+  if ("IntersectionObserver" in window && section) {
+    var io = new IntersectionObserver(function(entries){
+      if (entries.some(function(en){ return en.isIntersecting; })) {
+        io.disconnect();
+        start().catch(function(){});
+      }
+    }, { rootMargin: "700px" });
+    io.observe(section);
+  } else {
+    start().catch(function(){});
+  }
+
+  reloadBtn.addEventListener("click", function(){
+    if (!started) { start().catch(function(){}); return; }
+    sawEose = false;
+    if (!Object.keys(events).length) listStatusEl.textContent = t("loading");
+    sockets.forEach(function(entry){
+      entry.intentional = true;
+      entry.attempts = 0;
+      try { if (entry.ws) entry.ws.close(); } catch (e) {}
+      connectRelay(entry);
+    });
+  });
+
+  function waitForOpen(timeoutMs){
+    return new Promise(function(resolve){
+      var startedAt = Date.now();
+      (function check(){
+        if (sockets.some(function(s){ return s.open; })) return resolve(true);
+        if (Date.now() - startedAt > timeoutMs) return resolve(false);
+        setTimeout(check, 200);
+      })();
+    });
+  }
+
+  function publish(ev){
+    return waitForOpen(7000).then(function(anyOpen){
+      if (!anyOpen) return false;
+      return new Promise(function(resolve){
+        var done = false;
+        var timer = setTimeout(function(){
+          if (!done) { done = true; delete okWaiters[ev.id]; resolve(false); }
+        }, 9000);
+        okWaiters[ev.id] = function(ok){
+          if (!done) { done = true; clearTimeout(timer); resolve(ok); }
+        };
+        sockets.forEach(function(entry){
+          if (entry.open && entry.ws) {
+            try { entry.ws.send(JSON.stringify(["EVENT", ev])); } catch (e) {}
+          }
+        });
+      });
+    });
+  }
+
+  function notifyDeveloper(name, message, isReply){
+    try {
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          access_key: "5fb8958f-000c-4080-9b11-302def2af8ef",
+          subject: "ICHINOSEKI DAYS「開発者に聞いてみよう」に新しい" + (isReply ? "返信" : "投稿"),
+          message: name + " さん:\n" + message +
+            "\n\nhttps://yqd8c8frcn-dotcom.github.io/ichinoseki-open-world/promo.html#talk",
+          from_name: name
+        })
+      }).catch(function(){});
+    } catch (e) { /* the post itself already succeeded */ }
+  }
+
+  function postMessage(rawName, rawMessage, parentEv){
+    var message = String(rawMessage || "").trim();
+    if (!message) return Promise.reject(new Error("empty"));
+    if (Date.now() - lastPostAt < 15000) return Promise.reject(new Error("too-fast"));
+    return start().then(function(NT){
+      var sk;
+      var name;
+      if (devMode && devSk) {
+        sk = devSk;
+        name = "開発者";
+      } else {
+        if (!visitorSk) visitorSk = NT.generatePrivateKey();
+        sk = visitorSk;
+        name = sanitizeName(rawName) || "匿名";
+      }
+      var tags = [["t", TALK_TAG], ["name", name], ["client", "ICHINOSEKI DAYS"]];
+      if (parentEv) {
+        tags.push(["e", parentEv.id, "", "reply"]);
+        tags.push(["p", parentEv.pubkey]);
+      }
+      var ev = NT.finishEvent({
+        kind: 1,
+        created_at: Math.floor(Date.now() / 1000),
+        tags: tags,
+        content: message.slice(0, 500)
+      }, sk);
+      return publish(ev).then(function(ok){
+        if (!ok) throw new Error("publish failed");
+        lastPostAt = Date.now();
+        sessionEvents.push(ev);
+        ingest(ev);
+        renderList();
+        if (!devMode) notifyDeveloper(name, message, !!parentEv);
+        return ev;
+      });
+    });
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (sending) return;
+    if (honeypot && honeypot.value) { setStatus(t("postError"), "error"); return; }
+    var message = messageInput.value.trim();
+    if (!message) { setStatus(t("enterMessage"), "error"); messageInput.focus(); return; }
+    sending = true;
+    submitBtn.disabled = true;
+    setStatus(t("posting"), "sending");
+    postMessage(nameInput.value, message, null).then(function(){
+      messageInput.value = "";
+      updateCount();
+      setStatus(t("posted"), "success");
+    }).catch(function(err){
+      setStatus(err && err.message === "too-fast" ? t("tooFast") : t("postError"), "error");
+    }).then(function(){
+      sending = false;
+      submitBtn.disabled = false;
+    });
+  });
+
+  /* ---------- rendering ---------- */
+  var AVATAR_COLORS = ["#1d7a3a", "#1b7fa8", "#e85d04", "#7a4a1d", "#5b5bd6", "#a81b6b", "#2f7a6b", "#6b5310"];
+  function avatarColor(pubkey){
+    var sum = 0;
+    for (var i = 0; i < pubkey.length; i++) sum += pubkey.charCodeAt(i);
+    return AVATAR_COLORS[sum % AVATAR_COLORS.length];
+  }
+  function formatTime(createdAt){
+    return new Date(createdAt * 1000).toLocaleString(
+      talkLang() === "en" ? "en-US" : "ja-JP",
+      { year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }
+    );
+  }
+  function postElement(ev, isReply){
+    var wrap = document.createElement("div");
+    wrap.className = "talk-post" + (isReply ? " talk-reply" : "") + (isDev(ev) ? " is-dev" : "");
+    var avatar = document.createElement("span");
+    avatar.className = "talk-avatar";
+    avatar.style.background = isDev(ev) ? "var(--green)" : avatarColor(ev.pubkey);
+    avatar.setAttribute("aria-hidden", "true");
+    var name = displayName(ev);
+    avatar.textContent = name.charAt(0) || "?";
+    var main = document.createElement("div");
+    main.className = "talk-post-main";
+    var meta = document.createElement("div");
+    meta.className = "talk-meta";
+    var nameEl = document.createElement("span");
+    nameEl.className = "talk-name";
+    nameEl.textContent = name;
+    meta.appendChild(nameEl);
+    if (isDev(ev)) {
+      var badge = document.createElement("span");
+      badge.className = "talk-dev-badge";
+      badge.textContent = t("devBadge");
+      meta.appendChild(badge);
+    }
+    var time = document.createElement("time");
+    time.className = "talk-time";
+    time.dateTime = new Date(ev.created_at * 1000).toISOString();
+    time.textContent = formatTime(ev.created_at);
+    meta.appendChild(time);
+    var body = document.createElement("p");
+    body.className = "talk-body";
+    body.textContent = ev.content.trim();
+    main.appendChild(meta);
+    main.appendChild(body);
+    wrap.appendChild(avatar);
+    wrap.appendChild(main);
+    return wrap;
+  }
+
+  function replyFormElement(parentEv, draft){
+    var f = document.createElement("form");
+    f.className = "talk-reply-form";
+    f.setAttribute("data-parent", parentEv.id);
+    var nameField = document.createElement("input");
+    nameField.type = "text";
+    nameField.className = "talk-reply-name";
+    nameField.maxLength = 24;
+    nameField.autocomplete = "nickname";
+    nameField.placeholder = t("replyName");
+    nameField.setAttribute("aria-label", t("replyName"));
+    nameField.value = devMode ? t("devName") : ((draft && draft.name) || nameInput.value || "");
+    if (devMode) nameField.disabled = true;
+    var area = document.createElement("textarea");
+    area.className = "talk-reply-message";
+    area.rows = 3;
+    area.maxLength = 500;
+    area.required = true;
+    area.placeholder = t("replyPlaceholder");
+    area.setAttribute("aria-label", t("replyPlaceholder"));
+    area.value = (draft && draft.message) || "";
+    var row = document.createElement("div");
+    row.className = "talk-reply-row";
+    var send = document.createElement("button");
+    send.type = "submit";
+    send.className = "btn-talk-send";
+    send.textContent = t("sendReply");
+    var cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "btn-talk-cancel talk-reply-cancel";
+    cancel.textContent = t("cancel");
+    row.appendChild(send);
+    row.appendChild(cancel);
+    f.appendChild(nameField);
+    f.appendChild(area);
+    f.appendChild(row);
+    return f;
+  }
+
+  function renderList(){
+    var all = Object.keys(events).map(function(id){ return events[id]; });
+    var byId = events;
+    var threads = {};
+    var roots = [];
+    all.forEach(function(ev){
+      var pid = parentIdOf(ev);
+      if (pid && byId[pid] && pid !== ev.id) {
+        if (!threads[pid]) threads[pid] = [];
+        threads[pid].push(ev);
+      } else {
+        roots.push(ev);
+      }
+    });
+    roots.sort(function(a, b){
+      function latest(ev){
+        var list = threads[ev.id] || [];
+        return list.reduce(function(m, r){ return Math.max(m, r.created_at); }, ev.created_at);
+      }
+      return latest(b) - latest(a);
+    });
+    roots = roots.slice(0, 100);
+
+    /* keep an open reply draft across live re-renders */
+    var draft = null;
+    var openForm = listEl.querySelector(".talk-reply-form");
+    if (openForm) {
+      draft = {
+        parent: openForm.getAttribute("data-parent"),
+        name: openForm.querySelector(".talk-reply-name").value,
+        message: openForm.querySelector(".talk-reply-message").value
+      };
+    }
+
+    listEl.textContent = "";
+    if (!roots.length) {
+      listCountEl.textContent = "";
+      listStatusEl.textContent = sawEose ? t("empty") : (started ? t("loading") : t("notLoaded"));
+      return;
+    }
+    listStatusEl.textContent = "";
+    listCountEl.textContent = t("questions")(roots.length);
+
+    roots.forEach(function(root){
+      var thread = document.createElement("article");
+      thread.className = "talk-thread";
+      thread.appendChild(postElement(root, false));
+      var replies = (threads[root.id] || []).slice().sort(function(a, b){
+        return a.created_at - b.created_at;
+      });
+      if (replies.length) {
+        var replyBox = document.createElement("div");
+        replyBox.className = "talk-replies";
+        replies.forEach(function(reply){ replyBox.appendChild(postElement(reply, true)); });
+        thread.appendChild(replyBox);
+      }
+      var actions = document.createElement("div");
+      actions.className = "talk-actions";
+      var replyBtn = document.createElement("button");
+      replyBtn.type = "button";
+      replyBtn.className = "btn-talk-reply";
+      replyBtn.setAttribute("data-reply-to", root.id);
+      replyBtn.setAttribute("aria-expanded", openReplyId === root.id ? "true" : "false");
+      replyBtn.textContent = openReplyId === root.id ? t("closeReply") : t("reply");
+      actions.appendChild(replyBtn);
+      thread.appendChild(actions);
+      if (openReplyId === root.id) {
+        thread.appendChild(replyFormElement(root, draft && draft.parent === root.id ? draft : null));
+      }
+      listEl.appendChild(thread);
+    });
+  }
+
+  listEl.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-reply-to]") : null;
+    if (btn) {
+      var id = btn.getAttribute("data-reply-to");
+      openReplyId = openReplyId === id ? null : id;
+      renderList();
+      if (openReplyId) {
+        var area = listEl.querySelector(".talk-reply-message");
+        if (area) area.focus();
+      }
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains("talk-reply-cancel")) {
+      openReplyId = null;
+      renderList();
+    }
+  });
+
+  listEl.addEventListener("submit", function(e){
+    var f = e.target;
+    if (!f.classList || !f.classList.contains("talk-reply-form")) return;
+    e.preventDefault();
+    if (sending) return;
+    var parentEv = events[f.getAttribute("data-parent")];
+    var nameField = f.querySelector(".talk-reply-name");
+    var area = f.querySelector(".talk-reply-message");
+    var message = area.value.trim();
+    if (!parentEv) return;
+    if (!message) { setStatus(t("enterReply"), "error"); area.focus(); return; }
+    sending = true;
+    var sendBtn = f.querySelector(".btn-talk-send");
+    if (sendBtn) sendBtn.disabled = true;
+    setStatus(t("posting"), "sending");
+    postMessage(nameField.value, message, parentEv).then(function(){
+      openReplyId = null;
+      renderList();
+      setStatus(t("posted"), "success");
+    }).catch(function(err){
+      setStatus(err && err.message === "too-fast" ? t("tooFast") : t("postError"), "error");
+      if (sendBtn) sendBtn.disabled = false;
+    }).then(function(){ sending = false; });
+  });
+
+  /* ---------- developer panel ---------- */
+  var devToggle = document.getElementById("talk-dev-toggle");
+  var devPanel = document.getElementById("talk-dev");
+  var devSetup = document.getElementById("talk-dev-setup");
+  var devGenerate = document.getElementById("talk-dev-generate");
+  var devSecretField = document.getElementById("talk-dev-secret-field");
+  var devSecret = document.getElementById("talk-dev-secret");
+  var devSecretShow = document.getElementById("talk-dev-secret-show");
+  var devSecretCopy = document.getElementById("talk-dev-secret-copy");
+  var devPublicField = document.getElementById("talk-dev-public-field");
+  var devPublic = document.getElementById("talk-dev-public");
+  var devPublicCopy = document.getElementById("talk-dev-public-copy");
+  var devKeyInput = document.getElementById("talk-dev-key");
+  var devEnable = document.getElementById("talk-dev-enable");
+  var devDisable = document.getElementById("talk-dev-disable");
+  var devStatus = document.getElementById("talk-dev-status");
+
+  if (DEV_PUBKEY && devSetup) devSetup.hidden = true;
+
+  devToggle.addEventListener("click", function(){
+    var open = devPanel.hidden;
+    devPanel.hidden = !open;
+    devToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  function copyField(input, btn){
+    function done(){
+      var label = btn.textContent;
+      btn.textContent = t("copied");
+      setTimeout(function(){ btn.textContent = label; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(input.value).then(done).catch(function(){
+        input.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        done();
+      });
+    } else {
+      var wasPassword = input.type === "password";
+      if (wasPassword) input.type = "text";
+      input.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      if (wasPassword) input.type = "password";
+      done();
+    }
+  }
+  devSecretCopy.addEventListener("click", function(){ copyField(devSecret, devSecretCopy); });
+  devPublicCopy.addEventListener("click", function(){ copyField(devPublic, devPublicCopy); });
+  devSecretShow.addEventListener("click", function(){
+    var showing = devSecret.type === "text";
+    devSecret.type = showing ? "password" : "text";
+    devSecretShow.textContent = showing ? t("show") : t("hide");
+  });
+
+  devGenerate.addEventListener("click", function(){
+    loadLib().then(function(NT){
+      var sk = NT.generatePrivateKey();
+      var pk = NT.getPublicKey(sk);
+      devSecret.value = NT.nip19.nsecEncode(sk);
+      devSecret.type = "password";
+      devSecretShow.textContent = t("show");
+      devPublic.value = pk;
+      devSecretField.hidden = false;
+      devPublicField.hidden = false;
+      devKeyInput.value = devSecret.value;
+      devStatus.textContent = t("devKeyMade");
+    }).catch(function(){
+      devStatus.textContent = t("loadError");
+    });
+  });
+
+  function parseSecretKey(raw, NT){
+    var value = String(raw || "").trim();
+    if (!value) return null;
+    if (value.indexOf("nsec1") === 0) {
+      try {
+        var decoded = NT.nip19.decode(value);
+        if (decoded.type !== "nsec") return null;
+        value = decoded.data;
+        if (value && typeof value !== "string") {
+          value = Array.prototype.map.call(value, function(b){
+            return ("0" + b.toString(16)).slice(-2);
+          }).join("");
+        }
+      } catch (e) { return null; }
+    }
+    return /^[0-9a-f]{64}$/i.test(value) ? value.toLowerCase() : null;
+  }
+
+  devEnable.addEventListener("click", function(){
+    loadLib().then(function(NT){
+      var sk = parseSecretKey(devKeyInput.value, NT);
+      if (!sk) { devStatus.textContent = t("devBadKey"); return; }
+      var pk = NT.getPublicKey(sk);
+      if (!DEV_PUBKEY) {
+        devPublic.value = pk;
+        devPublicField.hidden = false;
+        devStatus.textContent = t("devNotRegistered") + pk;
+        return;
+      }
+      if (pk !== DEV_PUBKEY) { devStatus.textContent = t("devMismatch"); return; }
+      devSk = sk;
+      devMode = true;
+      devEnable.hidden = true;
+      devDisable.hidden = false;
+      nameInput.value = t("devName");
+      nameInput.disabled = true;
+      devStatus.textContent = t("devOn");
+      renderList();
+    }).catch(function(){
+      devStatus.textContent = t("loadError");
+    });
+  });
+
+  devDisable.addEventListener("click", function(){
+    devSk = null;
+    devMode = false;
+    devKeyInput.value = "";
+    devEnable.hidden = false;
+    devDisable.hidden = true;
+    nameInput.disabled = false;
+    nameInput.value = "";
+    devStatus.textContent = t("devOff");
+    renderList();
+  });
+
+  /* re-render dynamic labels when the page language switches */
+  if ("MutationObserver" in window) {
+    new MutationObserver(function(){
+      if (!Object.keys(events).length && !started) listStatusEl.textContent = t("notLoaded");
+      renderList();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
+})();
 </script>
 <script>
 /* ---------- hero scroll reveal ----------
