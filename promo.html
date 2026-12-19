@@ -474,6 +474,31 @@ html.js-scrollfx .hero-caption-wrap{opacity:var(--panel-p,0)}
   .fact:nth-child(-n+2){border-top:none}
 }
 
+/* ---------- table of contents ---------- */
+.toc{margin-top:36px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 26px 26px;box-shadow:var(--shadow)}
+.toc h2{font-size:1.25rem;font-weight:900;display:flex;align-items:center;gap:10px}
+.toc h2 svg{color:var(--green);flex:none}
+.toc ol{list-style:none;counter-reset:toc;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.toc li{counter-increment:toc}
+.toc a{display:flex;align-items:center;gap:10px;min-height:52px;height:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:13px;color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem;line-height:1.45;transition:border-color .15s,background .15s}
+.toc a::before{content:counter(toc);flex:none;width:28px;height:28px;border-radius:50%;background:var(--chip);color:var(--green-dark);font-family:"Zen Maru Gothic","M PLUS 1p",sans-serif;font-weight:900;font-size:.85rem;display:grid;place-items:center}
+.toc a::after{content:"";flex:none;width:7px;height:7px;margin-left:auto;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(-45deg)}
+.toc a:hover{border-color:var(--green);background:var(--surface2)}
+.toc a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media (max-width:900px){.toc ol{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .toc{margin-top:28px;padding:20px 16px}
+  .toc ol{gap:8px}
+  .toc a{padding:9px 11px;font-size:.88rem;gap:8px;min-height:50px}
+  .toc a::before{width:24px;height:24px;font-size:.78rem}
+}
+.back-toc{margin-top:26px}
+.back-toc a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 20px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-family:"Zen Maru Gothic","M PLUS 1p",sans-serif;font-weight:700;font-size:.92rem}
+.back-toc a:hover{border-color:var(--green)}
+.back-toc a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+/* Jump targets clear the fixed language switch at the top. */
+section[id],.toc[id]{scroll-margin-top:84px}
+
 section{padding:56px 0 8px}
 .sec-head{max-width:44em}
 .sec-head h2{font-size:clamp(1.55rem,4.5vw,2.1rem);font-weight:900}
@@ -897,12 +922,31 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
 
 <main class="wrap">
 
+  <nav class="toc" id="toc" aria-label="目次">
+    <h2><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.6" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="3.6" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="3.6" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg>目次</h2>
+    <ol>
+      <li><a href="#recommend">おすすめの人</a></li>
+      <li><a href="#gta-like">GTAみたいにできること</a></li>
+      <li><a href="#grow">町が育つ仕組み</a></li>
+      <li><a href="#advice">アドバイスを送る</a></li>
+      <li><a href="#talk">開発者に聞いてみよう</a></li>
+      <li><a href="#features">町でできること</a></li>
+      <li><a href="#playstyle">どう暮らす？</a></li>
+      <li><a href="#day">ある1日の過ごし方</a></li>
+      <li><a href="#how-to-play">遊び方3ステップ</a></li>
+      <li><a href="#fullscreen">全画面で遊ぶには</a></li>
+      <li><a href="#game-info">ゲーム情報</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="#updates">最新アップデート</a></li>
+    </ol>
+  </nav>
+
   <aside class="en-notice" aria-labelledby="en-notice-h">
     <h2 id="en-notice-h">英語表記についてのお詫び</h2>
     <p>ゲーム内のスマホを中心に、英語表記にはまだ細かな翻訳の誤りや不自然な表現が残っています。遊んでいて分かりにくいところがあったら、ごめんなさい。見つけたら、このページのアドバイスフォームや、ゲーム内のスマホ「開発者へ」から教えてください。少しずつ直していきます。</p>
   </aside>
 
-  <section aria-labelledby="rec-h">
+  <section id="recommend" aria-labelledby="rec-h">
     <div class="sec-head">
       <h2 id="rec-h">無料オープンワールドゲームを探している人におすすめ</h2>
       <p>GTAみたいな自由さのあるゲームを買う前に、まず無料のブラウザゲームで「自由に暮らす」楽しさを試してみたい人に。</p>
@@ -973,7 +1017,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
     <p class="compare-note">※「GTA」は各権利者の商標です。本ゲームはGTAの公式ゲームではなく、権利者とは関係ありません。「GTAみたいな」は、自由に動き回れる遊び方を伝えるための比較表現です。</p>
   </section>
 
-  <section aria-labelledby="grow-h">
+  <section id="grow" aria-labelledby="grow-h">
     <div class="sec-head">
       <h2 id="grow-h">あなたのプレイとアドバイスで、あなたの希望の街になるかも！</h2>
       <p>この町は、完成品を受け取るだけのゲームじゃありません。遊んだ人が「ここ、こうだったらいいのに」と言った分だけ、町は少しずつ姿を変えていきます。次に変わるのは、あなたの希望かもしれません。将来的には、要望次第で一関以外の様々な地域へも行き来できるようになるかもしれません。「あの町にも行ってみたい」という声も、ぜひ聞かせてください。</p>
@@ -1114,7 +1158,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
     </div>
   </section>
 
-  <section aria-labelledby="feat-h">
+  <section id="features" aria-labelledby="feat-h">
     <div class="sec-head">
       <h2 id="feat-h">GTAみたいな自由さで、一関の町でできること</h2>
       <p>ブラウザゲームなのに、「自由」だけじゃなく暮らしの仕組みまで入っています。</p>
@@ -1163,7 +1207,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
     </div>
   </section>
 
-  <section aria-labelledby="style-h">
+  <section id="playstyle" aria-labelledby="style-h">
     <div class="sec-head">
       <h2 id="style-h">あなたは、どう暮らす？</h2>
       <p>気になる遊び方を選んでみてください。どれもこのゲームでできます。</p>
@@ -1179,7 +1223,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
     </div>
   </section>
 
-  <section aria-labelledby="day-h">
+  <section id="day" aria-labelledby="day-h">
     <div class="sec-head">
       <h2 id="day-h">ある1日の過ごし方</h2>
       <p>決まった正解はありません。これはほんの一例です。</p>
@@ -1209,7 +1253,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
     <p class="day-note">※体調やスタミナの管理もあるので、無理のしすぎには気をつけて。</p>
   </section>
 
-  <section aria-labelledby="how-h">
+  <section id="how-to-play" aria-labelledby="how-h">
     <div class="sec-head">
       <h2 id="how-h">無料ブラウザゲームの遊び方は3ステップ</h2>
     </div>
@@ -1357,7 +1401,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
   <div class="wrap">
     <p>ICHINOSEKI DAYS（イチノセキデイズ）— 岩手県一関市をイメージした町を舞台にした、無料のブラウザ3Dオープンワールドゲーム。スマホ・PCでインストール不要、今すぐ遊べます。</p>
     <p>本ページはゲームの紹介ページです。GTAは各権利者の商標であり、本ゲームおよび本ページはその権利者とは関係ありません。掲載画像はイメージイラストです。</p>
-    <section class="updates" aria-labelledby="updates-h">
+    <section class="updates" id="updates" aria-labelledby="updates-h">
       <h2 id="updates-h">最新アップデート</h2>
       <ul>
         <li>
@@ -1408,6 +1452,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
       </ul>
       <p class="dev-note">このゲームは、ただの一般人が趣味で作っている非公式のゲームです。一関市や岩手県などの自治体・公式団体とは関係なく、一関の公式ゲームではありません。</p>
     </section>
+    <p class="back-toc"><a href="#toc"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>目次へ戻る</a></p>
   </div>
 </footer>
 
@@ -1572,6 +1617,13 @@ var EN_TEXT = {
   "大作ゲームほどの規模やグラフィックではない": "It doesn't have the scale or graphics of a AAA title",
   "※「GTA」は各権利者の商標です。本ゲームはGTAの公式ゲームではなく、権利者とは関係ありません。「GTAみたいな」は、自由に動き回れる遊び方を伝えるための比較表現です。": "*GTA is a trademark of its respective owner. This game is not an official GTA game and is not affiliated with that owner. “GTA-like” is only a comparison to describe the freedom to move around as you please.",
   "ゲーム情報": "Game information",
+  "目次": "Contents",
+  "おすすめの人": "Who it's for",
+  "町が育つ仕組み": "How the town grows",
+  "町でできること": "Things to do in town",
+  "どう暮らす？": "How will you live?",
+  "遊び方3ステップ": "How to play in 3 steps",
+  "目次へ戻る": "Back to contents",
   "無料オープンワールドゲーム「ICHINOSEKI DAYS」の基本情報です。": "The basics of the free open-world game ICHINOSEKI DAYS.",
   "ゲーム名": "Title",
   "ICHINOSEKI DAYS（イチノセキデイズ）": "ICHINOSEKI DAYS",
