@@ -1984,9 +1984,9 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     "wss://relay.primal.net",
     "wss://relay.nostr.wirednet.jp"
   ];
-  /* Developer's public key (hex). Set once the developer generates a key
-     in the developer panel below and shares only the public string. */
-  var DEV_PUBKEY = "";
+  /* Developer's public key (hex). Only posts signed with the matching
+     secret key get the developer badge. */
+  var DEV_PUBKEY = "ece42a2e119c891b7d32d486e58851e28850fd2dd5b57a20552fb105f7c74635";
   /* Moderation: add a post id or author public key here to hide it. */
   var BLOCKED_IDS = [];
   var BLOCKED_PUBKEYS = [];
