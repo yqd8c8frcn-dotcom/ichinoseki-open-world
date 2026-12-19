@@ -1141,7 +1141,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
           <span class="talk-count" id="talk-count">0 / 500</span>
         </div>
         <p class="talk-status" id="talk-status" role="status" aria-live="polite"></p>
-        <p class="talk-note">投稿は公開され、このページに残ります。本名・住所・学校名などの個人情報は書かないでください。投稿は原則として取り消せません。個人的に伝えたいことは、上のアドバイスフォームからどうぞ。</p>
+        <p class="talk-note">投稿は公開され、このページに残ります。本名・住所・学校名などの個人情報は書かないでください。個人情報・リンク・暴言・絵文字の連打を含む投稿や、短い間隔での連投はできません。投稿は原則として取り消せません。個人的に伝えたいことは、上のアドバイスフォームからどうぞ。</p>
       </form>
 
       <div class="talk-list-head">
@@ -1773,7 +1773,7 @@ var EN_TEXT = {
   "例：バスはどこで乗れますか？／こんな場所があったらいいな／この前、警察に捕まりました": "e.g. Where can I catch the bus? / I wish there were a place like this / The police caught me the other day",
   "この欄には記入しないでください": "Leave this field empty",
   "投稿する": "Post",
-  "投稿は公開され、このページに残ります。本名・住所・学校名などの個人情報は書かないでください。投稿は原則として取り消せません。個人的に伝えたいことは、上のアドバイスフォームからどうぞ。": "Posts are public and stay on this page. Please don't write personal information such as your real name, address, or school. Posts generally can't be taken back. For something private, use the feedback form above.",
+  "投稿は公開され、このページに残ります。本名・住所・学校名などの個人情報は書かないでください。個人情報・リンク・暴言・絵文字の連打を含む投稿や、短い間隔での連投はできません。投稿は原則として取り消せません。個人的に伝えたいことは、上のアドバイスフォームからどうぞ。": "Posts are public and stay on this page. Please don't write personal information such as your real name, address, or school. Posts with personal information, links, abusive language, or floods of emoji can't be posted, and neither can rapid-fire posting. Posts generally can't be taken back. For something private, use the feedback form above.",
   "みんなの質問と回答": "Everyone's questions and answers",
   "最新の投稿を読み直す": "Reload latest posts",
   "投稿欄の表示にはJavaScriptが必要です。上のアドバイスフォームはそのまま使えます。": "JavaScript is needed to show the posting area. The feedback form above still works.",
@@ -2045,6 +2045,12 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
   /* Moderation: add a post id or author public key here to hide it. */
   var BLOCKED_IDS = [];
   var BLOCKED_PUBKEYS = [];
+  /* The developer's own anonymous test posts, made before developer mode
+     was working, are removed: every anonymous post (and replies to it)
+     from before 2026-12-19 20:15 JST stays hidden. Anonymous posts
+     after that time show as usual. */
+  var ANON_HIDDEN_BEFORE = 1797678900;
+  var hiddenIds = {}; /* ids of hidden posts, so their replies hide too */
 
   var STR = {
     ja: {
@@ -2070,6 +2076,14 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       posted: "投稿しました。下に表示されます。ありがとうございます！",
       postError: "投稿できませんでした。通信環境を確認して、もう一度お試しください。入力した内容はそのまま残っています。",
       tooFast: "少し間をあけてから、もう一度投稿してください。",
+      tooFastWait: function(sec){ return "連投防止のため、あと" + sec + "秒待ってから投稿してください。"; },
+      tooMany: "短い時間に投稿が多すぎます。しばらく待ってから、もう一度投稿してください。",
+      duplicate: "同じ内容は続けて投稿できません。",
+      blockedPersonal: "電話番号・住所・メールアドレスなどの個人情報が含まれているため、投稿できません。消してから投稿してください。",
+      blockedLink: "リンクや宣伝のような内容が含まれているため、投稿できません。リンクを消して、言葉だけで書いてください。",
+      blockedAbuse: "暴言のような言葉が含まれているため、投稿できません。言い方を変えて投稿してください。",
+      blockedEmoji: "絵文字が多すぎます。減らしてから投稿してください。",
+      blockedRepeat: "同じ文字の繰り返しが多すぎます。減らしてから投稿してください。",
       devBadKey: "秘密の文字列が正しくないようです。nsec1…で始まる文字列を貼ってください。",
       devBadKeyDetail: function(len){
         if (len < 63) return "秘密の文字列が途中で切れているようです（貼られたのは" + len + "文字で、nsec1…は63文字です）。最初から最後まで全部コピーして、貼り直してください。改行や空白は入っていても大丈夫です。";
@@ -2108,6 +2122,14 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       posted: "Posted! It appears below. Thank you!",
       postError: "Couldn't post. Check your connection and try again. What you wrote is still here.",
       tooFast: "Please wait a little before posting again.",
+      tooFastWait: function(sec){ return "To prevent rapid-fire posting, please wait " + sec + " more seconds."; },
+      tooMany: "Too many posts in a short time. Please wait a while before posting again.",
+      duplicate: "You can't post the same message twice in a row.",
+      blockedPersonal: "That looks like it contains personal information (phone number, address, email, …), so it can't be posted. Please remove it and try again.",
+      blockedLink: "That looks like it contains a link or advertising, so it can't be posted. Please remove the link and write it in words.",
+      blockedAbuse: "That looks like it contains abusive language, so it can't be posted. Please rephrase it.",
+      blockedEmoji: "Too many emoji. Please use fewer and try again.",
+      blockedRepeat: "Too much repeated text. Please shorten it and try again.",
       devBadKey: "That secret string doesn't look right. Paste the string that starts with nsec1…",
       devBadKeyDetail: function(len){
         if (len < 63) return "That secret string looks cut off (" + len + " characters pasted; an nsec1… string is 63). Copy the whole thing from start to end and paste it again. Line breaks and spaces are fine.";
@@ -2160,6 +2182,8 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
      out as an anonymous visitor post with no badge. */
   var devPanelOpened = false;
   var lastPostAt = 0;
+  var postTimes = [];      /* visitor post times, for the rate limit */
+  var lastMessageNorm = ""; /* visitor's last message, for duplicates */
   var sending = false;
   var sawEose = false;
   var openReplyId = null;
@@ -2222,6 +2246,83 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     return name;
   }
 
+  /* ---------- anti-spam / moderation ----------
+     The same check runs when posting (with a friendly explanation) and
+     when reading posts back from the relays (matching posts simply stay
+     hidden), so it also catches posts sent from outside this page.
+     Developer posts are exempt, except the secret-string check in
+     ingest(), which applies to everyone. */
+  function normalizeText(s){
+    var out = String(s || "");
+    try { out = out.normalize("NFKC"); } catch (e) {}
+    /* katakana -> hiragana, so シネ and しね are judged the same */
+    out = out.replace(/[\u30a1-\u30f6]/g, function(c){
+      return String.fromCharCode(c.charCodeAt(0) - 0x60);
+    });
+    return out.toLowerCase();
+  }
+  /* Drop spaces and separators so 死 ね / し・ね style evasion still matches. */
+  function compactText(s){
+    return normalizeText(s).replace(/[\s\u3000・.,、。!！?？~〜ー\-_\/\\|()（）\[\]{}「」『』"']/g, "");
+  }
+  var EMOJI_RE = /(?:\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?)*|[\u{1F1E6}-\u{1F1FF}]{2}|[#*0-9]\uFE0F?\u20E3)/gu;
+  function emojiList(s){
+    try { return String(s || "").match(EMOJI_RE) || []; }
+    catch (e) { return []; }
+  }
+  /* Returns "personal" | "link" | "abuse" | "emoji" | "repeat" | null. */
+  function spamReason(name, message){
+    var text = normalizeText(message);
+    var nameText = normalizeText(name);
+    var both = nameText + "\n" + text;
+    var compact = compactText(both);
+
+    /* personal information */
+    if (/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/.test(both)) return "personal";
+    if (/〒\s?\d{3}-\d{4}/.test(both)) return "personal";
+    /* phone numbers: mobile, landline with separators, +81 forms */
+    if (/(?:\+81[-\s]?|0)[789]0[-\s]?\d{4}[-\s]?\d{4}/.test(both)) return "personal";
+    if (/0\d{1,4}[-\s]\d{1,4}[-\s]\d{4}(?!\d)/.test(both)) return "personal";
+    /* a long run of digits: phone / card / account numbers */
+    if (/(?:^|[^\d])0\d{9,10}(?:[^\d]|$)/.test(both.replace(/[-\s]/g, ""))) return "personal";
+    if (/\d{13,16}/.test(both.replace(/[-\s]/g, ""))) return "personal";
+    /* street addresses and contact-exchange labels */
+    if (/\d+\s?(丁目|番地|号室)/.test(both)) return "personal";
+    if (/(住所|電話番号|携帯番号|本名|line\s?id|ライン\s?id|discord\s?id|インスタ\s?id)/.test(both)) return "personal";
+    if (/(line|ライン|インスタ|instagram|discord|カカオ).{0,6}(追加|交換|教えて|id)/.test(both)) return "personal";
+
+    /* links and advertising */
+    if (/https?:\/\//.test(both) || /www\./.test(both)) return "link";
+    if (/[a-z0-9-]+\.(com|net|org|jp|io|me|xyz|top|site|online|info|biz|club|shop|store|link|click|live|app|dev|gg|tv|co)(\/|\b)/.test(both)) return "link";
+    if (/(副業|簡単に稼|誰でも稼|不労所得|仮想通貨|暗号資産|びっとこいん|投資で稼|投資セミナー|fxで稼|おんらいんかじの|出会い系|あだると|登録はこちら|クリックして|今すぐ登録|きゃんぺん実施中|限定公開|ぷれぜんと企画|ふぉろわ増|ちゃんねる登録|高評価お願い|宣伝です|広告です)/.test(compact)) return "link";
+
+    /* abusive language (compact form catches spaced-out spellings) */
+    if (/(死ね|氏ね|殺す|殺してやる|ぶっ殺|消えろ|うせろ|くたばれ|首吊|自殺しろ|きちがい|気違い|ごみ野郎|ばか野郎|あほ野郎|くそ野郎)/.test(compact)) return "abuse";
+    if (/(^|[^推])しね/.test(compact)) return "abuse";
+    if (/\b(fuck|shit|bitch|asshole|kill yourself|kys|nigger|faggot)\b/.test(text)) return "abuse";
+
+    /* floods of emoji: too many in total, one repeated, or mostly emoji */
+    var emojis = emojiList(message).concat(emojiList(name));
+    if (emojis.length > 8) return "emoji";
+    var counts = {};
+    for (var i = 0; i < emojis.length; i++){
+      counts[emojis[i]] = (counts[emojis[i]] || 0) + 1;
+      if (counts[emojis[i]] >= 6) return "emoji";
+    }
+    var nonSpace = Array.from(String(message || "").replace(/\s/g, "")).length;
+    if (emojis.length >= 5 && nonSpace > 0 && emojis.length / nonSpace > 0.5) return "emoji";
+
+    /* repeated-character floods */
+    if (/(.)\1{19,}/.test(String(message || "").replace(/\s/g, ""))) return "repeat";
+    if (/\n{10,}/.test(String(message || ""))) return "repeat";
+
+    return null;
+  }
+  function isAnonymousName(name){
+    var n = sanitizeName(name);
+    return !n || n === "匿名" || /^anonymous$/i.test(n);
+  }
+
   function ingest(ev){
     if (!ev || typeof ev !== "object" || events[ev.id]) return false;
     if (ev.kind !== 1 || typeof ev.content !== "string") return false;
@@ -2232,8 +2333,19 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     var now = Math.floor(Date.now() / 1000);
     if (ev.created_at < 1700000000 || ev.created_at > now + 600) return false;
     if (!Array.isArray(ev.tags) || tagValue(ev, "t") !== TALK_TAG) return false;
-    if (BLOCKED_IDS.indexOf(ev.id) !== -1) return false;
-    if (BLOCKED_PUBKEYS.indexOf(ev.pubkey) !== -1) return false;
+    if (BLOCKED_IDS.indexOf(ev.id) !== -1) { hiddenIds[ev.id] = true; return false; }
+    if (BLOCKED_PUBKEYS.indexOf(ev.pubkey) !== -1) { hiddenIds[ev.id] = true; return false; }
+    if (!isDev(ev)) {
+      /* the developer's own anonymous test posts (see ANON_HIDDEN_BEFORE) */
+      if (ev.created_at < ANON_HIDDEN_BEFORE && isAnonymousName(tagValue(ev, "name"))) {
+        hiddenIds[ev.id] = true;
+        return false;
+      }
+      if (spamReason(tagValue(ev, "name"), content)) {
+        hiddenIds[ev.id] = true;
+        return false;
+      }
+    }
     var NT = window.NostrTools;
     if (!NT) return false;
     try {
@@ -2380,7 +2492,18 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
   function postMessage(rawName, rawMessage, parentEv){
     var message = String(rawMessage || "").trim();
     if (!message) return Promise.reject(new Error("empty"));
-    if (Date.now() - lastPostAt < 15000) return Promise.reject(new Error("too-fast"));
+    if (!(devMode && devSk)) {
+      /* visitor anti-spam: banned content, duplicates, rate limit */
+      var reason = spamReason(sanitizeName(rawName), message);
+      if (reason) return Promise.reject(new Error("spam-" + reason));
+      var norm = compactText(message);
+      if (norm && norm === lastMessageNorm) return Promise.reject(new Error("duplicate"));
+      var nowMs = Date.now();
+      var waitSec = Math.ceil((60000 - (nowMs - lastPostAt)) / 1000);
+      if (lastPostAt && waitSec > 0) return Promise.reject(new Error("too-fast:" + waitSec));
+      postTimes = postTimes.filter(function(ts){ return nowMs - ts < 10 * 60 * 1000; });
+      if (postTimes.length >= 3) return Promise.reject(new Error("too-many"));
+    }
     return start().then(function(NT){
       var sk;
       var name;
@@ -2412,6 +2535,10 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       return publish(ev).then(function(ok){
         if (!ok) throw new Error("publish failed");
         lastPostAt = Date.now();
+        if (!devMode) {
+          postTimes.push(lastPostAt);
+          lastMessageNorm = compactText(message);
+        }
         sessionEvents.push(ev);
         ingest(ev);
         renderList();
@@ -2439,8 +2566,17 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
   }
 
   function postErrorText(err){
-    if (err && err.message === "too-fast") return t("tooFast");
-    if (err && err.message === "dev-mismatch") return t("devMismatch");
+    var msg = err && err.message || "";
+    if (msg.indexOf("too-fast:") === 0) return t("tooFastWait")(msg.slice(9));
+    if (msg === "too-fast") return t("tooFast");
+    if (msg === "too-many") return t("tooMany");
+    if (msg === "duplicate") return t("duplicate");
+    if (msg === "spam-personal") return t("blockedPersonal");
+    if (msg === "spam-link") return t("blockedLink");
+    if (msg === "spam-abuse") return t("blockedAbuse");
+    if (msg === "spam-emoji") return t("blockedEmoji");
+    if (msg === "spam-repeat") return t("blockedRepeat");
+    if (msg === "dev-mismatch") return t("devMismatch");
     return t("postError");
   }
 
@@ -2554,6 +2690,32 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
 
   function renderList(){
     var all = Object.keys(events).map(function(id){ return events[id]; });
+    /* Hide replies to hidden posts, and flood control per author:
+       more than 3 posts within 10 minutes, or the same text again,
+       stays hidden (the earliest ones remain). Developer posts exempt. */
+    var byTime = all.slice().sort(function(a, b){ return a.created_at - b.created_at; });
+    var floodHidden = {};
+    var authorTimes = {};
+    var authorTexts = {};
+    byTime.forEach(function(ev){
+      if (isDev(ev)) return;
+      var times = authorTimes[ev.pubkey] || (authorTimes[ev.pubkey] = []);
+      var recent = times.filter(function(ts){ return ev.created_at - ts < 600; });
+      var textKey = compactText(ev.content);
+      var seen = authorTexts[ev.pubkey] || (authorTexts[ev.pubkey] = {});
+      if (recent.length >= 3 || (textKey && seen[textKey])) {
+        floodHidden[ev.id] = true;
+        return;
+      }
+      times.push(ev.created_at);
+      if (textKey) seen[textKey] = true;
+    });
+    all = all.filter(function(ev){
+      if (floodHidden[ev.id]) return false;
+      var pid = parentIdOf(ev);
+      if (pid && (hiddenIds[pid] || floodHidden[pid])) return false;
+      return true;
+    });
     var byId = events;
     var threads = {};
     var roots = [];
