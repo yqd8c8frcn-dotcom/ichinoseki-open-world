@@ -555,6 +555,25 @@ section{padding:56px 0 8px}
 @media (prefers-color-scheme: dark){ .advice-status.is-error{color:#ff9d8a} }
 .advice-ingame{margin-top:18px;background:var(--surface2);border-radius:12px;padding:14px 16px;font-size:.93rem}
 
+/* developer board (embedded bulletin board) */
+.board-card{margin-top:28px;padding:0;overflow:hidden}
+.board-frame{display:block;width:100%;height:min(78svh,760px);min-height:520px;border:0;background:#fff}
+.board-actions{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:16px 20px;border-top:1px solid var(--line)}
+.board-note{color:var(--muted);font-size:.88rem;max-width:44em}
+.btn-board{
+  display:inline-flex;align-items:center;gap:9px;min-height:52px;flex:none;
+  border:2px solid var(--green);color:var(--green-dark);text-decoration:none;
+  font-family:"Zen Maru Gothic","M PLUS 1p",sans-serif;font-weight:900;font-size:1.02rem;
+  padding:11px 24px;border-radius:12px;transition:background .15s,color .15s;
+}
+.btn-board:hover{background:var(--green);color:#fff}
+@media (prefers-color-scheme: dark){ .btn-board:hover{color:#0e1a12} }
+@media (max-width:640px){
+  .board-frame{height:min(72svh,640px);min-height:480px}
+  .board-actions{padding:14px 16px}
+  .btn-board{width:100%;justify-content:center}
+}
+
 /* features */
 .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
 @media (max-width:960px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
@@ -951,6 +970,23 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
       <p class="advice-status" id="advice-status" role="status" aria-live="polite"></p>
       <p class="advice-ingame">ゲームで遊んでいる途中なら、<b>ゲーム内のスマホ「開発者へ」</b>からも同じように送れます。遊びながら気づいたことは、その場でどうぞ。</p>
     </form>
+  </section>
+
+  <section id="board" aria-labelledby="board-h">
+    <div class="sec-head">
+      <h2 id="board-h">開発者と話そう</h2>
+      <p>質問や意見を書き込むと、みんなに見える掲示板です。開発者もここで回答します。「こんな機能が欲しい」「ここが分からない」など、気軽にどうぞ。登録はいりません。</p>
+    </div>
+    <div class="card board-card">
+      <iframe class="board-frame" src="https://z-z.jp/?ichinoseki-days" title="開発者と話そう（掲示板）" aria-label="開発者と話そう（掲示板）" loading="lazy"></iframe>
+      <div class="board-actions">
+        <p class="board-note">書き込みは公開されます。住所・電話番号などの個人情報は書かないでください。掲示板が表示されないときは、ボタンから直接開けます。</p>
+        <a class="btn-board" href="https://z-z.jp/?ichinoseki-days" target="_blank" rel="noopener">
+          掲示板を別タブで開く
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4L11 13M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
+        </a>
+      </div>
+    </div>
   </section>
 
   <section aria-labelledby="feat-h">
@@ -1526,6 +1562,11 @@ var EN_TEXT = {
   "ゲームで遊んでいる途中なら、": "While you're playing, you can also send it the same way from",
   "ゲーム内のスマホ「開発者へ」": "“To the Developer” on the in-game phone",
   "からも同じように送れます。遊びながら気づいたことは、その場でどうぞ。": ". If you notice something while playing, send it on the spot.",
+  "開発者と話そう": "Talk with the developer",
+  "開発者と話そう（掲示板）": "Talk with the developer (message board)",
+  "質問や意見を書き込むと、みんなに見える掲示板です。開発者もここで回答します。「こんな機能が欲しい」「ここが分からない」など、気軽にどうぞ。登録はいりません。": "A public message board where your questions and opinions are visible to everyone — and the developer answers here too. “I wish this feature existed,” “I don't understand this part” — feel free to post. No registration needed. (The board itself is in Japanese.)",
+  "書き込みは公開されます。住所・電話番号などの個人情報は書かないでください。掲示板が表示されないときは、ボタンから直接開けます。": "Posts are public, so please don't share personal information like your address or phone number. If the board doesn't load, you can open it directly with the button.",
+  "掲示板を別タブで開く": "Open the board in a new tab",
   "GTAみたいな自由さで、一関の町でできること": "What you can do in Ichinoseki, with GTA-like freedom",
   "ブラウザゲームなのに、「自由」だけじゃなく暮らしの仕組みまで入っています。": "It's a browser game, but it has the systems of everyday life, not just “freedom.”",
   "歩く・車を運転する": "Walk and drive",
