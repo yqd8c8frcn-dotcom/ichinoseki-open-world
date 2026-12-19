@@ -1131,12 +1131,12 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
 <div id="opening">
   <div id="openingTitle">ICHINOSEKI DAYS</div>
   <div id="openingSub">OPEN WORLD RPG</div>
-  <div class="versionTag">Ver. 2026.12.19</div>
+  <div class="versionTag">Ver. 2026.12.19-2</div>
   <div id="openingSoundHint">タップで音楽が流れます</div>
   <button id="openingSkip">スキップ ▶</button>
 </div>
 <div id="start">
-  <div id="startKicker">OPEN WORLD RPG<span class="versionTag" id="startVersion">Ver. 2026.12.19</span></div>
+  <div id="startKicker">OPEN WORLD RPG<span class="versionTag" id="startVersion">Ver. 2026.12.19-2</span></div>
   <div id="startTitle">ICHINOSEKI DAYS</div>
   <div id="startSub">駅、高校、商店街、公園、リンゴ畑、そして川。町の人と話して、自由に暮らそう。</div>
   <div id="locStatus">岩手県一関市の町で遊べます（マップ固定・位置情報は使いません）</div>
@@ -3102,7 +3102,11 @@ function facadeTex(base,cols,rows,doorColor,band){
     if(band){x.fillStyle=band;x.fillRect(0,0,w,54)}
     var top=band?74:44,areaH=h-top-86;
     for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
-      var wx=34+c*((w-68)/cols),wy=top+r*(areaH/rows),ww=(w-68)/cols-22,wh=areaH/rows-26;
+      /* 窓は建物の大きさで際限なく大きくせず、実寸感の上限で止める
+         （大きな建物で窓だけ巨大になり扉とスケールが合わなくなるため） */
+      var cellW=(w-68)/cols,cellH=areaH/rows;
+      var ww=Math.min(cellW-22,96),wh=Math.min(cellH-26,118);
+      var wx=34+c*cellW+(cellW-ww)/2,wy=top+r*cellH+(cellH-wh)/2;
       x.fillStyle="#f2efe8";x.fillRect(wx-4,wy-4,ww+8,wh+8);
       var g=x.createLinearGradient(wx,wy,wx+ww,wy+wh);
       g.addColorStop(0,"#9fc6dd");g.addColorStop(0.45,"#33566e");g.addColorStop(0.55,"#7fb0c9");g.addColorStop(1,"#223e52");
@@ -3140,7 +3144,7 @@ function labelSprite(text,color,scale){
   var m=new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false});
   var sp=new THREE.Sprite(m);
   var sc=(scale||3.4)*0.78*(LANG==="en"&&text.length>11?1.28:1);
-  sp.scale.set(sc,sc/4,1);
+  sp.scale.set(sc,sc/4,1);sp.userData.baseScale=sc;
   (anim.labels=anim.labels||[]).push(sp);return sp;
 }
 /* 名前ラベルが画面端で切れないよう、投影位置に応じてスプライトの
@@ -3156,8 +3160,11 @@ function clampLabelToScreen(sp,wx,wy,wz){
   var tanH=Math.tan(camera.fov*Math.PI/360);
   var halfH=(sp.scale.y/2)/Math.max(0.1,dist*tanH);
   var halfW=halfH*(sp.scale.x/sp.scale.y)/Math.max(0.2,camera.aspect);
-  var tx=Math.max(-1+halfW,Math.min(1-halfW,_labelV.x));
-  var ty=Math.max(-1+halfH,Math.min(1-halfH,_labelV.y));
+  /* ラベル自体が画面より大きいときは寄せようがないので中央に戻す
+     （大きさ自体は距離連動スケールで抑える） */
+  if(halfW>0.96||halfH>0.96){sp.center.set(0.5,0.5);return}
+  var tx=Math.max(-0.97+halfW,Math.min(0.97-halfW,_labelV.x));
+  var ty=Math.max(-0.97+halfH,Math.min(0.97-halfH,_labelV.y));
   var shiftX=(tx-_labelV.x)*dist*tanH*camera.aspect;
   var shiftY=(ty-_labelV.y)*dist*tanH;
   sp.center.set(
@@ -3669,8 +3676,8 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
     var t=0.45,ceilH=opts.ceilH||Math.min(h-0.2,4.4);
     var inM=mat(opts.wallColor||0xf0e9da,0.95);
     var doorSide=opts.doorSide||"south",doorW=opts.doorW||2.0,doorOff=opts.doorOff||0;
-    /* 広い自動ドアは背丈に合わせて高くする（幅だけ広くて低い扉に見えないように） */
-    var doorH=doorW>=3?2.75:2.35;
+    /* 扉の高さは建物によらず人物の背丈基準で統一する（幅で変えない） */
+    var doorH=2.45;
     /* 壁セグメントごとに正面テクスチャを切り出して貼る。全体を1枚に
        引き伸ばすと窓の実寸感が崩れて扉まわりが歪んで見えるため。 */
     function facadeMat(baseMat,total,seg,left,bottom,segH){
@@ -3818,11 +3825,11 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
     var body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),[side,side,topM,topM,front,front]);
     body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;g.add(body);
     /* 実寸の玄関扉（人物の背丈に合わせた高さ2.2m。建物の高さで伸縮しない） */
-    box(1.16,2.36,0.10,mat(0x5c4a38,0.7),0,1.18,d/2+0.02,g);
-    box(0.98,2.2,0.12,mat(0x7a5c40,0.65),0,1.1,d/2+0.05,g);
-    box(0.56,0.62,0.13,mat(0x9fc6dd,0.25,0.3),0,1.62,d/2+0.06,g,false);
-    box(0.07,0.07,0.09,mat(0xd9c27a,0.35,0.7),0.36,1.05,d/2+0.13,g,false);
-    box(1.5,0.09,0.7,mat(0x8a949c,0.95),0,0.045,d/2+0.38,g,false);
+    box(1.24,2.52,0.10,mat(0x5c4a38,0.7),0,1.26,d/2+0.02,g);
+    box(1.05,2.38,0.12,mat(0x7a5c40,0.65),0,1.19,d/2+0.05,g);
+    box(0.58,0.64,0.13,mat(0x9fc6dd,0.25,0.3),0,1.76,d/2+0.06,g,false);
+    box(0.07,0.07,0.09,mat(0xd9c27a,0.35,0.7),0.38,1.08,d/2+0.13,g,false);
+    box(1.6,0.09,0.7,mat(0x8a949c,0.95),0,0.045,d/2+0.38,g,false);
     var swap=Math.abs(Math.sin(rotY||0))>0.5;
     addCollider(x,z,swap?d:w,swap?w:d);
   }
@@ -3926,6 +3933,9 @@ function footprintViolations(fp,indoor){
 function registerFootprint(kind,x,z,hw,hd){
   var indoor=indoorAt(x,z);
   propFootprints.push({kind:kind,x:x,z:z,hw:hw,hd:hd,indoor:indoor?indoor.name:null});
+  /* 柱・標識は配置記録だけでなく当たり判定も付ける（すり抜け防止） */
+  if((kind==="pole"||kind==="sign"||kind==="bussign")&&!indoor)
+    circles.push({x:x,z:z,r:Math.max(hw,hd)+0.10});
 }
 function placeProp(kind,x,z,hw,hd){
   var indoor=indoorAt(x,z);
@@ -4003,7 +4013,8 @@ function house(x,z,rotY,presetW,presetD){
   var g=building(x,z,w,d,h,pick(bases),3,floors,pick(roofs),rotY);
   // エアコン室外機・物置・生垣
   box(0.9,0.7,0.4,mat(0xd8d8d2,0.6,0.3),w/2-1.2,0.45,d/2+0.35,g);
-  if(rng()<0.6)box(2.2,2.1,1.6,mat(0x9aa4a8,0.6,0.4),-w/2+1.4,1.05,d/2+1.1,g);
+  var hasShed=rng()<0.6;
+  if(hasShed)box(2.2,2.1,1.6,mat(0x9aa4a8,0.6,0.4),-w/2+1.4,1.05,d/2+1.1,g);
   /* 夜に明かりがつく窓 */
   if(!anim.windowGlowMat)anim.windowGlowMat=new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:0,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
   [-w*0.24,w*0.24].forEach(function(dx){
@@ -4013,6 +4024,17 @@ function house(x,z,rotY,presetW,presetD){
   var hedge=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),mat(0x3f7038,1));
   hedge.scale.set(w*0.42,0.72,0.7);hedge.position.set(0,0.6,d/2+1.25);
   hedge.castShadow=true;g.add(hedge);
+  /* 生垣・物置・室外機にも当たり判定を付け、めり込めないようにする
+     （家の向きに合わせてワールド座標へ変換） */
+  var hSwap=Math.abs(Math.sin(rotY||0))>0.5;
+  var hCos=Math.cos(rotY||0),hSin=Math.sin(rotY||0);
+  function houseCollider(lx,lz,cw,cd,ch){
+    addCollider(x+lx*hCos+lz*hSin,z-lx*hSin+lz*hCos,
+      hSwap?cd:cw,hSwap?cw:cd,ch);
+  }
+  houseCollider(0,d/2+1.25,w*0.84,1.5,0.95);
+  houseCollider(w/2-1.2,d/2+0.35,1.0,0.55,0.8);
+  if(hasShed)houseCollider(-w/2+1.4,d/2+1.1,2.3,1.7,2.1);
   return g;
 }
 
@@ -4054,6 +4076,7 @@ function buildHome(){
     var hedge=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),mat(0x3f7038,1));
     hedge.scale.set(1.15,0.72,0.8);hedge.position.set(hx+dx,0.58,hz+6.9);
     hedge.castShadow=true;worldGroup.add(hedge);
+    addCollider(hx+dx,hz+6.9,2.4,1.7,0.95);   /* 生垣にめり込めないように */
   });
   cyl(0.16,0.24,2.3,mat(0x5d4630,1),hx-5.6,1.15,hz+7.6,worldGroup,8);
   var crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.75,1),mat(0x4e8f3a,1));
@@ -4254,7 +4277,7 @@ function streetLamp(x,z){
   if(!anim.lampGlowMat)anim.lampGlowMat=new THREE.SpriteMaterial({map:TEX.soft,color:0xffd98a,transparent:true,opacity:0,depthWrite:false});
   var glow=new THREE.Sprite(anim.lampGlowMat);
   glow.scale.set(4.6,4.6,1);glow.position.copy(bulb.position);g.add(glow);
-  circles.push({x:x,z:z,r:0.35});
+  circles.push({x:x,z:z,r:0.42});
   return bulb;
 }
 var lampBulbs=[];
@@ -4633,7 +4656,7 @@ function buildMunicipalParking(){
   function hedge(x,z,w,d){
     var h=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),mat(0x3f7038,1));
     h.scale.set(w/2,0.62,d/2);h.position.set(x,0.55,z);h.castShadow=true;worldGroup.add(h);
-    addCollider(x,z,w,d,0.7);
+    addCollider(x,z,w+0.24,d+0.24,0.8);   /* 葉の張り出し分まで当たりを広げる */
   }
   /* 生垣も敷地の内側に収める（東側が歩道・車道へ出ないように） */
   hedge(px-11.6,pz,0.8,17);
@@ -4674,12 +4697,12 @@ function buildTown(){
   interiorNpcDefs.push({name:"乗客・おじさん",role:"passenger",x:-24,z:-95.6,wander:0,heading:Math.PI,
     look:{top:0x6a5a4a,bottom:0x3a3f45,hat:"cap",hatColor:0x5c5248}});
   signPlane(place.station,13,2.1,"#173f57","#ffffff",-34,7.3,-87.1,0);
-  box(34,0.35,5.5,mat(0x7a8894,0.5,0.5),-34,3.6,-84.5);           // 駅前ひさし
-  addCamBox(-34,-84.5,34,5.5,3.32,3.88);
+  box(34,0.35,5.5,mat(0x7a8894,0.5,0.5),-34,4.2,-84.5);           // 駅前ひさし（高くして視界を塞がない）
+  addCamBox(-34,-84.5,34,5.5,3.92,4.48);
   [-48,-40,-28,-20].forEach(function(x){
-    cyl(0.14,0.14,3.6,mat(0x5c686f,0.4,0.7),x,1.8,-82.4,worldGroup,8);
+    cyl(0.14,0.14,4.2,mat(0x5c686f,0.4,0.7),x,2.1,-82.4,worldGroup,8);
     registerFootprint("pole",x,-82.4,0.3,0.3);
-    addCamCyl(x,-82.4,0.24,0,3.6);
+    addCamCyl(x,-82.4,0.24,0,4.2);
   });
   layeredPlane(68,17,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,68,17,6),roughness:0.95}),-34,"plaza",-80); // 駅前広場（東西に拡幅）
   // ホームと線路（西へカーブして南下し、リンゴ畑の新駅へ）
@@ -5043,7 +5066,7 @@ buildGasStations(); /* ガソリンスタンド2か所（住宅より先に敷�
                      -8.6+wi*1.1,8.9-Math.sin(t2*Math.PI)*0.85,pz+(nz-pz)*t2);
       }
     }
-    circles.push({x:-8.6,z:pz,r:0.4});
+    circles.push({x:-8.6,z:pz,r:0.48});   /* 電柱に体がめり込まない半径 */
   });
   var wireGeo=new THREE.BufferGeometry();
   wireGeo.setAttribute("position",new THREE.Float32BufferAttribute(wirePts,3));
@@ -5580,7 +5603,7 @@ function buildPark(){
     var h=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),mat(0x3f7038,1));
     h.scale.set(w/2,0.46,d/2);h.position.set(x,0.44,z);
     h.castShadow=true;h.receiveShadow=true;worldGroup.add(h);
-    addCollider(x,z,w,d,0.7);
+    addCollider(x,z,w+0.24,d+0.24,0.7);   /* 葉の張り出し分まで当たりを広げる */
   }
   hedge(cx,z1,x2-x1+0.8,0.8);
   hedge(cx,z2,x2-x1+0.8,0.8);
@@ -6979,12 +7002,12 @@ function roundedBox(w,h,d,r,material){
 var FUEL_PRICE=175; /* レギュラーガソリン 1Lあたりの価格（円） */
 /* tank: タンク容量(L) / fuelUse: 走行1mあたりの消費量(L)。満タンで町を何周もできる程度 */
 var CAR_MODELS={
-kei: {name:"軽自動車", price:30000, maxHp:60, bodyW:1.60,bodyH:0.74,bodyL:3.45,cabinH:0.80,cabinL:1.95,wheelR:0.29,topSpeed:19, accel:9.5, tank:30,fuelUse:0.0040},
-compact: {name:"コンパクトカー", price:60000, maxHp:95, bodyW:1.76,bodyH:0.62,bodyL:4.05,cabinH:0.58,cabinL:1.95,wheelR:0.33,topSpeed:22, accel:11, tank:40,fuelUse:0.0050},
-sedan: {name:"セダン", price:120000,maxHp:140, bodyW:1.86,bodyH:0.60,bodyL:4.65,cabinH:0.54,cabinL:2.10,wheelR:0.35,topSpeed:24.5,accel:12, tank:50,fuelUse:0.0060},
-suv: {name:"SUV", price:200000,maxHp:200, bodyW:1.98,bodyH:0.86,bodyL:4.55,cabinH:0.74,cabinL:2.45,wheelR:0.42,topSpeed:23.5,accel:11.5,tank:60,fuelUse:0.0075},
-sports: {name:"スポーツカー", price:350000,maxHp:300, bodyW:1.92,bodyH:0.54,bodyL:4.45,cabinH:0.46,cabinL:1.95,wheelR:0.36,topSpeed:27.5,accel:13.5,tank:55,fuelUse:0.0090},
-supercar:{name:"スーパーカー", price:800000,maxHp:520, bodyW:2.04,bodyH:0.48,bodyL:4.70,cabinH:0.42,cabinL:1.85,wheelR:0.37,topSpeed:32, accel:17, tank:70,fuelUse:0.0120}
+kei: {name:"軽自動車", price:30000, maxHp:60, bodyW:1.60,bodyH:0.76,bodyL:3.45,cabinH:0.84,cabinL:1.95,wheelR:0.29,topSpeed:19, accel:9.5, tank:30,fuelUse:0.0040},
+compact: {name:"コンパクトカー", price:60000, maxHp:95, bodyW:1.76,bodyH:0.68,bodyL:4.05,cabinH:0.64,cabinL:1.95,wheelR:0.33,topSpeed:22, accel:11, tank:40,fuelUse:0.0050},
+sedan: {name:"セダン", price:120000,maxHp:140, bodyW:1.86,bodyH:0.70,bodyL:4.65,cabinH:0.64,cabinL:2.10,wheelR:0.35,topSpeed:24.5,accel:12, tank:50,fuelUse:0.0060},
+suv: {name:"SUV", price:200000,maxHp:200, bodyW:1.98,bodyH:0.88,bodyL:4.55,cabinH:0.80,cabinL:2.45,wheelR:0.42,topSpeed:23.5,accel:11.5,tank:60,fuelUse:0.0075},
+sports: {name:"スポーツカー", price:350000,maxHp:300, bodyW:1.92,bodyH:0.58,bodyL:4.45,cabinH:0.52,cabinL:1.95,wheelR:0.36,topSpeed:27.5,accel:13.5,tank:55,fuelUse:0.0090},
+supercar:{name:"スーパーカー", price:800000,maxHp:520, bodyW:2.04,bodyH:0.52,bodyL:4.70,cabinH:0.46,cabinL:1.85,wheelR:0.37,topSpeed:32, accel:17, tank:70,fuelUse:0.0120}
 };
 function fuelText(car){
 return "燃料 "+car.fuel.toFixed(1)+"/"+car.fuelMax+"L";
@@ -7072,8 +7095,8 @@ function createCar(color,opts){
   if(opts.taxi){
     var signBase=box(0.72,0.30,0.42,mat(0xf6f2e2,0.45),0,cabinY+model.cabinH/2+0.22,-0.18,g);
     signBase.castShadow=true;
-    signPlane(LANG==="en"?"TAXI":"タクシー",0.95,0.34,"#f6f2e2","#1d5c43",0,cabinY+model.cabinH/2+0.22,0.04,0,g);
-    signPlane(LANG==="en"?"TAXI":"タクシー",0.95,0.34,"#f6f2e2","#1d5c43",0,cabinY+model.cabinH/2+0.22,-0.40,Math.PI,g);
+    signPlane(LANG==="en"?"TAXI":"タクシー",0.68,0.28,"#f6f2e2","#1d5c43",0,cabinY+model.cabinH/2+0.22,0.04,0,g);
+    signPlane(LANG==="en"?"TAXI":"タクシー",0.68,0.28,"#f6f2e2","#1d5c43",0,cabinY+model.cabinH/2+0.22,-0.40,Math.PI,g);
     [-1,1].forEach(function(sgn){
       box(0.04,0.22,model.bodyL*0.92,mat(0xf2d13c,0.45,0.3),
         sgn*(model.bodyW/2+0.015),bodyY+0.10,0,g);
@@ -8999,9 +9022,15 @@ function updateChatter(dt){
     b.sprite.position.set(gp.x,gp.y+3.02,gp.z);
     var fade=b.t<0.25?b.t/0.25:(b.t>b.life-0.5?Math.max(0,(b.life-b.t)/0.5):1);
     var d=Math.hypot(player.group.position.x-gp.x,player.group.position.z-gp.z);
-    b.sprite.material.opacity=fade*clamp(1.15-d/20,0.25,1);
-    var bs=clamp(d*0.26,1.35,3.4);
+    var camDb=(typeof camera!=="undefined"&&camera)?
+      Math.hypot(camera.position.x-gp.x,camera.position.z-gp.z):d+6;
+    b.sprite.material.opacity=fade*clamp(1.15-d/20,0.25,1)*
+      clamp((camDb-1.0)/1.4,0,1);
+    /* プレイヤー距離ではなくカメラ距離で大きさを決め、近接時の巨大化と
+       画面端での切れを防ぐ */
+    var bs=clamp(camDb*0.20,0.95,3.0);
     b.sprite.scale.set(bs,bs*0.343,1);
+    clampLabelToScreen(b.sprite,gp.x,gp.y+3.02,gp.z);
     if(b.t>=b.life){b.npc=null;b.sprite.visible=false}
   });
   if(!S.started||S.sleeping)return;
@@ -9398,10 +9427,23 @@ function showNextToast(){
   t.scrollTop=0;
   var wait=Math.min(5200,Math.max(2600,1800+item.msg.length*55));
   if(toastQueue.length)wait=Math.min(wait,1600);   /* 後が詰まっていたら短く切り替える */
+  var toastEndAt=Date.now()+wait;
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(function(){
-    t.style.display="none";toastShowing=false;showNextToast();
-  },wait);
+  (function toastTick(){
+    /* 表示中にスマホ・会話・パネルが開いたら、重ねずに後回しにする */
+    if((typeof isPhoneOpen==="function"&&isPhoneOpen())||S.dialogue||S.panelOpen){
+      t.style.display="none";toastShowing=false;
+      toastQueue.unshift(item);
+      toastTimer=setTimeout(showNextToast,700);
+      return;
+    }
+    var remain=toastEndAt-Date.now();
+    if(remain<=0){
+      t.style.display="none";toastShowing=false;showNextToast();
+      return;
+    }
+    toastTimer=setTimeout(toastTick,Math.min(250,remain));
+  })();
 }
 function fmtMoney(n){return "¥"+n.toLocaleString("ja-JP")}
 /* 位置表示は今いる場所に合わせる（以前は学校周辺で固定され、別の場所でも学校名が出ていた）。
@@ -12259,16 +12301,27 @@ function fpMakeArm(side){   /* side: 1=右 -1=左。原点は拳、前腕は画�
   fore.position.set(side*0.055,-0.10,0.21);fore.rotation.x=1.12;fore.rotation.z=side*-0.18;g.add(fore);
   var cuff=new THREE.Mesh(new THREE.CapsuleGeometry(0.046,0.07,4,10),skin);
   cuff.position.set(side*0.018,-0.035,0.075);cuff.rotation.x=1.12;g.add(cuff);
-  var fist=new THREE.Mesh(new THREE.SphereGeometry(0.070,14,12),skin);
-  fist.scale.set(0.94,0.88,1.14);g.add(fist);
-  var thumb=new THREE.Mesh(new THREE.SphereGeometry(0.030,10,8),skin);
-  thumb.position.set(side*-0.052,0.026,-0.035);g.add(thumb);
+  var fist=new THREE.Mesh(new THREE.SphereGeometry(0.062,14,12),skin);
+  fist.scale.set(0.92,0.82,1.08);g.add(fist);
+  /* 握り込む指を4本並べ、球の塊ではなく手に見えるようにする */
+  var fingers=[];
+  for(var fi=0;fi<4;fi++){
+    var finger=new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.0155-fi*0.0012,0.052-fi*0.005,3,8),skin);
+    finger.position.set(side*(-0.040+fi*0.027),0.030-fi*0.004,-0.048);
+    finger.rotation.x=1.25;finger.rotation.z=side*0.12;
+    g.add(finger);fingers.push(finger);
+  }
+  var thumb=new THREE.Mesh(new THREE.CapsuleGeometry(0.017,0.045,3,8),skin);
+  thumb.position.set(side*-0.055,0.018,-0.030);
+  thumb.rotation.set(0.7,0,side*0.75);g.add(thumb);
   fpFix(g,1000);fore.renderOrder=990;cuff.renderOrder=995;
   fore.material.emissiveIntensity=0.16;
   cuff.material.emissiveIntensity=0.10;
-  fist.material.emissiveIntensity=0.10;
-  thumb.material.emissiveIntensity=0.10;
-  g.scale.setScalar(0.60);
+  fist.material.emissiveIntensity=0.08;
+  thumb.material.emissiveIntensity=0.08;
+  fingers.forEach(function(f){f.material.emissiveIntensity=0.08});
+  g.scale.setScalar(0.58);
   return g;
 }
 function buildFpViewModel(){
@@ -17960,6 +18013,19 @@ body:"ご指摘のあったところを直しました。\n\n"+
 "・大きな建物の扉の高さとガラス扉の位置を見直し、植栽が扉にめり込まないようにしました。\n"+
 "・NPCの名前ラベルが画面の端で切れないようにしました。\n"+
 "・タイトル画面にバージョン（Ver. 2026.12.19）を表示するようにしました。\n\n"+
+"気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-19-label-camera-fix2",date:"2026年12月19日",
+title:"名前ラベル・駅前ひさし・タクシーなどの不具合を直しました（Ver. 2026.12.19-2）",
+body:"ご指摘のあったところを直しました。\n\n"+
+"・NPCに近づくと名前ラベルや吹き出しが巨大化して画面を覆い、端で切れる問題を直しました。\n"+
+"・駅前のひさしを高くし、カメラが下をくぐって回り込めるようにして、画面上部が塞がれる問題を直しました。\n"+
+"・「話す」ボタンが反応しなくなることがある問題を直しました。\n"+
+"・通知がスマホの画面に重なって表示される問題を直し、閉じてから順番に出るようにしました。\n"+
+"・全体マップのラベルが密集して読みにくい問題を直しました。全体表示では主な施設だけ表示し、拡大すると全部出ます。\n"+
+"・一人称の手に指を付け、塊ではなく手に見えるようにしました。\n"+
+"・扉の高さを建物によらず統一し、大きな建物で窓だけ巨大にならないようにしました。\n"+
+"・生垣や電柱・標識の柱に体がめり込む問題を直しました。\n"+
+"・タクシーをはじめ車の高さを見直し、潰れて見えないようにしました。\n\n"+
 "気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
 {id:"2026-12-19-bus-route",date:"2026年12月19日",
 title:"バスがリンゴ畑駅前に停まるよう路線を直しました",
@@ -27716,7 +27782,9 @@ keys[e.code]=false});
 function bindHold(id,down,up){
   var el=$(id),activeId=null,lastDownAt=0;
   function press(e){
-    if(activeId!==null)return;
+    /* pointerupを取りこぼすと以後ずっと無反応になるため、古い押下は捨てる */
+    if(activeId!==null&&performance.now()-lastDownAt<1500)return;
+    activeId=null;el.classList.remove("held");
     activeId=e&&e.pointerId!=null?e.pointerId:"click";
     lastDownAt=performance.now();
     el.classList.add("held");
@@ -27741,6 +27809,10 @@ function bindHold(id,down,up){
     setTimeout(function(){release(null)},140);
   });
   el.addEventListener("contextmenu",function(e){e.preventDefault()});
+  /* 画面外・別要素の上で指を離しても押下状態を残さない */
+  window.addEventListener("pointerup",release);
+  window.addEventListener("pointercancel",release);
+  window.addEventListener("blur",function(){release(null)});
 }
 bindHold("btnTalk",function(){doInteract()});
 bindHold("btnAttack",function(){gunFiring=true;doAttack()},function(){gunFiring=false});
@@ -29173,7 +29245,15 @@ function updateNPCs(dt){
     if(n.crowd&&!n.activeCrowd)return;
     var p=n.group.position;
     var dPlayer=Math.hypot(p.x-pp.x,p.z-pp.z);
-    n.label.visible=dPlayer<26&&!(n.speakingUntil&&n.speakingUntil>elapsed);
+    /* 近づくほど名前ラベルが巨大化しないよう、カメラ距離に比例して
+       縮め、画面上の大きさをほぼ一定に保つ。極端に近いときは消す */
+    var camD=(typeof camera!=="undefined"&&camera)?
+      Math.hypot(camera.position.x-p.x,camera.position.z-p.z):dPlayer+6;
+    var labelBase=n.label.userData.baseScale||2.18;
+    var labelSc=clamp(camD*0.17*(labelBase/2.18),0.60,labelBase);
+    n.label.scale.set(labelSc,labelSc/4,1);
+    n.label.visible=dPlayer<26&&camD>1.15&&
+      !(n.speakingUntil&&n.speakingUntil>elapsed);
     if(n.label.visible)clampLabelToScreen(n.label,p.x,p.y+n.label.position.y,p.z);
     n._simAcc=(n._simAcc||0)+stepDt;
     var farNpc=dPlayer>(S.quality>=3?42:S.quality===2?55:68)&&n.role!=="police"&&n!==S.dialogueNpc&&!n.transit&&
@@ -30537,7 +30617,7 @@ function cameraAllowedDist(ox,oy,oz,dx,dy,dz,desired){
   var limit=cameraSegmentLimit(ox,oy,oz,dx,dy,dz,desired,0.45);
   if(limit>=desired)return desired;
   var near=cameraSegmentLimit(ox,oy,oz,dx,dy,dz,desired,0.05);
-  if(near>limit+1.2&&near>=3)return Math.min(desired,near-0.03);
+  if(near>limit+2.2&&near>=3.5)return Math.min(desired,near-0.03);
   if(limit>=1.1)return limit-0.03;
   return Math.max(0.30,Math.min(1.1,near-0.05));
 }
@@ -30642,14 +30722,15 @@ function updateCamera(dt){
   var wantDist=dist;
   dist=cameraAllowedDist(ox,oy,oz,-fx*cosP,sinP,-fz*cosP,dist);
   var cfx=fx,cfz=fz,ccosP=cosP,csinP=sinP;
-  if(dist<2.5&&wantDist>=4){
-    /* 障害物がすぐ後ろにあるときは、真後ろで寄り切る前に
-       横・上へ回り込める方向を探し、最も見通せる位置を使う */
-    var cand=[[0,0.35],[0.4,0],[-0.4,0],[0.4,0.35],[-0.4,0.35],
-      [0.8,0],[-0.8,0],[0,0.7]];
+  if(dist<wantDist*0.66&&wantDist>=4){
+    /* 障害物が後ろにあるときは、真後ろで寄り切る前に横・上・下へ
+       回り込める方向を探し、最も見通せる位置を使う。駅前ひさしの
+       ような頭上の板は、カメラを下げて下をくぐる方が遮蔽が消える */
+    var cand=[[0,-0.30],[0.4,-0.22],[-0.4,-0.22],[0,0.35],[0.4,0],[-0.4,0],
+      [0.4,0.35],[-0.4,0.35],[0.8,0],[-0.8,0],[0,0.7],[0,-0.52]];
     for(var ci2=0;ci2<cand.length;ci2++){
       var cyaw=camYaw+cand[ci2][0];
-      var cpitch=Math.min(1.15,camPitch+cand[ci2][1]);
+      var cpitch=Math.max(0.03,Math.min(1.15,camPitch+cand[ci2][1]));
       var cfx2=Math.sin(cyaw),cfz2=Math.cos(cyaw);
       var ccos2=Math.cos(cpitch),csin2=Math.sin(cpitch);
       var cd2=cameraAllowedDist(ox,oy,oz,-cfx2*ccos2,csin2,-cfz2*ccos2,wantDist);
@@ -31068,7 +31149,7 @@ function drawBigMap(cv){
   }
   /* 全体表示では文字を少し小さくし、密集地では重要度の低いラベルを
      無理に重ねず省く（拡大すると全部出る） */
-  var labelFs=mapView.zoom>=1.8?15:(mapView.zoom>=1.3?14:13);
+  var labelFs=mapView.zoom>=1.8?15:(mapView.zoom>=1.3?13:12);
   ctx.textAlign="center";ctx.textBaseline="middle";
   var placedLabels=[];
   if(S.navDest&&!objState.hidden&&curObj.track==="nav")placedLabels.push({x:clamp(X(S.navDest.x),40,W-40),
@@ -31118,14 +31199,21 @@ function drawBigMap(cv){
   });
   var labelPrio={station:0,school:1,hospital:1,police:1,home:1,library:2,
     farm:2,shrine:2,gym:2,dealer:2,gas:2,parking:3,shop:3,park:3,river:3,range:3};
+  /* ラベルが他施設のアイコンに重ならないよう、先にアイコン位置を占有する */
+  landmarks.forEach(function(l){
+    if(l.type==="bus")return;
+    placedLabels.push({x:clamp(X(l.x),11,W-11),y:clamp(Y(l.z),11,H-11),w:14,h:14});
+  });
   landmarks.slice().sort(function(a,b){
     return (labelPrio[a.type]==null?4:labelPrio[a.type])-
            (labelPrio[b.type]==null?4:labelPrio[b.type]);
   }).forEach(function(l){
     if(l.type==="bus")return;
     if(X(l.x)<-30||X(l.x)>W+30||Y(l.z)<-30||Y(l.z)>H+30)return;
-    mapLabel(trText(l.name),X(l.x),Y(l.z),"#ffffff",
-      (labelPrio[l.type]==null?4:labelPrio[l.type])<=1);
+    var prio=labelPrio[l.type]==null?4:labelPrio[l.type];
+    /* 全体表示では重要度の低いラベルを省いて密集を避ける（拡大で全部出る） */
+    if(mapView.zoom<1.3&&prio>2)return;
+    mapLabel(trText(l.name),X(l.x),Y(l.z),"#ffffff",prio<=1);
   });
   ctx.font="800 15px 'Hiragino Sans','Noto Sans JP',sans-serif";
   /* 新聞配達の届け先（選択中の目的が仕事のときだけ、未配達の家を全部） */
