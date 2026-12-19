@@ -1157,7 +1157,8 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
         <h3>開発者用</h3>
         <div class="field">
           <label for="talk-dev-key">秘密の文字列を貼って、開発者として答える</label>
-          <input type="password" id="talk-dev-key" autocomplete="off" placeholder="nsec1...">
+          <input type="password" id="talk-dev-key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="nsec1...">
+          <p>改行や空白が入っていても、そのまま貼って大丈夫です。貼り付けたときに自動で取り除きます。</p>
         </div>
         <div class="talk-dev-row">
           <button type="button" class="btn-talk-send" id="talk-dev-enable">開発者モードにする</button>
@@ -1778,6 +1779,7 @@ var EN_TEXT = {
   "投稿欄の表示にはJavaScriptが必要です。上のアドバイスフォームはそのまま使えます。": "JavaScript is needed to show the posting area. The feedback form above still works.",
   "開発者用": "Developer",
   "秘密の文字列を貼って、開発者として答える": "Paste the secret string to answer as the developer",
+  "改行や空白が入っていても、そのまま貼って大丈夫です。貼り付けたときに自動で取り除きます。": "Line breaks and spaces are fine — paste it as it is. They are removed automatically when you paste.",
   "開発者モードにする": "Turn on developer mode",
   "開発者モードをやめる": "Turn off developer mode",
   "合わないときの直し方": "How to fix a mismatch",
@@ -2069,6 +2071,11 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       postError: "投稿できませんでした。通信環境を確認して、もう一度お試しください。入力した内容はそのまま残っています。",
       tooFast: "少し間をあけてから、もう一度投稿してください。",
       devBadKey: "秘密の文字列が正しくないようです。nsec1…で始まる文字列を貼ってください。",
+      devBadKeyDetail: function(len){
+        if (len < 63) return "秘密の文字列が途中で切れているようです（貼られたのは" + len + "文字で、nsec1…は63文字です）。最初から最後まで全部コピーして、貼り直してください。改行や空白は入っていても大丈夫です。";
+        if (len === 63) return "秘密の文字列は63文字ありますが、どこか1文字違うようです。コピーし直して、貼り直してください。";
+        return "秘密の文字列が正しくないようです（貼られたのは" + len + "文字で、nsec1…は63文字です）。nsec1…で始まる文字列だけをコピーして、貼り直してください。";
+      },
       devPublicKey: "それは公開用の文字列です。バッジを付けるには、秘密の文字列（nsec1…）を貼ってください。",
       devMismatch: "この秘密の文字列は、登録された開発者のものと違います。下に出た「今の秘密の文字列に対応する公開用」をコピーして、Museのチャットに送ってください。",
       devRegistered: function(pk){ return "このページに登録済みの公開用：" + pk.slice(0, 8) + "…" + pk.slice(-5); },
@@ -2102,6 +2109,11 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       postError: "Couldn't post. Check your connection and try again. What you wrote is still here.",
       tooFast: "Please wait a little before posting again.",
       devBadKey: "That secret string doesn't look right. Paste the string that starts with nsec1…",
+      devBadKeyDetail: function(len){
+        if (len < 63) return "That secret string looks cut off (" + len + " characters pasted; an nsec1… string is 63). Copy the whole thing from start to end and paste it again. Line breaks and spaces are fine.";
+        if (len === 63) return "That secret string is 63 characters, but one of them seems wrong. Copy it again and paste it again.";
+        return "That secret string doesn't look right (" + len + " characters pasted; an nsec1… string is 63). Copy only the string that starts with nsec1… and paste it again.";
+      },
       devPublicKey: "That's the public string. To get the badge, paste the secret string (nsec1…).",
       devMismatch: "This secret string doesn't match the registered developer one. Copy the “Public string for your current secret string” shown below and send it in the Muse chat.",
       devRegistered: function(pk){ return "Public string registered on this page: " + pk.slice(0, 8) + "…" + pk.slice(-5); },
@@ -2695,14 +2707,49 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
   }
 
   function cleanKeyInput(raw){
-    /* Pasting on a phone often drags in spaces, a line break, or the
-       words around the string. If an nsec1… string is in there at all,
-       take exactly that; otherwise strip whitespace and zero-width
-       characters. */
+    /* Pasting on a phone often drags in line breaks, spaces (including
+       full-width ones), zero-width characters, full-width letters, or
+       the words around the string — the secret itself may even be
+       split across lines. So: fold full-width characters to plain
+       ASCII, remove every whitespace / zero-width / control character
+       FIRST, and only then look for the nsec1… (or npub1…) string
+       inside what is left. Searching before stripping missed a secret
+       that was split by a line break with words around it. */
     var text = String(raw || "");
-    var m = text.match(/nsec1[ac-hj-np-z02-9]{58}/i);
+    if (text.normalize) text = text.normalize("NFKC");
+    var compact = text.replace(/[\s\u0000-\u001f\u007f\u00a0\u200b-\u200d\u2060\ufeff]+/g, "");
+    var m = compact.match(/nsec1[ac-hj-np-z02-9]{58}/i);
     if (m) return m[0].toLowerCase();
-    return text.replace(/[\s\u200b-\u200d\ufeff]+/g, "");
+    m = compact.match(/npub1[ac-hj-np-z02-9]{58}/i);
+    if (m) return m[0].toLowerCase();
+    return compact;
+  }
+
+  /* A single-line password field can drop everything after the first
+     line break when a multi-line secret is pasted into it on a phone,
+     so the full string never reaches cleanKeyInput above. Intercept
+     the paste (and drag-and-drop) and put the cleaned string in
+     ourselves instead of letting the field truncate it. */
+  function putCleanedKey(text){
+    var cleaned = cleanKeyInput(text);
+    if (!cleaned) return false;
+    devKeyInput.value = cleaned;
+    try { devKeyInput.setSelectionRange(cleaned.length, cleaned.length); } catch (e) {}
+    return true;
+  }
+  if (devKeyInput) {
+    devKeyInput.addEventListener("paste", function(e){
+      var text = "";
+      try {
+        text = (e.clipboardData || window.clipboardData).getData("text");
+      } catch (err) { text = ""; }
+      if (text && putCleanedKey(text)) e.preventDefault();
+    });
+    devKeyInput.addEventListener("drop", function(e){
+      var text = "";
+      try { text = e.dataTransfer.getData("text"); } catch (err) { text = ""; }
+      if (text && putCleanedKey(text)) e.preventDefault();
+    });
   }
 
   function parseSecretKey(raw, NT){
@@ -2756,7 +2803,13 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     }
     loadLib().then(function(NT){
       var sk = parseSecretKey(devKeyInput.value, NT);
-      if (!sk) { setDevStatus(t("devBadKey"), true); return; }
+      if (!sk) {
+        /* Say how many characters actually arrived (never the string
+           itself), so a paste that got cut off at a line break is
+           recognisable instead of a bare "not correct". */
+        setDevStatus(cleaned ? t("devBadKeyDetail")(cleaned.length) : t("devBadKey"), true);
+        return;
+      }
       var pk = NT.getPublicKey(sk);
       if (!DEV_PUBKEY || pk !== DEV_PUBKEY) {
         /* The secret itself is valid, it just is not the pair of the
