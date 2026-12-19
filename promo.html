@@ -2050,11 +2050,11 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
      from before 2026-12-19 20:15 JST stays hidden. Anonymous posts
      after that time show as usual. */
   var ANON_HIDDEN_BEFORE = 1797678900;
-  /* The developer's anonymous test posts sent on 2026-12-19 evening
+  /* The developer's test posts sent on 2026-12-19 evening
      ("開発者テスト用" / "開発者テスト中") are removed at the
-     developer's request: anonymous posts containing either phrase
-     stay hidden (and so do replies to them). Developer posts with
-     the badge are not affected. */
+     developer's request: posts containing either phrase stay hidden
+     (and so do replies to them), including the developer's own
+     badge-carrying "開発者テスト中" post. */
   var HIDDEN_TEST_PHRASES = ["開発者テスト用", "開発者テスト中"];
   var hiddenIds = {}; /* ids of hidden posts, so their replies hide too */
 
@@ -2367,19 +2367,20 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     if (!Array.isArray(ev.tags) || tagValue(ev, "t") !== TALK_TAG) return false;
     if (BLOCKED_IDS.indexOf(ev.id) !== -1) { hiddenIds[ev.id] = true; return false; }
     if (BLOCKED_PUBKEYS.indexOf(ev.pubkey) !== -1) { hiddenIds[ev.id] = true; return false; }
+    /* the developer's test posts (see HIDDEN_TEST_PHRASES): hidden
+       whoever sent them, developer badge included */
+    var compactContent = compactText(content);
+    for (var i = 0; i < HIDDEN_TEST_PHRASES.length; i++) {
+      if (compactContent.indexOf(compactText(HIDDEN_TEST_PHRASES[i])) !== -1) {
+        hiddenIds[ev.id] = true;
+        return false;
+      }
+    }
     if (!isDev(ev)) {
       /* the developer's own anonymous test posts (see ANON_HIDDEN_BEFORE) */
       if (ev.created_at < ANON_HIDDEN_BEFORE && isAnonymousName(tagValue(ev, "name"))) {
         hiddenIds[ev.id] = true;
         return false;
-      }
-      /* the developer's anonymous test posts (see HIDDEN_TEST_PHRASES) */
-      var compactContent = compactText(content);
-      for (var i = 0; i < HIDDEN_TEST_PHRASES.length; i++) {
-        if (compactContent.indexOf(compactText(HIDDEN_TEST_PHRASES[i])) !== -1) {
-          hiddenIds[ev.id] = true;
-          return false;
-        }
       }
       if (spamReason(tagValue(ev, "name"), content)) {
         hiddenIds[ev.id] = true;
