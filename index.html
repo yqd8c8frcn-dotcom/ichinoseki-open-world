@@ -1176,12 +1176,12 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
 <div id="opening">
   <div id="openingTitle">ICHINOSEKI DAYS</div>
   <div id="openingSub">OPEN WORLD RPG</div>
-  <div class="versionTag">Ver. 2026.12.19-14</div>
+  <div class="versionTag">Ver. 2026.12.19-15</div>
   <div id="openingSoundHint">タップで音楽が流れます</div>
   <button id="openingSkip">スキップ ▶</button>
 </div>
 <div id="start">
-  <div id="startKicker">OPEN WORLD RPG<span class="versionTag" id="startVersion">Ver. 2026.12.19-14</span></div>
+  <div id="startKicker">OPEN WORLD RPG<span class="versionTag" id="startVersion">Ver. 2026.12.19-15</span></div>
   <div id="startTitle">ICHINOSEKI DAYS</div>
   <div id="startSub">駅、高校、商店街、公園、リンゴ畑、そして川。町の人と話して、自由に暮らそう。</div>
   <div id="locStatus">岩手県一関市の町で遊べます（マップ固定・位置情報は使いません）</div>
@@ -6218,6 +6218,10 @@ function buildTrack(){
     var side=(Math.floor(cs/34)%2===0)?1:-1;
     var tx2=cp2.x+cp2.tz*7.5*side,tz2=cp2.z-cp2.tx*7.5*side;
     if(Math.abs(tx2)>170||Math.abs(tz2)>170)continue;
+    /* ホテルの敷地内には植えない（線路の南側7.5mの桜が、ちょうど
+       フロントカウンターの位置 (-107.5,-100) に立ってしまっていた。
+       通常の木のホテル除外とは別経路なので、ここでも避ける） */
+    if(Math.abs(tx2-HOTEL_POS.x)<17&&Math.abs(tz2-HOTEL_POS.z)<9.5)continue;
     cyl(0.15,0.24,2.5,mat(0x5d4630,1),tx2,1.25,tz2,worldGroup,7);
     var crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.9,1),mat(0xf2b8c6,1));
     crown.position.set(tx2,3.5,tz2);crown.castShadow=true;worldGroup.add(crown);
@@ -20797,6 +20801,11 @@ body:"ご指摘のあったところを直しました。\n\n"+
  "・2階は暗くて大人な雰囲気のブラックジャック専用フロアです。西側の階段から上がってください。\n"+
  "・どのゲームも1回100円、景品は回復と食べ物、遊べるのは全部合わせて1日5回までです。\n"+
  "・ブラックジャックは実際のトランプとコインが画面に出ます。ヒット／スタンドのほか、ダブルダウン・スプリット・インシュランス・サレンダーも使える本格ルールで、ブラックジャックは3対2、ディーラーは17でスタンドします。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-19-hotel-front-cherry-fix15",date:"2026年12月19日",
+ title:"ホテルのフロントの桜の木を今度こそ取り除きました（Ver. 2026.12.19-15）",
+ body:"ご指摘のあったところを直しました。\n\n"+
+ "・一関ステーションホテルのフロントに立っていた桜の木が、まだ残っていました。前回取り除いたのは通常の木だけで、線路沿いの桜並木の1本がちょうどフロントカウンターの位置に植わっていたのが原因です。その桜を植えないようにしました。\n\n"+
  "気づいたことがあれば、スマホの「開発者へ」から教えてください。"}
 ];
 function developerThread(){
