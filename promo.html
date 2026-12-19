@@ -602,8 +602,12 @@ section{padding:56px 0 8px}
   outline:2px solid var(--green);outline-offset:1px;border-color:var(--green);
 }
 .talk-dev-posting{
-  margin-bottom:16px;background:var(--chip);border-radius:12px;padding:12px 16px;
+  margin-bottom:16px;background:var(--chip);border:2px solid var(--green);border-radius:12px;padding:12px 16px;
   font-weight:700;color:var(--green-dark);
+}
+.talk-reply-dev-note{
+  background:var(--chip);border:2px solid var(--green);border-radius:12px;padding:10px 14px;
+  font-weight:700;color:var(--green-dark);font-size:.92rem;
 }
 .talk-dev-posting[hidden]{display:none}
 .talk-form-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -683,6 +687,8 @@ section{padding:56px 0 8px}
 .talk-dev label{display:block;font-weight:700;margin-bottom:6px;color:var(--ink)}
 .talk-dev-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
 .talk-dev-status{font-weight:700;color:var(--green-dark)}
+.talk-dev-status.is-error{color:#b3261e}
+@media (prefers-color-scheme: dark){ .talk-dev-status.is-error{color:#ff9d8a} }
 
 /* features */
 .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
@@ -1113,7 +1119,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
           <label for="talk-name">お名前<span class="opt">任意</span></label>
           <input type="text" id="talk-name" name="name" maxlength="24" autocomplete="nickname" placeholder="例：いちのせき市民">
         </div>
-        <p class="talk-dev-posting" id="talk-dev-posting" hidden>開発者として投稿します。名前の入力はいりません。</p>
+        <p class="talk-dev-posting" id="talk-dev-posting" hidden>開発者モード中：投稿・返信に「本人」バッジが付きます。名前の入力はいりません。</p>
         <div class="field">
           <label for="talk-message">質問・意見・感想</label>
           <textarea id="talk-message" name="message" rows="4" maxlength="500" required placeholder="例：バスはどこで乗れますか？／こんな場所があったらいいな／この前、警察に捕まりました"></textarea>
@@ -1153,7 +1159,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
           <button type="button" class="btn-talk-cancel" id="talk-dev-disable" hidden>開発者モードをやめる</button>
           <span class="talk-dev-status" id="talk-dev-status" role="status" aria-live="polite"></span>
         </div>
-        <p>秘密の文字列は、このページを開いている間だけ使われます。閉じれば消えます。開発者モードでは、投稿の名前入力欄は表示されません。返信に名前の入力はいりません。</p>
+        <p>秘密の文字列は、このページを開いている間だけ使われます。ページを閉じたり再読み込みしたりすると開発者モードは解除されるので、投稿・返信の前に、投稿欄の上に「開発者モード中」と出ているか確認してください。開発者モードでは、投稿の名前入力欄は表示されません。返信に名前の入力はいりません。</p>
       </div>
     </div>
   </section>
@@ -1756,8 +1762,8 @@ var EN_TEXT = {
   "秘密の文字列を貼って、開発者として答える": "Paste the secret string to answer as the developer",
   "開発者モードにする": "Turn on developer mode",
   "開発者モードをやめる": "Turn off developer mode",
-  "開発者として投稿します。名前の入力はいりません。": "You're posting as the developer. No name entry needed.",
-  "秘密の文字列は、このページを開いている間だけ使われます。閉じれば消えます。開発者モードでは、投稿の名前入力欄は表示されません。返信に名前の入力はいりません。": "The secret string is only used while this page is open. Close the page and it's gone. In developer mode, the name field for posting is not shown. Replies never need a name.",
+  "開発者モード中：投稿・返信に「本人」バッジが付きます。名前の入力はいりません。": "Developer mode is on: your posts and replies carry the Verified badge. No name entry needed.",
+  "秘密の文字列は、このページを開いている間だけ使われます。ページを閉じたり再読み込みしたりすると開発者モードは解除されるので、投稿・返信の前に、投稿欄の上に「開発者モード中」と出ているか確認してください。開発者モードでは、投稿の名前入力欄は表示されません。返信に名前の入力はいりません。": "The secret string is only used while this page is open. Closing or reloading the page turns developer mode off, so before posting or replying, check that “Developer mode is on” is shown above the post form. In developer mode, the name field for posting is not shown. Replies never need a name.",
   "GTAみたいな自由さで、一関の町でできること": "What you can do in Ichinoseki, with GTA-like freedom",
   "ブラウザゲームなのに、「自由」だけじゃなく暮らしの仕組みまで入っています。": "It's a browser game, but it has the systems of everyday life, not just “freedom.”",
   "歩く・車を運転する": "Walk and drive",
@@ -2031,6 +2037,8 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       closeReply: "閉じる",
       replyPlaceholder: "返信を書く",
       sendReply: "返信を投稿する",
+      sendReplyDev: "開発者として返信する",
+      devReplyNote: "開発者モード中：この返信に「本人」バッジが付きます。",
       cancel: "やめる",
       enterMessage: "質問・意見・感想を入力してください。",
       enterReply: "返信を入力してください。",
@@ -2038,8 +2046,10 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       posted: "投稿しました。下に表示されます。ありがとうございます！",
       postError: "投稿できませんでした。通信環境を確認して、もう一度お試しください。入力した内容はそのまま残っています。",
       tooFast: "少し間をあけてから、もう一度投稿してください。",
-      devBadKey: "秘密の文字列が正しくないようです。もう一度確認してください。",
-      devMismatch: "この鍵は、ページに登録された開発者の鍵と違います。",
+      devBadKey: "秘密の文字列が正しくないようです。nsec1…で始まる文字列を貼ってください。",
+      devPublicKey: "それは公開用の文字列です。バッジを付けるには、秘密の文字列（nsec1…）を貼ってください。",
+      devMismatch: "この秘密の文字列は、登録された開発者のものと違います。鍵を作ったときの nsec1… で始まる文字列か確認してください。",
+      devNotEnabled: "開発者モードがまだ有効になっていません。このままではバッジが付かないので、投稿を止めました。先に秘密の文字列を入れて「開発者モードにする」を押してください。バッジなしで投稿する場合は、見出しを5回タップして開発者用の欄を閉じてください。",
       devOn: "開発者モードです。名前の入力はいりません。投稿と返信に「本人」バッジが付きます。",
       devOff: "開発者モードをやめました。"
     },
@@ -2057,6 +2067,8 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       closeReply: "Close",
       replyPlaceholder: "Write a reply",
       sendReply: "Post reply",
+      sendReplyDev: "Reply as the developer",
+      devReplyNote: "Developer mode is on: this reply carries the Verified badge.",
       cancel: "Cancel",
       enterMessage: "Please enter your question, opinion, or impression.",
       enterReply: "Please enter your reply.",
@@ -2064,8 +2076,10 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       posted: "Posted! It appears below. Thank you!",
       postError: "Couldn't post. Check your connection and try again. What you wrote is still here.",
       tooFast: "Please wait a little before posting again.",
-      devBadKey: "That secret string doesn't look right. Please check it again.",
-      devMismatch: "This key doesn't match the developer key registered on this page.",
+      devBadKey: "That secret string doesn't look right. Paste the string that starts with nsec1…",
+      devPublicKey: "That's the public string. To get the badge, paste the secret string (nsec1…).",
+      devMismatch: "This secret string doesn't match the registered developer one. Check that it's the nsec1… string from when the key was made.",
+      devNotEnabled: "Developer mode isn't on yet, so this post would have no badge — it was stopped. Enter the secret string and press “Turn on developer mode” first. To post without the badge, tap the heading five times to close the developer panel.",
       devOn: "Developer mode is on. No name entry needed. Your posts and replies carry the Verified badge.",
       devOff: "Developer mode is off."
     }
@@ -2100,6 +2114,11 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
   var visitorSk = null;
   var devSk = null;
   var devMode = false;
+  /* Set while the hidden developer panel is open. Opening it is a strong
+     sign the developer means to post with the badge, so posting before
+     developer mode is actually on is stopped instead of silently going
+     out as an anonymous visitor post with no badge. */
+  var devPanelOpened = false;
   var lastPostAt = 0;
   var sending = false;
   var sawEose = false;
@@ -2326,6 +2345,12 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       var sk;
       var name;
       if (devMode && devSk) {
+        /* Never let a developer post slip out under a visitor key:
+           if the key in hand is not the registered developer key,
+           stop instead of posting without the badge. */
+        if (NT.getPublicKey(devSk) !== DEV_PUBKEY) {
+          throw new Error("dev-mismatch");
+        }
         sk = devSk;
         name = "開発者";
       } else {
@@ -2356,9 +2381,33 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     });
   }
 
+  /* Returns true when the post must be stopped: the developer panel is
+     open (so the developer is here) but developer mode is not on yet —
+     because the key was never entered, did not match, or a page reload
+     cleared it. Posting now would go out anonymous with no badge. */
+  function blockedWithoutDevMode(){
+    if (!devPanelOpened || devMode) return false;
+    setStatus(t("devNotEnabled"), "error");
+    if (typeof devStatus !== "undefined" && devStatus) {
+      devStatus.textContent = t("devNotEnabled");
+      devStatus.classList.add("is-error");
+    }
+    if (typeof devPanel !== "undefined" && devPanel && !devPanel.hidden) {
+      devPanel.scrollIntoView({ block: "center" });
+    }
+    return true;
+  }
+
+  function postErrorText(err){
+    if (err && err.message === "too-fast") return t("tooFast");
+    if (err && err.message === "dev-mismatch") return t("devMismatch");
+    return t("postError");
+  }
+
   form.addEventListener("submit", function(e){
     e.preventDefault();
     if (sending) return;
+    if (blockedWithoutDevMode()) return;
     if (honeypot && honeypot.value) { setStatus(t("postError"), "error"); return; }
     var message = messageInput.value.trim();
     if (!message) { setStatus(t("enterMessage"), "error"); messageInput.focus(); return; }
@@ -2370,7 +2419,7 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       updateCount();
       setStatus(t("posted"), "success");
     }).catch(function(err){
-      setStatus(err && err.message === "too-fast" ? t("tooFast") : t("postError"), "error");
+      setStatus(postErrorText(err), "error");
     }).then(function(){
       sending = false;
       submitBtn.disabled = false;
@@ -2445,13 +2494,19 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     var send = document.createElement("button");
     send.type = "submit";
     send.className = "btn-talk-send";
-    send.textContent = t("sendReply");
+    send.textContent = devMode ? t("sendReplyDev") : t("sendReply");
     var cancel = document.createElement("button");
     cancel.type = "button";
     cancel.className = "btn-talk-cancel talk-reply-cancel";
     cancel.textContent = t("cancel");
     row.appendChild(send);
     row.appendChild(cancel);
+    if (devMode) {
+      var devNote = document.createElement("p");
+      devNote.className = "talk-reply-dev-note";
+      devNote.textContent = t("devReplyNote");
+      f.appendChild(devNote);
+    }
     f.appendChild(area);
     f.appendChild(row);
     return f;
@@ -2552,6 +2607,7 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     if (!f.classList || !f.classList.contains("talk-reply-form")) return;
     e.preventDefault();
     if (sending) return;
+    if (blockedWithoutDevMode()) return;
     var parentEv = events[f.getAttribute("data-parent")];
     var area = f.querySelector(".talk-reply-message");
     var message = area.value.trim();
@@ -2566,7 +2622,7 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       renderList();
       setStatus(t("posted"), "success");
     }).catch(function(err){
-      setStatus(err && err.message === "too-fast" ? t("tooFast") : t("postError"), "error");
+      setStatus(postErrorText(err), "error");
       if (sendBtn) sendBtn.disabled = false;
     }).then(function(){ sending = false; });
   });
@@ -2592,15 +2648,22 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       if (headingTaps >= 5) {
         headingTaps = 0;
         devPanel.hidden = !devPanel.hidden;
+        devPanelOpened = !devPanel.hidden;
         if (!devPanel.hidden) devPanel.scrollIntoView({ block: "nearest" });
       }
     });
   }
 
+  function cleanKeyInput(raw){
+    /* Pasting on a phone often drags in spaces or a line break. */
+    return String(raw || "").replace(/\s+/g, "");
+  }
+
   function parseSecretKey(raw, NT){
-    var value = String(raw || "").trim();
+    var value = cleanKeyInput(raw);
     if (!value) return null;
-    if (value.indexOf("nsec1") === 0) {
+    if (/^nsec1/i.test(value)) {
+      value = value.toLowerCase();
       try {
         var decoded = NT.nip19.decode(value);
         if (decoded.type !== "nsec") return null;
@@ -2615,22 +2678,41 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     return /^[0-9a-f]{64}$/i.test(value) ? value.toLowerCase() : null;
   }
 
+  function setDevStatus(text, isError){
+    devStatus.textContent = text;
+    devStatus.classList.toggle("is-error", !!isError);
+  }
+
   devEnable.addEventListener("click", function(){
+    var cleaned = cleanKeyInput(devKeyInput.value);
+    /* The most likely mix-up: pasting the public string (the one that
+       was sent in to be registered) instead of the secret one. Name it
+       plainly instead of a generic mismatch. */
+    if (/^npub1/i.test(cleaned) || cleaned.toLowerCase() === DEV_PUBKEY) {
+      setDevStatus(t("devPublicKey"), true);
+      return;
+    }
     loadLib().then(function(NT){
       var sk = parseSecretKey(devKeyInput.value, NT);
-      if (!sk) { devStatus.textContent = t("devBadKey"); return; }
+      if (!sk) { setDevStatus(t("devBadKey"), true); return; }
       var pk = NT.getPublicKey(sk);
-      if (!DEV_PUBKEY || pk !== DEV_PUBKEY) { devStatus.textContent = t("devMismatch"); return; }
+      if (!DEV_PUBKEY || pk !== DEV_PUBKEY) { setDevStatus(t("devMismatch"), true); return; }
       devSk = sk;
       devMode = true;
+      devKeyInput.value = "";
       devEnable.hidden = true;
       devDisable.hidden = false;
       if (nameFieldWrap) nameFieldWrap.hidden = true;
       if (devPostingNote) devPostingNote.hidden = false;
-      devStatus.textContent = t("devOn");
+      setDevStatus(t("devOn"), false);
+      setStatus(t("devOn"), "success");
       renderList();
+      /* Take the developer straight to the form, where the
+         "developer mode is on" note and the missing name field
+         confirm the badge will be attached. */
+      if (devPostingNote) devPostingNote.scrollIntoView({ block: "center" });
     }).catch(function(){
-      devStatus.textContent = t("loadError");
+      setDevStatus(t("loadError"), true);
     });
   });
 
@@ -2642,7 +2724,7 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     devDisable.hidden = true;
     if (nameFieldWrap) nameFieldWrap.hidden = false;
     if (devPostingNote) devPostingNote.hidden = true;
-    devStatus.textContent = t("devOff");
+    setDevStatus(t("devOff"), false);
     renderList();
   });
 
