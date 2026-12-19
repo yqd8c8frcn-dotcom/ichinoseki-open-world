@@ -379,7 +379,7 @@ html.js-scrollfx .hero-panel:focus-within{opacity:1;transform:none;pointer-event
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .badge{background:rgba(255,255,255,.96);color:#145c2b;font-weight:700;font-size:.82rem;padding:5px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.28)}
 .badge.orange{background:#e85d04;color:#fff}
-.hero h1{font-family:"Archivo Black","Zen Maru Gothic","M PLUS 1p",sans-serif;font-size:clamp(1.45rem,7.2vw,4.2rem);font-weight:400;letter-spacing:.015em;white-space:nowrap;text-shadow:0 2px 4px rgba(0,0,0,.65),0 6px 24px rgba(0,0,0,.55)}
+.hero h1{font-family:"Archivo Black","Zen Maru Gothic","M PLUS 1p",sans-serif;font-size:clamp(1.3rem,6.6vw,4.2rem);font-weight:400;letter-spacing:0;white-space:nowrap;text-shadow:0 2px 4px rgba(0,0,0,.65),0 6px 24px rgba(0,0,0,.55)}
 .hero .catch{
   margin-top:16px;font-family:"Zen Maru Gothic","M PLUS 1p",sans-serif;
   font-weight:900;font-size:clamp(1.25rem,4.6vw,2rem);line-height:1.45;max-width:24em;
@@ -396,7 +396,9 @@ html.js-scrollfx .hero-panel:focus-within{opacity:1;transform:none;pointer-event
   html.js-scrollfx .hero-opening{padding-top:calc(78px + env(safe-area-inset-top,0px))}
   .hero-opening .open-title{
     display:block;font-family:"Archivo Black","Zen Maru Gothic","M PLUS 1p",sans-serif;font-weight:400;
-    font-size:clamp(1.65rem,9.5vw,2.6rem);line-height:1.08;letter-spacing:.015em;white-space:nowrap;
+    /* Archivo Black is wide: at 9.5vw "ICHINOSEKI DAYS" ran past the right
+       edge on phones. 7.6vw keeps the whole title inside the 20px padding. */
+    font-size:clamp(1.3rem,7.6vw,2.6rem);line-height:1.08;letter-spacing:0;white-space:nowrap;
     text-shadow:0 2px 6px rgba(0,0,0,.55),0 10px 34px rgba(0,0,0,.5);
   }
   .hero-opening .open-sub{max-width:19em}
