@@ -181,6 +181,15 @@
   /* 銃砲店：銃ごとの画像付きカード */
   #gunPanel{width:min(520px,calc(var(--sw)*0.94))}
   #bjPanel{width:min(560px,calc(var(--sw)*0.96));background:linear-gradient(160deg,#17101f,#0a0712 72%);border-color:#b04a8a;box-shadow:0 0 34px rgba(176,74,200,.35),0 18px 50px rgba(0,0,0,.6)}
+  /* ブラックジャック画面の上部に常時残る「アーケードに戻る」バー。
+     パネル内をスクロールしてもボタンが消えない */
+  .bjTopBar{position:sticky;top:0;z-index:6;display:flex;align-items:center;
+    justify-content:space-between;gap:10px;padding:8px 0 10px;margin-bottom:2px;
+    background:linear-gradient(180deg,#17101f 78%,rgba(23,16,31,0))}
+  .bjTopBar h2{margin:0}
+  #bjBackBtn{flex:0 0 auto;background:#8a1e5e;color:#fff;border:1.5px solid #ff8fc7;
+    border-radius:999px;padding:10px 16px;font-weight:900;font-size:13.5px;
+    min-height:44px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45)}
   .bjFelt{background:radial-gradient(ellipse at 50% 28%,#3d1757,#1d0b30 78%);border:2px solid rgba(255,106,190,.55);border-radius:18px;padding:12px;margin:8px 0;box-shadow:inset 0 0 42px rgba(0,0,0,.65)}
   .bjRowLabel{font-size:12px;font-weight:900;letter-spacing:.12em;color:#ffb8dd;margin:4px 0}
   .bjCards{display:flex;gap:6px;flex-wrap:wrap;min-height:74px;align-items:flex-start}
@@ -1155,12 +1164,15 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
 </div>
 
 <div class="panel" id="bjPanel">
-  <h2>ブラックジャック（2階）</h2>
+  <div class="bjTopBar">
+    <h2>ブラックジャック（2階）</h2>
+    <button id="bjBackBtn" data-close="bjPanel">アーケードに戻る</button>
+  </div>
   <div class="sub" id="bjSub"></div>
   <div class="bjFelt">
-    <div class="bjRowLabel">ディーラー<span class="bjTotal" id="bjDealerTotal"></span></div>
+    <div class="bjRowLabel"><span id="bjDealerName">ディーラー</span><span class="bjTotal" id="bjDealerTotal"></span></div>
     <div class="bjCards" id="bjDealerCards"></div>
-    <div class="bjRowLabel">一緒に参加している常連さん</div>
+    <div class="bjRowLabel" id="bjNpcLabel">一緒に参加している常連さん</div>
     <div id="bjNpcHands"></div>
     <div class="bjRowLabel">あなた<span class="bjTotal" id="bjPlayerTotal"></span></div>
     <div id="bjPlayerHands"></div>
@@ -1168,11 +1180,13 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
     <div class="bjChips" id="bjChips"></div>
   </div>
   <div id="bjMsg"></div>
+  <div class="bjRowLabel">台を選ぶ（配る前だけ変更できる）</div>
+  <div class="bjBtns" id="bjModeBtns"></div>
   <div class="bjRowLabel">受付のコインを押して賭け金を出す（100円〜1万円）</div>
   <div class="bjBtns" id="bjBetBtns"></div>
   <div class="bjBtns" id="bjBtns"></div>
   <div class="sub" id="bjStats" style="margin-top:8px"></div>
-  <button class="closeBtn" data-close="bjPanel">テーブルを離れる</button>
+  <button class="closeBtn" data-close="bjPanel">アーケードに戻る（テーブルを離れる）</button>
 </div>
 
 <div class="panel" id="arcadePanel">
@@ -1210,12 +1224,12 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
 <div id="opening">
   <div id="openingTitle">ICHINOSEKI DAYS</div>
   <div id="openingSub">OPEN WORLD RPG</div>
-  <div class="versionTag">Ver. 2026.12.19-16</div>
+  <div class="versionTag">Ver. 2026.12.19-19</div>
   <div id="openingSoundHint">タップで音楽が流れます</div>
   <button id="openingSkip">スキップ ▶</button>
 </div>
 <div id="start">
-  <div id="startKicker">OPEN WORLD RPG<span class="versionTag" id="startVersion">Ver. 2026.12.19-16</span></div>
+  <div id="startKicker">OPEN WORLD RPG<span class="versionTag" id="startVersion">Ver. 2026.12.19-19</span></div>
   <div id="startTitle">ICHINOSEKI DAYS</div>
   <div id="startSub">駅、高校、商店街、公園、リンゴ畑、そして川。町の人と話して、自由に暮らそう。</div>
   <div id="locStatus">岩手県一関市の町で遊べます（マップ固定・位置情報は使いません）</div>
@@ -3786,8 +3800,12 @@ function buildFields(){
   /* 道路（南通り z=96・南環状 z=150・駅前通り z=-78）にかからない配置 */
   [[52,72,26],[84,72,26],[52,112,20],[84,112,20],[52,136,16],[84,136,16]].forEach(function(p,i){
     fieldPatch(p[0]+rr(-1,1),p[1],28,p[2],TEX.rice,riceCols[i%4])});
-  [[140,-52,26],[140,-98,20],[140,-124,20],[140,72,26],[140,116,20]].forEach(function(p,i){
-    fieldPatch(p[0],p[1],30,p[2],TEX.rice,riceCols[(i+1)%4])});
+  /* 東岸の田んぼは線路（x=146）と店並み（西壁x=150）の西側の細い区画に収める。
+     以前は幅30（x=125〜155）で、ゲーセンなど店の中まで田んぼが入り込んでいた。
+     z=76の区画は東岸駅ホーム階段（z=59〜64）、z=118/-128の区画は
+     線路のカーブにかからないよう寄せてある */
+  [[136,-52,26],[136,-98,20],[136,-128,16],[136,76,22],[136,118,16]].forEach(function(p,i){
+    fieldPatch(p[0],p[1],14,p[2],TEX.rice,riceCols[(i+1)%4])});
   [[-18,132],[20,132]].forEach(function(p,i){
     fieldPatch(p[0],p[1],24,24,TEX.rice,riceCols[(i+2)%4])});
   // 畑
@@ -5429,34 +5447,68 @@ function buildArcadeInterior(x,z){
   /* ---------- 階段（西側・南から北へ。2階へ向けて暗くなる） ---------- */
   var stepGlow=new THREE.MeshStandardMaterial({color:0xff8fc7,
     emissive:0xd63384,emissiveIntensity:1.1,roughness:0.4});
+  /* 段の間隔を詰め、最下段の南（南壁との間）と最上段の北（吹き抜けの縁）に
+     踊り場の余裕を持たせる（arcadeFloorYの斜面も同じ数値に合わせる） */
   for(var st=0;st<16;st++){
-    box(2.5,0.16,0.52,mat(0x241832,0.9),ax-6.2,0.12+st*0.2,az+5.75-st*0.47);
-    box(2.5,0.035,0.05,stepGlow,ax-6.2,0.21+st*0.2,az+5.98-st*0.47,worldGroup,false);
+    box(2.5,0.16,0.52,mat(0x241832,0.9),ax-6.2,0.12+st*0.2,az+5.5-st*0.44);
+    box(2.5,0.035,0.05,stepGlow,ax-6.2,0.21+st*0.2,az+5.73-st*0.44,worldGroup,false);
   }
-  /* 階段脇の黒い壁。南端は大きく開けて階段への出入口にする
-     （以前は壁と筐体の隙間が狭すぎて、2階から1階へ降りられなかった） */
-  box(0.1,3.2,5.4,mat(0x17101f,0.95),ax-4.85,1.6,az+1.1);
-  addCollider(ax-4.85,az+1.1,0.18,5.4,3.2,0);
-  addCamBox(ax-4.85,az+1.1,0.18,5.4,0,3.2);
-  /* 階段下へ潜り込めないよう北側を塞ぐ（2階から降りる人の頭は当たらない） */
-  box(2.5,2.6,0.12,mat(0x17101f,0.95),ax-6.2,1.3,az-1.55);
+  /* 階段脇の仕切り。南端は大きく開けて階段への出入口にする
+     （以前は壁と筐体の隙間が狭すぎて、2階から1階へ降りられなかった）。
+     黒い板一枚だと1階から黒い箱に見えるため、紫の腰壁の上に
+     半透明のすりガラスと柱を立て、階段とネオンの段鼻が透けて見える形にする */
+  var stairGlass=new THREE.MeshStandardMaterial({color:0xb79ae0,
+    emissive:0x4a2a7a,emissiveIntensity:0.35,roughness:0.18,metalness:0.1,
+    transparent:true,opacity:0.3,depthWrite:false});
+  var violetGlow=new THREE.MeshStandardMaterial({color:0xc99aff,
+    emissive:0x8b3fe0,emissiveIntensity:1.2,roughness:0.4});
+  /* 南端はaz+3.35までで止め、階段への出入口に余裕を持たせる */
+  box(0.1,1.02,4.95,mat(0x35224f,0.9),ax-4.85,0.51,az+0.88);          // 腰壁
+  box(0.06,2.18,4.95,stairGlass,ax-4.85,2.11,az+0.88,worldGroup,false); // すりガラス
+  box(0.05,0.07,4.95,stepGlow,ax-4.78,1.0,az+0.88,worldGroup,false);   // 腰壁上のネオン
+  box(0.05,0.07,4.95,violetGlow,ax-4.8,3.13,az+0.88,worldGroup,false); // 上端のネオン
+  [az-1.55,az+0.88,az+3.3].forEach(function(pz){
+    box(0.15,3.2,0.15,mat(0x241832,0.85),ax-4.85,1.6,pz);            // 柱
+  });
+  signPlane("BLACKJACK — 2F",2.6,0.62,"#17101f","#ff8fc7",ax-4.76,0.55,az+0.4,Math.PI/2);
+  addCollider(ax-4.85,az+0.88,0.18,4.95,3.2,0);
+  addCamBox(ax-4.85,az+0.88,0.18,4.95,0,3.2);
+  /* 階段下へ潜り込めないよう北側を塞ぐ（2階から降りる人の頭は当たらない）。
+     こちらも真っ黒にせず、紫のパネルにポスターとネオンを付ける */
+  box(2.5,2.6,0.12,mat(0x35224f,0.9),ax-6.2,1.3,az-1.55);
+  box(2.5,0.07,0.05,stepGlow,ax-6.2,2.48,az-1.63,worldGroup,false);
+  signPlane("BLACKJACK — 2F",2.1,0.7,"#17101f","#ff8fc7",ax-6.2,1.6,az-1.64,Math.PI);
   addCollider(ax-6.2,az-1.55,2.5,0.18,2.6,0);
-  signPlane("2階へ ↑",1.7,0.55,"#17101f","#ff8fc7",ax-4.76,2.25,az+3.35,Math.PI/2);
+  signPlane("2階へ ↑",1.7,0.55,"#17101f","#ff8fc7",ax-4.76,2.25,az+2.85,Math.PI/2);
   signPlane("1階へ ↓",1.7,0.55,"#0a0712","#ff8fc7",ax-7.38,5.5,az-2.3,Math.PI/2);
   /* 2階の床（階段の吹き抜けを空ける）。カメラが床を突き抜けないよう
      カメラ判定も同じ形で付ける（以前は1階からカメラだけ2階へ抜けた） */
-  box(12.9,0.18,12.9,mat(0x120d1a,0.95),ax+1.45,3.11,az);
-  box(2.9,0.18,5.0,mat(0x120d1a,0.95),ax-6.45,3.11,az-4.0);
+  /* 下面は1階の天井になるので明るい色にし、1階から黒い箱に見えないようにする
+     （上面は2階の黒床、側面は紫の縁） */
+  var floorMats=[mat(0x3a2456,0.9),mat(0x3a2456,0.9),mat(0x120d1a,0.95),
+    mat(0xf6f0e4,0.95),mat(0x3a2456,0.9),mat(0x3a2456,0.9)];
+  box(12.9,0.18,12.9,floorMats,ax+1.45,3.11,az);
+  box(2.9,0.18,5.0,floorMats,ax-6.45,3.11,az-4.0);
   addCamBox(ax+1.45,az,12.9,12.9,3.02,3.2);
   addCamBox(ax-6.45,az-4.0,2.9,5.0,3.02,3.2);
-  /* 吹き抜けの手すり（2階・ピンクのネオン手すり） */
-  box(0.1,0.95,7.6,mat(0x0d0a14,0.9),ax-4.85,3.68,az+2.2);
-  box(0.14,0.07,7.6,stepGlow,ax-4.85,4.18,az+2.2,worldGroup,false);
-  addCollider(ax-4.85,az+2.2,0.18,7.6,1.0,3.2);
-  addCamBox(ax-4.85,az+2.2,0.18,7.6,3.2,4.2);
+  /* 吹き抜けの手すり（2階）。黒い板ではなくガラスにして、
+     2階から階段と1階が見え、1階からも黒い箱に見えないようにする */
+  /* 北端はaz-0.9までで止め、2階から階段へ入る角に余裕を持たせる */
+  box(0.1,0.16,6.9,mat(0x35224f,0.9),ax-4.85,3.28,az+2.55);
+  box(0.06,0.8,6.9,stairGlass,ax-4.85,3.74,az+2.55,worldGroup,false);
+  [az-0.85,az+0.9,az+2.6,az+4.3,az+5.95].forEach(function(pz){
+    box(0.12,0.98,0.12,mat(0x241832,0.85),ax-4.85,3.69,pz);
+  });
+  box(0.14,0.07,6.9,stepGlow,ax-4.85,4.18,az+2.55,worldGroup,false);
+  addCollider(ax-4.85,az+2.55,0.18,6.9,1.0,3.2);
+  addCamBox(ax-4.85,az+2.55,0.18,6.9,3.2,4.2);
   /* ---------- 2階：黒壁・黒床、紫とピンクの暗いブラックジャック ---------- */
   var by=3.2;
-  plane(15.4,12.4,mat(0x07070c,1),ax,by+0.06,az);                 // 黒い床
+  /* 黒い床。階段の吹き抜け（西側 x<ax-5.0 / z>az-1.5）には張らない。
+     以前は全面に1枚張ってあり、片面表示のため下からは見えないのに
+     2階から見ると開口部に床があり、降りるときに貫通して見えた */
+  plane(12.9,12.4,mat(0x07070c,1),ax+1.45,by+0.06,az);
+  plane(2.9,5.0,mat(0x07070c,1),ax-6.45,by+0.06,az-4.0);
   plane(8.6,6.0,mat(0x2a1038,1),ax+0.6,by+0.075,az-0.4);          // 紫の絨毯
   plane(7.9,5.3,mat(0x1c0a28,1),ax+0.6,by+0.085,az-0.4);
   var neonPink=new THREE.MeshStandardMaterial({color:0xff6ab8,
@@ -5537,7 +5589,30 @@ function buildArcadeInterior(x,z){
     box(0.62,0.8,0.14,mat(0x120d1a,0.9),tx+dx,by+0.85,tz+2.86);
   });
   arcadePoints.push({id:"blackjack",x:tx,z:tz+2.1,y:by,
-    label:"ブラックジャックで遊ぶ（100円・ヒット／スタンド）"});
+    label:"住民とブラックジャックで遊ぶ（常連さんも参加）"});
+  /* ディーラーと1v1の小さい台（北東・席は1つだけ） */
+  var sx2=ax+4.6,sz2=az-3.6;
+  cyl(1.35,1.45,0.16,mat(0x14101c,0.65),sx2,by+0.92,sz2,worldGroup,24);
+  cyl(1.18,1.18,0.07,new THREE.MeshStandardMaterial({color:0x3d1757,roughness:0.95}),
+    sx2,by+1.02,sz2,worldGroup,24);
+  cyl(0.24,0.38,0.85,mat(0x0d0a14,0.85),sx2,by+0.43,sz2,worldGroup,12);
+  addCollider(sx2,sz2,2.6,2.6,1.05,by);
+  addCamCyl(sx2,sz2,1.45,by,by+1.1);
+  [[-0.5,-0.3,0xc1272d,4],[0.55,0.35,0xf2b03a,3]].forEach(function(cs){
+    for(var k2=0;k2<cs[3];k2++)
+      cyl(0.15,0.15,0.045,mat(cs[2],0.45,0.3),sx2+cs[0],by+1.08+k2*0.047,sz2+cs[1],worldGroup,14);
+  });
+  [[-0.25,0.1,0.25],[0.3,-0.15,-0.2]].forEach(function(cd,i){
+    var card2=box(0.42,0.02,0.6,mat(i?0x7a2e4a:0xfffdf4,0.6),
+      sx2+cd[0],by+1.07,sz2+cd[1],worldGroup,false);
+    card2.rotation.y=cd[2];
+  });
+  box(0.62,0.55,0.62,mat(0x38102a,0.9),sx2,by+0.28,sz2+1.8);        // 席は1つ
+  box(0.62,0.8,0.14,mat(0x120d1a,0.9),sx2,by+0.85,sz2+2.11);
+  box(0.08,0.75,0.08,mat(0x241832,0.85),sx2-1.05,by+0.38,sz2+1.35); // 立て札の脚
+  signPlane("ディーラーと1v1",1.9,0.52,"#17101f","#ff8fc7",sx2-1.05,by+0.95,sz2+1.35,0);
+  arcadePoints.push({id:"blackjackSolo",x:sx2,z:sz2+1.9,y:by,
+    label:"ディーラーと1v1でブラックジャック"});
   /* バーカウンターとボトル棚（東・黒にピンクのライン） */
   box(1.1,1.12,5.6,mat(0x100c18,0.85),ax+6.6,by+0.56,az+1.2);
   addCollider(ax+6.6,az+1.2,1.1,5.6,1.12,by);
@@ -5772,11 +5847,12 @@ function arcadeInteract(id){
       "どれも実際に操作して遊べるよ。2階は暗くて大人な雰囲気のブラックジャック専用フロアだよ。\n"+
       "1階のゲームは1回100円、景品は回復と食べ物で、全部合わせて1日5回まで。"+
       "今日はあと"+arcadeLeftToday()+"回遊べるよ。"+
-      "2階のブラックジャックは賭け金100円〜1万円で何回でも遊べるけど、"+
+      "2階のブラックジャックは、常連さんも参加する住民の台と、ディーラーと1対1の台が選べるよ。賭け金100円〜1万円で何回でも遊べるけど、"+
       "長く遊びすぎると体調を崩すから気をつけてね。"}]);
     return;
   }
-  if(id==="blackjack"){openBlackjack();return}
+  if(id==="blackjack"){openBlackjack("npc");return}
+  if(id==="blackjackSolo"){openBlackjack("solo");return}
   AG.id=id;AG.name=AG_NAMES[id]||"ゲーム";AG.phase="ready";AG.state=null;
   $("agTitle").textContent=AG.name;
   agSub();
@@ -6382,7 +6458,27 @@ var AG_BUTTONS={
      ブラックジャックならその場で決着（プレイヤーもBJならプッシュ）
    トランプとコインは画面に実物として表示する。 */
 var BJ={shoe:[],hands:[],active:0,dealer:[],phase:"idle",
-  insurance:0,msg:"",history:[],locked:false,bet:100,npcs:[]};
+  insurance:0,msg:"",history:[],locked:false,bet:100,npcs:[],
+  mode:"npc"};   /* "npc"=住民とプレイする台 / "solo"=ディーラーと1v1 */
+function bjSolo(){return BJ.mode==="solo"}
+function bjDealerName(){return bjSolo()?"ディーラー・凛":"ディーラー・葵"}
+function bjModeLabel(){return bjSolo()?"ディーラーと1v1の台":"住民とプレイする台"}
+function bjGreeting(){
+  return bjDealerName()+"「いらっしゃいませ。"+
+    (bjSolo()?"こちらは私と1対1の台です。ほかのお客さまは参加しません。"
+      :"こちらは常連さんも一緒に参加する台です。")+
+    "賭け金は100円から1万円まで選べて、何回でも遊べます。"+
+    "配当は勝ちで2倍、ブラックジャックで3対2。私は17でスタンドします。"+
+    "台は下のボタンで変えられますよ。ただし、長く遊びすぎると体調を崩しますからね」";
+}
+function bjSetMode(mode){
+  if(BJ.locked||(BJ.phase!=="idle"&&BJ.phase!=="settled"))return;
+  if(BJ.mode===mode)return;
+  BJ.mode=mode;
+  BJ.hands=[];BJ.dealer=[];BJ.npcs=[];BJ.insurance=0;BJ.payout=0;BJ.phase="idle";
+  BJ.msg=bjGreeting();
+  bjRender();
+}
 var BJ_BETS=[100,500,1000,3000,5000,10000];
 function bjNewShoe(){
   var suits=["♠","♥","♦","♣"],ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
@@ -6459,9 +6555,12 @@ function bjHint(){
 function bjRender(){
   var e=econState();
   var _e=econState();
-  $("bjSub").innerHTML="賭け金100円〜1万円・<b>何回でも遊べる</b>／所持金 <b>"+
+  $("bjSub").innerHTML="<b>"+bjModeLabel()+"</b>／賭け金100円〜1万円・<b>何回でも遊べる</b>（1階の1日5回制限とは無関係）／所持金 <b>"+
     fmtMoney(S.money)+"</b>　シュー残り"+BJ.shoe.length+"枚（4デッキ）"+
     ((_e.bjStreak||0)>=6?"　連続プレイ約"+(_e.bjStreak*10)+"分":"");
+  $("bjDealerName").textContent=bjDealerName()+(bjSolo()?"（1v1）":"");
+  $("bjNpcLabel").style.display=bjSolo()?"none":"";
+  $("bjNpcHands").style.display=bjSolo()?"none":"";
   var hideHole=BJ.phase==="player"||BJ.phase==="insurance"||BJ.phase==="npc";
   $("bjDealerCards").innerHTML=BJ.dealer.map(function(c,i){
     return bjCardHTML(c,hideHole&&i===1)}).join("");
@@ -6524,6 +6623,17 @@ function bjRender(){
     el.addEventListener("click",function(){sfx("talk");b.fn()});
     wrap.appendChild(el);
   });
+  /* 台の選択（住民の台／ディーラーと1v1。配る前だけ変更できる） */
+  var modeWrap=$("bjModeBtns");modeWrap.innerHTML="";
+  [["npc","住民とプレイする台（常連さんも参加）"],
+   ["solo","ディーラーと1v1の台"]].forEach(function(md){
+    var el=document.createElement("button");
+    el.textContent=md[1];
+    if(BJ.mode===md[0])el.className="main";
+    el.disabled=BJ.locked||(BJ.phase!=="idle"&&BJ.phase!=="settled");
+    el.addEventListener("click",function(){sfx("talk");bjSetMode(md[0])});
+    modeWrap.appendChild(el);
+  });
   /* 賭け金セレクタ（100円〜1万円。配る前だけ変更できる） */
   var betWrap=$("bjBetBtns");betWrap.innerHTML="";
   BJ_BETS.forEach(function(amount){
@@ -6537,14 +6647,14 @@ function bjRender(){
     betWrap.appendChild(el);
   });
 }
-function openBlackjack(){
+function openBlackjack(mode){
   if(!BJ.shoe.length)bjNewShoe();
   if(BJ.phase==="idle"||BJ.phase==="settled"){
+    if(mode==="npc"||mode==="solo")BJ.mode=mode;
     BJ.hands=[];BJ.dealer=[];BJ.npcs=[];BJ.insurance=0;BJ.payout=0;BJ.phase="idle";
-    BJ.msg="ディーラー・葵「いらっしゃいませ。賭け金は100円から1万円まで選べて、"+
-      "何回でも遊べます。配当は勝ちで2倍、ブラックジャックで3対2。"+
-      "私は17でスタンドします。席の常連さんも一緒に参加しますよ。"+
-      "ただし、長く遊びすぎると体調を崩しますからね」";
+    BJ.msg=bjGreeting();
+  }else if(mode&&mode!==BJ.mode){
+    toast("対局中は台を変えられない。決着してから移動しよう","#ffb03a");
   }
   openPanel("bjPanel");bjRender();
 }
@@ -6565,7 +6675,8 @@ function bjDeal(){
   BJ.hands=[{cards:[bjDraw(),bjDraw()],bet:BJ.bet,doubled:false,
     surrendered:false,fromSplit:false,splitAce:false,done:false}];
   BJ.dealer=[bjDraw(),bjDraw()];
-  BJ.npcs=[
+  /* 住民の台では常連さん2人も参加する。1v1ではディーラーと2人だけ */
+  BJ.npcs=bjSolo()?[]:[
     {name:"常連・健二さん",cards:[bjDraw(),bjDraw()],bet:500,result:""},
     {name:"常連・美咲さん",cards:[bjDraw(),bjDraw()],bet:1000,result:""}];
   BJ.active=0;BJ.insurance=0;BJ.payout=0;
@@ -7817,6 +7928,9 @@ function buildExpansion(){
     if(isArcade)interiorNpcDefs.push({name:"常連・健二さん",role:"passenger",
       x:x-0.75,z:z+1.95,y:3.2,wander:0,heading:Math.PI,stationary:true,seated:true,
       look:{top:0x2e5f43,bottom:0x33404e}});
+    if(isArcade)interiorNpcDefs.push({name:"ディーラー・凛さん",role:"clerk",
+      x:x+4.6,z:z-5.3,y:3.2,wander:0,heading:0,stationary:true,
+      look:{top:0x38102a,bottom:0x1c2430,longHair:true}});
     if(isArcade)interiorNpcDefs.push({name:"常連・美咲さん",role:"passenger",
       x:x+1.95,z:z+1.95,y:3.2,wander:0,heading:Math.PI,stationary:true,seated:true,
       look:{top:0x8a1e5e,bottom:0x241832,longHair:true}});
@@ -21693,6 +21807,25 @@ body:"ご指摘のあったところを直しました。\n\n"+
  "・1階の6ゲーム（クレーン・レーシング・リズム・シューティング・スロット・エアホッケー）が、字幕の選択ではなく実際に操作して遊べる形になりました。成績で景品が変わります。\n"+
  "・ブラックジャックは賭け金を100円から1万円まで選べて、何回でも遊べるようになりました。ただし長く遊び続けると体調が下がり、累計プレイ時間で称号が付きます。\n"+
  "・ブラックジャックの賭け金は受付のコイン型ボタンを押して出す形になり、席に座った常連さん2人も一緒に参加するようになりました。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-19-arcade-fix17",date:"2026年12月19日",
+ title:"ゲーセンの階段・床と店内の田んぼを直しました（Ver. 2026.12.19-17）",
+ body:"ゲームセンターについて、ご指摘のあったところを直しました。\n\n"+
+ "・2階から1階へ降りるとき、階段の吹き抜けに床が見えて貫通してしまう問題を直しました。2階から階段と1階がそのまま見えます。\n"+
+ "・店の中に入り込んでいた田んぼを取り除きました。東岸の田んぼは線路と店並みの西側に収め直しています。\n"+
+ "・階段脇の黒い壁を、紫の腰壁と半透明のガラス、ネオンの柱に作り替えました。1階から黒い箱に見えず、階段が透けて見えます。2階の手すりもガラスにし、1階の天井も明るくしました。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-19-arcade-fix18",date:"2026年12月19日",
+ title:"ブラックジャックの台を選べるようにし、階段の端に余裕を持たせました（Ver. 2026.12.19-18）",
+ body:"ゲームセンター2階について、ご要望のあったところを直しました。\n\n"+
+ "・ブラックジャックは「住民とプレイする台」と「ディーラーと1v1の台」を選べるようになりました。1v1用の小さい台とディーラー・凛さんを北東に置き、画面のボタンでも台を変えられます。1v1では常連さんは参加せず、ディーラーと2人だけで勝負します。\n"+
+ "・階段の端に余裕を持たせました。段の間隔を詰めて上下に踊り場の余裕を作り、1階の仕切りと2階の手すりの端も引いて、出入り口を広げました。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-19-arcade-fix19",date:"2026年12月19日",
+ title:"ブラックジャック画面に「アーケードに戻る」ボタンを常時表示しました（Ver. 2026.12.19-19）",
+ body:"ブラックジャックについて、ご要望のあったところを直しました。\n\n"+
+ "・画面の上部に「アーケードに戻る」ボタンを常時表示しました。スクロールしても消えず、いつでもアーケードへ戻れます。下のボタンも同じ表示にそろえました。\n"+
+ "・ブラックジャックは1階の1日5回制限とは関係なく、何回でも遊べます。その旨を画面にも明記しました。\n\n"+
  "気づいたことがあれば、スマホの「開発者へ」から教えてください。"}
 ];
 function developerThread(){
@@ -29149,13 +29282,13 @@ function arcadeFloorY(x,z,yHint){
   var ax=ARCADE_POS.x,az=ARCADE_POS.z;
   if(Math.abs(x-ax)>7.7||Math.abs(z-az)>6.2)return null;
   var y=(typeof yHint==="number"&&isFinite(yHint))?yHint:0;
-  /* 西側の階段（南から北へ上る）。段の上面（z=az+5.75で0.2、
-     0.47進むごとに0.2上がる）に合わせた斜面にする。
-     入口は階段脇の壁が開いた南端（z>az+4.55）からで、
+  /* 西側の階段（南から北へ上る）。段の上面（z=az+5.5で0.2、
+     0.44進むごとに0.2上がる）に合わせた斜面にする。
+     入口は階段脇の仕切りが開いた南端（z>az+4.55）からで、
      一度上がり始めたら（y>0.15）そのまま斜面をたどる */
   if(x<ax-4.7&&z>az-1.5&&z<az+6.05&&
      (y>0.15||z>az+4.55||(x>ax-5.7&&z>az+3.4)))
-    return clamp(0.2+((az+5.75-z)/0.47)*0.2,0,3.2);
+    return clamp(0.2+((az+5.5-z)/0.44)*0.2,0,3.2);
   if(y>=1.6)return 3.2;
   return 0;
 }
