@@ -180,6 +180,26 @@
   .rowBtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   /* 銃砲店：銃ごとの画像付きカード */
   #gunPanel{width:min(520px,calc(var(--sw)*0.94))}
+  #bjPanel{width:min(560px,calc(var(--sw)*0.96));background:linear-gradient(160deg,#0d3b2e,#07271e 70%);border-color:#c9a24a}
+  .bjFelt{background:radial-gradient(ellipse at 50% 30%,#177a55,#0b4a34 75%);border:2px solid rgba(255,215,130,.5);border-radius:18px;padding:12px;margin:8px 0}
+  .bjRowLabel{font-size:12px;font-weight:900;letter-spacing:.12em;color:#ffe9a8;margin:4px 0}
+  .bjCards{display:flex;gap:6px;flex-wrap:wrap;min-height:74px;align-items:flex-start}
+  .bjCard{width:52px;height:72px;background:#fffdf4;border-radius:7px;box-shadow:0 3px 8px rgba(0,0,0,.45);color:#1c2430;font-weight:900;font-size:17px;padding:4px 6px;box-sizing:border-box;line-height:1.15}
+  .bjCard.red{color:#c1272d}
+  .bjCard.back{background:repeating-linear-gradient(45deg,#7a2e4a,#7a2e4a 6px,#5c2138 6px,#5c2138 12px);border:3px solid #fffdf4}
+  .bjCard small{display:block;font-size:15px}
+  .bjTotal{display:inline-block;background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;margin-left:8px}
+  .bjHandActive{outline:2px solid #ffd23f;outline-offset:4px;border-radius:10px}
+  #bjMsg{min-height:44px;font-size:14.5px;line-height:1.55;color:#fff}
+  .bjBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .bjBtns button{flex:1 1 30%;padding:12px 6px;border-radius:12px;border:1.5px solid #ffd23f;background:rgba(64,50,4,.85);color:#ffe9a8;font-weight:900;font-size:14px;cursor:pointer}
+  .bjBtns button:disabled{opacity:.38;cursor:not-allowed}
+  .bjBtns button.main{background:#c1272d;border-color:#ffb3ab;color:#fff}
+  .bjChips{display:flex;gap:10px;align-items:flex-end;min-height:58px;margin:6px 0}
+  .bjChipStack{display:flex;flex-direction:column-reverse;align-items:center}
+  .bjChip{width:46px;height:14px;border-radius:50%;border:3px dashed #fff;box-sizing:border-box;margin-top:-7px;box-shadow:0 2px 4px rgba(0,0,0,.4);color:#fff;font-size:10px;font-weight:900;text-align:center;line-height:9px}
+  .bjChip.c100{background:#c1272d}.bjChip.c50{background:#2b6cb0}.bjChip.c500{background:#26313c}
+  .bjChipLabel{font-size:11px;color:#ffe9a8;font-weight:900;margin-top:3px}
   .gunRow{flex-direction:column;align-items:stretch;gap:8px;padding:14px 4px}
   /* 画像枠は銃の長さに合わせた横長比率。固定高さだと短い銃が小さく、
      長い銃は上下に余白が出てばらつくため、比率でそろえる。
@@ -1113,6 +1133,23 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
   <button class="closeBtn" data-close="gunPanel">店を出る</button>
 </div>
 
+<div class="panel" id="bjPanel">
+  <h2>ブラックジャック（別室）</h2>
+  <div class="sub" id="bjSub"></div>
+  <div class="bjFelt">
+    <div class="bjRowLabel">ディーラー<span class="bjTotal" id="bjDealerTotal"></span></div>
+    <div class="bjCards" id="bjDealerCards"></div>
+    <div class="bjRowLabel">あなた<span class="bjTotal" id="bjPlayerTotal"></span></div>
+    <div id="bjPlayerHands"></div>
+    <div class="bjRowLabel">ベット（コイン）</div>
+    <div class="bjChips" id="bjChips"></div>
+  </div>
+  <div id="bjMsg"></div>
+  <div class="bjBtns" id="bjBtns"></div>
+  <div class="sub" id="bjStats" style="margin-top:8px"></div>
+  <button class="closeBtn" data-close="bjPanel">テーブルを離れる</button>
+</div>
+
 <div class="panel" id="konbiniPanel">
   <h2 id="konbiniTitle">コンビニ</h2>
   <div class="sub" id="konbiniSub"></div>
@@ -1139,12 +1176,12 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
 <div id="opening">
   <div id="openingTitle">ICHINOSEKI DAYS</div>
   <div id="openingSub">OPEN WORLD RPG</div>
-  <div class="versionTag">Ver. 2026.12.19-9</div>
+  <div class="versionTag">Ver. 2026.12.19-14</div>
   <div id="openingSoundHint">タップで音楽が流れます</div>
   <button id="openingSkip">スキップ ▶</button>
 </div>
 <div id="start">
-  <div id="startKicker">OPEN WORLD RPG<span class="versionTag" id="startVersion">Ver. 2026.12.19-9</span></div>
+  <div id="startKicker">OPEN WORLD RPG<span class="versionTag" id="startVersion">Ver. 2026.12.19-14</span></div>
   <div id="startTitle">ICHINOSEKI DAYS</div>
   <div id="startSub">駅、高校、商店街、公園、リンゴ畑、そして川。町の人と話して、自由に暮らそう。</div>
   <div id="locStatus">岩手県一関市の町で遊べます（マップ固定・位置情報は使いません）</div>
@@ -2842,7 +2879,7 @@ var SHOP_HOURS={
   "食堂 はなさくら":[11,21],
   "本屋 ブックの庭":[10,20],
   "服屋 モード磐井":[10,19],
-  "ゲームショップ ピクセル屋":[10,21],
+  "ゲームセンター ピクセル屋":[10,23],
   "銃砲店 磐井アームズ":[10,18],
   "市立図書館":[9,20],
   "カーディーラー":[10,18],
@@ -2864,7 +2901,7 @@ var SHOP_CLOSED_DAYS={
   "食堂 はなさくら":[1],
   "本屋 ブックの庭":[2],
   "服屋 モード磐井":[3],
-  "ゲームショップ ピクセル屋":[],
+  "ゲームセンター ピクセル屋":[],
   "銃砲店 磐井アームズ":[0,1],
   "市立図書館":[1],
   "カーディーラー":[3],
@@ -2880,6 +2917,7 @@ function shopHoursFor(name){
 if(/ガソリンスタンド|給油所/.test(n))return{name:n,open:0,close:24,always:true,closedDays:[]};
   if(n==="病院"||n==="交番")return{name:n,open:0,close:24,always:true,closedDays:[]};
   if(/ホテル/.test(n))return{name:n,open:0,close:24,always:true,closedDays:[]};
+  if(/ゲームセンター/.test(n))return{name:n,open:0,close:24,always:true,closedDays:[]};
   if(/駅$/.test(n))return{name:n,open:0,close:24,always:true,station:true,closedDays:[]};
   if(n===place.school||n==="体育館")
     return{name:n,open:0,close:24,always:false,school:true,closedDays:[0,6]};
@@ -3791,8 +3829,21 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
     }else wallBox(t,h,d,[side,inM,topM,topM,inM,inM],w/2-t/2,h/2,0,true);
     /* 床・天井・照明パネル */
     var floorM=new THREE.MeshStandardMaterial({map:opts.floorTex||TEX.wood,color:opts.floorColor||0xd8c4a4,roughness:0.85});
-    var floor=new THREE.Mesh(new THREE.BoxGeometry(w-0.3,0.07,d-0.3),floorM);
-    floor.position.y=0.035;floor.receiveShadow=true;g.add(floor);
+    if(opts.floorHole){
+      /* 地下への階段の吹き抜けを空けて床を張る */
+      var fh=opts.floorHole;
+      [[-w/2+0.15,-d/2+0.15,fh.x1,d/2-0.15],[fh.x2,-d/2+0.15,w/2-0.15,d/2-0.15],
+       [fh.x1,-d/2+0.15,fh.x2,fh.z1],[fh.x1,fh.z2,fh.x2,d/2-0.15]].forEach(function(r){
+        var fw=r[2]-r[0],fd=r[3]-r[1];
+        if(fw<=0.05||fd<=0.05)return;
+        var fp=new THREE.Mesh(new THREE.BoxGeometry(fw,0.07,fd),floorM);
+        fp.position.set((r[0]+r[2])/2,0.035,(r[1]+r[3])/2);
+        fp.receiveShadow=true;g.add(fp);
+      });
+    }else{
+      var floor=new THREE.Mesh(new THREE.BoxGeometry(w-0.3,0.07,d-0.3),floorM);
+      floor.position.y=0.035;floor.receiveShadow=true;g.add(floor);
+    }
     var ceil=new THREE.Mesh(new THREE.BoxGeometry(w-0.2,0.16,d-0.2),mat(0xf4f1e8,0.95));
     ceil.position.y=ceilH+0.08;ceil.receiveShadow=true;g.add(ceil);
     var lampM=new THREE.MeshStandardMaterial({color:0xfff6da,emissive:0xffeec0,emissiveIntensity:1.5,roughness:0.4});
@@ -3802,9 +3853,14 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
       panel.position.set(-w/2+(li+0.5)*(w/nx),ceilH-0.04,-d/2+(lj+0.5)*(d/nz));
       g.add(panel);
     }
-    /* ドア枠と開いたドア */
+    /* ドア枠とドア。営業時間のある店は、閉店中は扉が閉まる
+       （開いた位置と閉じた位置を記録して updateShopDoors で動かす） */
     var frameM=mat(0x5c4a38,0.7);
-    var doorX,doorZ;
+    var doorX,doorZ,doorParts=[];
+    function doorPart(m,cx,cz){
+      doorParts.push({m:m,ox:m.position.x,oz:m.position.z,
+        or:m.rotation.y,cx:cx,cz:cz});
+    }
     if(doorSide==="south"){
       doorX=x+doorOff;doorZ=z+d/2;
       box(0.16,doorH,0.6,frameM,doorOff-doorW/2,doorH/2,d/2-t/2,g);
@@ -3812,18 +3868,18 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
       box(doorW+0.3,0.18,0.6,frameM,doorOff,doorH+0.06,d/2-t/2,g);
       if(doorW>=3){ /* 自動ドア（開いた状態。壁の外側のレール上に置く） */
         var glassM=new THREE.MeshStandardMaterial({color:0xa8d4e8,roughness:0.12,metalness:0.4,transparent:true,opacity:0.55});
-        box(doorW/2-0.06,doorH-0.1,0.08,glassM,doorOff-doorW*0.72,(doorH-0.1)/2,d/2+0.10,g,false);
-        box(doorW/2-0.06,doorH-0.1,0.08,glassM,doorOff+doorW*0.72,(doorH-0.1)/2,d/2+0.10,g,false);
+        doorPart(box(doorW/2-0.06,doorH-0.1,0.08,glassM,doorOff-doorW*0.72,(doorH-0.1)/2,d/2+0.10,g,false),doorOff-doorW*0.25,d/2+0.10);
+        doorPart(box(doorW/2-0.06,doorH-0.1,0.08,glassM,doorOff+doorW*0.72,(doorH-0.1)/2,d/2+0.10,g,false),doorOff+doorW*0.25,d/2+0.10);
         box(doorW+0.8,0.14,0.16,frameM,doorOff,doorH-0.03,d/2+0.10,g);
         box(0.09,doorH-0.1,0.12,frameM,doorOff-doorW*0.47,(doorH-0.1)/2,d/2+0.10,g);
         box(0.09,doorH-0.1,0.12,frameM,doorOff+doorW*0.47,(doorH-0.1)/2,d/2+0.10,g);
       }else{
         var leaf=box(Math.min(doorW-0.12,1.2),doorH-0.08,0.09,mat(0x7a5c40,0.65),0,0,0,g);
         leaf.position.set(doorOff-doorW/2+0.35,(doorH-0.08)/2,d/2-t-0.55);
-        leaf.rotation.y=1.15;
+        leaf.rotation.y=1.15;doorPart(leaf,doorOff-doorW/4,d/2-t/2-0.03);
         var leafB=box(Math.min(doorW-0.12,1.2),doorH-0.08,0.09,mat(0x7a5c40,0.65),0,0,0,g);
         leafB.position.set(doorOff+doorW/2-0.35,(doorH-0.08)/2,d/2-t-0.55);
-        leafB.rotation.y=-1.15;
+        leafB.rotation.y=-1.15;doorPart(leafB,doorOff+doorW/4,d/2-t/2+0.03);
       }
       plane(doorW+0.8,1.1,mat(0x4a5a6a,1),doorOff,0.085,d/2-0.9,g);
     }else if(doorSide==="north"){
@@ -3833,18 +3889,18 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
       box(doorW+0.3,0.18,0.6,frameM,doorOff,doorH+0.06,-d/2+t/2,g);
       if(doorW>=3){
         var glassM2=new THREE.MeshStandardMaterial({color:0xa8d4e8,roughness:0.12,metalness:0.4,transparent:true,opacity:0.55});
-        box(doorW/2-0.06,doorH-0.1,0.08,glassM2,doorOff-doorW*0.72,(doorH-0.1)/2,-d/2-0.10,g,false);
-        box(doorW/2-0.06,doorH-0.1,0.08,glassM2,doorOff+doorW*0.72,(doorH-0.1)/2,-d/2-0.10,g,false);
+        doorPart(box(doorW/2-0.06,doorH-0.1,0.08,glassM2,doorOff-doorW*0.72,(doorH-0.1)/2,-d/2-0.10,g,false),doorOff-doorW*0.25,-d/2-0.10);
+        doorPart(box(doorW/2-0.06,doorH-0.1,0.08,glassM2,doorOff+doorW*0.72,(doorH-0.1)/2,-d/2-0.10,g,false),doorOff+doorW*0.25,-d/2-0.10);
         box(doorW+0.8,0.14,0.16,frameM,doorOff,doorH-0.03,-d/2-0.10,g);
         box(0.09,doorH-0.1,0.12,frameM,doorOff-doorW*0.47,(doorH-0.1)/2,-d/2-0.10,g);
         box(0.09,doorH-0.1,0.12,frameM,doorOff+doorW*0.47,(doorH-0.1)/2,-d/2-0.10,g);
       }else{
         var leaf3=box(Math.min(doorW-0.12,1.2),doorH-0.08,0.09,mat(0x7a5c40,0.65),0,0,0,g);
         leaf3.position.set(doorOff+doorW/2-0.35,(doorH-0.08)/2,-d/2+t+0.55);
-        leaf3.rotation.y=-1.15;
+        leaf3.rotation.y=-1.15;doorPart(leaf3,doorOff+doorW/4,-d/2+t/2+0.03);
         var leaf3B=box(Math.min(doorW-0.12,1.2),doorH-0.08,0.09,mat(0x7a5c40,0.65),0,0,0,g);
         leaf3B.position.set(doorOff-doorW/2+0.35,(doorH-0.08)/2,-d/2+t+0.55);
-        leaf3B.rotation.y=1.15;
+        leaf3B.rotation.y=1.15;doorPart(leaf3B,doorOff-doorW/4,-d/2+t/2-0.03);
       }
       plane(doorW+0.8,1.1,mat(0x4a5a6a,1),doorOff,0.085,-d/2+0.9,g);
     }else if(doorSide==="east"){
@@ -3854,18 +3910,18 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
       box(0.6,0.18,doorW+0.3,frameM,w/2-t/2,doorH+0.06,doorOff,g);
       if(doorW>=3){
         var glassM3=new THREE.MeshStandardMaterial({color:0xa8d4e8,roughness:0.12,metalness:0.4,transparent:true,opacity:0.55});
-        box(0.08,doorH-0.1,doorW/2-0.06,glassM3,w/2+0.10,(doorH-0.1)/2,doorOff-doorW*0.72,g,false);
-        box(0.08,doorH-0.1,doorW/2-0.06,glassM3,w/2+0.10,(doorH-0.1)/2,doorOff+doorW*0.72,g,false);
+        doorPart(box(0.08,doorH-0.1,doorW/2-0.06,glassM3,w/2+0.10,(doorH-0.1)/2,doorOff-doorW*0.72,g,false),w/2+0.10,doorOff-doorW*0.25);
+        doorPart(box(0.08,doorH-0.1,doorW/2-0.06,glassM3,w/2+0.10,(doorH-0.1)/2,doorOff+doorW*0.72,g,false),w/2+0.10,doorOff+doorW*0.25);
         box(0.16,0.14,doorW+0.8,frameM,w/2+0.10,doorH-0.03,doorOff,g);
         box(0.12,doorH-0.1,0.09,frameM,w/2+0.10,(doorH-0.1)/2,doorOff-doorW*0.47,g);
         box(0.12,doorH-0.1,0.09,frameM,w/2+0.10,(doorH-0.1)/2,doorOff+doorW*0.47,g);
       }else{
         var leaf4=box(0.09,doorH-0.08,Math.min(doorW-0.12,1.2),mat(0x7a5c40,0.65),0,0,0,g);
         leaf4.position.set(w/2-t-0.55,(doorH-0.08)/2,doorOff+doorW/2-0.35);
-        leaf4.rotation.y=1.15;
+        leaf4.rotation.y=1.15;doorPart(leaf4,w/2-t/2+0.03,doorOff+doorW/4);
         var leaf4B=box(0.09,doorH-0.08,Math.min(doorW-0.12,1.2),mat(0x7a5c40,0.65),0,0,0,g);
         leaf4B.position.set(w/2-t-0.55,(doorH-0.08)/2,doorOff-doorW/2+0.35);
-        leaf4B.rotation.y=-1.15;
+        leaf4B.rotation.y=-1.15;doorPart(leaf4B,w/2-t/2-0.03,doorOff-doorW/4);
       }
       plane(1.1,doorW+0.8,mat(0x4a5a6a,1),w/2-0.9,0.085,doorOff,g);
     }else{
@@ -3875,18 +3931,18 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
       box(0.6,0.18,doorW+0.3,frameM,-w/2+t/2,doorH+0.06,doorOff,g);
       if(doorW>=3){
         var glassM4=new THREE.MeshStandardMaterial({color:0xa8d4e8,roughness:0.12,metalness:0.4,transparent:true,opacity:0.55});
-        box(0.08,doorH-0.1,doorW/2-0.06,glassM4,-w/2-0.10,(doorH-0.1)/2,doorOff-doorW*0.72,g,false);
-        box(0.08,doorH-0.1,doorW/2-0.06,glassM4,-w/2-0.10,(doorH-0.1)/2,doorOff+doorW*0.72,g,false);
+        doorPart(box(0.08,doorH-0.1,doorW/2-0.06,glassM4,-w/2-0.10,(doorH-0.1)/2,doorOff-doorW*0.72,g,false),-w/2-0.10,doorOff-doorW*0.25);
+        doorPart(box(0.08,doorH-0.1,doorW/2-0.06,glassM4,-w/2-0.10,(doorH-0.1)/2,doorOff+doorW*0.72,g,false),-w/2-0.10,doorOff+doorW*0.25);
         box(0.16,0.14,doorW+0.8,frameM,-w/2-0.10,doorH-0.03,doorOff,g);
         box(0.12,doorH-0.1,0.09,frameM,-w/2-0.10,(doorH-0.1)/2,doorOff-doorW*0.47,g);
         box(0.12,doorH-0.1,0.09,frameM,-w/2-0.10,(doorH-0.1)/2,doorOff+doorW*0.47,g);
       }else{
         var leaf2=box(0.09,doorH-0.08,Math.min(doorW-0.12,1.2),mat(0x7a5c40,0.65),0,0,0,g);
         leaf2.position.set(-w/2+t+0.55,(doorH-0.08)/2,doorOff-doorW/2+0.35);
-        leaf2.rotation.y=-1.15;
+        leaf2.rotation.y=-1.15;doorPart(leaf2,-w/2+t/2-0.03,doorOff-doorW/4);
         var leaf2B=box(0.09,doorH-0.08,Math.min(doorW-0.12,1.2),mat(0x7a5c40,0.65),0,0,0,g);
         leaf2B.position.set(-w/2+t+0.55,(doorH-0.08)/2,doorOff+doorW/2-0.35);
-        leaf2B.rotation.y=1.15;
+        leaf2B.rotation.y=1.15;doorPart(leaf2B,-w/2+t/2+0.03,doorOff+doorW/4);
       }
       plane(1.1,doorW+0.8,mat(0x4a5a6a,1),-w/2+0.9,0.085,doorOff,g);
     }
@@ -3897,6 +3953,12 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
     else addCamBox(x+w/2-t/2,z+doorOff,t,doorW,doorH,h);
     carBlockers.push({x:doorX,z:doorZ,r:doorW/2+0.5});
     interiors.push({name:opts.name||"建物",x:x,z:z,w:w,d:d,ceilH:ceilH,doorX:doorX,doorZ:doorZ,doorW:doorW,doorSide:doorSide});
+    var _sh=typeof shopHoursFor==="function"?shopHoursFor(opts.name):null;
+    if(_sh&&!_sh.always&&doorParts.length){
+      if(!anim.shopDoors)anim.shopDoors=[];
+      anim.shopDoors.push({name:opts.name,parts:doorParts,open:1,
+        interior:interiors[interiors.length-1]});
+    }
   }else{
     var body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),[side,side,topM,topM,front,front]);
     body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;g.add(body);
@@ -4197,10 +4259,10 @@ function buildHome(){
   /* 階段室の西側の壁と、2つの階段レーンの間の仕切り手すり。
      以前は1F→2Fと2F→3Fを同じレーンに重ねていたため、北端で階段同士が
      突き抜けて頭が当たっていた。西レーン=1F→2F、東レーン=2F→3Fに分けた */
-  addCollider(hx+4.95,hz,0.2,8.8,3.2,0);
-  addCollider(hx+4.95,hz,0.2,8.8,3.2,3.2);
-  addCollider(hx+6.45,hz,0.15,8.8,3.2,0);
-  addCollider(hx+6.45,hz,0.15,8.8,3.2,3.2);
+  /* 階段室の壁とレーン間の仕切りは全階ぶんの高さにする（踊り場の
+     出入り口は z の範囲外なので開いたまま） */
+  addCollider(hx+4.95,hz,0.2,8.8,9.6,0);
+  addCollider(hx+6.45,hz,0.15,8.8,9.6,0);
   /* ---- 階段（東側2レーン。西=1F→2Fは南から北へ、東=2F→3Fは北から南へ） ---- */
   for(var st=0;st<16;st++){
     var sz1=hz+4.4-(st+0.5)*(8.8/16),sy1=(st+1)*0.2;
@@ -4272,10 +4334,10 @@ function buildHome(){
   furn(hx-4.95,hz-4.1,0.95,0.8,0.85,0xe8ecec);                  // 洗面台
   furn(hx-1.4,hz-5.0,2.3,3.0,0.35,0x7a9a6a);                    // 客間の布団
   box(1.1,0.22,0.65,mat(0xffffff,0.95),hx-1.4,0.46,hz-6.05);
-  hfurn(hx+6.65,hz-3.6,1.5,1.6,1.25,0x9aa4a8,0);                // 階段下収納
+  hfurn(hx+7.15,hz-5.5,1.15,1.1,1.25,0x9aa4a8,0);               // 階段下収納（踊り場の下。階段の出入り口から外す）
   /* ================= 2F ================= */
   var y2=3.2;
-  hwall(hx-1.8,hz-3.55,0.18,5.9,y2);                            // ゲストルーム側の壁（北）
+  hwall(hx-1.8,hz-3.75,0.18,5.5,y2);                            // ゲストルーム側の壁（北。出入り口を広く）
   hwall(hx-1.8,hz+3.65,0.18,5.7,y2);                            // ゲストルーム側の壁（南）
   hwall(hx-5.7,hz,4.6,0.18,y2);                                 // ゲストルームA/Bの仕切り
   hbed(hx-5.4,hz-4.3,y2,2.2,0x3f7a9a);                          // ゲストルームA
@@ -4287,19 +4349,19 @@ function buildHome(){
   /* 2Fお風呂（北中央。階段の踊り場は東のラウンジへ開く） */
   hwall(hx-0.3,hz-3.2,3.0,0.18,y2);
   htub(hx+0.2,hz-5.35,y2);
-  hfurn(hx+1.55,hz-4.0,0.95,0.8,0.85,0xe8ecec,y2);
+  hfurn(hx-0.2,hz-3.85,0.95,0.8,0.85,0xe8ecec,y2);              // 洗面台（階段への通路から外す）
   /* 2Fラウンジ */
   plane(5.2,4.2,mat(0x3f6a7a,1),hx+2.6,y2+0.06,hz+2.9);
   hfurn(hx+2.6,hz+1.7,3.4,1.15,0.78,0x7a4a9a,y2);
   box(3.4,1.05,0.32,mat(0x6a3f8a,0.95),hx+2.6,y2+0.85,hz+1.25);
   hfurn(hx+2.6,hz+3.5,2.0,1.0,0.46,0x9a7a54,y2);
-  hshelf(hx+4.35,hz-1.2,y2,0x2e8b6a,Math.PI/2);
-  hplant(hx+4.3,hz+5.7,y2);
+  hshelf(hx+0.6,hz-2.55,y2,0x2e8b6a,0);                         // 本棚（階段前の通路を空ける）
+  hplant(hx-0.9,hz+5.7,y2);
   signPlane(place.short+"の夕景",3.4,1.15,"#7a4a9a","#ffe9c9",hx+2.6,y2+2.1,hz+6.28,Math.PI);
   /* ================= 3F ================= */
   var y3=6.4;
   hwall(hx-1.2,hz-3.95,0.18,5.1,y3);                            // 主寝室の壁（北）
-  hwall(hx-1.2,hz+3.3,0.18,6.4,y3);                             // 主寝室の壁（南）
+  hwall(hx-1.2,hz+3.65,0.18,5.7,y3);                            // 主寝室の壁（南。出入り口を広く）
   hbed(hx-5.0,hz-3.7,y3,3.1,0xc15a7a);                          // 主寝室の大きなベッド
   hfurn(hx-7.0,hz-5.9,0.8,0.7,0.62,0x9a7a54,y3);
   hfurn(hx-3.0,hz-5.9,0.8,0.7,0.62,0x9a7a54,y3);
@@ -4317,10 +4379,10 @@ function buildHome(){
   hshelf(hx+0.7,hz-6.05,y3,0x2b6cb0,0);
   hshelf(hx+4.35,hz-4.2,y3,0xc1272d,Math.PI/2);
   plane(5.0,4.0,mat(0x8a6a3a,1),hx+2.6,y3+0.06,hz+3.1);
-  hfurn(hx+2.6,hz+4.55,3.4,1.15,0.78,0x2e7d6b,y3);
-  box(3.4,1.05,0.32,mat(0x276a5c,0.95),hx+2.6,y3+0.85,hz+5.0);
-  hfurn(hx+2.6,hz+3.1,2.0,1.0,0.46,0x9a7a54,y3);
-  hplant(hx+4.3,hz+1.2,y3);
+  /* ソファは踊り場の出口（南側の通路）を塞がない位置へ */
+  hfurn(hx+1.9,hz+4.05,3.4,1.15,0.78,0x2e7d6b,y3);
+  box(3.4,1.05,0.32,mat(0x276a5c,0.95),hx+1.9,y3+0.85,hz+4.5);
+  hfurn(hx+1.9,hz+2.55,2.0,1.0,0.46,0x9a7a54,y3);
   signPlane("書斎",2.2,0.8,"#26313c","#ffffff",hx+3.4,y3+2.4,hz-6.28,0);
   /* ---- 外観・庭 ---- */
   var label=labelSprite("自宅（豪邸）","#ff9ecb",3.6);label.position.set(hx,12.7,hz);worldGroup.add(label);
@@ -4447,10 +4509,11 @@ var HOTEL_ROOMS=[];
 var HOTEL_SINGLE=4800,HOTEL_TWIN=7800;
 function buildHotel(){
   var hx=HOTEL_POS.x,hz=HOTEL_POS.z;
-  hotelPoints=[];HOTEL_ROOMS=[];
+  hotelPoints=[];HOTEL_ROOMS=[];anim.hotelDoors=[];
   building(hx,hz,30,14,10.6,"#e9e2d2",7,3,0x4a3a30,0,"#7a2e4a",
     {hollow:true,name:HOTEL_NAME+"の中",doorSide:"south",doorW:3.6,ceilH:9.6,
-     floorTex:TEX.wood,floorColor:0xdcc8a4,wallColor:0xf4ecdc});
+     floorTex:TEX.wood,floorColor:0xdcc8a4,wallColor:0xf4ecdc,
+     floorHole:{x1:3.2,z1:-7,z2:-4.7,x2:11.0}});
   interiors[interiors.length-1].hotel=true;
   mapRects[mapRects.length-1].color="#c9a2d8";
   function hfurn(x,z,w,d,h,color,yBase){
@@ -4488,10 +4551,8 @@ function buildHotel(){
   addCamBox(hx+13.2,hz-5.45,3.6,2.1,2.96,3.2);
   box(3.6,0.24,2.1,mat(0xe0c8a0,0.9),hx+13.2,6.28,hz+5.45);
   addCamBox(hx+13.2,hz+5.45,3.6,2.1,6.16,6.4);
-  addCollider(hx+11.45,hz,0.2,8.8,3.2,0);
-  addCollider(hx+11.45,hz,0.2,8.8,3.2,3.2);
-  addCollider(hx+12.95,hz,0.15,8.8,3.2,0);
-  addCollider(hx+12.95,hz,0.15,8.8,3.2,3.2);
+  addCollider(hx+11.45,hz,0.2,8.8,9.6,0);
+  addCollider(hx+12.95,hz,0.15,8.8,9.6,0);
   for(var st=0;st<16;st++){
     var sz1=hz+4.4-(st+0.5)*(8.8/16),sy1=(st+1)*0.2;
     box(1.45,0.18,0.62,mat(0x9a7a54,0.85),hx+12.18,sy1-0.09,sz1);
@@ -4510,20 +4571,16 @@ function buildHotel(){
   hrail2.rotation.x=-Math.atan2(3.2,8.8);
   signPlane("2階",1.1,0.55,"#4a3a30","#ffe9c9",hx+12.18,5.5,hz-6.78,0);
   signPlane("3階",1.1,0.55,"#4a3a30","#ffe9c9",hx+13.75,8.7,hz+6.78,Math.PI);
-  /* エレベーター（階段脇。扉と小さな表示だけ） */
-  box(1.9,2.5,0.14,mat(0xb9c4ca,0.35,0.7),hx+10.3,1.25,hz+1.62);
-  box(0.06,2.5,0.16,mat(0x6a747c,0.4,0.7),hx+10.3,1.25,hz+1.62);
-  signPlane("EV",0.7,0.42,"#26313c","#ffd23f",hx+10.3,2.75,hz+1.58,Math.PI);
   /* ================= 1F ロビー ================= */
   plane(15,9.5,mat(0x7a2e4a,1),hx-6.5,0.085,hz+0.6);                 // ロビーの絨毯
-  hfurn(hx-9.5,hz-4.6,6.4,1.25,1.12,0x5c4030,0);                      // フロントカウンター
-  box(6.6,0.1,1.45,mat(0xd8b98a,0.7),hx-9.5,1.17,hz-4.6);
+  hfurn(hx-9.5,hz-4.2,6.4,1.25,1.12,0x5c4030,0);                      // フロントカウンター（壁との距離を確保）
+  box(6.6,0.1,1.45,mat(0xd8b98a,0.7),hx-9.5,1.17,hz-4.2);
   for(var kb=0;kb<12;kb++)                                            // キーボード（鍵の棚）
     box(0.62,0.5,0.08,mat(kb%2?0x8b6a48:0xa8845c,0.85),
       hx-12.2+(kb%6)*1.05,1.9+Math.floor(kb/6)*0.75,hz-6.72);
   signPlane("フロント",1.7,0.55,"#4a3a30","#ffe9c9",hx-9.5,2.95,hz-6.74,0);
   /* ソファセット×2・テーブル・暖炉・ピアノ */
-  [[-6.5,2.8],[-1.5,2.8]].forEach(function(sp){
+  [[-10.5,1.8],[-5.5,1.8]].forEach(function(sp){   /* 入り口の正面は空ける */
     hfurn(hx+sp[0],hz+sp[1],3.6,1.2,0.78,0x2e5f7a,0);
     box(3.6,1.0,0.3,mat(0x274b63,0.95),hx+sp[0],0.85,hz+sp[1]+0.55);
     hfurn(hx+sp[0],hz+sp[1]-1.7,2.0,0.95,0.45,0x9a7a54,0);
@@ -4535,40 +4592,119 @@ function buildHotel(){
     emissive:0xe86a1a,emissiveIntensity:1.6,roughness:0.6}),hx-13.9,0.55,hz-0.5);
   hfurn(hx-12.6,hz+4.9,3.4,1.5,1.05,0x22262a,0);                      // ピアノ
   box(3.0,0.08,0.5,mat(0xf2f2ea,0.6),hx-12.6,0.78,hz+4.05);
-  hplant(hx-13.8,hz-5.9,0);hplant(hx-4.6,hz-5.9,0);hplant(hx+1.8,hz+5.9,0);
-  /* 荷物カート */
-  box(1.7,0.14,0.95,mat(0xc9a24a,0.4,0.7),hx-4.2,0.42,hz+5.6);
+  hplant(hx-13.8,hz-5.9,0);hplant(hx+0.6,hz-5.9,0);
+  /* 荷物カート（入り口から離して西壁際へ） */
+  box(1.7,0.14,0.95,mat(0xc9a24a,0.4,0.7),hx-13.8,0.42,hz+2.85);
   [-0.75,0.75].forEach(function(dx){
-    cyl(0.045,0.045,1.65,mat(0xc9a24a,0.4,0.7),hx-4.2+dx,1.25,hz+5.25,worldGroup,8);
-    cyl(0.045,0.045,1.65,mat(0xc9a24a,0.4,0.7),hx-4.2+dx,1.25,hz+5.95,worldGroup,8);
+    cyl(0.045,0.045,1.65,mat(0xc9a24a,0.4,0.7),hx-13.8+dx,1.25,hz+2.5,worldGroup,8);
+    cyl(0.045,0.045,1.65,mat(0xc9a24a,0.4,0.7),hx-13.8+dx,1.25,hz+3.2,worldGroup,8);
   });
-  box(1.0,0.75,0.6,mat(0x2b6cb0,0.8),hx-4.2,0.88,hz+5.6);
-  addCollider(hx-4.2,hz+5.6,1.8,1.05,1.2,0);
-  vendingMachine(hx+3.4,hz-6.1,0,0x7a2e4a);
+  box(1.0,0.75,0.6,mat(0x2b6cb0,0.8),hx-13.8,0.88,hz+2.85);
+  addCollider(hx-13.8,hz+2.85,1.8,1.05,1.2,0);
+  vendingMachine(hx+1.8,hz-6.1,0,0x7a2e4a);
   /* ================= 1F レストラン（南東） ================= */
   plane(11,5.6,mat(0xe8dcc2,1),hx+5.6,0.08,hz+4.1);
-  hfurn(hx+9.6,hz+5.9,3.6,1.1,1.05,0x6a4a34,0);                       // レストランカウンター
-  [[3.2,3.2],[6.4,3.2],[3.2,5.6],[6.4,5.6]].forEach(function(tp){
+  hfurn(hx+8.4,hz+4.9,2.4,1.1,1.05,0x6a4a34,0);                       // レストラン受付（壁・階段との距離を確保）
+  [[3.2,3.2],[5.9,3.2],[3.2,5.6],[5.9,5.6]].forEach(function(tp){
     cyl(0.85,0.85,0.09,mat(0xf6f1e4,0.8),hx+tp[0],0.78,hz+tp[1],worldGroup,18);
     cyl(0.09,0.12,0.78,mat(0x6a747c,0.5,0.6),hx+tp[0],0.39,hz+tp[1],worldGroup,10);
     addCollider(hx+tp[0],hz+tp[1],1.7,1.7,0.85,0);
     [[-1.25,0],[1.25,0],[0,-1.25],[0,1.25]].forEach(function(cp){
       box(0.52,0.5,0.52,mat(0x8b6a48,0.9),hx+tp[0]+cp[0],0.28,hz+tp[1]+cp[1]);
+      /* 椅子の背もたれ（テーブルと反対側） */
+      if(cp[0])box(0.09,0.62,0.52,mat(0x7a5c40,0.9),
+        hx+tp[0]+cp[0]+Math.sign(cp[0])*0.26,0.72,hz+tp[1]+cp[1]);
+      else box(0.52,0.62,0.09,mat(0x7a5c40,0.9),
+        hx+tp[0]+cp[0],0.72,hz+tp[1]+cp[1]+Math.sign(cp[1])*0.26);
     });
   });
   signPlane("レストラン",1.9,0.55,"#4a3a30","#ffe9c9",hx+5.6,2.6,hz+6.74,Math.PI);
-  /* ================= 1F 大浴場（北東） ================= */
-  hwall(hx+2.6,hz-4.35,0.18,5.3,0);
-  hwall(hx+4.4,hz-1.7,3.6,0.18,0);                                    // 大浴場の壁（出入口を開ける）
-  hwall(hx+9.6,hz-1.7,3.6,0.18,0);
-  hfurn(hx+7.6,hz-5.2,6.4,2.6,0.75,0xdfe9e4,0);                       // 大浴槽
-  plane(5.9,2.15,new THREE.MeshStandardMaterial({color:0x7fc8e0,roughness:0.15,
-    transparent:true,opacity:0.85}),hx+7.6,0.73,hz-5.2);
-  [4.2,5.6,7.0,8.4].forEach(function(dx){                             // 洗い場
-    box(0.55,0.42,0.55,mat(0xf2f6f6,0.8),hx+dx,0.21,hz-2.6);
-    cyl(0.2,0.15,0.18,mat(0x4a90c2,0.55),hx+dx,0.5,hz-2.6,worldGroup,14);
+  /* ================= 地下大浴場（男湯・女湯） =================
+     1F北東の階段から地下へ下りる。地下は東側（x+2.6〜+11.4）で、
+     東の廊下から男湯（北）と女湯（南）に入る。性別が合わない湯には入れない */
+  signPlane("大浴場（地下）",3.4,0.85,"#2e5f7a","#ffffff",hx+6.8,2.7,hz-6.74,0);
+  signPlane("地下へ ↓",2.0,0.65,"#26313c","#ffd23f",hx+3.6,2.2,hz-4.62,0);
+  /* 下り階段（西から東へ） */
+  for(var bst=0;bst<16;bst++)
+    box(0.5,0.16,1.6,mat(0x9a7a54,0.85),hx+3.55+bst*0.45,-0.12-bst*0.2,hz-5.6);
+  /* 吹き抜けの手すり（南側。西端が入口） */
+  box(6.2,0.09,0.12,mat(0x7a5c40,0.8),hx+7.9,1.0,hz-4.72);
+  for(var brp=0;brp<=6;brp++)
+    box(0.09,1.0,0.09,mat(0x8b6a48,0.85),hx+4.9+brp*1.0,0.5,hz-4.72);
+  addCollider(hx+7.9,hz-4.72,6.2,0.18,1.05,0);
+  /* 1F北東は階段ホール（ソファを置いて休めるように） */
+  hfurn(hx+6.8,hz-2.9,3.4,1.15,0.78,0x2e5f7a,0);
+  box(3.4,1.0,0.3,mat(0x274b63,0.95),hx+6.8,0.85,hz-3.35);
+  hfurn(hx+6.8,hz-1.4,2.0,0.95,0.45,0x9a7a54,0);
+  /* ---- 地下の床・壁・天井照明 ---- */
+  var by=-3.2;
+  box(9.2,0.18,13.9,mat(0xbfe0e4,0.6),hx+7.0,by-0.09,hz);
+  function bwall(x,z,w,d){
+    box(w,3.2,d,mat(0xe8f0ee,0.95),x,by+1.6,z);
+    addCollider(x,z,w,d,3.2,by);
+    addCamBox(x,z,w,d,by,by+3.2);
+  }
+  bwall(hx+2.6,hz,0.18,13.9);                       // 西壁
+  bwall(hx+11.4,hz,0.18,13.9);                      // 東壁
+  bwall(hx+7.0,hz+6.85,9.0,0.18);                   // 南壁
+  bwall(hx+7.0,hz-6.85,9.0,0.18);                   // 北壁
+  bwall(hx+6.2,hz-4.8,7.2,0.18);                    // 階段と男湯の境
+  bwall(hx+6.2,hz+0.8,7.2,0.18);                    // 男湯と女湯の境
+  /* 東の廊下との壁（男湯・女湯の入口を開ける） */
+  bwall(hx+9.8,hz-3.2,0.18,3.2);
+  bwall(hx+9.8,hz+1.1,0.18,3.4);
+  bwall(hx+9.8,hz+5.4,0.18,2.9);
+  /* 天井の照明パネル */
+  var blampM=new THREE.MeshStandardMaterial({color:0xfff6da,
+    emissive:0xffeec0,emissiveIntensity:1.4,roughness:0.4});
+  [[5,-2.5],[5,3.5],[10.6,0],[10.6,5]].forEach(function(lp){
+    box(2.0,0.07,0.8,blampM,hx+lp[0],by+3.05,hz+lp[1],worldGroup,false);
   });
-  signPlane("大浴場",1.5,0.55,"#2e5f7a","#ffffff",hx+7.0,2.6,hz-1.56,0);
+  if(!anim.steamMat)anim.steamMat=new THREE.SpriteMaterial({map:TEX.soft,
+    color:0xffffff,transparent:true,opacity:0.16,depthWrite:false});
+  anim.bathGates=[];
+  /* 湯船・洗い場・暖簾（男湯=北、女湯=南） */
+  [{gender:"male",label:"男湯",color:0x2e5f7a,signBg:"#2e5f7a",
+    tubZ:-3.7,gateZ:-1.0,washZ:[-1.9,-0.7,0.45]},
+   {gender:"female",label:"女湯",color:0x9a3a5a,signBg:"#9a3a5a",
+    tubZ:5.4,gateZ:3.4,washZ:[1.5,2.7,3.9]}].forEach(function(bth){
+    plane(7.0,5.2,mat(0xcfe8ec,0.55),hx+6.2,by+0.06,hz+(bth.gender==="male"?-2.0:3.8));
+    /* 大浴槽（木枠の縁・湯面・湯気） */
+    hfurn(hx+6.0,hz+bth.tubZ,5.6,1.9,0.72,0xe8f0ee,by);
+    box(5.8,0.14,0.26,mat(0x9a7a54,0.8),hx+6.0,by+0.78,hz+bth.tubZ-0.92);
+    box(5.8,0.14,0.26,mat(0x9a7a54,0.8),hx+6.0,by+0.78,hz+bth.tubZ+0.92);
+    box(0.26,0.14,1.9,mat(0x9a7a54,0.8),hx+3.25,by+0.78,hz+bth.tubZ);
+    box(0.26,0.14,1.9,mat(0x9a7a54,0.8),hx+8.75,by+0.78,hz+bth.tubZ);
+    plane(5.1,1.45,new THREE.MeshStandardMaterial({color:0x8fd4e8,roughness:0.12,
+      transparent:true,opacity:0.9,emissive:0x2e6a7a,emissiveIntensity:0.35}),
+      hx+6.0,by+0.76,hz+bth.tubZ);
+    [4.4,6.0,7.6].forEach(function(dx){
+      var steam=new THREE.Sprite(anim.steamMat);
+      steam.scale.set(2.4,1.6,1);steam.position.set(hx+dx,by+1.55,hz+bth.tubZ);
+      worldGroup.add(steam);
+    });
+    /* 洗い場（西壁際。鏡・シャワー・椅子・桶） */
+    bth.washZ.forEach(function(dz){
+      box(0.06,0.95,0.72,mat(0xbfe0ee,0.25,0.5),hx+2.74,by+1.5,hz+dz);
+      cyl(0.035,0.035,0.75,mat(0x9aa4a8,0.4,0.7),hx+2.88,by+1.85,hz+dz,worldGroup,8);
+      box(0.22,0.07,0.22,mat(0x9aa4a8,0.4,0.7),hx+2.98,by+2.22,hz+dz);
+      box(0.55,0.42,0.55,mat(0xf2f6f6,0.8),hx+3.4,by+0.21,hz+dz);
+      cyl(0.2,0.15,0.18,mat(0x4a90c2,0.55),hx+3.4,by+0.5,hz+dz,worldGroup,14);
+      addCollider(hx+3.4,hz+dz,0.65,0.65,0.55,by);
+    });
+    /* 入口の暖簾と表示。性別が合う人だけ通れるゲート判定付き */
+    box(0.07,0.07,1.5,mat(0x5c4030,0.7),hx+9.8,by+2.58,hz+bth.gateZ);
+    box(0.06,0.82,0.62,mat(bth.color,0.95),hx+9.8,by+2.16,hz+bth.gateZ-0.34);
+    box(0.06,0.82,0.62,mat(bth.color,0.95),hx+9.8,by+2.16,hz+bth.gateZ+0.34);
+    signPlane(bth.label,1.5,0.6,bth.signBg,"#ffffff",
+      hx+9.68,by+2.85,hz+bth.gateZ,Math.PI/2);
+    var gcol={minX:hx+9.62,maxX:hx+9.98,minZ:hz+bth.gateZ-0.62,
+      maxZ:hz+bth.gateZ+0.62,h:2.4,y0:by,off:false};
+    colliders.push(gcol);
+    anim.bathGates.push({gender:bth.gender,label:bth.label,col:gcol,
+      x:hx+9.8,z:hz+bth.gateZ,y:by,announced:false});
+  });
+  signPlane("大浴場（地下）",3.0,0.8,"#2e5f7a","#ffffff",hx+10.6,by+2.7,hz-6.74,0);
   /* ================= 客室 2F・3F（各6室・計12室） ================= */
   var roomCols=[-10.6,-1.8,6.2];
   [3.2,6.4].forEach(function(fy,fi){
@@ -4583,13 +4719,31 @@ function buildHotel(){
         var segW=edges[ei+1]-edges[ei];
         if(segW>0.1)hwall(hx+(edges[ei]+edges[ei+1])/2,hz+dz,segW,0.18,fy);
       }
-      /* ドア枠と開いた扉 */
-      roomCols.forEach(function(cx){
+      /* ドア枠と客室ドア。普段は閉まっていて鍵がかかっており、
+         鍵を持つ人（自分の部屋のプレイヤー・宿泊客）が近づくと開く */
+      roomCols.forEach(function(cx,ci){
         box(0.14,2.45,0.4,mat(0x5c4030,0.7),hx+cx-0.78,fy+1.22,hz+dz);
         box(0.14,2.45,0.4,mat(0x5c4030,0.7),hx+cx+0.78,fy+1.22,hz+dz);
-        var leaf=box(1.35,2.35,0.08,mat(0x8b6a48,0.7),hx+cx-0.55,fy+1.18,
-          hz+dz+(dz<0?-0.55:0.55));
-        leaf.rotation.y=dz<0?0.9:-0.9;
+        box(1.7,0.16,0.4,mat(0x5c4030,0.7),hx+cx,fy+2.5,hz+dz);
+        var side=dz<0?-1:1;
+        var dno=(fi+2)*100+(ci*2+(side>0?2:1));
+        var hinge=new THREE.Group();
+        hinge.position.set(hx+cx-0.72,fy,hz+dz);worldGroup.add(hinge);
+        box(1.44,2.35,0.09,mat(0x8b6a48,0.65),0.72,1.18,0,hinge);
+        box(1.08,0.85,0.04,mat(0x7a5c40,0.7),0.72,1.64,side*0.065,hinge,false);
+        box(1.08,0.68,0.04,mat(0x7a5c40,0.7),0.72,0.6,side*0.065,hinge,false);
+        box(1.08,0.85,0.04,mat(0x7a5c40,0.7),0.72,1.64,-side*0.065,hinge,false);
+        box(1.08,0.68,0.04,mat(0x7a5c40,0.7),0.72,0.6,-side*0.065,hinge,false);
+        [-0.11,0.11].forEach(function(kz){
+          var knob=new THREE.Mesh(new THREE.SphereGeometry(0.07,10,8),
+            mat(0xd9c27a,0.35,0.7));
+          knob.position.set(1.3,1.05,kz);hinge.add(knob);
+        });
+        var dcol={minX:hx+cx-0.75,maxX:hx+cx+0.75,
+          minZ:hz+dz-0.16,maxZ:hz+dz+0.16,h:2.35,y0:fy,off:false};
+        colliders.push(dcol);
+        anim.hotelDoors.push({no:dno,x:hx+cx,z:hz+dz,y:fy,side:side,
+          hinge:hinge,col:dcol,open:0,announced:false});
       });
     });
     /* 客室同士の仕切り */
@@ -4602,42 +4756,46 @@ function buildHotel(){
         var no=(fi+2)*100+(ci*2+(side>0?2:1));
         var north=side<0;
         var rz=hz+side*4.35;
+        /* 部屋の内側の範囲。仕切り壁をまたいで物が飛び出さないようにし、
+           入り口（ドアの正面）は空けて物は壁際に寄せる */
+        var bounds=[[-14.775,-6.2],[-6.2,2.6],[2.6,9.8]][ci];
+        var rc=(bounds[0]+bounds[1])/2,rw=bounds[1]-bounds[0];
         /* ツインベッド・デスク・テレビ・クローゼット・ユニットバス */
-        hotelBed(hx+cx-2.3,hz+side*5.15,fy,north?0x3f7a9a:0x9a5a7a,north);
-        hotelBed(hx+cx+0.6,hz+side*5.15,fy,north?0x2e8b6a:0xc15a7a,north);
-        hfurn(hx+cx+2.6,hz+side*6.1,2.2,0.85,0.76,0x9a7a54,fy);       // デスク
-        box(0.52,0.5,0.52,mat(0x6a4a34,0.9),hx+cx+2.6,fy+0.28,hz+side*5.25);
-        box(1.9,1.05,0.14,mat(0x1c2126,0.4,0.4),hx+cx-0.85,fy+1.65,hz+side*1.95);
+        hotelBed(hx+rc-1.9,hz+side*5.15,fy,north?0x3f7a9a:0x9a5a7a,north);
+        hotelBed(hx+rc+0.1,hz+side*5.15,fy,north?0x2e8b6a:0xc15a7a,north);
+        hfurn(hx+bounds[1]-1.25,hz+side*6.1,2.2,0.85,0.76,0x9a7a54,fy); // デスク
+        box(0.52,0.5,0.52,mat(0x6a4a34,0.9),hx+bounds[1]-1.25,fy+0.28,hz+side*5.25);
+        box(1.9,1.05,0.14,mat(0x1c2126,0.4,0.4),hx+rc-1.9,fy+1.75,hz+side*1.95);
         box(1.7,0.88,0.05,new THREE.MeshStandardMaterial({color:0x22384a,
-          emissive:0x2b6cb0,emissiveIntensity:0.55}),hx+cx-0.85,fy+1.65,hz+side*1.86);
-        hfurn(hx+cx-3.9,hz+side*2.6,1.5,1.1,2.3,0x8b6a48,fy);        // クローゼット
-        hfurn(hx+cx+2.4,hz+side*2.75,2.3,1.9,2.35,0xe8ecec,fy);      // ユニットバス
-        plane(7.6,4.4,mat(north?0x9ab8c8:0xc8a8b8,1),hx+cx,fy+0.055,rz);
-        hplant(hx+cx-3.9,hz+side*6.1,fy);
-        /* 部屋名は壁に小さく（廊下側と室内側） */
+          emissive:0x2b6cb0,emissiveIntensity:0.55}),hx+rc-1.9,fy+1.75,hz+side*2.04);
+        hfurn(hx+bounds[0]+0.85,hz+side*2.6,1.5,1.1,2.3,0x8b6a48,fy);   // クローゼット
+        hfurn(hx+bounds[1]-1.25,hz+side*2.75,2.3,1.9,2.35,0xe8ecec,fy); // ユニットバス
+        plane(rw-0.5,4.4,mat(north?0x9ab8c8:0xc8a8b8,1),hx+rc,fy+0.055,rz);
+        /* 部屋名はドアの横の壁に小さく（廊下側と室内側） */
         signPlane(String(no),0.95,0.48,"#4a3a30","#ffe9c9",
-          hx+cx+1.35,fy+2.0,hz+side*1.58,side<0?0:Math.PI);
+          hx+cx-1.4,fy+2.0,hz+side*1.58,side<0?0:Math.PI);
         signPlane(no+"号室",1.15,0.5,"#4a3a30","#ffe9c9",
-          hx+cx+1.35,fy+2.0,hz+side*1.82,side<0?Math.PI:0);
-        var room={no:no,floor:fi+1,y:fy,x:hx+cx,z:rz,doorX:hx+cx,doorZ:hz+side*1.7,
-          bedX:hx+cx-0.85,bedZ:hz+side*3.4,side:side};
+          hx+cx,fy+2.62,hz+side*1.95,side<0?Math.PI:0);
+        var room={no:no,floor:fi+1,y:fy,x:hx+rc,z:rz,doorX:hx+cx,doorZ:hz+side*1.7,
+          bedX:hx+rc-0.9,bedZ:hz+side*3.4,side:side};
         HOTEL_ROOMS.push(room);
         hotelPoints.push({id:"room"+no,x:room.bedX,z:room.bedZ,y:fy,r:1.9,
           label:no+"号室のベッド",room:no});
       });
     });
   });
-  hotelPoints.push({id:"front",x:hx-9.5,z:hz-3.2,y:0,label:"フロント（チェックイン）"});
-  hotelPoints.push({id:"restaurant",x:hx+6.4,z:hz+4.4,y:0,label:"レストラン（朝食・食事）"});
-  hotelPoints.push({id:"bath",x:hx+7.0,z:hz-0.6,y:0,label:"大浴場に入る"});
+  hotelPoints.push({id:"front",x:hx-9.5,z:hz-2.9,y:0,label:"フロント（チェックイン）"});
+  hotelPoints.push({id:"restaurant",x:hx+5.9,z:hz+4.4,y:0,label:"レストラン（座って食事）"});
+  hotelPoints.push({id:"bathM",x:hx+6.0,z:hz-2.2,y:-3.2,label:"男湯に入る（地下）"});
+  hotelPoints.push({id:"bathF",x:hx+6.0,z:hz+4.0,y:-3.2,label:"女湯に入る（地下）"});
   /* ---- スタッフ ---- */
-  interiorNpcDefs.push({name:"フロント・結衣さん",role:"clerk",x:hx-9.5,z:hz-5.85,wander:0,heading:0,
+  interiorNpcDefs.push({name:"フロント・結衣さん",role:"clerk",x:hx-9.5,z:hz-5.7,wander:0,heading:0,stationary:true,
     look:{top:0x7a2e4a,bottom:0x3a2c34,longHair:true,stripe:0xffffff}});
-  interiorNpcDefs.push({name:"ベルスタッフ・健さん",role:"hotel",x:hx-3.2,z:hz+4.6,wander:1.6,heading:0,
+  interiorNpcDefs.push({name:"ベルスタッフ・健さん",role:"hotel",x:hx-5.6,z:hz+4.9,wander:1.2,heading:0,
     look:{top:0x4a3a5a,bottom:0x2c2434,hat:"cap",hatColor:0x4a3a5a,stripe:0xffd23f}});
-  interiorNpcDefs.push({name:"シェフ・大輔さん",role:"hotel",x:hx+9.6,z:hz+6.55,wander:0,heading:Math.PI,
+  interiorNpcDefs.push({name:"シェフ・大輔さん",role:"hotel",x:hx+8.4,z:hz+6.05,wander:0,heading:Math.PI,stationary:true,
     look:{top:0xf2f2ea,bottom:0x3a4046,hat:"cap",hatColor:0xffffff}});
-  interiorNpcDefs.push({name:"清掃・さくらさん",role:"hotel",x:hx+2.5,z:hz-3.4,wander:2.6,heading:0,
+  interiorNpcDefs.push({name:"清掃・さくらさん",role:"hotel",x:hx-2.6,z:hz-2.2,wander:1.8,heading:0,
     look:{top:0x9ad8c8,bottom:0x4a5a54,longHair:true}});
   /* ---- 外観 ---- */
   var label=labelSprite(HOTEL_NAME,"#e8a0d8",3.8);
@@ -4705,21 +4863,45 @@ function hotelLifeSpot(npc){
   var room=displaced?hotelRoomByNo(301):hotelGuestRoomOf(npc);
   if(!room)return null;
   var hx=HOTEL_POS.x,hz=HOTEL_POS.z,h=hourNow();
+  /* レストランの椅子（部屋ごとに席を分けて座って食事する） */
+  var seats=[[1.95,3.2,Math.PI/2],[4.65,3.2,Math.PI/2],
+    [1.95,5.6,Math.PI/2],[4.65,5.6,Math.PI/2],
+    [3.2,1.95,0],[5.9,1.95,0]];
+  var seat=seats[Math.abs(room.no)%seats.length];
+  function mealSpot(act){
+    return{x:hx+seat[0],z:hz+seat[1],y:0,r:0.55,kind:"hotellife",
+      act:act,room:room.no,sitHeading:seat[2]};
+  }
   if(h>=23||h<6)
     return{x:room.bedX,z:room.bedZ,y:room.y,r:0.9,kind:"hotellife",act:"sleep",room:room.no};
-  if(h>=6&&h<8.5)
-    return{x:hx+5.2,z:hz+4.4,y:0,r:2.0,kind:"hotellife",act:"breakfast",room:room.no};
-  if(h>=17&&h<19.5)
-    return{x:hx+5.2,z:hz+4.4,y:0,r:2.0,kind:"hotellife",act:"dinner",room:room.no};
-  if(h>=19.5&&h<23)
-    return{x:hx-4.0,z:hz+1.2,y:0,r:2.4,kind:"hotellife",act:"lobby",room:room.no};
+  if(h>=6&&h<8.5)return mealSpot("breakfast");
+  if(h>=11.5&&h<13.5)return mealSpot("lunch");
+  if(h>=17&&h<19.5)return mealSpot("dinner");
+  if(h>=19.5&&h<21){
+    /* 地下大浴場（性別に合った湯へ） */
+    var female=npcGender(npc)==="female";
+    return{x:hx+6.0,z:hz+(female?4.0:-2.2),y:-3.2,r:1.4,
+      kind:"hotellife",act:"bath",room:room.no};
+  }
+  if(h>=21&&h<23)
+    return{x:hx-2.4,z:hz-1.8,y:0,r:2.4,kind:"hotellife",act:"lobby",room:room.no};
+  /* 昼間も半数の宿泊客は館内・部屋で過ごす（残りは町へ出かける） */
+  if(room.no%2===0){
+    if(h>=8.5&&h<11.5)
+      return{x:room.bedX,z:room.bedZ,y:room.y,r:1.1,kind:"hotellife",act:"rest",room:room.no};
+    if(h>=13.5&&h<17)
+      return{x:hx-5.5,z:hz+0.6,y:0,r:2.2,kind:"hotellife",act:"lobby",room:room.no};
+  }
   return null;
 }
 function hotelLifeBubble(npc,act){
   var lines={
     sleep:["ホテルのベッド、ふかふか…","おやすみなさい…"],
     breakfast:["朝食バイキング、美味しい！","焼きたてパンが最高だね"],
+    lunch:["レストランのランチ、美味しい","座ってゆっくり食事しよう"],
     dinner:["レストランの夕食、楽しみ","今日はホテルでゆっくり"],
+    bath:["地下の大浴場、気持ちいい〜","湯船で温まろう"],
+    rest:["部屋でゆっくり休もう","ホテルの部屋、落ち着くなあ"],
     lobby:["ロビーのソファ、落ち着くね","大浴場、気持ちよかった〜"]
   }[act]||["こんばんは"];
   return pickBondLine(npc,lines);
@@ -4732,8 +4914,49 @@ function hotelPathTo(npc,tx,tz,ty){
   if(!insideHotel)pts.push({x:hx,z:hz+9.8},{x:hx,z:hz+5.6});
   var fromFloor=insideHotel?Math.round((p.y||0)/3.2):0;
   var toFloor=Math.round((ty||0)/3.2);
-  if(insideHotel&&fromFloor>0&&Math.abs(p.z-hz)>1.9)
-    pts.push({x:clamp(p.x,hx-13,hx+10),z:hz});
+  /* 地下大浴場への出入り（北側の階段を通る） */
+  if(toFloor<0&&fromFloor>=0){
+    if(fromFloor>=1){
+      pts.push({x:hx+10.6,z:hz},{x:hx+10.6,z:hz-5.45},
+        {x:hx+12.18,z:hz-5.45},{x:hx+12.18,z:hz+4.6},{x:hx+9.8,z:hz+4.6});
+      if(fromFloor===2)pts.splice(0,0,{x:hx+10.6,z:hz+5.6});
+    }
+    pts.push({x:hx+3.8,z:hz-3.6},{x:hx+3.8,z:hz-5.6},
+      {x:hx+10.7,z:hz-5.6},{x:hx+10.7,z:tz});
+    pts.push({x:tx,z:tz});
+    return pts;
+  }
+  if(fromFloor<0&&toFloor>=0){
+    pts.push({x:hx+10.7,z:p.z},{x:hx+10.7,z:hz-5.6},
+      {x:hx+3.8,z:hz-5.6},{x:hx+3.8,z:hz-3.6});
+    if(toFloor===0){pts.push({x:tx,z:tz});return pts}
+    /* 1階へ上がってからは通常の階段経路へつなぐ */
+    pts.push({x:hx+9.8,z:hz+4.6},{x:hx+12.18,z:hz+4.6},
+      {x:hx+12.18,z:hz-5.45},{x:hx+10.6,z:hz-5.45},{x:hx+10.6,z:hz});
+    if(toFloor===2)
+      pts.push({x:hx+10.6,z:hz-5.45},{x:hx+13.75,z:hz-5.45},
+        {x:hx+13.75,z:hz+5.6},{x:hx+10.6,z:hz+5.6},{x:hx+10.6,z:hz});
+    var destRoomB=null;
+    HOTEL_ROOMS.forEach(function(r){
+      if(Math.abs(r.y-(ty||0))<0.1&&Math.abs(tx-r.x)<4.4&&
+         Math.sign(tz-hz)===r.side&&Math.abs(tz-hz)>1.9)destRoomB=r;
+    });
+    if(destRoomB)pts.push({x:destRoomB.doorX,z:hz},
+      {x:destRoomB.doorX,z:destRoomB.doorZ+destRoomB.side*0.9});
+    else pts.push({x:tx,z:hz});
+    pts.push({x:tx,z:tz});
+    return pts;
+  }
+  if(insideHotel&&fromFloor>0&&Math.abs(p.z-hz)>1.9){
+    var curRoom=null;
+    HOTEL_ROOMS.forEach(function(r){
+      if(Math.abs(r.y-p.y)<1.2&&Math.abs(p.x-r.x)<4.4&&
+         Math.sign(p.z-hz)===r.side)curRoom=r;
+    });
+    if(curRoom)pts.push({x:curRoom.doorX,z:curRoom.doorZ+curRoom.side*0.9},
+      {x:curRoom.doorX,z:hz});
+    else pts.push({x:clamp(p.x,hx-13,hx+10),z:hz});
+  }
   function up1(){
     pts.push({x:hx+9.8,z:hz+4.6},{x:hx+12.18,z:hz+4.6},
       {x:hx+12.18,z:hz-5.45},{x:hx+10.6,z:hz-5.45},{x:hx+10.6,z:hz});
@@ -4756,7 +4979,16 @@ function hotelPathTo(npc,tx,tz,ty){
   if(fromFloor<=1&&toFloor===2)up2();
   if(fromFloor===2&&toFloor<=1)down2();
   if(fromFloor>=1&&toFloor===0)down1();
-  if(toFloor>0)pts.push({x:tx,z:hz});
+  if(toFloor>0){
+    var destRoom=null;
+    HOTEL_ROOMS.forEach(function(r){
+      if(Math.abs(r.y-(ty||0))<0.1&&Math.abs(tx-r.x)<4.4&&
+         Math.sign(tz-hz)===r.side&&Math.abs(tz-hz)>1.9)destRoom=r;
+    });
+    if(destRoom)pts.push({x:destRoom.doorX,z:hz},
+      {x:destRoom.doorX,z:destRoom.doorZ+destRoom.side*0.9});
+    else pts.push({x:tx,z:hz});
+  }
   pts.push({x:tx,z:tz});
   return pts;
 }
@@ -4795,8 +5027,8 @@ function hotelCompanionCandidates(){
 function hotelCheckIn(companion){
   var price=companion?HOTEL_TWIN:HOTEL_SINGLE;
   if(S.money<price){
-    showDialogue([{name:"結衣さん",text:"申し訳ありません。"+(companion?"ツイン":"シングル")+
-      "は1泊"+fmtMoney(price)+"です。お金が足りないようです。"}]);
+    showDialogue([{name:"結衣さん",text:"申し訳ございません。"+(companion?"ツイン":"シングル")+
+      "は1泊"+fmtMoney(price)+"でございます。お手持ちが足りないようでございます。"}]);
     return;
   }
   var free=HOTEL_ROOMS.filter(function(r){
@@ -4806,7 +5038,7 @@ function hotelCheckIn(companion){
   S.money-=price;
   recordTx(HOTEL_NAME+" 宿泊費（"+room.no+"号室）",-price);
   S.hotelStay={room:room.no,day:S.dayCount,
-    companion:companion?companion.name:null,twin:!!companion};
+    companion:companion?companion.name:null,twin:!!companion,key:true};
   if(companion){
     companion.followUntil=absMin()+(1440-S.gameMin+10*60);
     companion.followBondAt=absMin()+30;
@@ -4816,25 +5048,27 @@ function hotelCheckIn(companion){
     addAffinity(companion,6);
   }
   sfx("quest");
-  toast(room.no+"号室にチェックインした（朝食・大浴場つき）","#e8a0d8");
+  toast(room.no+"号室にチェックインした（鍵を受け取った）","#e8a0d8");
   showDialogue([
-    {name:"結衣さん",text:"ありがとうございます。"+room.no+"号室をご用意しました。"+
-      "大浴場は1階、朝食はレストランで6時からです。チェックアウトは明日10時です。"},
+    {name:"結衣さん",text:"ありがとうございます。"+room.no+"号室をご用意いたしました。"+
+      "こちらがお部屋の鍵でございます。ドアにお近づきいただきますと開錠いたします。"+
+      "大浴場は地下の男湯・女湯でございます。朝食はレストランで6時からでございます。チェックアウトは明日10時でございます。"},
     companion?{name:companion.name,text:"ホテルにお泊まり、楽しみ！　部屋、見に行こう。"}:
       {name:"あなた",text:"（部屋のベッドで眠れる。工事中や旅行気分にぴったりだ）"}]);
   saveGame(false);updateHUD();
 }
 function hotelFrontDeskMenu(){
-  var lines=[{name:"結衣さん",text:"一関ステーションホテルへようこそ。全12室、大浴場とレストランがございます。"}];
+  var lines=[{name:"結衣さん",text:"いらっしゃいませ。一関ステーションホテルへようこそ。全12室、大浴場とレストランがございます。"}];
   if(hotelStayValid()){
     var room=hotelRoomByNo(S.hotelStay.room);
-    lines.push({name:"結衣さん",text:"お客様は"+S.hotelStay.room+"号室にご宿泊中です"+
+    lines.push({name:"結衣さん",text:"お客様は"+S.hotelStay.room+"号室にご宿泊中でございます"+
       (S.hotelStay.companion?"（"+S.hotelStay.companion+"様とツイン）":"")+
-      "。チェックアウトは明日10時、朝食と大浴場は料金に含まれています。"});
+      "。お部屋の鍵はお持ちですね。ドアにお近づきいただきますと開錠いたします。"+
+      "チェックアウトは明日10時、朝食と大浴場は料金に含まれております。"});
   }
   if(homeUnderConstruction())
-    lines.push({name:"結衣さん",text:"ご自宅の改装工事中ですね。完成は"+
-      homeRenoState().untilDay+"日目と伺っています。それまでゆっくりお過ごしください。"});
+    lines.push({name:"結衣さん",text:"ご自宅の改装工事中でいらっしゃいますね。完成は"+
+      homeRenoState().untilDay+"日目と伺っております。それまでどうぞごゆっくりお過ごしくださいませ。"});
   var choices=[];
   if(!hotelStayValid()){
     choices.push({label:"シングルに泊まる（1泊"+fmtMoney(HOTEL_SINGLE)+"・朝食・大浴場つき）",
@@ -4846,7 +5080,7 @@ function hotelFrontDeskMenu(){
   }else{
     choices.push({label:"チェックアウトする",action:function(){
       S.hotelStay=null;saveGame(false);
-      showDialogue([{name:"結衣さん",text:"ありがとうございました。またのご利用をお待ちしています。"}]);
+      showDialogue([{name:"結衣さん",text:"鍵のご返却、ありがとうございます。またのご利用を心よりお待ち申し上げております。"}]);
     }});
   }
   choices.push({label:"やめる",action:null});
@@ -4855,7 +5089,14 @@ function hotelFrontDeskMenu(){
 function hotelInteract(id){
   if(S.sleeping||S.dialogue)return;
   if(id==="front"){hotelFrontDeskMenu();return}
-  if(id==="bath"){
+  if(id==="bathM"||id==="bathF"){
+    var bathGender=id==="bathM"?"male":"female";
+    var bathLabel=id==="bathM"?"男湯":"女湯";
+    if(S.gender&&S.gender!==bathGender){
+      showDialogue([{name:"大浴場",text:"こちらは"+bathLabel+
+        "です。性別に合った湯にお入りくださいませ。"}]);
+      return;
+    }
     var waitBath=360-(absMin()-S.homeBathAt);
     if(waitBath>0){
       showDialogue([{name:"大浴場",text:"さっき入ったばかりだ。あと約"+Math.ceil(waitBath/60)+"時間あけてからにしよう。"}]);
@@ -4867,11 +5108,11 @@ function hotelInteract(id){
       return;
     }
     if(fee){S.money-=fee;recordTx("ホテル大浴場（日帰り）",-fee)}
-    S.homeBathAt=absMin();advanceGameTime(40);
+    S.homeBathAt=absMin();recordBath();advanceGameTime(40);
     S.hp=clamp(S.hp+40,0,100);S.stamina=S.maxStamina;S.exhausted=false;changeCondition(7);
     if(S.health)S.health.rainMin*=0.3;
     $("stFill").classList.remove("exhausted");updateHUD();sfx("pickup");
-    showDialogue([{name:"大浴場",text:"広い湯船でゆっくり温まった。疲れが取れてHPとスタミナが回復した（今は"+clockText()+"）。"}]);
+    showDialogue([{name:"大浴場（"+bathLabel+"）",text:"地下の広い湯船でゆっくり温まった。疲れが取れてHPとスタミナが回復した（今は"+clockText()+"）。"}]);
     return;
   }
   if(id==="restaurant"){
@@ -4879,16 +5120,34 @@ function hotelInteract(id){
     var included=hotelStayValid()&&h>=6&&h<10;
     var price2=included?0:900;
     showDialogue([{name:"大輔さん",text:included?
-      "おはようございます。朝食バイキングは宿泊料金に含まれていますよ。":
-      "レストランへようこそ。食事は"+fmtMoney(price2)+"です。"}],null,[
+      "おはようございます。朝食バイキングは宿泊料金に含まれております。どうぞごゆっくりお召し上がりくださいませ。":
+      "いらっしゃいませ。レストランへようこそ。お食事は"+fmtMoney(price2)+"でございます。"}],null,[
       {label:included?"朝食バイキングを食べる（宿泊者無料）":"食事する（"+fmtMoney(price2)+"）",
        action:function(){
         if(S.money<price2){toast("お金が足りない","#ff8a7a");return}
         if(price2){S.money-=price2;recordTx("ホテルレストラン",-price2)}
-        advanceGameTime(30);records().mealsEaten++;checkTitleUps();
+        /* 空いている椅子に座って食事する */
+        var hx2=HOTEL_POS.x,hz2=HOTEL_POS.z;
+        var chairSpots=[[1.95,3.2,Math.PI/2],[4.65,3.2,Math.PI/2],
+          [1.95,5.6,Math.PI/2],[4.65,5.6,Math.PI/2],
+          [3.2,1.95,0],[5.9,1.95,0]];
+        var freeChair=chairSpots[0];
+        for(var ci2=0;ci2<chairSpots.length;ci2++){
+          var cx2=hx2+chairSpots[ci2][0],cz2=hz2+chairSpots[ci2][1];
+          var taken=npcs.some(function(nn){
+            return nn.group&&nn.group.visible&&
+              Math.hypot(nn.group.position.x-cx2,nn.group.position.z-cz2)<0.9;
+          });
+          if(!taken){freeChair=chairSpots[ci2];break}
+        }
+        var pp2=player.group.position;
+        pp2.x=hx2+freeChair[0];pp2.z=hz2+freeChair[1];pp2.y=0;
+        player.heading=freeChair[2];player.group.rotation.y=player.heading;
+        S.seated=true;
+        recordMeal();advanceGameTime(30);records().mealsEaten++;checkTitleUps();
         S.hp=clamp(S.hp+45,0,100);S.stamina=clamp(S.stamina+40,0,S.maxStamina);
         changeCondition(4);sfx("pickup");updateHUD();
-        showDialogue([{name:"あなた",text:"（ホテルの食事、美味しかった。HPとスタミナが回復した）"}]);
+        showDialogue([{name:"あなた",text:"（席に座ってゆっくり食事した。ホテルの食事、美味しかった。HPとスタミナが回復した。移動すると立ち上がる）"}]);
       }},
       {label:"やめる",action:null}]);
     return;
@@ -4898,8 +5157,8 @@ function hotelInteract(id){
     if(!hotelStayValid()||S.hotelStay.room!==no){
       var guest=hotelGuestForRoom(no);
       showDialogue([{name:no+"号室",text:guest?
-        "宿泊客（"+guest.name+"）の部屋だ。勝手に入ってはいけない。":
-        "空室だ。泊まるならフロントでチェックインしよう。"}]);
+        "鍵がかかっている。宿泊客（"+guest.name+"）の部屋だ。":
+        "鍵がかかっている。泊まるならフロントでチェックインして鍵を受け取ろう。"}]);
       return;
     }
     var companion=S.hotelStay.companion?npcByName(S.hotelStay.companion):null;
@@ -4933,6 +5192,755 @@ function hotelInteract(id){
       "今は"+S.dayCount+"日目 "+clockText()+"。どうする？"}],null,choices);
   }
 }
+
+/* 客室ドア：普段は閉まって鍵がかかっている。鍵を持つ人（自分の部屋の
+   プレイヤーと同行者、その部屋の宿泊客、工事中の同居人）が近づくと開き、
+   離れると閉まる */
+function updateHotelDoors(dt){
+  if(!anim.hotelDoors||!anim.hotelDoors.length)return;
+  var pp=(typeof player!=="undefined"&&player&&player.group)?
+    player.group.position:null;
+  anim.hotelDoors.forEach(function(d){
+    function near(p){
+      return !!(p&&Math.abs(p.y-d.y)<1.2&&
+        Math.hypot(p.x-d.x,p.z-d.z)<2.6);
+    }
+    var mine=hotelStayValid()&&S.hotelStay.room===d.no;
+    var want=false;
+    if(mine&&near(pp))want=true;
+    /* 部屋の中にいる人は、宿泊期限を過ぎていても外へ出られる */
+    if(!want&&pp&&near(pp)){
+      var rm=hotelRoomByNo(d.no);
+      if(rm&&Math.abs(pp.y-rm.y)<1.2&&Math.abs(pp.x-rm.x)<4.4&&
+         Math.sign(pp.z-HOTEL_POS.z)===rm.side&&
+         Math.abs(pp.z-HOTEL_POS.z)>1.9)want=true;
+    }
+    if(!want&&mine&&S.hotelStay.companion){
+      var comp=npcByName(S.hotelStay.companion);
+      if(comp&&comp.group&&near(comp.group.position))want=true;
+    }
+    if(!want){
+      var guest=hotelGuestForRoom(d.no);
+      if(guest&&guest.group&&near(guest.group.position))want=true;
+    }
+    if(!want&&d.no===301&&homeUnderConstruction()){
+      for(var i=0;i<npcs.length;i++)
+        if((isHousemate(npcs[i])||S.spouse===npcs[i].name)&&
+           npcs[i].group&&near(npcs[i].group.position)){want=true;break}
+    }
+    var target=want?1:0;
+    if(d.open<target)d.open=Math.min(target,d.open+dt*2.4);
+    else if(d.open>target)d.open=Math.max(target,d.open-dt*1.7);
+    d.hinge.rotation.y=-d.side*1.85*d.open;
+    d.col.off=d.open>0.55;
+    if(want&&mine&&near(pp)&&!d.announced){
+      d.announced=true;sfx("pickup");
+      toast("鍵で"+d.no+"号室のドアを開けた","#e8a0d8");
+    }
+    if(!want)d.announced=false;
+  });
+}
+
+/* 閉店中の店は扉を閉める。営業中・プレイヤーが中にいるときは開く */
+function updateShopDoors(dt){
+  if(!anim.shopDoors||!anim.shopDoors.length)return;
+  anim.shopDoors.forEach(function(d){
+    var want=(isShopOpen(d.name)||(S.inside&&S.inside===d.interior))?1:0;
+    if(d.open<want)d.open=Math.min(want,d.open+dt*2.0);
+    else if(d.open>want)d.open=Math.max(want,d.open-dt*2.0);
+    d.parts.forEach(function(pt){
+      pt.m.position.x=pt.cx+(pt.ox-pt.cx)*d.open;
+      pt.m.position.z=pt.cz+(pt.oz-pt.cz)*d.open;
+      pt.m.rotation.y=pt.or*d.open;
+    });
+  });
+}
+
+/* 地下大浴場の入口：性別が合う人だけ通れる */
+function updateBathGates(dt){
+  if(!anim.bathGates||!anim.bathGates.length)return;
+  var pp=(typeof player!=="undefined"&&player&&player.group)?
+    player.group.position:null;
+  anim.bathGates.forEach(function(g){
+    var open=false;
+    if(pp&&Math.abs(pp.y-g.y)<1.2&&Math.hypot(pp.x-g.x,pp.z-g.z)<2.4&&
+       (!S.gender||S.gender===g.gender))open=true;
+    if(!open){
+      for(var i=0;i<npcs.length;i++){
+        var n=npcs[i];
+        if(!n.inside||!n.inside.hotel||!n.group)continue;
+        var np=n.group.position;
+        if(Math.abs(np.y-g.y)<1.2&&Math.hypot(np.x-g.x,np.z-g.z)<2.4&&
+           npcGender(n)===g.gender){open=true;break}
+      }
+    }
+    g.col.off=open;
+    if(!open&&pp&&Math.abs(pp.y-g.y)<1.2&&
+       Math.hypot(pp.x-g.x,pp.z-g.z)<1.9&&S.gender&&S.gender!==g.gender&&
+       !g.announced){
+      g.announced=true;
+      toast("こちらは"+g.label+"です。入れません","#ffb03a");sfx("talk");
+    }
+    if(!pp||Math.hypot(pp.x-g.x,pp.z-g.z)>=2.6)g.announced=false;
+  });
+}
+
+/* ============================== ゲームセンター ピクセル屋 ==============================
+   旧ゲームショップを改装。1階は子供も大人も楽しめるゲームセンター、
+   2階は暗くて大人な雰囲気のブラックジャック専用フロア。
+   各種ゲーム1回100円、景品は回復と食べ物、1日5回まで（全ゲーム合計）。 */
+var arcadePoints=[];
+function buildArcadeInterior(x,z){
+  arcadePoints=[];
+  var ax=x,az=z;
+  function awall(wx,wz,w,d,y,h,color){
+    box(w,h||3.2,d,mat(color||0xf6f0e4,0.95),wx,(y||0)+(h||3.2)/2,wz);
+    addCollider(wx,wz,w,d,h||3.2,y||0);
+    addCamBox(wx,wz,w,d,y||0,(y||0)+(h||3.2));
+  }
+  /* ---------- 1階：明るいゲームセンター ---------- */
+  plane(15.4,12.4,mat(0x2b3a6a,1),ax,0.09,az);                    // 紺のカーペット
+  for(var ci=0;ci<26;ci++)                                        // カーペットの星模様
+    plane(0.42,0.42,mat([0xffd23f,0xff6a9a,0x4fd2e8,0x7ee787][ci%4],1),
+      ax-7+((ci*37)%140)/10,0.1,az-5.6+((ci*53)%112)/10);
+  /* 天井のライトとガーランド */
+  var lampM=new THREE.MeshStandardMaterial({color:0xfff6da,
+    emissive:0xffeec0,emissiveIntensity:1.5,roughness:0.4});
+  [[-4,-3],[0,-3],[4,-3],[-4,2],[0,2],[4,2]].forEach(function(lp){
+    box(2.2,0.08,0.7,lampM,ax+lp[0],3.05,az+lp[1],worldGroup,false);
+  });
+  for(var gi=0;gi<12;gi++){
+    var gx=ax-6.6+gi*1.2,gz=az+0.5;
+    box(0.55,0.7,0.04,mat([0xc1272d,0xf2b03a,0x2e8b6a,0x2b6cb0,0xff6a9a][gi%5],0.9),
+      gx,2.72-Math.sin(gi/11*Math.PI)*0.28,gz);
+  }
+  signPlane("ゲームセンター",6.4,1.15,"#26313c","#ffd23f",ax+1,2.62,az-6.24,0);
+  signPlane("1回100円・1日5回まで　景品は回復と食べ物",7.6,0.8,"#c1272d","#ffffff",
+    ax+1,1.72,az-6.24,0);
+  signPlane("2階 ブラックジャック（大人のフロア）↑",6.8,0.85,"#07271e","#ffe9a8",
+    ax-6.1,2.3,az+5.9,Math.PI);
+  /* 筐体（南壁沿い） */
+  var cabinets=[
+    {id:"crane",name:"クレーンゲーム",color:0xff6a9a,screen:0xffd7e8},
+    {id:"racing",name:"レーシング",color:0xc1272d,screen:0x8fd4e8},
+    {id:"rhythm",name:"リズムゲーム",color:0x7a4a9a,screen:0xd7c2ff},
+    {id:"shooting",name:"シューティング",color:0x2e8b6a,screen:0xb8f0c8},
+    {id:"slot",name:"スロット",color:0xf2b03a,screen:0xffe9a8}];
+  cabinets.forEach(function(cab,i){
+    var cx=ax-3.6+i*2.55,cz=az+5.55;
+    box(1.7,2.05,0.95,mat(cab.color,0.7),cx,1.03,cz);
+    addCollider(cx,cz,1.7,0.95,2.05,0);addCamBox(cx,cz,1.7,0.95,0,2.05);
+    var scr=new THREE.MeshStandardMaterial({color:cab.screen,
+      emissive:cab.screen,emissiveIntensity:0.85,roughness:0.3});
+    box(1.35,0.95,0.06,scr,cx,1.42,cz-0.5,worldGroup,false);
+    box(1.5,0.34,0.08,mat(0x26313c,0.8),cx,2.22,cz-0.42);
+    signPlane(cab.name,1.55,0.36,"#26313c","#ffe9a8",cx,2.22,cz-0.48,Math.PI);
+    box(1.3,0.09,0.42,mat(0x333c46,0.8),cx,0.82,cz-0.62);          // 操作台
+    cyl(0.035,0.035,0.22,mat(0x1c2430,0.6),cx-0.32,0.97,cz-0.62,worldGroup,8);
+    var ball=new THREE.Mesh(new THREE.SphereGeometry(0.085,12,10),mat(0xc1272d,0.4));
+    ball.position.set(cx-0.32,1.12,cz-0.62);worldGroup.add(ball);
+    [0.08,0.34].forEach(function(dx,bi){
+      cyl(0.075,0.075,0.05,mat(bi?0x2b6cb0:0xf2b03a,0.5),cx+dx,0.9,cz-0.62,worldGroup,12);
+    });
+    cyl(0.3,0.34,0.55,mat(0x8b6a48,0.9),cx,0.28,cz-1.35,worldGroup,14); // 椅子
+    arcadePoints.push({id:cab.id,x:cx,z:cz-1.7,y:0,
+      label:cab.name+"で遊ぶ（100円）"});
+  });
+  /* クレーンの中の景品（ガラス越しのぬいぐるみ風） */
+  [-3.0,-2.4,-1.8].forEach(function(dx,i){
+    var plush=new THREE.Mesh(new THREE.SphereGeometry(0.24,14,12),
+      mat([0xffb3d1,0xb3e0ff,0xfff0b3][i],0.95));
+    plush.position.set(ax+dx,0.62,az+5.35);worldGroup.add(plush);
+    var ear=new THREE.Mesh(new THREE.SphereGeometry(0.1,10,8),mat(0xffffff,0.95));
+    ear.position.set(ax+dx-0.14,0.86,az+5.35);worldGroup.add(ear);
+  });
+  /* エアホッケー台（中央） */
+  box(3.6,0.85,1.9,mat(0x2b6cb0,0.7),ax+0.6,0.43,az+0.6);
+  plane(3.35,1.65,mat(0xeaf6ff,0.35),ax+0.6,0.87,az+0.6);
+  box(0.06,0.05,1.65,mat(0xc1272d,0.7),ax+0.6,0.89,az+0.6,worldGroup,false);
+  addCollider(ax+0.6,az+0.6,3.6,1.9,0.9,0);
+  arcadePoints.push({id:"hockey",x:ax+0.6,z:az+2.3,y:0,label:"エアホッケーで遊ぶ（100円）"});
+  /* 景品カウンター（東）＋景品棚 */
+  furn(ax+5.5,az+1.6,3.2,1.1,1.05,0x6a4a34);
+  box(3.3,0.09,1.25,mat(0xd8b98a,0.7),ax+5.5,1.1,az+1.6);
+  [0,1,2].forEach(function(si){
+    box(3.4,0.08,0.5,mat(0x8b6a48,0.9),ax+5.5,1.35+si*0.62,az+3.1);
+    for(var pi=0;pi<5;pi++)
+      box(0.42,0.42,0.42,mat([0xff6a9a,0xf2b03a,0x7ee787,0x4fd2e8,0xffb03a][(pi+si)%5],0.85),
+        ax+4.3+pi*0.62,1.6+si*0.62,az+3.1);
+  });
+  signPlane("景品交換",2.2,0.6,"#6a4a34","#ffe9a8",ax+5.5,2.85,az+3.32,Math.PI);
+  arcadePoints.push({id:"prize",x:ax+5.5,z:az+0.2,y:0,label:"景品とルールの説明を聞く"});
+  /* プリクラ・両替機・自販機・子供コーナー */
+  box(1.5,2.2,1.1,mat(0xff8fb8,0.8),ax+6.9,1.1,az-4.6);
+  addCollider(ax+6.9,az-4.6,1.5,1.1,2.2,0);
+  signPlane("プリクラ",1.3,0.45,"#c1275a","#ffffff",ax+6.9,2.0,az-5.17,Math.PI);
+  box(0.8,1.5,0.55,mat(0x9aa4a8,0.5,0.5),ax+4.9,0.75,az-5.9);
+  addCollider(ax+4.9,az-5.9,0.8,0.55,1.5,0);
+  signPlane("両替",0.7,0.4,"#26313c","#ffffff",ax+4.9,1.32,az-6.19,Math.PI);
+  vendingMachine(ax+6.9,az-1.8,Math.PI,0x2b6cb0);
+  plane(3.4,2.6,mat(0xffe3ec,1),ax-1.2,0.1,az-4.4);
+  [[-2.2,-4.9,0xff6a9a],[-0.4,-4.0,0x4fd2e8],[-1.4,-3.7,0xffd23f]].forEach(function(bp){
+    var b=new THREE.Mesh(new THREE.SphereGeometry(0.42,14,12),mat(bp[2],0.9));
+    b.position.set(ax+bp[0],0.42,az+bp[1]);worldGroup.add(b);
+    addCollider(ax+bp[0],az+bp[1],0.8,0.8,0.85,0);
+  });
+  signPlane("キッズコーナー",2.6,0.6,"#ff8fb8","#ffffff",ax-1.2,2.2,az-6.24,0);
+  /* ---------- 階段（西側・南から北へ） ---------- */
+  for(var st=0;st<16;st++)
+    box(2.5,0.16,0.52,mat(0x8b6a48,0.85),ax-6.2,0.12+st*0.2,az+5.75-st*0.47);
+  box(0.1,1.0,7.6,mat(0x6a4a34,0.9),ax-4.85,1.5,az+2.2);           // 階段脇の壁
+  addCollider(ax-4.85,az+2.2,0.18,7.6,3.2,0);
+  addCamBox(ax-4.85,az+2.2,0.18,7.6,0,3.2);
+  /* 2階の床（階段の吹き抜けを空ける） */
+  box(12.9,0.18,12.9,mat(0x3a2e3a,0.95),ax+1.45,3.11,az);
+  box(2.9,0.18,5.0,mat(0x3a2e3a,0.95),ax-6.45,3.11,az-4.0);
+  /* 吹き抜けの手すり（2階） */
+  box(0.1,0.95,7.6,mat(0xc9a24a,0.5,0.6),ax-4.85,3.68,az+2.2);
+  addCollider(ax-4.85,az+2.2,0.18,7.6,1.0,3.2);
+  /* ---------- 2階：暗くて大人なブラックジャック ---------- */
+  var by=3.2;
+  plane(15.4,12.4,mat(0x241a2e,1),ax,by+0.06,az);
+  plane(7.5,5.2,mat(0x4a1f2e,1),ax+0.6,by+0.08,az-0.4);            // 深紅の絨毯
+  /* 暗い壁パネル（四方） */
+  awall(ax,az-6.32,15.6,0.16,by,3.2,0x1e2430);
+  awall(ax,az+6.32,15.6,0.16,by,3.2,0x1e2430);
+  awall(ax+7.72,az,0.16,12.8,by,3.2,0x232a38);
+  awall(ax-7.72,az-4.0,0.16,4.8,by,3.2,0x232a38);
+  signPlane("BLACKJACK PAYS 3 TO 2",7.8,0.95,"#07271e","#ffe9a8",ax+0.6,by+2.55,az-6.22,0);
+  signPlane("ディーラーは17でスタンド（ソフト17含む）",7.8,0.7,"#26313c","#ffffff",
+    ax+0.6,by+1.72,az-6.22,0);
+  /* ペンダントライト（低く暖かい光） */
+  var pendM=new THREE.MeshStandardMaterial({color:0xffd98a,
+    emissive:0xffb85c,emissiveIntensity:1.7,roughness:0.35});
+  [[-3.5,-2.5],[0.6,-2.5],[4.7,-2.5],[-3.5,2.5],[4.7,2.5]].forEach(function(lp){
+    cyl(0.03,0.03,0.9,mat(0x1c2430,0.7),ax+lp[0],by+2.95,az+lp[1],worldGroup,6);
+    var shade=new THREE.Mesh(new THREE.ConeGeometry(0.52,0.45,18,1,true),
+      mat(0x26313c,0.6,0.4));
+    shade.position.set(ax+lp[0],by+2.42,az+lp[1]);worldGroup.add(shade);
+    var bulb=new THREE.Mesh(new THREE.SphereGeometry(0.16,12,10),pendM);
+    bulb.position.set(ax+lp[0],by+2.28,az+lp[1]);worldGroup.add(bulb);
+  });
+  /* ブラックジャックテーブル（緑のフェルト・縁・コイン・トランプ） */
+  var tx=ax+0.6,tz=az-0.6;
+  cyl(2.15,2.3,0.16,mat(0x6a4a34,0.7),tx,by+0.92,tz,worldGroup,28);
+  cyl(1.95,1.95,0.07,new THREE.MeshStandardMaterial({color:0x0e6a44,roughness:0.95}),
+    tx,by+1.02,tz,worldGroup,28);
+  cyl(0.32,0.5,0.85,mat(0x4a3524,0.85),tx,by+0.43,tz,worldGroup,14);
+  addCollider(tx,tz,4.1,4.1,1.05,by);
+  addCamCyl(tx,tz,2.3,by,by+1.1);
+  /* 卓上のコインの山 */
+  [[-1.1,-0.5,0xc1272d,5],[-0.75,-0.85,0x2b6cb0,4],[1.15,-0.6,0x26313c,3],
+   [0.9,0.75,0xf2b03a,4]].forEach(function(cs){
+    for(var k=0;k<cs[3];k++)
+      cyl(0.17,0.17,0.045,mat(cs[2],0.45,0.3),tx+cs[0],by+1.08+k*0.047,tz+cs[1],worldGroup,16);
+  });
+  /* 卓上のトランプ */
+  [[-0.45,0.25,0.3],[0.05,0.4,-0.2],[0.55,0.22,0.15],[-0.2,-0.95,0.1],[0.35,-0.9,-0.25]
+  ].forEach(function(cd,i){
+    var card=box(0.42,0.02,0.6,mat(i===4?0x7a2e4a:0xfffdf4,0.6),
+      tx+cd[0],by+1.07,tz+cd[1],worldGroup,false);
+    card.rotation.y=cd[2];
+  });
+  /* 席（椅子4脚） */
+  [-1.35,-0.45,0.45,1.35].forEach(function(dx){
+    box(0.62,0.55,0.62,mat(0x4a1f2e,0.9),tx+dx,by+0.28,tz+2.55);
+    box(0.62,0.8,0.14,mat(0x3a1824,0.9),tx+dx,by+0.85,tz+2.86);
+  });
+  arcadePoints.push({id:"blackjack",x:tx,z:tz+2.1,y:by,
+    label:"ブラックジャックで遊ぶ（100円・ヒット／スタンド）"});
+  /* バーカウンターとボトル棚（東） */
+  box(1.1,1.12,5.6,mat(0x2e2438,0.85),ax+6.6,by+0.56,az+1.2);
+  addCollider(ax+6.6,az+1.2,1.1,5.6,1.12,by);
+  box(1.25,0.09,5.8,mat(0xc9a24a,0.5,0.5),ax+6.6,by+1.16,az+1.2);
+  [0,1].forEach(function(si){
+    box(0.45,0.07,5.2,mat(0x4a3524,0.9),ax+7.35,by+1.7+si*0.75,az+1.2);
+    for(var bi2=0;bi2<8;bi2++)
+      cyl(0.09,0.11,0.52,mat([0x2e8b6a,0xc1272d,0xf2b03a,0x2b6cb0][(bi2+si)%4],0.3,0.2),
+        ax+7.35,by+1.99+si*0.75,az-0.9+bi2*0.6,worldGroup,10);
+  });
+  signPlane("BAR",1.6,0.6,"#1e2430","#ffd98a",ax+7.6,by+2.8,az+1.2,-Math.PI/2);
+  /* ソファとローテーブル（南西） */
+  box(3.2,0.75,1.15,mat(0x33244a,0.95),ax-1.8,by+0.38,az+5.2);
+  box(3.2,0.95,0.3,mat(0x2a1e3e,0.95),ax-1.8,by+0.8,az+5.72);
+  addCollider(ax-1.8,az+5.2,3.2,1.3,0.95,by);
+  box(1.9,0.42,0.95,mat(0x1e2430,0.85),ax-1.8,by+0.21,az+3.9);
+  addCollider(ax-1.8,az+3.9,1.9,0.95,0.45,by);
+  /* カーテン（北壁） */
+  [-5.6,6.8].forEach(function(dx){
+    box(1.7,3.0,0.22,mat(0x4a1f2e,1),ax+dx,by+1.6,az-6.1);
+  });
+}
+
+/* ---------- 共通：料金・回数・景品 ---------- */
+var ARCADE_FEE=100,ARCADE_DAY_LIMIT=5;
+function arcadePlaysToday(){return dailyValue("arcadeDay","arcadePlays")}
+function arcadeLeftToday(){return Math.max(0,ARCADE_DAY_LIMIT-arcadePlaysToday())}
+function arcadePay(gameName){
+  if(arcadeLeftToday()<=0){
+    showDialogue([{name:"店員・れおさん",text:"今日はもう"+ARCADE_DAY_LIMIT+
+      "回遊んだね。ゲームは1日"+ARCADE_DAY_LIMIT+"回まで。また明日来てね！"}]);
+    return false;
+  }
+  if(S.money<ARCADE_FEE){
+    showDialogue([{name:gameName,text:"1回"+fmtMoney(ARCADE_FEE)+"です。お金が足りない。"}]);
+    return false;
+  }
+  S.money-=ARCADE_FEE;recordTx("ゲームセンター："+gameName,-ARCADE_FEE);
+  addDaily("arcadeDay","arcadePlays",1);
+  advanceGameTime(10);updateHUD();
+  return true;
+}
+function arcadePrize(tier){
+  /* tier: 3=大当たり 2=当たり 1=小当たり 0=はずれ（景品は回復と食べ物） */
+  var pools={3:[["bento","juice"],["applepie","sports"],["bento","apple"]],
+    2:[["onigiri"],["bread"],["applepie"],["tunamayo"]],
+    1:[["tea"],["apple"],["water"],["bar"]],0:[]};
+  var items=pools[tier]&&pools[tier].length?
+    pools[tier][Math.floor(Math.random()*pools[tier].length)]:[];
+  items.forEach(function(k){S.inventory[k]=(S.inventory[k]||0)+1});
+  if(tier>=3){
+    S.hp=clamp(S.hp+35,0,100);
+    S.stamina=clamp(S.stamina+45,0,S.maxStamina);changeCondition(3);
+  }else if(tier===2){S.hp=clamp(S.hp+12,0,100)}
+  updateHUD();sfx(tier>=2?"quest":"pickup");
+  return items.map(function(k){return ITEMS[k].name}).join("と");
+}
+function arcadeResult(gameName,tier,text){
+  var prize=arcadePrize(tier);
+  var head=tier>=3?"大当たり！":tier===2?"当たり！":tier===1?"小当たり":"はずれ…";
+  showDialogue([{name:gameName,text:head+" "+text+
+    (prize?"\n景品："+prize+"を受け取った（持ち物に入っている）。":"")+
+    "\n（今日あと"+arcadeLeftToday()+"回遊べる）"}]);
+}
+function arcadeInteract(id){
+  if(S.sleeping||S.dialogue)return;
+  if(id==="prize"){
+    showDialogue([{name:"店員・れおさん",text:
+      "いらっしゃい！　ここは年中無休・24時間営業のゲームセンターだよ。\n"+
+      "1階はクレーン・レーシング・リズム・シューティング・スロット・エアホッケー。"+
+      "2階は暗くて大人な雰囲気のブラックジャック専用フロアだよ。\n"+
+      "どのゲームも1回100円、景品は回復と食べ物。遊べるのは全部合わせて1日5回まで。"+
+      "今日はあと"+arcadeLeftToday()+"回遊べるよ。"}]);
+    return;
+  }
+  if(id==="blackjack"){openBlackjack();return}
+  var names={crane:"クレーンゲーム",racing:"レーシング",rhythm:"リズムゲーム",
+    shooting:"シューティング",slot:"スロット",hockey:"エアホッケー"};
+  var name=names[id]||"ゲーム";
+  showDialogue([{name:name,text:name+"（1回100円・今日あと"+arcadeLeftToday()+
+    "回）。景品は回復と食べ物だよ。遊ぶ？"}],null,[
+    {label:"100円で遊ぶ",action:function(){arcadePlay(id,name)}},
+    {label:"やめる",action:null}]);
+}
+function arcadePlay(id,name){
+  if(!arcadePay(name))return;
+  if(id==="crane"){
+    var pos=Math.floor(Math.random()*3);
+    showDialogue([{name:name,text:"景品が3つ並んでいる。アームをどこに落とす？"}],null,
+      ["左","真ん中","右"].map(function(lbl,i){
+        return{label:lbl,action:function(){
+          if(i===pos)arcadeResult(name,Math.random()<0.35?3:2,"アームが景品をしっかりつかんだ！");
+          else if(Math.abs(i-pos)===1)arcadeResult(name,1,"惜しい！　景品が転がって小さな景品が落ちた。");
+          else arcadeResult(name,0,"アームが空を切った…");
+        }};
+      }));
+  }else if(id==="racing"){
+    showDialogue([{name:name,text:"最終コーナー！　どう走る？"}],null,[
+      {label:"インを攻める",action:function(){
+        var r=Math.random();
+        arcadeResult(name,r<0.42?3:r<0.72?2:0,
+          r<0.72?"見事なオーバーテイクで優勝！":"攻めすぎてスピンしてしまった…");}},
+      {label:"安全に走る",action:function(){
+        var r=Math.random();
+        arcadeResult(name,r<0.55?2:r<0.85?1:0,
+          r<0.85?"安定した走りで表彰台！":"後ろから抜かれてしまった…");}}]);
+  }else if(id==="rhythm"){
+    var seq=[],notes=["♪","♫","♬","♩"];
+    for(var i=0;i<3;i++)seq.push(Math.floor(Math.random()*4));
+    var step=0;
+    (function ask(){
+      if(step>=3){arcadeResult(name,Math.random()<0.4?3:2,"フルコンボ！　会場が沸いた！");return}
+      showDialogue([{name:name,text:"お手本："+seq.map(function(n){return notes[n]}).join(" ")+
+        "\n"+(step+1)+"つ目の音は？"}],null,
+        notes.map(function(nt,ni){
+          return{label:nt,action:function(){
+            if(ni===seq[step]){step++;ask()}
+            else arcadeResult(name,step>=2?1:0,"リズムがずれてしまった…");
+          }};
+        }));
+    })();
+  }else if(id==="shooting"){
+    var target=Math.floor(Math.random()*3);
+    showDialogue([{name:name,text:"的が3つの窓のどこかに出る。どこを狙う？"}],null,
+      ["左の窓","真ん中の窓","右の窓"].map(function(lbl,i){
+        return{label:lbl,action:function(){
+          if(i===target)arcadeResult(name,Math.random()<0.4?3:2,"ど真ん中に命中！");
+          else if(Math.abs(i-target)===1)arcadeResult(name,1,"かすった！　小さな景品ゲット。");
+          else arcadeResult(name,0,"外れてしまった…");
+        }};
+      }));
+  }else if(id==="slot"){
+    var syms=["🍎","🍒","⭐","🔔","💎"];
+    var reels=[0,0,0].map(function(){
+      return syms[Math.floor(Math.random()*syms.length)]});
+    var same=reels[0]===reels[1]&&reels[1]===reels[2];
+    var pair=reels[0]===reels[1]||reels[1]===reels[2]||reels[0]===reels[2];
+    arcadeResult(name,same?(reels[0]==="💎"?3:2):pair?1:0,
+      "リールは「"+reels.join(" ")+"」だった。");
+  }else if(id==="hockey"){
+    showDialogue([{name:name,text:"相手のスマッシュが来た！　どう返す？"}],null,[
+      {label:"強く打ち返す",action:function(){
+        var r=Math.random();
+        arcadeResult(name,r<0.45?2:r<0.7?1:0,
+          r<0.7?"鋭いシュートが決まった！":"勢い余ってオウンゴール…");}},
+      {label:"フェイントをかける",action:function(){
+        var r=Math.random();
+        arcadeResult(name,r<0.3?3:r<0.6?2:0,
+          r<0.6?"フェイント成功！　相手が空を切った。":"読まれてしまった…");}}]);
+  }
+}
+
+/* ---------- ブラックジャック（2階・本格ルール） ----------
+   調べた一般的なカジノルールで実装：
+   ・J/Q/K=10、A=1または11。21を超えるとバーストで負け
+   ・最初の2枚で21（ブラックジャック）は3対2（1.5倍）の配当
+   ・ディーラーは16以下で必ずヒット、17以上でスタンド（ソフト17でもスタンド=S17）
+   ・ヒット／スタンド／ダブルダウン（最初の2枚・追加100円で1枚だけ）
+   ・スプリット（同じ数字のペア・追加100円。Aのスプリットは各1枚だけ）
+   ・インシュランス（ディーラーの表がAのとき、50円で2対1）
+   ・サレンダー（最初の2枚・賭け金の半分を返して降りる）
+   ・ディーラーの表がAか10点札のときはホールカードを確認（ピーク）し、
+     ブラックジャックならその場で決着（プレイヤーもBJならプッシュ）
+   トランプとコインは画面に実物として表示する。 */
+var BJ={shoe:[],hands:[],active:0,dealer:[],phase:"idle",
+  insurance:0,msg:"",history:[]};
+function bjNewShoe(){
+  var suits=["♠","♥","♦","♣"],ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+  BJ.shoe=[];
+  for(var d=0;d<4;d++)suits.forEach(function(su){
+    ranks.forEach(function(rk){BJ.shoe.push({suit:su,rank:rk})});
+  });
+  for(var i=BJ.shoe.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1)),t=BJ.shoe[i];
+    BJ.shoe[i]=BJ.shoe[j];BJ.shoe[j]=t;
+  }
+}
+function bjDraw(){
+  if(BJ.shoe.length<52)bjNewShoe();
+  return BJ.shoe.pop();
+}
+function bjCardVal(c){return c.rank==="A"?11:["J","Q","K"].indexOf(c.rank)>=0?10:parseInt(c.rank,10)}
+function bjHandValue(cards){
+  var total=0,aces=0;
+  cards.forEach(function(c){total+=bjCardVal(c);if(c.rank==="A")aces++});
+  var soft=false;
+  while(total>21&&aces>0){total-=10;aces--}
+  if(aces>0&&total<=21)soft=true;
+  return{total:total,soft:soft,bust:total>21,
+    blackjack:cards.length===2&&total===21};
+}
+function bjCardHTML(c,hidden){
+  if(hidden)return '<div class="bjCard back"></div>';
+  var red=(c.suit==="♥"||c.suit==="♦")?" red":"";
+  return '<div class="bjCard'+red+'">'+c.rank+'<small>'+c.suit+'</small></div>';
+}
+function bjChipsHTML(){
+  var stacks=[];
+  BJ.hands.forEach(function(h,i){
+    stacks.push({label:"手"+(BJ.hands.length>1?i+1:"")+" "+fmtMoney(h.bet),
+      coins:Math.round(h.bet/100),cls:"c100",val:"100"});
+  });
+  if(BJ.insurance>0)stacks.push({label:"保険 "+fmtMoney(BJ.insurance),
+    coins:1,cls:"c50",val:"50"});
+  if(BJ.phase==="settled"&&BJ.payout>0)
+    stacks.push({label:"配当 "+fmtMoney(BJ.payout),
+      coins:Math.min(8,Math.round(BJ.payout/100)),cls:"c500",val:"払"});
+  if(!stacks.length)return '<span class="bjChipLabel">コインを置いてベットしよう（1回100円）</span>';
+  return stacks.map(function(st){
+    var coins="";
+    for(var i=0;i<Math.max(1,st.coins);i++)
+      coins+='<div class="bjChip '+st.cls+'">'+st.val+'</div>';
+    return '<div class="bjChipStack">'+coins+
+      '<div class="bjChipLabel">'+st.label+'</div></div>';
+  }).join("");
+}
+function bjHint(){
+  var h=BJ.hands[BJ.active];
+  if(!h||BJ.phase!=="player")return"";
+  var v=bjHandValue(h.cards),up=bjCardVal(BJ.dealer[0]);
+  var pair=h.cards.length===2&&bjCardVal(h.cards[0])===bjCardVal(h.cards[1]);
+  if(pair&&(h.cards[0].rank==="A"||v.total===16))return"Aと8のペアは常にスプリットが基本。";
+  if(v.soft)return v.total>=19?"ソフト19以上はスタンドが基本。":
+    v.total===18?(up>=9?"ソフト18対9以上はヒットが基本。":"ソフト18はスタンド／ダブルが基本。"):
+    "ソフト17以下はヒット（ダブルできる場面も）が基本。";
+  if(v.total>=17)return"ハード17以上はスタンドが基本。";
+  if(v.total>=13)return up<=6?"ディーラーが弱い（2〜6）のでスタンドが基本。":
+    "ディーラーが強いのでヒットが基本。";
+  if(v.total===12)return(up===2||up===3||up>=7)?"12対2・3・7以上はヒットが基本。":
+    "12対4〜6はスタンドが基本。";
+  if(v.total===11)return up===11?"11対Aはヒットが基本（S17）。":"11はダブルダウンが基本。";
+  if(v.total===10)return up<=9?"10対9以下はダブルダウンが基本。":"10対10・Aはヒットが基本。";
+  if(v.total===9)return(up>=3&&up<=6)?"9対3〜6はダブルダウンが基本。":"9はヒットが基本。";
+  return"合計が小さいのでヒットが基本。";
+}
+function bjRender(){
+  var e=econState();
+  $("bjSub").innerHTML="1回100円・今日あと<b>"+arcadeLeftToday()+"回</b>／所持金 <b>"+
+    fmtMoney(S.money)+"</b>　シュー残り"+BJ.shoe.length+"枚（4デッキ）";
+  var hideHole=BJ.phase==="player"||BJ.phase==="insurance";
+  $("bjDealerCards").innerHTML=BJ.dealer.map(function(c,i){
+    return bjCardHTML(c,hideHole&&i===1)}).join("");
+  $("bjDealerTotal").textContent=BJ.dealer.length?
+    (hideHole?bjCardVal(BJ.dealer[0])+" + ?":
+      bjHandValue(BJ.dealer).total+(bjHandValue(BJ.dealer).blackjack?"（BJ）":"")):"";
+  $("bjPlayerHands").innerHTML=BJ.hands.map(function(h,i){
+    var v=bjHandValue(h.cards);
+    return '<div class="'+(BJ.phase==="player"&&i===BJ.active?"bjHandActive":"")+
+      '" style="margin-bottom:6px"><div class="bjCards">'+
+      h.cards.map(function(c){return bjCardHTML(c,false)}).join("")+
+      '</div><span class="bjTotal">'+(BJ.hands.length>1?"手"+(i+1)+"：":"")+
+      (v.soft&&v.total!==21?"ソフト":"")+v.total+
+      (v.blackjack?"（ブラックジャック！）":v.bust?"（バースト）":"")+
+      "／ベット"+fmtMoney(h.bet)+(h.doubled?"（ダブル）":"")+
+      (h.surrendered?"（サレンダー）":"")+'</span></div>';
+  }).join("");
+  $("bjPlayerTotal").textContent="";
+  $("bjChips").innerHTML=bjChipsHTML();
+  $("bjMsg").innerHTML=BJ.msg+(BJ.phase==="player"?
+    '<div style="opacity:.85;font-size:12.5px;margin-top:4px">ヒント：'+bjHint()+"</div>":"");
+  $("bjStats").innerHTML="通算 "+(e.bjHands||0)+"戦・"+(e.bjWins||0)+"勝・ブラックジャック"+
+    (e.bjBlackjacks||0)+"回"+
+    (BJ.history.length?"　直近："+BJ.history.slice(-5).join("／"):"");
+  var btns=[];
+  function btn(label,fn,main,disabled){
+    btns.push({label:label,fn:fn,main:main,disabled:disabled});
+  }
+  if(BJ.phase==="idle"||BJ.phase==="settled"){
+    btn("コイン100円を置いて配る",bjDeal,true,arcadeLeftToday()<=0||S.money<100);
+  }else if(BJ.phase==="insurance"){
+    btn("インシュランス（50円）",function(){bjInsurance(true)},false,S.money<50);
+    btn("保険なしで続ける",function(){bjInsurance(false)},true,false);
+  }else if(BJ.phase==="player"){
+    var h=BJ.hands[BJ.active];
+    btn("ヒット（もう1枚）",bjHit,true,false);
+    btn("スタンド（止める）",bjStand,false,false);
+    btn("ダブルダウン（+100円・1枚だけ）",bjDouble,false,
+      !(h.cards.length===2&&!h.splitAce&&S.money>=100));
+    btn("スプリット（+100円）",bjSplit,false,
+      !(h.cards.length===2&&BJ.hands.length<4&&S.money>=100&&
+        bjCardVal(h.cards[0])===bjCardVal(h.cards[1])));
+    btn("サレンダー（半分返却）",bjSurrender,false,
+      !(h.cards.length===2&&BJ.hands.length===1&&!h.fromSplit));
+  }
+  var wrap=$("bjBtns");wrap.innerHTML="";
+  btns.forEach(function(b){
+    var el=document.createElement("button");
+    el.textContent=b.label;if(b.main)el.className="main";
+    el.disabled=!!b.disabled;
+    el.addEventListener("click",function(){sfx("talk");b.fn()});
+    wrap.appendChild(el);
+  });
+}
+function openBlackjack(){
+  if(!BJ.shoe.length)bjNewShoe();
+  if(BJ.phase==="idle"||BJ.phase==="settled"){
+    BJ.hands=[];BJ.dealer=[];BJ.insurance=0;BJ.payout=0;BJ.phase="idle";
+    BJ.msg="ディーラー・葵「いらっしゃいませ。ブラックジャックは1回100円、"+
+      "配当は勝ちで2倍、ブラックジャックで3対2です。"+
+      "私は17でスタンドします。コインを置いてください」";
+  }
+  openPanel("bjPanel");bjRender();
+}
+function bjDeal(){
+  if(!arcadePay("ブラックジャック")){closePanels(true);return}
+  BJ.hands=[{cards:[bjDraw(),bjDraw()],bet:100,doubled:false,
+    surrendered:false,fromSplit:false,splitAce:false,done:false}];
+  BJ.dealer=[bjDraw(),bjDraw()];
+  BJ.active=0;BJ.insurance=0;BJ.payout=0;
+  var pv=bjHandValue(BJ.hands[0].cards);
+  if(BJ.dealer[0].rank==="A"&&!pv.blackjack){
+    BJ.phase="insurance";
+    BJ.msg="ディーラーの表はAです。インシュランス（保険50円・当たれば2対1）をかけますか？";
+    bjRender();return;
+  }
+  bjAfterInsurance();
+}
+function bjInsurance(take){
+  if(take){
+    if(S.money<50){toast("お金が足りない","#ff8a7a");return}
+    S.money-=50;recordTx("ブラックジャック：インシュランス",-50);
+    BJ.insurance=50;updateHUD();
+  }
+  bjAfterInsurance();
+}
+function bjAfterInsurance(){
+  var pv=bjHandValue(BJ.hands[0].cards),dv=bjHandValue(BJ.dealer);
+  var up=bjCardVal(BJ.dealer[0]);
+  /* ピーク：表がAか10点札でディーラーがBJなら即決着 */
+  if((up===11||up===10)&&dv.blackjack){
+    BJ.phase="settled";
+    var lines=["ディーラーはブラックジャックでした。"];
+    BJ.payout=0;
+    if(BJ.insurance>0){
+      var insPay=BJ.insurance*3;   /* 保険金+2対1の配当 */
+      S.money+=insPay;recordTx("ブラックジャック：インシュランス配当",insPay);
+      BJ.payout+=insPay;
+      lines.push("インシュランスが当たって"+fmtMoney(insPay)+"戻りました。");
+    }
+    if(pv.blackjack){
+      S.money+=100;recordTx("ブラックジャック：プッシュ返却",100);
+      BJ.payout+=100;
+      lines.push("あなたもブラックジャックなのでプッシュ（引き分け）、賭け金が戻ります。");
+      BJ.history.push("プッシュ");
+      arcadePrize(1);
+    }else{
+      lines.push("賭け金は没収です。");
+      BJ.history.push("ディーラーBJ");
+    }
+    econState().bjHands=(econState().bjHands||0)+1;
+    BJ.msg=lines.join("");
+    updateHUD();bjRender();return;
+  }
+  if(BJ.insurance>0){
+    BJ.msg="ディーラーはブラックジャックではありませんでした。保険は没収です。";
+    BJ.insurance=0;
+  }else BJ.msg="";
+  if(pv.blackjack){
+    BJ.phase="settled";
+    var pay=250;   /* 賭け金100+3対2の配当150 */
+    S.money+=pay;recordTx("ブラックジャック：BJ配当",pay);
+    BJ.payout=pay;
+    econState().bjHands=(econState().bjHands||0)+1;
+    econState().bjWins=(econState().bjWins||0)+1;
+    econState().bjBlackjacks=(econState().bjBlackjacks||0)+1;
+    BJ.history.push("BJ!");
+    var prize=arcadePrize(3);
+    BJ.msg="ブラックジャック！　3対2の配当で"+fmtMoney(pay)+"戻りました。"+
+      "景品："+prize+"も受け取った。";
+    updateHUD();bjRender();return;
+  }
+  BJ.phase="player";
+  BJ.msg=(BJ.msg?BJ.msg+" ":"")+
+    "あなたの番です。ヒット（もう1枚）かスタンド（止める）かを選んでください。";
+  bjRender();
+}
+function bjNextHand(){
+  BJ.active++;
+  while(BJ.active<BJ.hands.length&&BJ.hands[BJ.active].done)BJ.active++;
+  if(BJ.active>=BJ.hands.length){bjDealerPlay();return}
+  var h=BJ.hands[BJ.active];
+  if(h.cards.length===1)h.cards.push(bjDraw());
+  if(h.splitAce||bjHandValue(h.cards).total>=21){h.done=true;bjNextHand();return}
+  BJ.msg="手"+(BJ.active+1)+"の番です。ヒットかスタンドかを選んでください。";
+  bjRender();
+}
+function bjHit(){
+  var h=BJ.hands[BJ.active];
+  h.cards.push(bjDraw());
+  var v=bjHandValue(h.cards);
+  if(v.bust){h.done=true;BJ.msg="バースト！　"+v.total+"で21を超えました。";bjRender();
+    setTimeout(bjNextHand,900);return}
+  if(v.total===21){h.done=true;BJ.msg="21！　そのままスタンドします。";bjRender();
+    setTimeout(bjNextHand,900);return}
+  BJ.msg="合計"+v.total+"です。ヒットかスタンドかを選んでください。";
+  bjRender();
+}
+function bjStand(){
+  BJ.hands[BJ.active].done=true;
+  bjNextHand();
+}
+function bjDouble(){
+  var h=BJ.hands[BJ.active];
+  if(S.money<100)return;
+  S.money-=100;recordTx("ブラックジャック：ダブルダウン",-100);
+  h.bet+=100;h.doubled=true;updateHUD();
+  h.cards.push(bjDraw());h.done=true;
+  var v=bjHandValue(h.cards);
+  BJ.msg="ダブルダウン！　引いたのは"+h.cards[2].rank+"で合計"+v.total+
+    (v.bust?"、バーストです。":"です。");
+  bjRender();setTimeout(bjNextHand,1000);
+}
+function bjSplit(){
+  var h=BJ.hands[BJ.active];
+  if(S.money<100)return;
+  S.money-=100;recordTx("ブラックジャック：スプリット",-100);
+  updateHUD();
+  var isAce=h.cards[0].rank==="A";
+  var second={cards:[h.cards.pop()],bet:100,doubled:false,surrendered:false,
+    fromSplit:true,splitAce:isAce,done:false};
+  h.fromSplit=true;h.splitAce=isAce;
+  h.cards.push(bjDraw());
+  BJ.hands.splice(BJ.active+1,0,second);
+  BJ.msg="スプリットしました。"+(isAce?"Aのスプリットは各手1枚だけ引いて終了です。":
+    "手"+(BJ.active+1)+"からプレイします。");
+  if(isAce||bjHandValue(h.cards).total>=21){h.done=true;bjRender();
+    setTimeout(bjNextHand,1000);return}
+  bjRender();
+}
+function bjSurrender(){
+  var h=BJ.hands[BJ.active];
+  h.surrendered=true;h.done=true;
+  BJ.phase="settled";BJ.payout=50;
+  S.money+=50;recordTx("ブラックジャック：サレンダー返却",50);
+  econState().bjHands=(econState().bjHands||0)+1;
+  BJ.history.push("サレンダー");
+  var prize=arcadePrize(1);
+  BJ.msg="サレンダーしました。賭け金の半分"+fmtMoney(50)+"が戻ります。"+
+    "景品："+prize+"を受け取った。";
+  updateHUD();bjRender();
+}
+function bjDealerPlay(){
+  BJ.phase="dealer";
+  var anyAlive=BJ.hands.some(function(h){
+    return!h.surrendered&&!bjHandValue(h.cards).bust});
+  BJ.msg="ディーラーのホールカードを開きます。";
+  bjRender();
+  function step(){
+    var dv=bjHandValue(BJ.dealer);
+    if(anyAlive&&dv.total<17){
+      BJ.dealer.push(bjDraw());
+      BJ.msg="ディーラーは"+dv.total+"なのでヒットします。";
+      bjRender();setTimeout(step,750);return;
+    }
+    bjSettle();
+  }
+  setTimeout(step,850);
+}
+function bjSettle(){
+  BJ.phase="settled";
+  var dv=bjHandValue(BJ.dealer);
+  var lines=[],totalPay=0,wins=0;
+  BJ.hands.forEach(function(h,i){
+    var v=bjHandValue(h.cards);
+    var label=BJ.hands.length>1?"手"+(i+1)+"：":"";
+    if(h.surrendered){lines.push(label+"サレンダー");return}
+    if(v.bust){lines.push(label+"バーストで負け");return}
+    if(dv.bust||v.total>dv.total){
+      var pay=h.bet*2;totalPay+=pay;wins++;
+      lines.push(label+v.total+"対"+dv.total+"で勝ち（"+fmtMoney(pay)+"返却）");
+    }else if(v.total===dv.total){
+      totalPay+=h.bet;
+      lines.push(label+v.total+"対"+dv.total+"でプッシュ（賭け金返却）");
+    }else{
+      lines.push(label+v.total+"対"+dv.total+"で負け");
+    }
+  });
+  BJ.payout=totalPay;
+  if(totalPay>0){S.money+=totalPay;recordTx("ブラックジャック：配当",totalPay)}
+  econState().bjHands=(econState().bjHands||0)+1;
+  if(wins>0)econState().bjWins=(econState().bjWins||0)+1;
+  BJ.history.push(wins>0?"勝ち":totalPay>0?"プッシュ":"負け");
+  var tier=wins>0?(BJ.hands.some(function(h){return h.doubled})||wins>1?3:2):
+    totalPay>0?1:0;
+  var prize=arcadePrize(tier);
+  BJ.msg=(dv.bust?"ディーラーは"+dv.total+"でバースト！　":
+    "ディーラーは"+dv.total+"でスタンド。")+lines.join("、")+"。"+
+    (prize?"景品："+prize+"を受け取った。":"")+
+    "（今日あと"+arcadeLeftToday()+"回）";
+  updateHUD();bjRender();
+}
+
 
 /* ============================== ジム ============================== */
 var gymPoints=[];
@@ -5918,26 +6926,38 @@ function buildExpansion(){
     {n:"食堂 はなさくら",c:"#f2e2e2",a:0xc1272d,z:2,clerk:"店員・はなさん"},
     {n:"本屋 ブックの庭",c:"#e2e8f2",a:0x2b6cb0,z:36,clerk:"店員・しおりさん"},
     {n:"服屋 モード磐井",c:"#efe2f2",a:0x7a4a9a,z:60,clerk:"店員・ゆめさん"},
-    {n:"ゲームショップ ピクセル屋",c:"#e2f2ee",a:0x1d9e8f,z:80,clerk:"店員・れおさん"},
+    {n:"ゲームセンター ピクセル屋",c:"#e2f2ee",a:0x1d9e8f,z:80,clerk:"店員・れおさん"},
     {n:"銃砲店 磐井アームズ",c:"#e8e2d8",a:0x5c4030,z:116,clerk:"店員・黒田さん"}
   ];
   shops.forEach(function(shop){
     var x=158,z=shop.z;
-    building(x,z,16,13,6.2,shop.c,4,2,0x5a4a42,0,shop.a,
-      {hollow:true,name:shop.n+"の中",doorSide:"east",doorW:2.6,ceilH:3.8,
+    var isArcadeB=shop.n.indexOf("ゲームセンター")===0;
+    building(x,z,16,13,isArcadeB?9.8:6.2,shop.c,4,isArcadeB?3:2,0x5a4a42,0,shop.a,
+      {hollow:true,name:shop.n+"の中",doorSide:"east",doorW:2.6,
+       ceilH:isArcadeB?6.6:3.8,
        floorTex:TEX.concrete,floorColor:0xe8e2d4,wallColor:0xf6f0e4});
+    if(isArcadeB)interiors[interiors.length-1].arcade=true;
     signPlane(shop.n,12,1.7,"#26313c","#ffe9a8",x+8.15,5.0,z,Math.PI/2);
-    shelfUnit(x-4,z-3.2,Math.PI/2,shop.a);   /* 棚と棚の間を通れる幅にする */
-    shelfUnit(x-4,z+1.2,Math.PI/2,shop.a);
-    furn(x+3,z+3,4.5,1.6,1.0,0x8b6a48);
     var isKonbini=shop.n.indexOf("コンビニ")===0;
     var isGunShop=shop.n.indexOf("銃砲店")===0;
-    interiorNpcDefs.push({name:shop.clerk,role:isGunShop?"gunshop":"konbini",x:x+3,z:z+1.2,wander:1.5,heading:Math.PI/2,
+    var isArcade=shop.n.indexOf("ゲームセンター")===0;
+    if(isArcade)buildArcadeInterior(x,z);
+    else{
+      shelfUnit(x-4,z-3.2,Math.PI/2,shop.a);   /* 棚と棚の間を通れる幅にする */
+      shelfUnit(x-4,z+1.2,Math.PI/2,shop.a);
+      furn(x+3,z+3,4.5,1.6,1.0,0x8b6a48);
+    }
+    interiorNpcDefs.push({name:shop.clerk,role:isGunShop?"gunshop":isArcade?"clerk":"konbini",
+      x:isArcade?x+5.5:x+3,z:isArcade?z+2.6:z+1.2,
+      wander:isArcade?0:1.5,heading:isArcade?0:Math.PI/2,stationary:isArcade,
       look:{top:shop.a,bottom:0x33404e,hat:"cap",hatColor:shop.a}});
+    if(isArcade)interiorNpcDefs.push({name:"ディーラー・葵さん",role:"clerk",
+      x:x,z:z-3.4,y:3.2,wander:0,heading:0,stationary:true,
+      look:{top:0x26313c,bottom:0x1c2430,longHair:true}});
     if(isKonbini)signPlane("24時間営業",5.5,1.0,"#e0261c","#ffffff",x+8.15,3.4,z+4,Math.PI/2);
     else signPlane(shopHoursLabel(shop.n),6.5,0.95,"#f6f0e4","#26313c",x+8.15,3.4,z+4,Math.PI/2);
     if(isGunShop)signPlane("射撃場は南へ",5.5,1.0,"#26313c","#ffe9a8",x+8.15,3.4,z-4,Math.PI/2);
-    if(!isGunShop)konbiniStores.push({name:shop.n,x:x,z:z,counterX:x+0.2,counterZ:z+3,clerk:shop.clerk});
+    if(!isGunShop&&!isArcade)konbiniStores.push({name:shop.n,x:x,z:z,counterX:x+0.2,counterZ:z+3,clerk:shop.clerk});
     landmarks.push({name:shop.n,x:x+11,z:z,type:"shop",color:"#ffd23f"});
   });
   /* 射撃場（銃砲店の南・合法に撃てる場所） */
@@ -7690,7 +8710,8 @@ function buildVegetation(){
   }
   /* 自宅駐車場（家の東側）には木を生やさない */
   trees=trees.filter(function(t){
-    return!(t[0]>HOME_POS.x-9&&t[0]<HOME_POS.x+18&&t[1]>HOME_POS.z-8&&t[1]<HOME_POS.z+13);
+    return!(t[0]>HOME_POS.x-9&&t[0]<HOME_POS.x+18&&t[1]>HOME_POS.z-8&&t[1]<HOME_POS.z+13)&&
+      !(Math.abs(t[0]-HOTEL_POS.x)<18&&Math.abs(t[1]-HOTEL_POS.z)<10);
   });
   for(var ci=0;ci<16;ci++){var cz=-120+ci*16,czz=cz+rr(-3,3),cxx=riverX(czz)-14.5;
     if(footprintViolations({x:cxx,z:czz,hw:1.1,hd:1.1},null)===0)cherries.push([cxx,czz,rr(0.95,1.25)])}
@@ -9178,6 +10199,12 @@ function dailyTopic(){
   return DAILY_TOPICS[(S.dayCount*3+d.getDate()+d.getDay())%DAILY_TOPICS.length];
 }
 function chatterLines(npc){
+  /* ホテルのスタッフは常に敬語 */
+  if(npc.role==="hotel"||(npc.role==="clerk"&&npc.name.indexOf("フロント")>=0))
+    return["いらっしゃいませ","ごゆっくりお過ごしくださいませ",
+      "何かございましたらお申し付けくださいませ",
+      "大浴場は地下にございます","朝食はレストランでございます",
+      "いつもご利用ありがとうございます"];
   var ctx=chatterContext(npc),lines=[];
   var byRole={
     station:["環状線は10分間隔ですよ","一周すると町の景色が全部見えます","ホームの黄色い線の内側でお待ちください","南町駅と東岸駅も便利ですよ","発車時刻は交通アプリでどうぞ"],
@@ -9262,6 +10289,9 @@ function pickChatterLine(npc){
   return line;
 }
 function greetLine(npc){
+  if(npc.role==="hotel"||(npc.role==="clerk"&&npc.name.indexOf("フロント")>=0))
+    return pickAvoid(["いらっしゃいませ","ようこそお越しくださいました",
+      "ごゆっくりお過ごしくださいませ"],npc.recentGreet);
   var ctx=chatterContext(npc),aff=affinityOf(npc);
   if(npc.role==="police"&&S.wanted>0)
     return pickAvoid(["止まりなさい！","逃げるな！　止まれ！","そこの人、止まってください！","追跡中だ、道を空けてくれ！"],npc.recentGreet);
@@ -10004,10 +11034,14 @@ function spawnInteriorNPCs(){
     if(def.role==="police")npc.patrol=[[def.x,def.z]];
     if(def.clubSpot){npc.clubSpot=def.clubSpot;npc.classSpot=def.classSpot;npc.clubWander=def.clubWander}
     npc.inside=indoorAt(def.x,def.z)||{name:"建物の中"};
+    if(def.stationary)npc.stationary=true;
+    if(def.y)npc.group.position.y=def.y;
   });
 }
 /* ============================== NPCの日課・性格・天気反応 ============================== */
 function routineSpot(npc){
+  if(npc.stationary)
+    return{x:npc.homeX,z:npc.homeZ,r:0.1,kind:"work"};
   var h=hourNow(),w=weatherFor(0).cond.label;
   var base={x:npc.baseX,z:npc.baseZ,r:Math.max(1.5,npc.wander),kind:"home"};
   if(npc.clubSpot||npc.role==="teacher"||npc.role==="studentIn"||npc.role==="guard")
@@ -10148,7 +11182,11 @@ function updateNpcRoutine(n,dt){
       Math.abs((hp2.y||0)-(spot.y||0))<1.2;
     if(atSpot2){
       n.homePath=null;n.routineTravel=false;
-      if(spot.act==="sleep"&&n.state==="idle"){n.sitting=true;n.timer=Math.max(n.timer,8)}
+      if((spot.act==="sleep"||spot.act==="breakfast"||spot.act==="lunch"||
+          spot.act==="dinner"||spot.act==="rest")&&n.state==="idle"){
+        n.sitting=true;n.timer=Math.max(n.timer,8);
+        if(spot.sitHeading!=null)n.heading=spot.sitHeading;
+      }
       var ppH3=player.group.position;
       if(S.inside&&S.inside.hotel&&Math.hypot(hp2.x-ppH3.x,hp2.z-ppH3.z)<9&&
          Math.abs((hp2.y||0)-(ppH3.y||0))<2.2&&(n.homeBubbleAt||0)<elapsed){
@@ -10713,7 +11751,7 @@ function econState(){
   if(!S.econ||typeof S.econ!=="object")S.econ={};
   ["studyDay","studyPaid","fishDay","fishSold","subDay","subPaid","carSellDay","carSales",
    "crimeBonusDay","crimeBonus","propDay","propLoot","shopliftDay","shopliftCount",
-   "appleDay","applesPicked"].forEach(function(k){
+   "appleDay","applesPicked","arcadeDay","arcadePlays","bjHands","bjWins","bjBlackjacks"].forEach(function(k){
     if(typeof S.econ[k]!=="number"||!isFinite(S.econ[k]))S.econ[k]=0;
   });
   return S.econ;
@@ -10990,6 +12028,33 @@ function completeJob(pay,label,good){
   var doneJob=S.job;
   var doneListing=doneJob&&doneJob.listingId;
   var doneDef=doneListing?listingById(doneListing):null;
+  /* 仕事の負担：在宅ワークは体力をあまり削らず、歩き回る仕事や
+     ハードな仕事はスタミナと体調を削る */
+  (function(){
+    var mins=doneDef?(doneDef.minutes||30):30;
+    var st=8,cond=1.0,hard=false;
+    if(doneDef&&doneDef.kind==="online"){
+      if(doneDef.id==="sales-job"){st=14;cond=2.2;hard=true}
+      else if(doneDef.id==="city-office"){st=9;cond=1.2}
+      else{st=Math.min(6,1.5+mins*0.08);cond=0.3+mins*0.008}
+    }else if(doneDef&&(doneDef.work==="delivery"||doneDef.work==="news")){
+      st=17;cond=2.4;hard=true;
+    }else if(doneDef&&doneDef.work==="farm"){
+      st=doneDef.empType==="regular"?30:22;cond=doneDef.empType==="regular"?4.2:3.2;hard=true;
+    }else if(doneDef&&doneDef.id==="carwash"){
+      st=13+mins*0.15;cond=1.8+mins*0.010;hard=true;
+    }else if(doneDef){
+      st=Math.min(24,7+mins*0.07);cond=Math.min(3.2,0.8+mins*0.008);
+      hard=mins>=240;
+    }else if(doneJob){
+      var jt=doneJob.type;
+      if(jt==="delivery"||jt==="news"){st=17;cond=2.4;hard=true}
+      else if(jt==="farm"){st=22;cond=3.2;hard=true}
+      else if(jt==="luggage"){st=20;cond=3.0;hard=true}
+      else if(jt==="clerk"){st=10;cond=1.2}
+    }
+    applyExertion(st,cond,hard?"ハードな仕事で体力を使った":"仕事で少し疲れた");
+  })();
   var isRegular=!!(doneDef&&isRegularListing(doneDef));
   S.job=null;records().jobsDone++;checkTitleUps();
   var beforeJobTier=doneDef?jobTitle(doneDef).tier:0;
@@ -11266,6 +12331,8 @@ function genericLines(npc){
       ["青木さん","査定は無料ですよ。いい車が入りました。"]],
     nurse:[["白石さん","こんにちは。体調が悪いときは無理しないでくださいね。車には気をつけて。"],
       ["白石さん","温かいお茶を飲んで、ゆっくり休むのも治療ですよ。無理は禁物です。"]],
+    hotel:[["スタッフ","いらっしゃいませ。何かございましたら、フロントまでお申し付けくださいませ。"],
+      ["スタッフ","いつもご利用いただき、ありがとうございます。どうぞごゆっくりお過ごしくださいませ。"]],
     police:[["警察官","こんにちは。"+p+"の町は平和が一番です。困ったことがあれば交番へどうぞ。"],
       ["警察官","夜は不審者やひったくりが増えるんだ。明るい場所を歩いて、危なければ自宅で休むといい。巡回も強化しているよ。"]]
   };
@@ -11591,6 +12658,18 @@ if(anim.myCar){anim.myCar.group.visible=true;anim.myCar.fuel=anim.myCar.fuelMax}
           topicChoice(npc)
         ]));
       }
+      else if(npc.role==="hotel"){
+        var staffLine=npc.name.indexOf("シェフ")>=0?
+          "いらっしゃいませ。レストランでは朝食バイキングをご用意しております。どうぞごゆっくりお召し上がりくださいませ。":
+          npc.name.indexOf("清掃")>=0?
+          "いらっしゃいませ。客室と大浴場を清掃しております。何かお困りのことがございましたら、フロントまでお申し付けくださいませ。":
+          "いらっしゃいませ。お荷物のお預かりや館内のご案内は、私どもにお任せくださいませ。";
+        showDialogue([{name:npc.name,text:staffLine}],null,[
+          {label:"館内の案内を聞く",action:function(){
+            showDialogue([{name:npc.name,text:"かしこまりました。フロントとレストランは1階、大浴場は地下の男湯・女湯でございます。客室は2階と3階で、階段は東側でございます。お部屋のドアは、鍵をお持ちのお客様がお近づきになりますと開錠いたします。"}]);
+          }},
+          {label:"話すだけ",action:null}]);
+      }
       else showDialogue(genericLines(npc),null,
         npc.role==="police"?null:socialChoices(npc));
   }
@@ -11706,8 +12785,8 @@ var STORE_PROFILES={
     items:["manga","novel","reference"]},
   "服屋 モード磐井":{catch:"服屋。おしゃれアイテムがそろう",mult:1.0,
     items:["cap","scarf"]},
-  "ゲームショップ ピクセル屋":{catch:"ゲームショップ。遊ぶと元気になるソフト",mult:1.0,
-    items:["game","bar","juice"]}
+  "ゲームセンター ピクセル屋":{catch:"ゲームセンター。1回100円・1日5回まで、景品は回復と食べ物",mult:1.0,
+    items:["bar","juice"]}
 };
 function storeProfile(name){
   return STORE_PROFILES[name]||{catch:"",mult:1,items:Object.keys(ITEMS)};
@@ -11886,7 +12965,7 @@ function renderItems(){
     var it=ITEMS[key];
     row(it.name+" × "+(S.items[key]||0),it.desc,"使う",function(){
       if((S.items[key]||0)<=0)return;
- S.items[key]--;records().mealsEaten++;checkTitleUps();
+ S.items[key]--;records().mealsEaten++;checkTitleUps();recordMeal();
 if(it.hp)S.hp=clamp(S.hp+it.hp,0,100);
       if(it.st)S.stamina=clamp(S.stamina+it.st,0,S.maxStamina);
       if(it.xp)S.studyXp=(S.studyXp||0)+it.xp;
@@ -11896,7 +12975,7 @@ if(it.hp)S.hp=clamp(S.hp+it.hp,0,100);
   FISH_TYPES.forEach(function(fish){
     var count=S.fish[fish.id]||0;
     if(count>0)row(fish.name+" × "+count,"食べるとHP・スタミナ回復","食べる",function(){
-      S.fish[fish.id]--;
+      S.fish[fish.id]--;recordMeal();
       S.hp=clamp(S.hp+30,0,100);S.stamina=clamp(S.stamina+35,0,S.maxStamina);
       toast(fish.name+"を食べた。HPとスタミナが回復した","#7ee787");
       saveGame(false);updateHUD();renderItems();
@@ -13888,7 +14967,7 @@ function homeInteract(id){
       showDialogue([{name:"キッチン",text:"さっき食べたばかりだ。あと約"+Math.ceil(waitMeal/60)+"時間はお腹いっぱいだろう。"}]);
       return;
     }
-    S.homeMealAt=absMin();advanceGameTime(20);records().mealsEaten++;checkTitleUps();
+    S.homeMealAt=absMin();recordMeal();advanceGameTime(20);records().mealsEaten++;checkTitleUps();
     S.hp=clamp(S.hp+35,0,100);S.stamina=clamp(S.stamina+30,0,S.maxStamina);changeCondition(3);
     sfx("pickup");updateHUD();
     showDialogue([{name:"キッチン",text:"家で温かい食事をした。HPとスタミナが回復した（今は"+clockText()+"）。"}]);
@@ -13898,7 +14977,7 @@ function homeInteract(id){
       showDialogue([{name:"お風呂",text:"さっき入ったばかりだ。あと約"+Math.ceil(waitBath/60)+"時間あけてからにしよう。"}]);
       return;
     }
-    S.homeBathAt=absMin();advanceGameTime(30);
+    S.homeBathAt=absMin();recordBath();advanceGameTime(30);
     S.hp=clamp(S.hp+30,0,100);S.stamina=S.maxStamina;S.exhausted=false;changeCondition(5);if(S.health)S.health.rainMin*=0.4;
     $("stFill").classList.remove("exhausted");updateHUD();
     showDialogue([{name:"お風呂",text:"ゆっくり湯船につかった。疲れが取れてHPとスタミナが回復した（今は"+clockText()+"）。"}]);
@@ -15286,6 +16365,7 @@ function socialChoices(npc){
     var festKey="fest|"+S.dayCount+"|"+npc.name;
     if(!bondState().events[festKey])choices.push({label:"お祭りを一緒に楽しむ",action:function(){
       bondState().events[festKey]=1;advanceGameTime(60);addAffinity(npc,8);
+      recordMeal();applyExertion(12,1.8,"お祭りで歩き回って疲れた");
       npc.followUntil=absMin()+120;
       showDialogue([
         {name:npc.name,text:"屋台がいっぱい！　焼きそば食べよう。"},
@@ -15299,6 +16379,7 @@ function socialChoices(npc){
     var sevKey=sev.key+"|"+Math.floor(S.dayCount/28)+"|"+npc.name;
     if(!bondState().events[sevKey])choices.push({label:sev.label+"（"+seasonOf().name+"の行事）",action:function(){
       bondState().events[sevKey]=1;advanceGameTime(40);addAffinity(npc,7);
+      applyExertion(10,1.6,"行事で少し疲れた");
       showDialogue([{name:npc.name,text:sev.text}]);
       scheduleEventThanks(npc,"event");
       saveGame(false);updateHUD();
@@ -15946,6 +17027,7 @@ function attendSchool(){
         S.lastSchoolDay=S.dayCount;
       }
       advanceGameTime(60);
+      applyExertion(7,1.0,"学校で少し疲れた");
       addAffinity({name:"生徒・ゆい",role:"student"},2);
       toast(subject+"の学力が上がった（現在"+S.academic[subject]+"）・出席"+S.schoolStreak+"日連続","#7ee787");
       checkCitizenRankUp();
@@ -16663,13 +17745,54 @@ function normalizeHealth(h){
     awakeSinceAbs:Math.max(0,num(h.awakeSinceAbs,0)),
     lastSleepMin:clamp(num(h.lastSleepMin,0),0,2880),
     lastSleepEndAbs:Math.max(0,num(h.lastSleepEndAbs,0)),
+    lastMealAbs:Math.max(0,num(h.lastMealAbs,0)),
+    lastBathAbs:Math.max(0,num(h.lastBathAbs,0)),
+    warnSleep:clamp(Math.floor(num(h.warnSleep,0)),0,2),
+    warnMeal:clamp(Math.floor(num(h.warnMeal,0)),0,2),
+    warnBath:clamp(Math.floor(num(h.warnBath,0)),0,2),
     symptomAt:Math.max(0,num(h.symptomAt,0)),
     warnLevel:clamp(Math.floor(num(h.warnLevel,0)),0,4)};
 }
 function initHealth(){
   S.health=normalizeHealth(S.health);
   if(!S.health.awakeSinceAbs)S.health.awakeSinceAbs=absMin();
+  /* 食事・入浴の記録がないセーブは、今を起点にして急に悪くならないようにする */
+  if(!S.health.lastMealAbs)
+    S.health.lastMealAbs=Math.max(S.homeMealAt>0?S.homeMealAt:0,absMin()-12*60);
+  if(!S.health.lastBathAbs)
+    S.health.lastBathAbs=Math.max(S.homeBathAt>0?S.homeBathAt:0,absMin()-24*60);
   updateConditionHUD();
+}
+/* 食事は家以外（店・屋台・持ち物の食べ物など）でも記録される */
+function recordMeal(){
+  if(!S.health)S.health=normalizeHealth(null);
+  S.health.lastMealAbs=absMin();S.health.warnMeal=0;
+}
+function recordBath(){
+  if(!S.health)S.health=normalizeHealth(null);
+  S.health.lastBathAbs=absMin();S.health.warnBath=0;
+}
+function hoursSinceMeal(){
+  return S.health&&S.health.lastMealAbs?
+    Math.max(0,(absMin()-S.health.lastMealAbs)/60):0;
+}
+function hoursSinceBath(){
+  return S.health&&S.health.lastBathAbs?
+    Math.max(0,(absMin()-S.health.lastBathAbs)/60):0;
+}
+/* 仕事・行事の負担。在宅は軽く、歩き回る仕事やハードな仕事は重い。
+   体調が悪いとき・寝不足や空腹のときは、さらに体調が下がりやすい */
+function applyExertion(staminaCost,condCost,label){
+  var mult=1;
+  if(conditionValue()<65)mult*=1.5;
+  if(awakeMinutes()>16*60||hoursSinceMeal()>16)mult*=1.3;
+  S.stamina=clamp(S.stamina-staminaCost,0,S.maxStamina);
+  if(condCost)changeCondition(-condCost*mult);
+  if(condCost*mult>=2.6)
+    setTimeout(function(){
+      toast("💦 "+(label||"体力を使った")+"。体調に気をつけて休もう","#ffb03a");
+    },1300);
+  updateHUD();
 }
 function conditionValue(){return S.health?clamp(S.health.condition,0,100):100}
 /* HUDとスマホで表示値を一致させるための共通の丸め */
@@ -16754,11 +17877,32 @@ function updateHealth(dt){
   }else{
     h.rainMin=clamp(h.rainMin-gameMin*(sheltered?1.6:0.7),0,999);
   }
-  /* 夜更かし：起きてから14時間を超えて深夜に起きている場合だけ少しずつ */
+  /* 寝不足・空腹・入浴不足が続くと、少しずつ体調が落ちる。
+     すぐには倒れないよう、余裕を持たせた緩やかな低下にする
+     （睡眠18時間・食事16時間・入浴48時間を超えてから、徐々に強まる） */
   var awakeH=awakeMinutes()/60;
   var deepNight=hour>=23||hour<5;
-  if(deepNight&&awakeH>14)delta-=gameMin*(awakeH>18?0.045:0.020);
-  else if(awakeH>19)delta-=gameMin*0.014;
+  if(awakeH>18)
+    delta-=gameMin*Math.min(0.060,(awakeH-18)*0.0012+(deepNight?0.006:0));
+  var mealH=hoursSinceMeal();
+  if(mealH>16)
+    delta-=gameMin*Math.min(0.040,(mealH-16)*0.0009);
+  var bathH=hoursSinceBath();
+  if(bathH>48)
+    delta-=gameMin*Math.min(0.025,(bathH-48)*0.0005);
+  /* 節目ごとに知らせる（倒れる前に気づけるように） */
+  var neglect=[
+    ["warnSleep",awakeH>=36?2:awakeH>=20?1:0,
+      ["","眠気が強い…そろそろ寝よう。","丸一日以上寝ていない。体調が落ちてきている。"]],
+    ["warnMeal",mealH>=36?2:mealH>=18?1:0,
+      ["","お腹が空いてきた。何か食べよう。","食事を取っていない日が続いている…体調が落ちてきている。"]],
+    ["warnBath",bathH>=96?2:bathH>=48?1:0,
+      ["","お風呂に入りたい…さっぱりしよう。","何日もお風呂に入っていない。体調が落ちてきている。"]]
+  ];
+  neglect.forEach(function(n){
+    if(n[1]>h[n[0]]){h[n[0]]=n[1];toast("🤒 "+n[2][n[1]],"#ffb03a");saveGame(false)}
+    else if(n[1]<h[n[0]])h[n[0]]=n[1];
+  });
   /* 暖かい室内で休むと少しずつ回復（自宅は少し速い） */
   if(delta>=0&&sheltered&&h.condition<100)
     delta+=gameMin*(atHome?0.016:0.010);
@@ -16788,6 +17932,9 @@ function updateHealth(dt){
     if(c<42)addShake(0.14);
   }
   updateConditionHUD();
+  /* 体調が完全に悪くなったら倒れて病院送り */
+  if(c<=0&&S.started&&!S.sleeping&&!S.transporting)
+    hospitalTransport("体調が悪化して倒れた","condition");
 }
 function hospitalTreatmentFee(){
   var missing=Math.max(0,100-conditionValue());
@@ -17505,7 +18652,7 @@ function sanitizeSaveData(d){
     room:Math.floor(num(hotelStayIn.room,0,0,999)),
     day:Math.floor(num(hotelStayIn.day,0,0,100000)),
     companion:str(hotelStayIn.companion,60)||null,
-    twin:bool(hotelStayIn.twin)}:null;
+    twin:bool(hotelStayIn.twin),key:hotelStayIn.key!==false}:null;
   var phoneChat={};
   if(d.phoneChat&&typeof d.phoneChat==="object")
     Object.keys(d.phoneChat).slice(0,60).forEach(function(id){
@@ -19606,6 +20753,50 @@ body:"ご指摘のあったところを直しました。\n\n"+
  "・親友（好感度50〜）や恋人は「一緒に暮らそうと誘う」で同居できます（最大3人）。同居人は朝・夕方・夜を豪邸で過ごし、昼間は仕事や学校へ出かけます。工事中は同居人もホテルで過ごします。同居の確認と解消は玄関ホールでできます。\n"+
  "・一ノ関駅のホームが図書館側へ長すぎてメインストリートを塞いでいた問題を直しました。ホームの東端を道路の西側まで短くし、東側の階段は駅舎と図書館の間の通路へ下りる南向きに付け替えました。\n"+
  "・バスや車の前に人がいたら、クラクションで横へ退いてもらえるようになりました。自分の車ではクラクションボタン（Hキー）、バス・タクシー乗車中もクラクションボタンで運転手に鳴らしてもらえます。バス・タクシー・町の車も、前に人がいて進めないときは自分でクラクションを鳴らして退いてもらいます。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-19-hotel-mansion-fix10",date:"2026年12月19日",
+ title:"ホテルと豪邸の出入りを直しました（Ver. 2026.12.19-10）",
+ body:"ホテルと豪邸について、ご指摘のあったところを直しました。\n\n"+
+ "・ホテルのスタッフ（フロント・ベルスタッフ・シェフ・清掃）は、会話も挨拶も敬語で話すようになりました。\n"+
+ "・ホテルの入り口まわりを片付けました。ソファセットと荷物カートと植木を入り口の正面から移し、まっすぐ入れるようになりました。\n"+
+ "・ホテル2階の廊下に入れなかった問題を直しました。下の階の壁が見えない壁として上の階を塞いでいたのが原因です。エレベーターの扉も通路から壁際へ移しました。\n"+
+ "・客室の家具が仕切り壁をまたいで隣の部屋や入り口へ飛び出していた問題を直しました。クローゼットとユニットバスは壁際に寄せ、入り口の正面を空けました。\n"+
+ "・客室のドアは普段閉まっていて鍵がかかるようになりました。フロントでチェックインすると鍵を受け取れ、自分の部屋のドアに近づくと開きます。離れると閉まります。他の宿泊客の部屋には入れません。\n"+
+ "・豪邸3階の主寝室に入れなかった問題を直しました。下の階の壁が見えない壁として入口を塞いでいたのが原因です。出入り口も広くしました。\n"+
+ "・豪邸2階の階段前（本棚・洗面台・植木）と3階の踊り場の出口（ソファ）を片付け、階段を上り下りしやすくしました。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-19-hotel-camera-fix11",date:"2026年12月19日",
+ title:"ホテルの受付・大浴場と視点の上下を直しました（Ver. 2026.12.19-11）",
+ body:"ホテルまわりと視点について、ご指摘のあったところを直しました。\n\n"+
+ "・レストラン受付を小さくし、階段との隙間を広げました。\n"+
+ "・大浴場の見え方を直しました。タイルの床、入口の暖簾、木枠の縁と湯気のある大浴槽、鏡とシャワーのある洗い場になりました。洗い場は壁際に寄せ、入口から浴槽までまっすぐ行けます。\n"+
+ "・エレベーターを消しました。客室へは東側の階段を使ってください。\n"+
+ "・フロントスタッフがカウンターと壁の間に埋もれていたので、カウンターの横に立って見えるようにしました。シェフも受付の前に出ています。\n"+
+ "・視点の上下移動が重かった問題を直しました。上下の感度を左右とほぼ同じくらいに上げ、動かせる範囲も少し広げました。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-19-health-shopdoor-fix12",date:"2026年12月19日",
+ title:"体調の仕組みと閉店中の扉を直しました（Ver. 2026.12.19-12）",
+ body:"体調とお店の扉について、ご指摘のあったところを直しました。\n\n"+
+ "・寝ない日が続くと体調が少しずつ落ちるようになりました。食事やお風呂を取らない日が続いても同様です。食事は家以外（レストラン・屋台・持ち物の食べ物など）で取れていれば大丈夫です。すぐ倒れないよう、低下は緩やかにして、節目ごとに知らせるようにしました。\n"+
+ "・体調が完全に悪くなると、倒れて病院送りになります。点滴と休息で少し回復して目覚めます。\n"+
+ "・在宅ワークは体力をあまり削らなくなりました。歩き回る仕事（配達・新聞配達）やハードな仕事（農作業・洗車・荷物運び）、学校の授業や行事・大会は、スタミナと体調を削るようになりました。体調が悪いときや寝不足・空腹のときは、さらに下がりやすくなります。\n"+
+ "・閉店中の店は扉が閉まるようになりました。営業時間になると開きます（中に入っているときは出られるよう開きます）。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-19-hotel-basement-bath-fix13",date:"2026年12月19日",
+ title:"大浴場を地下へ移し、男湯・女湯に分けました（Ver. 2026.12.19-13）",
+ body:"ホテルの大浴場と受付、宿泊客について、ご指摘のあったところを直しました。\n\n"+
+ "・大浴場を地下に作り直し、男湯と女湯に分けました。開始時に選んだ性別に合った湯にだけ入れます。地下へは1階北東の階段から下りてください。\n"+
+ "・フロントとレストラン受付のスタッフは常時その場に配置し、壁と台の距離を確保しました。フロントに立っていた木も取り除きました。\n"+
+ "・宿泊客のNPCが館内や部屋で過ごすようになりました（部屋で休む、レストランで座って食事、地下の大浴場、ロビー）。\n"+
+ "・レストランでは空いている椅子に座って食事できます（移動すると立ち上がります）。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-19-arcade-fix14",date:"2026年12月19日",
+ title:"ピクセル屋をゲームセンターに改装しました（Ver. 2026.12.19-14）",
+ body:"東岸のゲームショップ ピクセル屋を、年中無休・24時間営業のゲームセンターに改装しました。\n\n"+
+ "・1階は子供も大人も楽しめる明るいゲームセンターです。クレーン・レーシング・リズム・シューティング・スロット・エアホッケー、景品カウンター、プリクラ、キッズコーナーがあります。\n"+
+ "・2階は暗くて大人な雰囲気のブラックジャック専用フロアです。西側の階段から上がってください。\n"+
+ "・どのゲームも1回100円、景品は回復と食べ物、遊べるのは全部合わせて1日5回までです。\n"+
+ "・ブラックジャックは実際のトランプとコインが画面に出ます。ヒット／スタンドのほか、ダブルダウン・スプリット・インシュランス・サレンダーも使える本格ルールで、ブラックジャックは3対2、ディーラーは17でスタンドします。\n\n"+
  "気づいたことがあれば、スマホの「開発者へ」から教えてください。"}
 ];
 function developerThread(){
@@ -25640,8 +26831,10 @@ if(app==="health"){
       '<div class="ph-card"><p class="ph-h">睡眠</p>'+
       '<div class="tx-row"><span>起きてからの時間</span><span class="ta" id="healthAwake">'+fmtDurationMin(awake)+'</span></div>'+
       '<div class="tx-row"><span>前回の睡眠</span><span class="ta">'+lastSleep+'</span></div>'+
+      '<div class="tx-row"><span>最後の食事から</span><span class="ta">'+fmtDurationMin(hoursSinceMeal()*60)+'</span></div>'+
+      '<div class="tx-row"><span>最後のお風呂から</span><span class="ta">'+fmtDurationMin(hoursSinceBath()*60)+'</span></div>'+
       '<div class="tx-row"><span>現在の時刻</span><span class="ta" id="healthClock">'+clockText()+'（'+phaseName()+'）</span></div>'+
-      '<p style="font-size:13px;line-height:1.65;margin:10px 0 0">夜中まで起きている日が続くと、少しずつ体調が悪くなります。23時前に寝ると回復しやすくなります。</p></div>'+
+      '<p style="font-size:13px;line-height:1.65;margin:10px 0 0">寝ない日や、食事・お風呂を取らない日が続くと、少しずつ体調が悪くなります。食事は家以外（店・屋台・持ち物の食べ物）でも大丈夫です。体調が完全に悪くなると倒れて病院送りになるので、早めに休みましょう。</p></div>'+
       '<div class="ph-card"><p class="ph-h">疲労</p>'+
       '<div class="health-meter"><i style="width:'+fat+'%;background:'+(fat>=75?"#e0261c":fat>=50?"#c9930a":"#37d67a")+'"></i></div>'+
       '<div class="tx-row"><span>疲労度</span><span class="ta">'+fat+' / 100（'+fatigueLabel(fat)+'）</span></div>'+
@@ -27034,6 +28227,12 @@ function hotelFloorY(x,z,yHint){
   var hx=HOTEL_POS.x,hz=HOTEL_POS.z;
   if(Math.abs(x-hx)>15||Math.abs(z-hz)>7)return null;
   var y=(typeof yHint==="number"&&isFinite(yHint))?yHint:0;
+  /* 地下大浴場（東側 x+2.6〜+11.4）。北側の階段で下りる */
+  if(y<0.4&&x>hx+2.4&&x<hx+11.6&&z>hz-6.9&&z<hz+6.9){
+    if(z<hz-4.7&&x>hx+3.2&&x<hx+10.5)
+      return -3.2*clamp((x-(hx+3.2))/7.3,0,1);
+    if(y<-1.2)return -3.2;
+  }
   var cand=[0];
   if(x<=hx+11.4){cand.push(3.2);cand.push(6.4)}
   else if(z<=hz-4.4)cand.push(3.2);
@@ -27045,7 +28244,20 @@ function hotelFloorY(x,z,yHint){
     if(cand[i]<=y+0.75&&cand[i]>best)best=cand[i];
   return best;
 }
+var ARCADE_POS={x:158,z:80};
+function arcadeFloorY(x,z,yHint){
+  var ax=ARCADE_POS.x,az=ARCADE_POS.z;
+  if(Math.abs(x-ax)>8||Math.abs(z-az)>6.5)return null;
+  var y=(typeof yHint==="number"&&isFinite(yHint))?yHint:0;
+  /* 西側の階段（南から北へ上る） */
+  if(x<ax-4.7&&z>az-1.5&&z<az+6.5&&(y>0.15||z>az+5.2))
+    return 3.2*clamp((az+6.0-z)/7.5,0,1);
+  if(y>=1.6)return 3.2;
+  return 0;
+}
 function groundHeightAt(x,z,yHint){
+  var af=arcadeFloorY(x,z,yHint);
+  if(af!=null)return af;
   var mf=mansionFloorY(x,z,yHint);
   if(mf!=null)return mf;
   var hf=hotelFloorY(x,z,yHint);
@@ -29540,7 +30752,7 @@ function buildWorldSteps(seed){
   rng=mulberry(seed);currentSeed=seed;
   anim.riverPhase=rr(0,6.28);
   colliders=[];circles=[];camBlockers=[];npcs=[];police=[];props=[];applePickups=[];cars=[];traffic=[];
- landmarks=[];mapRects=[];roadRects=[];interiors=[];carBlockers=[];interiorNpcDefs=[];gasStations=[];
+ landmarks=[];mapRects=[];roadRects=[];interiors=[];carBlockers=[];interiorNpcDefs=[];gasStations=[];anim.shopDoors=[];
   propFootprints=[];vendingMachines=[];konbiniStores=[];groundPatches=[];
   S.driving=null;S.riding=null;S.job=null;S.wanted=0;S.crimeReason="";S.inside=null;S.fleeTime=0;S.warned=false;
   document.body.classList.remove("riding");rideHudCache="";
@@ -29765,8 +30977,8 @@ canvas.addEventListener("pointermove",function(e){
     var _sens=camSensitivity();
     camYaw-=_cd.x*0.0052*_sens;
     var _dy=clamp(_cd.y,-60,60);
-    if(S.firstPerson)fpPitch=clamp(fpPitch-_dy*0.0005*_sens,-0.62,0.62);
-    else camPitch=clamp(camPitch+_dy*0.00038*_sens,0.14,0.72);
+    if(S.firstPerson)fpPitch=clamp(fpPitch-_dy*0.0035*_sens,-0.62,0.62);
+    else camPitch=clamp(camPitch+_dy*0.0038*_sens,0.10,0.85);
     if(Math.abs(_cd.x)+Math.abs(_cd.y)>2)markTutorial("looked");
   }
   p.x=e.clientX;p.y=e.clientY;
@@ -29783,8 +30995,8 @@ canvas.addEventListener("mousemove",function(e){
   if(inCarFP)return;
   var _sens2=camSensitivity();
   camYaw-=dx*0.0026*_sens2;
-  if(S.firstPerson)fpPitch=clamp(fpPitch-dy*0.00045*_sens2,-0.62,0.62);
-  else camPitch=clamp(camPitch+dy*0.00032*_sens2,0.14,0.72);
+  if(S.firstPerson)fpPitch=clamp(fpPitch-dy*0.0022*_sens2,-0.62,0.62);
+  else camPitch=clamp(camPitch+dy*0.0022*_sens2,0.10,0.85);
   if(Math.abs(dx)+Math.abs(dy)>2)markTutorial("looked");
 });
 ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){
@@ -29941,6 +31153,14 @@ function nearestInteract(){
         return{type:"gym",point:gpt,label:gpt.label};
     }
   }
+  if(S.inside&&S.inside.arcade){
+    for(var ai=0;ai<arcadePoints.length;ai++){
+      var apt=arcadePoints[ai];
+      if(Math.abs((pp.y||0)-(apt.y||0))>1.6)continue;
+      if(dist2(pp.x,pp.z,apt.x,apt.z)<2.9*2.9)
+        return{type:"arcade",point:apt,label:apt.label};
+    }
+  }
   if(S.inside&&S.inside.hotel){
     for(var hti=0;hti<hotelPoints.length;hti++){
       var hpt2=hotelPoints[hti];
@@ -30054,6 +31274,7 @@ function doInteract(){
   else if(it.type==="reno")homeRenoMenu();
   else if(it.type==="hotel")hotelInteract(it.point.id);
   else if(it.type==="gym")gymInteract(it.point.id);
+  else if(it.type==="arcade")arcadeInteract(it.point.id);
   else if(it.type==="vote")voteDialogue();
   else if(it.type==="school")attendSchool();
   else if(it.type==="fishing")startFishing();
@@ -30063,13 +31284,13 @@ function doInteract(){
         if(S.money<500){toast("お金が足りない","#ff8a7a");return}
         S.money-=500;recordTx("屋台の焼きそば",-500);
         S.hp=clamp(S.hp+40,0,100);S.stamina=S.maxStamina;
-        S.festivalCount++;records().mealsEaten++;checkTitleUps();saveGame(false);updateHUD();
+        S.festivalCount++;records().mealsEaten++;checkTitleUps();recordMeal();saveGame(false);updateHUD();
         toast("焼きそばを食べた。HPとスタミナが回復した","#ffd23f");
       }},
       {label:"リンゴ飴（¥300・幸福）",action:function(){
         if(S.money<300){toast("お金が足りない","#ff8a7a");return}
         S.money-=300;recordTx("屋台のリンゴ飴",-300);
-        S.stamina=clamp(S.stamina+40,0,S.maxStamina);S.festivalCount++;records().mealsEaten++;checkTitleUps();
+        S.stamina=clamp(S.stamina+40,0,S.maxStamina);S.festivalCount++;records().mealsEaten++;checkTitleUps();recordMeal();
         saveGame(false);updateHUD();toast("リンゴ飴を食べた。甘くて美味しい","#ff9ecb");
       }},
       {label:"やめる",action:null}
@@ -30424,9 +31645,16 @@ function resolveCollisions(pos,radius){
   for(var i=0;i<colliders.length;i++){
     var c=colliders[i];
     if(c.off)continue;
-    /* 豪邸の上階の家具・間仕切り（y0>0）や、下の階の家具は別の階では当たらない。
+    /* 豪邸・ホテルの階ごとの家具・間仕切りは、別の階では当たらない。
+       以前は上端+1.2mまで当たり続け、下の階の壁が見えない壁として
+       上の階（豪邸3階の主寝室の入口、ホテル2階の廊下の入口など）を
+       塞いでいた。足元が上端付近まで上がったら当たらないようにし、
+       頭が下端より下にある物にも当たらない。地上（y<2.5）は従来どおり
+       上端+1.2mまで当たる（橋の欄干やホームの縁など）。
        h=0 は無限に高い壁として従来どおり常に当たる */
-    if(c.h>0&&pos.y!=null&&(pos.y>(c.y0||0)+c.h+1.2||pos.y+1.7<(c.y0||0)))continue;
+    if(c.h>0&&pos.y!=null&&(pos.y>=(c.y0||0)+c.h-
+       (pos.y>=2.5?0.3:(c.y0||0)<0?-0.05:-1.2)||
+       pos.y+1.7<=(c.y0||0)+0.1))continue;
     if(pos.x<c.minX-radius||pos.x>c.maxX+radius||
        pos.z<c.minZ-radius||pos.z>c.maxZ+radius)continue;
     var nx=clamp(pos.x,c.minX,c.maxX),nz=clamp(pos.z,c.minZ,c.maxZ);
@@ -30662,7 +31890,9 @@ function pointBlocked(x,z,r,y){
   r=r||0.5;
   for(var i=0;i<colliders.length;i++){var c=colliders[i];
     if(c.off)continue;
-    if(y!=null&&c.h>0&&(y>(c.y0||0)+c.h+1.2||y+1.7<(c.y0||0)))continue;
+    if(y!=null&&c.h>0&&(y>=(c.y0||0)+c.h-
+       (y>=2.5?0.3:(c.y0||0)<0?-0.05:-1.2)||
+       y+1.7<=(c.y0||0)+0.1))continue;
     if(x>c.minX-r&&x<c.maxX+r&&z>c.minZ-r&&z<c.maxZ+r)return true}
   for(var j=0;j<circles.length;j++){var cc=circles[j];
     if(cc.prop&&!cc.prop.alive)continue;
@@ -30770,6 +32000,7 @@ function updatePlayer(dt){
   var speed=0;
   S.running=false;
   if(canMove&&mag>0.12){
+    S.seated=false;
     markTutorial("moved");
     var fx=Math.sin(camYaw),fz=Math.cos(camYaw);
     var rx=-Math.cos(camYaw),rz=Math.sin(camYaw);
@@ -30835,8 +32066,12 @@ function updatePlayer(dt){
     var pw=weatherFor(0).cond.label;
     player.person.umbrella.visible=!S.inside&&(pw==="雨"||pw==="雪");
   }
+  if(S.seated){
+    player.person.legL.rotation.x=-1.25;player.person.legR.rotation.x=-1.25;
+    player.person.armL.rotation.x=-0.45;player.person.armR.rotation.x=-0.45;
+  }
   if(player.grounded){
-    var targetY=floorY+(player.person.bob||0);
+    var targetY=floorY+(player.person.bob||0)-(S.seated?0.38:0);
     p.y+=(targetY-p.y)*Math.min(1,dt*14);
     if(Math.abs(targetY-p.y)<0.01)p.y=targetY;
   }
@@ -31004,7 +32239,7 @@ engineGain.gain.value=(S.started&&car.fuel>0&&car.hp>0)
     }
   });
 }
-function hospitalTransport(reason){
+function hospitalTransport(reason,kind){
   if(S.transporting)return;
   S.transporting=true;
   if(S.driving)exitCar(true);
@@ -31016,7 +32251,21 @@ function hospitalTransport(reason){
   sfx("siren");
   setTimeout(function(){
     var fee=Math.min(S.money,1500);
-    S.money-=fee;recordTx("治療費",-fee);S.hp=100;S.stamina=S.maxStamina;S.exhausted=false;if(S.health){S.health.condition=100;S.health.rainMin=0;S.health.warnLevel=0;S.health.awakeSinceAbs=absMin()}updateConditionHUD();
+    S.money-=fee;recordTx("治療費",-fee);
+    if(kind==="condition"){
+      /* 倒れて搬送された場合は、少し休んでから目覚める */
+      advanceGameTime(180);
+      S.hp=Math.max(S.hp,70);S.stamina=Math.max(S.stamina,S.maxStamina*0.5);
+      S.exhausted=false;
+      if(S.health){S.health.condition=55;S.health.rainMin=0;S.health.warnLevel=2;
+        S.health.awakeSinceAbs=absMin();S.health.lastMealAbs=absMin();
+        S.health.lastBathAbs=absMin();S.health.warnSleep=0;
+        S.health.warnMeal=0;S.health.warnBath=0}
+    }else{
+      S.hp=100;S.stamina=S.maxStamina;S.exhausted=false;
+      if(S.health){S.health.condition=100;S.health.rainMin=0;S.health.warnLevel=0;S.health.awakeSinceAbs=absMin()}
+    }
+    updateConditionHUD();
     $("stFill").classList.remove("exhausted");
     S.policeCooldown=Math.max(S.policeCooldown,6);
     S.fleeTime=0;S.warned=false;
@@ -31030,7 +32279,10 @@ function hospitalTransport(reason){
     setTimeout(function(){
       ov.style.opacity="0";
       S.transporting=false;
-      showDialogue([
+      showDialogue(kind==="condition"?[
+        {name:"看護師・白石さん",text:"目が覚めましたか。体調が悪化して倒れて、運ばれてきたんですよ。点滴をして、少し休んでもらいました。"},
+        {name:"看護師・白石さん",text:"治療費は"+fmtMoney(fee)+"です。睡眠・食事・お風呂を欠かさないようにしてくださいね。無理は禁物ですよ。"}
+      ]:[
         {name:"看護師・白石さん",text:"目が覚めましたか。車との事故で運ばれてきたんですよ。もう大丈夫です。"},
         {name:"看護師・白石さん",text:"治療費は"+fmtMoney(fee)+"です。退院できますが、車には本当に気をつけてくださいね。"}
       ]);
@@ -32164,6 +33416,7 @@ function completeSubEvent(){
   var prog=subProgress();
   cleanupSubEvent();
   goodDeed(6,"subevent");
+  if(def.staminaBonus)applyExertion(25,3.5,"大会で体力を使った");
   if(firstClear&&def.staminaBonus&&S.maxStamina<200){
     S.maxStamina=Math.min(200,S.maxStamina+def.staminaBonus);
     toast("最大スタミナが"+S.maxStamina+"になった！","#7ee787");
@@ -34040,6 +35293,9 @@ elapsed+=dt;
       updateAmbient(adt);
       updateChatter(adt);
       updateTv(adt);
+      updateHotelDoors(adt);
+      updateShopDoors(adt);
+      updateBathGates(adt);
     }
     promptTimer-=dt;
     if(promptTimer<=0){promptTimer=S.quality>=3?0.14:S.quality===2?0.1:0.07;updateMarkersAndPrompt()}
