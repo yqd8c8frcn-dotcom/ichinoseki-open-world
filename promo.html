@@ -1116,7 +1116,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
   <section id="talk" aria-labelledby="talk-h">
     <div class="sec-head">
       <h2 id="talk-h">開発者に聞いてみよう</h2>
-      <p>ゲームの質問も、意見も、感想も。ここに書いて投稿すると、そのままこのページに残って、みんなが読めます。開発者もここで答えます。登録はいりません。</p>
+      <p>ゲームの質問も、意見も、感想も。ここに書いて投稿すると、半年間このページに表示されて、みんなが読めます。開発者もここで答えます。登録はいりません。</p>
     </div>
     <div class="talk-box card">
       <form class="talk-form" id="talk-form">
@@ -1124,7 +1124,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
           <label for="talk-name">お名前<span class="opt">任意</span></label>
           <input type="text" id="talk-name" name="name" maxlength="24" autocomplete="nickname" placeholder="例：いちのせき市民">
         </div>
-        <p class="talk-dev-posting" id="talk-dev-posting" hidden>開発者モード中：投稿・返信に「本人」バッジが付きます。名前の入力はいりません。</p>
+        <p class="talk-dev-posting" id="talk-dev-posting" hidden>開発者モード中：投稿・返信に「本人」バッジが付きます。名前の入力はいりません。やめるときは、見出し「開発者に聞いてみよう」を5回タップしてください。</p>
         <div class="field">
           <label for="talk-message">質問・意見・感想</label>
           <textarea id="talk-message" name="message" rows="4" maxlength="500" required placeholder="例：バスはどこで乗れますか？／こんな場所があったらいいな／この前、警察に捕まりました"></textarea>
@@ -1141,7 +1141,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
           <span class="talk-count" id="talk-count">0 / 500</span>
         </div>
         <p class="talk-status" id="talk-status" role="status" aria-live="polite"></p>
-        <p class="talk-note">投稿は公開され、このページに残ります。本名・住所・学校名などの個人情報は書かないでください。個人情報・リンク・暴言・絵文字の連打を含む投稿や、短い間隔での連投はできません。投稿は原則として取り消せません。個人的に伝えたいことは、上のアドバイスフォームからどうぞ。</p>
+        <p class="talk-note">投稿は公開されます。投稿から半年が経つと、このページには自動で表示されなくなります。本名・住所・学校名などの個人情報は書かないでください。個人情報・リンク・暴言・絵文字の連打を含む投稿や、短い間隔での連投はできません。投稿は原則として取り消せません。個人的に伝えたいことは、上のアドバイスフォームからどうぞ。</p>
       </form>
 
       <div class="talk-list-head">
@@ -1178,7 +1178,7 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
             <span class="talk-dev-copy-status" id="talk-dev-copy-status" role="status" aria-live="polite"></span>
           </div>
         </div>
-        <p>秘密の文字列は、このページを開いている間だけ使われます。ページを閉じたり再読み込みしたりすると開発者モードは解除されるので、投稿・返信の前に、投稿欄の上に「開発者モード中」と出ているか確認してください。開発者モードでは、投稿の名前入力欄は表示されません。返信に名前の入力はいりません。</p>
+        <p>「開発者モードにする」を押すと、秘密の文字列はこの端末のブラウザに保存され、次回このページを開いたときも開発者モードのままになります。毎回貼り直す必要はありません。共用の端末では使わないでください。保存を消すときは「開発者モードをやめる」を押してください。投稿・返信の前に、投稿欄の上に「開発者モード中」と出ているか確認してください。開発者モードでは、投稿の名前入力欄は表示されません。返信に名前の入力はいりません。</p>
       </div>
     </div>
   </section>
@@ -1768,12 +1768,12 @@ var EN_TEXT = {
   "「開発者に聞いてみよう」": "“Ask the Developer”",
   "へどうぞ。": ".",
   "開発者に聞いてみよう": "Ask the Developer",
-  "ゲームの質問も、意見も、感想も。ここに書いて投稿すると、そのままこのページに残って、みんなが読めます。開発者もここで答えます。登録はいりません。": "Questions, opinions, and impressions about the game — write here and post, and it stays on this page for everyone to read. The developer answers here, too. No registration needed.",
+  "ゲームの質問も、意見も、感想も。ここに書いて投稿すると、半年間このページに表示されて、みんなが読めます。開発者もここで答えます。登録はいりません。": "Questions, opinions, and impressions about the game — write here and post, and it is shown on this page for six months for everyone to read. The developer answers here, too. No registration needed.",
   "質問・意見・感想": "Your question, opinion, or impression",
   "例：バスはどこで乗れますか？／こんな場所があったらいいな／この前、警察に捕まりました": "e.g. Where can I catch the bus? / I wish there were a place like this / The police caught me the other day",
   "この欄には記入しないでください": "Leave this field empty",
   "投稿する": "Post",
-  "投稿は公開され、このページに残ります。本名・住所・学校名などの個人情報は書かないでください。個人情報・リンク・暴言・絵文字の連打を含む投稿や、短い間隔での連投はできません。投稿は原則として取り消せません。個人的に伝えたいことは、上のアドバイスフォームからどうぞ。": "Posts are public and stay on this page. Please don't write personal information such as your real name, address, or school. Posts with personal information, links, abusive language, or floods of emoji can't be posted, and neither can rapid-fire posting. Posts generally can't be taken back. For something private, use the feedback form above.",
+  "投稿は公開されます。投稿から半年が経つと、このページには自動で表示されなくなります。本名・住所・学校名などの個人情報は書かないでください。個人情報・リンク・暴言・絵文字の連打を含む投稿や、短い間隔での連投はできません。投稿は原則として取り消せません。個人的に伝えたいことは、上のアドバイスフォームからどうぞ。": "Posts are public. Once a post is six months old, it automatically stops being shown on this page. Please don't write personal information such as your real name, address, or school. Posts with personal information, links, abusive language, or floods of emoji can't be posted, and neither can rapid-fire posting. Posts generally can't be taken back. For something private, use the feedback form above.",
   "みんなの質問と回答": "Everyone's questions and answers",
   "最新の投稿を読み直す": "Reload latest posts",
   "投稿欄の表示にはJavaScriptが必要です。上のアドバイスフォームはそのまま使えます。": "JavaScript is needed to show the posting area. The feedback form above still works.",
@@ -1786,8 +1786,8 @@ var EN_TEXT = {
   "下の文字列は、今貼った秘密の文字列と対になる公開用です。これをコピーして、Museのチャットに送ってください。登録し直せば、今の秘密の文字列で開発者モードになります。秘密の文字列（nsec1…）は送らないでください。": "The string below is the public one that pairs with the secret string you just pasted. Copy it and send it in the Muse chat. Once it is registered, your current secret string will turn on developer mode. Do not send the secret string (nsec1…).",
   "今の秘密の文字列に対応する公開用": "Public string for your current secret string",
   "公開用をコピーする": "Copy the public string",
-  "開発者モード中：投稿・返信に「本人」バッジが付きます。名前の入力はいりません。": "Developer mode is on: your posts and replies carry the Verified badge. No name entry needed.",
-  "秘密の文字列は、このページを開いている間だけ使われます。ページを閉じたり再読み込みしたりすると開発者モードは解除されるので、投稿・返信の前に、投稿欄の上に「開発者モード中」と出ているか確認してください。開発者モードでは、投稿の名前入力欄は表示されません。返信に名前の入力はいりません。": "The secret string is only used while this page is open. Closing or reloading the page turns developer mode off, so before posting or replying, check that “Developer mode is on” is shown above the post form. In developer mode, the name field for posting is not shown. Replies never need a name.",
+  "開発者モード中：投稿・返信に「本人」バッジが付きます。名前の入力はいりません。やめるときは、見出し「開発者に聞いてみよう」を5回タップしてください。": "Developer mode is on: your posts and replies carry the Verified badge. No name entry needed. To turn it off, tap the “Ask the Developer” heading five times.",
+  "「開発者モードにする」を押すと、秘密の文字列はこの端末のブラウザに保存され、次回このページを開いたときも開発者モードのままになります。毎回貼り直す必要はありません。共用の端末では使わないでください。保存を消すときは「開発者モードをやめる」を押してください。投稿・返信の前に、投稿欄の上に「開発者モード中」と出ているか確認してください。開発者モードでは、投稿の名前入力欄は表示されません。返信に名前の入力はいりません。": "Pressing “Turn on developer mode” saves the secret string in this device’s browser, so developer mode stays on the next time you open this page. You do not need to paste it again each time. Do not use this on a shared device. To erase the saved string, press “Turn off developer mode.” Before posting or replying, check that “Developer mode is on” is shown above the post form. In developer mode, the name field for posting is not shown. Replies never need a name.",
   "GTAみたいな自由さで、一関の町でできること": "What you can do in Ichinoseki, with GTA-like freedom",
   "ブラウザゲームなのに、「自由」だけじゃなく暮らしの仕組みまで入っています。": "It's a browser game, but it has the systems of everyday life, not just “freedom.”",
   "歩く・車を運転する": "Walk and drive",
@@ -2096,8 +2096,11 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       devCopied: "コピーしました。そのままチャットに貼って送ってください。",
       devCopyFailed: "コピーできませんでした。上の文字列を長押ししてコピーしてください。",
       devNotEnabled: "開発者モードがまだ有効になっていません。このままではバッジが付かないので、投稿を止めました。先に秘密の文字列を入れて「開発者モードにする」を押してください。バッジなしで投稿する場合は、見出しを5回タップして開発者用の欄を閉じてください。",
-      devOn: "開発者モードです。名前の入力はいりません。投稿と返信に「本人」バッジが付きます。",
-      devOff: "開発者モードをやめました。"
+      devOn: "開発者モードです。この端末に保存したので、次回開いたときも有効です。名前の入力はいりません。投稿と返信に「本人」バッジが付きます。",
+      devOnNotSaved: "開発者モードです。ただし、このブラウザでは保存できなかったため、次回開いたときはもう一度貼ってください。名前の入力はいりません。投稿と返信に「本人」バッジが付きます。",
+      devRestored: "この端末に保存された開発者モードです。貼り直さなくても、投稿と返信に「本人」バッジが付きます。",
+      devSavedInvalid: "この端末に保存されていた秘密の文字列は、今の開発者のものと合わないため消しました。もう一度貼って「開発者モードにする」を押してください。",
+      devOff: "開発者モードをやめ、この端末の保存も消しました。"
     },
     en: {
       notLoaded: "Scroll down and everyone's posts will appear.",
@@ -2142,8 +2145,11 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       devCopied: "Copied. Paste it into the chat and send it.",
       devCopyFailed: "Couldn't copy. Long-press the string above to copy it.",
       devNotEnabled: "Developer mode isn't on yet, so this post would have no badge — it was stopped. Enter the secret string and press “Turn on developer mode” first. To post without the badge, tap the heading five times to close the developer panel.",
-      devOn: "Developer mode is on. No name entry needed. Your posts and replies carry the Verified badge.",
-      devOff: "Developer mode is off."
+      devOn: "Developer mode is on and saved on this device, so it will still be on next time. No name entry needed. Your posts and replies carry the Verified badge.",
+      devOnNotSaved: "Developer mode is on, but this browser would not save it, so please paste it again next time. No name entry needed. Your posts and replies carry the Verified badge.",
+      devRestored: "Developer mode was restored from this device. Your posts and replies carry the Verified badge without pasting again.",
+      devSavedInvalid: "The secret string saved on this device no longer matches the developer one, so it was erased. Paste it again and press “Turn on developer mode.”",
+      devOff: "Developer mode is off, and the saved string was erased from this device."
     }
   };
   function talkLang(){
@@ -2323,6 +2329,22 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     return !n || n === "匿名" || /^anonymous$/i.test(n);
   }
 
+  /* Posts older than six months are not shown. The cutoff is the same
+     day of the month six calendar months ago (clamped for short
+     months, e.g. Aug 31 -> Feb 28), at the current time of day. */
+  function talkCutoff(){
+    var now = new Date();
+    var cutoff = new Date(now.getTime());
+    cutoff.setDate(1);
+    cutoff.setMonth(cutoff.getMonth() - 6);
+    var lastDay = new Date(cutoff.getFullYear(), cutoff.getMonth() + 1, 0).getDate();
+    cutoff.setDate(Math.min(now.getDate(), lastDay));
+    return Math.floor(cutoff.getTime() / 1000);
+  }
+  function isExpired(ev, cutoff){
+    return ev.created_at <= (typeof cutoff === "number" ? cutoff : talkCutoff());
+  }
+
   function ingest(ev){
     if (!ev || typeof ev !== "object" || events[ev.id]) return false;
     if (ev.kind !== 1 || typeof ev.content !== "string") return false;
@@ -2332,6 +2354,10 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     if (typeof ev.created_at !== "number") return false;
     var now = Math.floor(Date.now() / 1000);
     if (ev.created_at < 1700000000 || ev.created_at > now + 600) return false;
+    /* Six months old or older: never shown. Marking it hidden also
+       hides any replies to it, so an old thread does not resurface
+       through a newer reply. */
+    if (isExpired(ev)) { hiddenIds[ev.id] = true; return false; }
     if (!Array.isArray(ev.tags) || tagValue(ev, "t") !== TALK_TAG) return false;
     if (BLOCKED_IDS.indexOf(ev.id) !== -1) { hiddenIds[ev.id] = true; return false; }
     if (BLOCKED_PUBKEYS.indexOf(ev.pubkey) !== -1) { hiddenIds[ev.id] = true; return false; }
@@ -2367,7 +2393,7 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       entry.open = true;
       entry.attempts = 0;
       try {
-        ws.send(JSON.stringify(["REQ", "talk", { kinds: [1], "#t": [TALK_TAG], limit: 200 }]));
+        ws.send(JSON.stringify(["REQ", "talk", { kinds: [1], "#t": [TALK_TAG], since: talkCutoff() + 1, limit: 200 }]));
         sessionEvents.forEach(function(ev){ ws.send(JSON.stringify(["EVENT", ev])); });
       } catch (e) { /* relay will be retried on close */ }
     };
@@ -2550,8 +2576,8 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
 
   /* Returns true when the post must be stopped: the developer panel is
      open (so the developer is here) but developer mode is not on yet —
-     because the key was never entered, did not match, or a page reload
-     cleared it. Posting now would go out anonymous with no badge. */
+     because the key was never entered on this device, or did not match.
+     Posting now would go out anonymous with no badge. */
   function blockedWithoutDevMode(){
     if (!devPanelOpened || devMode) return false;
     setStatus(t("devNotEnabled"), "error");
@@ -2710,10 +2736,13 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       times.push(ev.created_at);
       if (textKey) seen[textKey] = true;
     });
+    var cutoff = talkCutoff();
     all = all.filter(function(ev){
+      if (isExpired(ev, cutoff)) return false;
       if (floodHidden[ev.id]) return false;
       var pid = parentIdOf(ev);
       if (pid && (hiddenIds[pid] || floodHidden[pid])) return false;
+      if (pid && events[pid] && isExpired(events[pid], cutoff)) return false;
       return true;
     });
     var byId = events;
@@ -2938,6 +2967,51 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     devStatus.classList.toggle("is-error", !!isError);
   }
 
+  /* Developer mode persists on this device: once the secret key has
+     been verified against DEV_PUBKEY, it is kept in this browser's
+     local storage for this page's origin, so reopening or reloading
+     the page restores developer mode without pasting again. It is
+     never sent anywhere except as signatures on the developer's own
+     posts. "Turn off developer mode" erases it. Storage can be
+     unavailable (private browsing, blocked cookies/storage); every
+     access is guarded so the page still works without it, it just
+     asks for the key again next time. */
+  var DEV_STORAGE_KEY = "ichinoseki-days-dev-key-v1";
+  function saveDevKey(sk){
+    try {
+      window.localStorage.setItem(DEV_STORAGE_KEY, sk);
+      return window.localStorage.getItem(DEV_STORAGE_KEY) === sk;
+    } catch (e) { return false; }
+  }
+  function clearDevKey(){
+    try { window.localStorage.removeItem(DEV_STORAGE_KEY); } catch (e) {}
+  }
+  function readDevKey(){
+    try {
+      var sk = window.localStorage.getItem(DEV_STORAGE_KEY);
+      return (sk && /^[0-9a-f]{64}$/i.test(sk)) ? sk.toLowerCase() : null;
+    } catch (e) { return null; }
+  }
+  function turnOnDevMode(sk){
+    devSk = sk;
+    devMode = true;
+    devKeyInput.value = "";
+    devEnable.hidden = true;
+    devDisable.hidden = false;
+    if (nameFieldWrap) nameFieldWrap.hidden = true;
+    if (devPostingNote) devPostingNote.hidden = false;
+  }
+  function turnOffDevMode(){
+    devSk = null;
+    devMode = false;
+    devKeyInput.value = "";
+    if (devMismatchBox) devMismatchBox.hidden = true;
+    devEnable.hidden = false;
+    devDisable.hidden = true;
+    if (nameFieldWrap) nameFieldWrap.hidden = false;
+    if (devPostingNote) devPostingNote.hidden = true;
+  }
+
   if (devCopyDerived) devCopyDerived.addEventListener("click", function(){
     var value = devDerivedInput ? devDerivedInput.value : "";
     function done(ok){ if (devCopyStatus) devCopyStatus.textContent = t(ok ? "devCopied" : "devCopyFailed"); }
@@ -2988,15 +3062,10 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
         }
         return;
       }
-      devSk = sk;
-      devMode = true;
-      devKeyInput.value = "";
-      devEnable.hidden = true;
-      devDisable.hidden = false;
-      if (nameFieldWrap) nameFieldWrap.hidden = true;
-      if (devPostingNote) devPostingNote.hidden = false;
-      setDevStatus(t("devOn"), false);
-      setStatus(t("devOn"), "success");
+      turnOnDevMode(sk);
+      var saved = saveDevKey(sk);
+      setDevStatus(t(saved ? "devOn" : "devOnNotSaved"), false);
+      setStatus(t(saved ? "devOn" : "devOnNotSaved"), "success");
       renderList();
       /* Take the developer straight to the form, where the
          "developer mode is on" note and the missing name field
@@ -3008,17 +3077,35 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
   });
 
   devDisable.addEventListener("click", function(){
-    devSk = null;
-    devMode = false;
-    devKeyInput.value = "";
-    if (devMismatchBox) devMismatchBox.hidden = true;
-    devEnable.hidden = false;
-    devDisable.hidden = true;
-    if (nameFieldWrap) nameFieldWrap.hidden = false;
-    if (devPostingNote) devPostingNote.hidden = true;
+    clearDevKey();
+    turnOffDevMode();
     setDevStatus(t("devOff"), false);
     renderList();
   });
+
+  /* Restore developer mode saved on this device. The UI switches on
+     immediately, before the signing library loads, so a post made
+     straight after opening the page cannot slip out anonymously:
+     postMessage re-checks the key against DEV_PUBKEY before signing
+     and stops instead of posting without the badge. Verification
+     here only cleans up a saved key that no longer matches (for
+     example after the registered public key changed); if the
+     library cannot load right now, the saved key is kept. */
+  (function restoreDevMode(){
+    var sk = readDevKey();
+    if (!sk) return;
+    turnOnDevMode(sk);
+    setDevStatus(t("devRestored"), false);
+    renderList();
+    loadLib().then(function(NT){
+      if (NT.getPublicKey(sk) !== DEV_PUBKEY) {
+        clearDevKey();
+        turnOffDevMode();
+        setDevStatus(t("devSavedInvalid"), true);
+        renderList();
+      }
+    }).catch(function(){ /* keep the saved key; posting re-checks it */ });
+  })();
 
   /* re-render dynamic labels when the page language switches */
   if ("MutationObserver" in window) {
@@ -3086,6 +3173,10 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
   update();
 })();
 </script>
-<script data-goatcounter="https://ichinoseki-days.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- Pinned with SRI: this page now keeps the developer's secret key in
+     local storage on the developer's device, so no unreviewed remote
+     script may run here. If GoatCounter updates count.js, this stops
+     loading (analytics pause) until the hash is reviewed and updated. -->
+<script data-goatcounter="https://ichinoseki-days.goatcounter.com/count" async src="https://gc.zgo.at/count.js" integrity="sha384-2UjvVpptg4JlEVgJI2PdscrjOjPcil/4F1ZvIMJ81CShQnEDSlPI+l4PfogvTLYi" crossorigin="anonymous"></script>
 </body>
 </html>
