@@ -689,6 +689,12 @@ section{padding:56px 0 8px}
 .talk-dev-status{font-weight:700;color:var(--green-dark)}
 .talk-dev-status.is-error{color:#b3261e}
 @media (prefers-color-scheme: dark){ .talk-dev-status.is-error{color:#ff9d8a} }
+.talk-dev .talk-dev-registered{font-size:.82rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.talk-dev-mismatch{margin-top:16px;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:14px 16px;color:var(--warn-ink)}
+.talk-dev-mismatch[hidden]{display:none}
+.talk-dev-mismatch p{color:var(--warn-ink)}
+.talk-dev-mismatch input[type="text"]{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem}
+.talk-dev-copy-status{font-weight:700;color:var(--green-dark)}
 /* features */
 .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
 @media (max-width:960px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
@@ -1157,6 +1163,19 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
           <button type="button" class="btn-talk-send" id="talk-dev-enable">開発者モードにする</button>
           <button type="button" class="btn-talk-cancel" id="talk-dev-disable" hidden>開発者モードをやめる</button>
           <span class="talk-dev-status" id="talk-dev-status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="talk-dev-registered" id="talk-dev-registered"></p>
+        <div class="talk-dev-mismatch" id="talk-dev-mismatch" hidden>
+          <p><strong>合わないときの直し方</strong></p>
+          <p>下の文字列は、今貼った秘密の文字列と対になる公開用です。これをコピーして、Museのチャットに送ってください。登録し直せば、今の秘密の文字列で開発者モードになります。秘密の文字列（nsec1…）は送らないでください。</p>
+          <div class="field">
+            <label for="talk-dev-derived">今の秘密の文字列に対応する公開用</label>
+            <input type="text" id="talk-dev-derived" readonly autocomplete="off">
+          </div>
+          <div class="talk-dev-row">
+            <button type="button" class="btn-talk-send" id="talk-dev-copy-derived">公開用をコピーする</button>
+            <span class="talk-dev-copy-status" id="talk-dev-copy-status" role="status" aria-live="polite"></span>
+          </div>
         </div>
         <p>秘密の文字列は、このページを開いている間だけ使われます。ページを閉じたり再読み込みしたりすると開発者モードは解除されるので、投稿・返信の前に、投稿欄の上に「開発者モード中」と出ているか確認してください。開発者モードでは、投稿の名前入力欄は表示されません。返信に名前の入力はいりません。</p>
       </div>
@@ -1761,6 +1780,10 @@ var EN_TEXT = {
   "秘密の文字列を貼って、開発者として答える": "Paste the secret string to answer as the developer",
   "開発者モードにする": "Turn on developer mode",
   "開発者モードをやめる": "Turn off developer mode",
+  "合わないときの直し方": "How to fix a mismatch",
+  "下の文字列は、今貼った秘密の文字列と対になる公開用です。これをコピーして、Museのチャットに送ってください。登録し直せば、今の秘密の文字列で開発者モードになります。秘密の文字列（nsec1…）は送らないでください。": "The string below is the public one that pairs with the secret string you just pasted. Copy it and send it in the Muse chat. Once it is registered, your current secret string will turn on developer mode. Do not send the secret string (nsec1…).",
+  "今の秘密の文字列に対応する公開用": "Public string for your current secret string",
+  "公開用をコピーする": "Copy the public string",
   "開発者モード中：投稿・返信に「本人」バッジが付きます。名前の入力はいりません。": "Developer mode is on: your posts and replies carry the Verified badge. No name entry needed.",
   "秘密の文字列は、このページを開いている間だけ使われます。ページを閉じたり再読み込みしたりすると開発者モードは解除されるので、投稿・返信の前に、投稿欄の上に「開発者モード中」と出ているか確認してください。開発者モードでは、投稿の名前入力欄は表示されません。返信に名前の入力はいりません。": "The secret string is only used while this page is open. Closing or reloading the page turns developer mode off, so before posting or replying, check that “Developer mode is on” is shown above the post form. In developer mode, the name field for posting is not shown. Replies never need a name.",
   "GTAみたいな自由さで、一関の町でできること": "What you can do in Ichinoseki, with GTA-like freedom",
@@ -2047,7 +2070,10 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       tooFast: "少し間をあけてから、もう一度投稿してください。",
       devBadKey: "秘密の文字列が正しくないようです。nsec1…で始まる文字列を貼ってください。",
       devPublicKey: "それは公開用の文字列です。バッジを付けるには、秘密の文字列（nsec1…）を貼ってください。",
-      devMismatch: "この秘密の文字列は、登録された開発者のものと違います。鍵を作ったときの nsec1… で始まる文字列か確認してください。",
+      devMismatch: "この秘密の文字列は、登録された開発者のものと違います。下に出た「今の秘密の文字列に対応する公開用」をコピーして、Museのチャットに送ってください。",
+      devRegistered: function(pk){ return "このページに登録済みの公開用：" + pk.slice(0, 8) + "…" + pk.slice(-5); },
+      devCopied: "コピーしました。そのままチャットに貼って送ってください。",
+      devCopyFailed: "コピーできませんでした。上の文字列を長押ししてコピーしてください。",
       devNotEnabled: "開発者モードがまだ有効になっていません。このままではバッジが付かないので、投稿を止めました。先に秘密の文字列を入れて「開発者モードにする」を押してください。バッジなしで投稿する場合は、見出しを5回タップして開発者用の欄を閉じてください。",
       devOn: "開発者モードです。名前の入力はいりません。投稿と返信に「本人」バッジが付きます。",
       devOff: "開発者モードをやめました。"
@@ -2077,7 +2103,10 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       tooFast: "Please wait a little before posting again.",
       devBadKey: "That secret string doesn't look right. Paste the string that starts with nsec1…",
       devPublicKey: "That's the public string. To get the badge, paste the secret string (nsec1…).",
-      devMismatch: "This secret string doesn't match the registered developer one. Check that it's the nsec1… string from when the key was made.",
+      devMismatch: "This secret string doesn't match the registered developer one. Copy the “Public string for your current secret string” shown below and send it in the Muse chat.",
+      devRegistered: function(pk){ return "Public string registered on this page: " + pk.slice(0, 8) + "…" + pk.slice(-5); },
+      devCopied: "Copied. Paste it into the chat and send it.",
+      devCopyFailed: "Couldn't copy. Long-press the string above to copy it.",
       devNotEnabled: "Developer mode isn't on yet, so this post would have no badge — it was stopped. Enter the secret string and press “Turn on developer mode” first. To post without the badge, tap the heading five times to close the developer panel.",
       devOn: "Developer mode is on. No name entry needed. Your posts and replies carry the Verified badge.",
       devOff: "Developer mode is off."
@@ -2636,6 +2665,18 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
   var devEnable = document.getElementById("talk-dev-enable");
   var devDisable = document.getElementById("talk-dev-disable");
   var devStatus = document.getElementById("talk-dev-status");
+  var devRegistered = document.getElementById("talk-dev-registered");
+  var devMismatchBox = document.getElementById("talk-dev-mismatch");
+  var devDerivedInput = document.getElementById("talk-dev-derived");
+  var devCopyDerived = document.getElementById("talk-dev-copy-derived");
+  var devCopyStatus = document.getElementById("talk-dev-copy-status");
+  /* Show which public key this copy of the page actually checks against,
+     so an old cached page (checking the previous key) is visible at a
+     glance instead of looking like the new secret is wrong. */
+  function updateDevRegistered(){
+    if (devRegistered) devRegistered.textContent = t("devRegistered")(DEV_PUBKEY);
+  }
+  updateDevRegistered();
   var talkHeading = document.getElementById("talk-h");
   var headingTaps = 0;
   var headingTapTimer = null;
@@ -2654,8 +2695,14 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
   }
 
   function cleanKeyInput(raw){
-    /* Pasting on a phone often drags in spaces or a line break. */
-    return String(raw || "").replace(/\s+/g, "");
+    /* Pasting on a phone often drags in spaces, a line break, or the
+       words around the string. If an nsec1… string is in there at all,
+       take exactly that; otherwise strip whitespace and zero-width
+       characters. */
+    var text = String(raw || "");
+    var m = text.match(/nsec1[ac-hj-np-z02-9]{58}/i);
+    if (m) return m[0].toLowerCase();
+    return text.replace(/[\s\u200b-\u200d\ufeff]+/g, "");
   }
 
   function parseSecretKey(raw, NT){
@@ -2682,7 +2729,23 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     devStatus.classList.toggle("is-error", !!isError);
   }
 
+  if (devCopyDerived) devCopyDerived.addEventListener("click", function(){
+    var value = devDerivedInput ? devDerivedInput.value : "";
+    function done(ok){ if (devCopyStatus) devCopyStatus.textContent = t(ok ? "devCopied" : "devCopyFailed"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(function(){ done(true); }, function(){ done(false); });
+    } else if (devDerivedInput) {
+      devDerivedInput.focus();
+      devDerivedInput.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      done(ok);
+    }
+  });
+
   devEnable.addEventListener("click", function(){
+    if (devMismatchBox) devMismatchBox.hidden = true;
+    if (devCopyStatus) devCopyStatus.textContent = "";
     var cleaned = cleanKeyInput(devKeyInput.value);
     /* The most likely mix-up: pasting the public string (the one that
        was sent in to be registered) instead of the secret one. Name it
@@ -2695,7 +2758,21 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       var sk = parseSecretKey(devKeyInput.value, NT);
       if (!sk) { setDevStatus(t("devBadKey"), true); return; }
       var pk = NT.getPublicKey(sk);
-      if (!DEV_PUBKEY || pk !== DEV_PUBKEY) { setDevStatus(t("devMismatch"), true); return; }
+      if (!DEV_PUBKEY || pk !== DEV_PUBKEY) {
+        /* The secret itself is valid, it just is not the pair of the
+           registered public key (a different generation was copied, or
+           this page still checks an older key). Show the public key
+           derived from the secret in hand — public, safe to send — so
+           registering that one makes this exact secret work, instead
+           of generating yet another pair and hoping the copies match. */
+        setDevStatus(t("devMismatch"), true);
+        if (devDerivedInput) devDerivedInput.value = pk;
+        if (devMismatchBox) {
+          devMismatchBox.hidden = false;
+          devMismatchBox.scrollIntoView({ block: "nearest" });
+        }
+        return;
+      }
       devSk = sk;
       devMode = true;
       devKeyInput.value = "";
@@ -2719,6 +2796,7 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     devSk = null;
     devMode = false;
     devKeyInput.value = "";
+    if (devMismatchBox) devMismatchBox.hidden = true;
     devEnable.hidden = false;
     devDisable.hidden = true;
     if (nameFieldWrap) nameFieldWrap.hidden = false;
@@ -2731,6 +2809,7 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
   if ("MutationObserver" in window) {
     new MutationObserver(function(){
       if (!Object.keys(events).length && !started) listStatusEl.textContent = t("notLoaded");
+      updateDevRegistered();
       renderList();
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
