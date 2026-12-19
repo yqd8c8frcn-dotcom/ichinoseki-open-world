@@ -133,6 +133,8 @@
   #dlgScrollHint{display:none;text-align:center;font-size:11px;font-weight:700;color:#ffd23f;letter-spacing:.08em;margin-top:4px;flex:0 0 auto}
   .choice{pointer-events:auto;background:rgba(255,210,63,.16);border:1.5px solid #ffd23f;color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;min-height:44px;cursor:pointer}
   .choice:active{background:#ffd23f;color:#201a00}
+  .choice:disabled{background:rgba(120,130,140,.18);border-color:#6b7680;color:#9aa4ae;cursor:not-allowed}
+  .choice:disabled:active{background:rgba(120,130,140,.18);color:#9aa4ae}
   /* panels */
   .panel{position:fixed;z-index:40;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(var(--sw)*0.94));max-height:calc(var(--sh)*0.82);overflow:auto;background:linear-gradient(180deg,rgba(12,24,38,.97),rgba(9,18,28,.97));border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:18px;display:none;box-shadow:0 18px 50px rgba(0,0,0,.65)}
   .panel h2{margin:0 0 4px;font-size:19px;font-style:italic;line-height:1.35;overflow-wrap:anywhere}
@@ -222,11 +224,28 @@
   #bjBetBtns button.main{transform:translateY(-5px) scale(1.1);
     border-color:#fff;box-shadow:0 0 18px rgba(255,106,190,.85),0 6px 12px rgba(0,0,0,.55)}
   #bjBetBtns button:disabled{opacity:.32;filter:grayscale(.7)}
-  #arcadePanel{width:min(640px,calc(var(--sw)*0.97));background:linear-gradient(165deg,#1d2a52,#101736 75%);border-color:#4fd2e8}
-  #agCanvas{display:block;width:100%;height:auto;border-radius:14px;background:#0b1026;touch-action:none;box-shadow:inset 0 0 0 2px rgba(79,210,232,.35)}
-  #agMsg{min-height:42px;font-size:14.5px;line-height:1.55;color:#fff;margin-top:8px}
-  .agBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-  .agBtns button{flex:1 1 22%;padding:14px 6px;border-radius:12px;border:1.5px solid #4fd2e8;background:rgba(16,42,72,.92);color:#dff6ff;font-weight:900;font-size:15px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+  /* 1階アーケード：キャンバスが画面の高さを超えてボタンが下に隠れないよう、
+     説明とボタンをキャンバスの横に置き、全体が画面内に収まる大きさにする。
+     「アーケードに戻る」は上部に常時表示（回数制限で遊べないときも戻れる） */
+  #arcadePanel{width:min(780px,calc(var(--sw)*0.97),calc((var(--sh)*0.94 - 118px)*1.5238 + 244px));
+    max-height:calc(var(--sh)*0.94);padding:12px 16px;
+    background:linear-gradient(165deg,#1d2a52,#101736 75%);border-color:#4fd2e8}
+  .agTopBar{position:sticky;top:0;z-index:6;display:flex;align-items:center;
+    justify-content:space-between;gap:10px;padding:2px 0 8px;
+    background:linear-gradient(180deg,#1d2a52 78%,rgba(29,42,82,0))}
+  .agTopBar h2{margin:0}
+  #agBackBtn{flex:0 0 auto;background:#c1275a;color:#fff;border:1.5px solid #ff8fb8;
+    border-radius:999px;padding:10px 16px;font-weight:900;font-size:13.5px;
+    min-height:44px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+  #arcadePanel .sub{margin-bottom:8px}
+  .agMain{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+  #agCanvas{display:block;flex:0 1 auto;
+    width:min(560px,100%,calc((var(--sh)*0.94 - 118px)*1.5238));height:auto;
+    border-radius:14px;background:#0b1026;touch-action:none;box-shadow:inset 0 0 0 2px rgba(79,210,232,.35)}
+  .agSide{flex:1 1 170px;min-width:min(170px,100%)}
+  #agMsg{font-size:14.5px;line-height:1.55;color:#fff}
+  .agBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .agBtns button{flex:1 1 44%;padding:14px 6px;border-radius:12px;border:1.5px solid #4fd2e8;background:rgba(16,42,72,.92);color:#dff6ff;font-weight:900;font-size:15px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
   .agBtns button.main{background:#c1275a;border-color:#ff8fb8;color:#fff}
   .agBtns button:disabled{opacity:.38;cursor:not-allowed}
   .agBtns button:active{filter:brightness(1.35)}
@@ -1190,12 +1209,18 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
 </div>
 
 <div class="panel" id="arcadePanel">
-  <h2 id="agTitle">ゲーム</h2>
+  <div class="agTopBar">
+    <h2 id="agTitle">ゲーム</h2>
+    <button id="agBackBtn" data-close="arcadePanel">アーケードに戻る</button>
+  </div>
   <div class="sub" id="agSub"></div>
-  <canvas id="agCanvas" width="640" height="420"></canvas>
-  <div id="agMsg"></div>
-  <div class="agBtns" id="agBtns"></div>
-  <button class="closeBtn" data-close="arcadePanel">やめる</button>
+  <div class="agMain">
+    <canvas id="agCanvas" width="640" height="420"></canvas>
+    <div class="agSide">
+      <div id="agMsg"></div>
+      <div class="agBtns" id="agBtns"></div>
+    </div>
+  </div>
 </div>
 
 <div class="panel" id="konbiniPanel">
@@ -1224,12 +1249,12 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
 <div id="opening">
   <div id="openingTitle">ICHINOSEKI DAYS</div>
   <div id="openingSub">OPEN WORLD RPG</div>
-  <div class="versionTag">Ver. 2026.12.19-19</div>
+  <div class="versionTag">Ver. 2026.12.19-21</div>
   <div id="openingSoundHint">タップで音楽が流れます</div>
   <button id="openingSkip">スキップ ▶</button>
 </div>
 <div id="start">
-  <div id="startKicker">OPEN WORLD RPG<span class="versionTag" id="startVersion">Ver. 2026.12.19-19</span></div>
+  <div id="startKicker">OPEN WORLD RPG<span class="versionTag" id="startVersion">Ver. 2026.12.19-21</span></div>
   <div id="startTitle">ICHINOSEKI DAYS</div>
   <div id="startSub">駅、高校、商店街、公園、リンゴ畑、そして川。町の人と話して、自由に暮らそう。</div>
   <div id="locStatus">岩手県一関市の町で遊べます（マップ固定・位置情報は使いません）</div>
@@ -1336,9 +1361,13 @@ Object.assign(I18N_EXTRA,{
 "また繋ごうね♥":"Let's hold hands again ♥",
 "🏠 豪邸にお泊まりに招待する（夕方15時〜・準備¥800）":"🏠 Invite to stay at the mansion (from 3 PM, ¥800 prep)",
 "🏠 お泊まりの約束済み（豪邸のベッドへ）":"🏠 Stay planned (go to a bed at the mansion)",
+"🏠 お泊まりに誘う（泊まる部屋がない・2階改装で解放）":"🏠 Invite for a sleepover (no room to stay — unlocks with the 2F renovation)",
+"🏠 豪邸にお泊まりに招待する（泊まる部屋がない・2階改装で解放）":"🏠 Invite to stay at the mansion (no room to stay — unlocks with the 2F renovation)",
+"🏠 豪邸にお泊まりに招待する（改装工事中）":"🏠 Invite to stay at the mansion (renovation in progress)",
 "🏠 一緒に暮らそうと誘う（豪邸・主寝室で一緒に寝る）":"🏠 Ask to live together (mansion master bedroom)",
 "🏠 一緒に暮らそうと誘う（豪邸・ゲストルーム）":"🏠 Ask to live together (mansion guest room)",
 "🏠 同居を解消する":"🏠 End living together",
+"客間の布団で寝る（1階）":"Sleep on the guest-room futon (1F)",
 "主寝室のベッドで寝る（3階）":"Sleep in the master bed (3F)",
 "ゲストルームのベッド（2階）":"Guest room bed (2F)",
 "書斎の机を使う（セーブ・勉強）":"Use the study desk (save/study)",
@@ -4533,6 +4562,8 @@ function buildHome(){
   refreshHomeBarriers();
   /* 調べられる場所（y=階の高さ） */
   homePoints=[
+    /* 1階の客間の布団。2階以上が未改装でも自宅で寝られるようにする */
+    {id:"futon",x:hx-1.4,z:hz-5.0,y:0,label:"客間の布団で寝る（1階）"},
     {id:"bed",x:hx-3.1,z:hz-3.7,y:6.4,label:"主寝室のベッドで寝る（3階）"},
     {id:"guestbed",x:hx-3.9,z:hz-4.3,y:3.2,label:"ゲストルームのベッド（2階）"},
     {id:"desk",x:hx+3.4,z:hz-4.3,y:6.4,label:"書斎の机を使う（セーブ・勉強）"},
@@ -13239,6 +13270,7 @@ function renderDialogue(){
     ch.className=d.choices.length>6?"many":"";
     d.choices.forEach(function(c){
       var b=document.createElement("button");b.className="choice";b.textContent=c.label;
+      if(c.disabled)b.disabled=true;
       b.addEventListener("click",function(ev){
         ev.stopPropagation();
         if(performance.now()-dialogueOpenedAt<450)return;
@@ -15907,7 +15939,7 @@ function sleepFor(minutes,label,extra){
 function homeInteract(id){
   if(S.sleeping||S.dialogue)return;
   var h=hourNow();
-  if(id==="bed"||id==="guestbed"){
+  if(id==="bed"||id==="guestbed"||id==="futon"){
     var toMorning=h<7?(7*60-S.gameMin):(1440-S.gameMin+7*60);
     var choices=[
       {label:"朝7時まで寝る",action:function(){sleepFor(toMorning,"朝までぐっすり眠る")}},
@@ -15915,26 +15947,32 @@ function homeInteract(id){
     ];
     if(h<17.5)choices.push({label:"夕方18時まで寝る",action:function(){sleepFor(18*60-S.gameMin,"夕方まで眠る")}});
     var soNpc=(typeof sleepoverPartner==="function")?sleepoverPartner():null;
-    if(soNpc){
+    if(soNpc&&id!=="futon"){
       var soFriend=bondState().sleepover&&bondState().sleepover.kind==="friend";
-      choices.unshift({label:(soFriend?"🏠 ":"♥ ")+soNpc.name+"とお泊まりする（夜を一緒に過ごす）",
+      var soNoRoom=homeStage()<2;   /* 2階未解禁では泊まる部屋がない */
+      choices.unshift({label:(soFriend?"🏠 ":"♥ ")+soNpc.name+
+          (soNoRoom?"とお泊まりする（泊まる部屋がない・2階改装で解放）":
+                    "とお泊まりする（夜を一緒に過ごす）"),
+        disabled:soNoRoom,
         action:function(){if(soFriend)startHomeStay(soNpc);else startSleepover(soNpc)}});
     }
     /* 同居中の恋人・配偶者とは主寝室で一緒に寝られる */
     var partnerNpc=(S.spouse||S.lover)?npcByName(S.spouse||S.lover):null;
-    if(partnerNpc&&(S.spouse===partnerNpc.name||isHousemate(partnerNpc))&&
+    if(partnerNpc&&id!=="futon"&&(S.spouse===partnerNpc.name||isHousemate(partnerNpc))&&
        partnerNpc.inside&&partnerNpc.inside.home&&!soNpc)
       choices.unshift({label:"♥ "+partnerNpc.name+"と一緒に寝る（主寝室）",
         action:function(){sleepTogetherPartner(partnerNpc)}});
     choices.push({label:"やめる",action:null});
-    var bedText=id==="guestbed"?
+    var bedText=id==="futon"?
+      "1階の客間の布団だ。2階以上が未改装でも、ここで寝られる。":
+      id==="guestbed"?
       "2階のゲストルームのベッドだ。友達を招待したときはここで寝てもらえる。":
       "3階の主寝室の大きなベッドだ。";
     var mates=housemateList().map(function(hm){return hm.name});
     if(S.spouse)mates.unshift(S.spouse);
     if(mates.length)bedText+="今夜は"+mates.join("、")+"と一緒に生活している。";
     bedText+="今は"+S.dayCount+"日目 "+clockText()+"（"+phaseName()+"）。どうする？";
-    showDialogue([{name:"ベッド",text:bedText}],null,choices);
+    showDialogue([{name:id==="futon"?"布団":"ベッド",text:bedText}],null,choices);
   }else if(id==="house"){
     homeHouseMenu();
   }else if(id==="desk"){
@@ -16594,10 +16632,10 @@ function sleepoverPartner(){
   return npcByName(bondState().sleepover.name);
 }
 function inviteSleepover(npc){
-  if(homeUnderConstruction()||homeStage()<1){
+  if(homeUnderConstruction()||homeStage()<2){
     showDialogue([{name:"あなた",text:homeUnderConstruction()?
       "（家は工事中で立ち入り禁止だ。今夜は一関ステーションホテルに一緒に泊まろう）":
-      "（家に招待するには豪邸の1階改装が必要だ。今夜は一関ステーションホテルに一緒に泊まろう）"}]);
+      "（2階が未改装で泊まる部屋がない。豪邸の2階改装が終わるまでは、一関ステーションホテルに一緒に泊まろう）"}]);
     return;
   }
   var doneKey="sleepover|"+S.dayCount+"|"+npc.name;
@@ -16727,9 +16765,9 @@ function homeInterior(){
   for(var i=0;i<interiors.length;i++)if(interiors[i].home)return interiors[i];
   return null;
 }
-function canInviteHome(npc){
+function canInviteHome(npc,ignoreStage){
   if(!npc||npc.crowd||npc.inside)return false;
-  if(homeUnderConstruction()||homeStage()<1)return false;  /* 1階改装で招待が解放 */
+  if(!ignoreStage&&(homeUnderConstruction()||homeStage()<1))return false;  /* 1階改装で招待が解放 */
   if(["cat","police","child","teacher","guard","studentIn","clerk","clerk2",
       "dealer","nurse","librarian","konbini","gunshop","station","trainer",
       "passenger","hotel"].indexOf(npc.role)>=0)return false;
@@ -16824,6 +16862,12 @@ function startHomePath(npc,tx,tz,ty){
 }
 /* 友達のお泊まり招待（恋人のお泊まりとは別に、ゲストルームで寝る） */
 function inviteHomeStay(npc){
+  if(homeUnderConstruction()||homeStage()<2){
+    showDialogue([{name:"あなた",text:homeUnderConstruction()?
+      "（家は工事中で立ち入り禁止だ。今夜は一関ステーションホテルに泊まってもらおう）":
+      "（2階が未改装で泊まる部屋がない。豪邸の2階改装が終わってから招待しよう）"}]);
+    return;
+  }
   var doneKey="homestay|"+S.dayCount+"|"+npc.name;
   if(bondState().events[doneKey]){
     showDialogue([{name:npc.name,text:"今日はもうお泊まりしたね。また今度、豪邸で映画見よう！"}]);
@@ -17389,24 +17433,40 @@ function socialChoices(npc){
   if(isPartnerNpc(npc)){
     choices.push({label:isHandHolding(npc)?"♥ 手を離す":"♥ 手を繋ぐ（並んで歩く）",
       action:function(){toggleHandHold(npc)}});
-    choices.push({label:(sleepoverInviteValid()&&bondState().sleepover.name===npc.name)?
+    /* 2階が未解禁の間は泊まる部屋がないので、お泊まりは灰色で選択できない */
+    var soLocked=homeStage()<2&&
+      !(sleepoverInviteValid()&&bondState().sleepover.name===npc.name);
+    choices.push({label:soLocked?
+        "🏠 お泊まりに誘う（泊まる部屋がない・2階改装で解放）":
+        (sleepoverInviteValid()&&bondState().sleepover.name===npc.name)?
         "🏠 お泊まりの約束済み（自宅のベッドへ）":
         "🏠 お泊まりに誘う（夕方15時〜・準備¥"+SLEEPOVER_COST+"）",
+      disabled:soLocked,
       action:function(){inviteSleepover(npc)}});
   }
-  if(canInviteHome(npc)){
-    if(!isPartnerNpc(npc)&&aff>=30&&!isHousemate(npc))
-      choices.push({label:(sleepoverInviteValid()&&bondState().sleepover.name===npc.name)?
+  if(canInviteHome(npc,true)){
+    if(!isPartnerNpc(npc)&&aff>=30&&!isHousemate(npc)){
+      var hsLocked=homeStage()<2&&
+        !(sleepoverInviteValid()&&bondState().sleepover.name===npc.name);
+      choices.push({label:hsLocked?
+          "🏠 豪邸にお泊まりに招待する（泊まる部屋がない・2階改装で解放）":
+          homeUnderConstruction()?
+          "🏠 豪邸にお泊まりに招待する（改装工事中）":
+          (sleepoverInviteValid()&&bondState().sleepover.name===npc.name)?
           "🏠 お泊まりの約束済み（豪邸のベッドへ）":
           "🏠 豪邸にお泊まりに招待する（夕方15時〜・準備¥"+SLEEPOVER_COST+"）",
+        disabled:hsLocked||homeUnderConstruction(),
         action:function(){inviteHomeStay(npc)}});
-    if((aff>=50||isPartnerNpc(npc))&&!isHousemate(npc)&&S.spouse!==npc.name)
-      choices.push({label:isPartnerNpc(npc)?
-          "🏠 一緒に暮らそうと誘う（豪邸・主寝室で一緒に寝る）":
-          "🏠 一緒に暮らそうと誘う（豪邸・ゲストルーム）",
-        action:function(){inviteLiveTogether(npc)}});
-    if(isHousemate(npc))
-      choices.push({label:"🏠 同居を解消する",action:function(){moveOutHousemate(npc)}});
+    }
+    if(canInviteHome(npc)){
+      if((aff>=50||isPartnerNpc(npc))&&!isHousemate(npc)&&S.spouse!==npc.name)
+        choices.push({label:isPartnerNpc(npc)?
+            "🏠 一緒に暮らそうと誘う（豪邸・主寝室で一緒に寝る）":
+            "🏠 一緒に暮らそうと誘う（豪邸・ゲストルーム）",
+          action:function(){inviteLiveTogether(npc)}});
+      if(isHousemate(npc))
+        choices.push({label:"🏠 同居を解消する",action:function(){moveOutHousemate(npc)}});
+    }
   }
   if((isPartnerNpc(npc)||S.spouse===npc.name||(canHotelCompanion(npc)&&aff>=30))&&
      !hotelStayValid())
@@ -21826,6 +21886,18 @@ body:"ご指摘のあったところを直しました。\n\n"+
  body:"ブラックジャックについて、ご要望のあったところを直しました。\n\n"+
  "・画面の上部に「アーケードに戻る」ボタンを常時表示しました。スクロールしても消えず、いつでもアーケードへ戻れます。下のボタンも同じ表示にそろえました。\n"+
  "・ブラックジャックは1階の1日5回制限とは関係なく、何回でも遊べます。その旨を画面にも明記しました。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-19-arcade-fix20",date:"2026年12月19日",
+ title:"1階アーケード画面に戻るボタンを常時表示し、画面内に収まるようにしました（Ver. 2026.12.19-20）",
+ body:"1階のゲーム（クレーン・レーシング・リズム・シューティング・スロット・エアホッケー）について、ご指摘のあったところを直しました。\n\n"+
+ "・画面の上部に「アーケードに戻る」ボタンを常時表示しました。今日の回数を使い切って遊べないときも、遊べるときも、いつでも戻れます。\n"+
+ "・ゲーム画面が大きすぎてボタンが画面の下に隠れてしまう問題を直しました。説明とボタンはゲーム画面の横に置き、全部が画面内に収まります。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-19-home-sleep-fix21",date:"2026年12月19日",
+ title:"2階未解禁でも自宅で寝られるようにし、お泊まりは灰色表示にしました（Ver. 2026.12.19-21）",
+ body:"自宅（豪邸）について、ご要望のあったところを直しました。\n\n"+
+ "・2階以上が解禁されていなくても、1階の客間の布団で寝られるようになりました。布団に近づいて「客間の布団で寝る（1階）」を選んでください。朝まで寝る・仮眠・夕方まで寝るが選べます。\n"+
+ "・2階が解禁されるまでは、お泊まりの招待は選択できません。ボタンは灰色で「泊まる部屋がない・2階改装で解放」と表示されます。2階改装が終わると招待できるようになります。\n\n"+
  "気づいたことがあれば、スマホの「開発者へ」から教えてください。"}
 ];
 function developerThread(){
@@ -25650,9 +25722,9 @@ body:"・時間は現実3分でゲーム内1時間進みます。日付と天気
 "・夜は暗くなり、犯罪も増えます。深夜の外出は注意。\n"+
 "・お店には営業時間と定休日があります。時間外や定休日は閉店して入れません（コンビニ・病院・交番・自販機は24時間・年中無休、駅も年中無休）。\n"+
 "・営業時間と定休日は看板やドアの案内、スマホの地図で確認できます。学校は土日休校です。\n"+
-"・自宅のベッドで寝ると朝まで時間が進み、体調も回復します。早めに寝ると回復しやすいです。\n"+
+"・自宅のベッドで寝ると朝まで時間が進み、体調も回復します。早めに寝ると回復しやすいです。2階以上が未改装でも、1階の客間の布団で寝られます。\n"+
 "・自宅は3階建ての豪邸ですが、最初は1階だけ住めます。改装は1階5万円（町の顔見知り以上）→2階15万円（頼れる市民以上）→3階30万円（模範市民以上）の順で、各2日かかります。工事中は家全体が立ち入り禁止です。改装は玄関ホールか玄関前で頼めます。\n"+
-"・1階改装で友達のお泊まり招待、2階改装でゲストルーム同居、3階改装で主寝室と恋人・配偶者との同居が解放されます。同居人は朝・夕方・夜を家で過ごし、昼間は仕事や学校へ出かけます。同居の確認・解消は玄関ホールでできます。\n"+
+"・お泊まりの招待は2階改装で解放されます（それまでは泊まる部屋がないため選択できません）。2階改装でゲストルーム同居、3階改装で主寝室と恋人・配偶者との同居が解放されます。同居人は朝・夕方・夜を家で過ごし、昼間は仕事や学校へ出かけます。同居の確認・解消は玄関ホールでできます。\n"+
 "・病院の隣に「一関ステーションホテル」（全12室）があります。シングル4,800円、恋人・配偶者・友人とのツイン7,800円で朝食・大浴場つき。工事中の宿泊や、誰かと一緒に泊まるのに使えます。町の人も泊まっています。バス停は「ホテル前」、タクシーの行き先にもあります。\n"+
 "・市民ランク「模範市民」以上で駅員さんからタクシー市民パス（5,000円）が買え、タクシーがどこまで乗っても500円になります。"},
 {id:"money",icon:"金",color:"#b8860b",title:"お金の稼ぎ方",sub:"バイト・クエスト・釣り・車の売却",
