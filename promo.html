@@ -689,22 +689,6 @@ section{padding:56px 0 8px}
 .talk-dev-status{font-weight:700;color:var(--green-dark)}
 .talk-dev-status.is-error{color:#b3261e}
 @media (prefers-color-scheme: dark){ .talk-dev-status.is-error{color:#ff9d8a} }
-/* Temporary key re-creation guide, shown while the developer key is
-   being replaced; remove once the new public key is registered. */
-.talk-dev-gen{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
-.talk-dev-gen h4{font-family:"Zen Maru Gothic","M PLUS 1p",sans-serif;font-size:1rem;font-weight:900;margin:0 0 8px;color:var(--ink)}
-.talk-dev-gen ol{margin:10px 0 0;padding-left:1.4em;display:grid;gap:6px;color:var(--muted);line-height:1.7}
-.talk-dev-gen .talk-dev-warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:12px 14px;color:var(--warn-ink);font-weight:700}
-.talk-dev-gen textarea{
-  width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;
-  background:var(--surface);color:var(--ink);font:inherit;font-size:.86rem;line-height:1.55;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  word-break:break-all;resize:none;
-}
-.talk-dev-gen textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
-.talk-dev-generated[hidden]{display:none}
-.talk-dev-gen .btn-talk-cancel{min-height:44px}
-
 /* features */
 .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
 @media (max-width:960px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
@@ -1175,38 +1159,6 @@ if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)")
           <span class="talk-dev-status" id="talk-dev-status" role="status" aria-live="polite"></span>
         </div>
         <p>秘密の文字列は、このページを開いている間だけ使われます。ページを閉じたり再読み込みしたりすると開発者モードは解除されるので、投稿・返信の前に、投稿欄の上に「開発者モード中」と出ているか確認してください。開発者モードでは、投稿の名前入力欄は表示されません。返信に名前の入力はいりません。</p>
-        <div class="talk-dev-gen" id="talk-dev-gen">
-          <h4>鍵を作り直す（いまだけ表示）</h4>
-          <p>秘密の文字列が合わなくなったとき用です。新しい鍵のペアをこのページの中で作ります。</p>
-          <ol>
-            <li>下の「新しい鍵を作る」を1回だけ押す</li>
-            <li>出てきた秘密の文字列（nsec1…）をコピーして、自分だけが見られる場所に保存する</li>
-            <li>公開用の文字列だけをコピーして、Museのチャットに送る</li>
-            <li>登録が終わったと連絡を受けたら、保存した秘密の文字列を上の欄に貼って「開発者モードにする」を押す</li>
-          </ol>
-          <p class="talk-dev-warn">秘密の文字列は誰にも送らないでください。Museにも送るのは公開用の文字列だけです。登録が終わるまでは、新しい秘密の文字列ではまだ開発者モードになりません。</p>
-          <div class="talk-dev-row">
-            <button type="button" class="btn-talk-send" id="talk-dev-generate">新しい鍵を作る</button>
-            <span class="talk-dev-status" id="talk-dev-gen-status" role="status" aria-live="polite"></span>
-          </div>
-          <div class="talk-dev-generated" id="talk-dev-generated" hidden>
-            <div class="field">
-              <label for="talk-dev-new-secret">秘密の文字列（自分用・誰にも送らない）</label>
-              <textarea id="talk-dev-new-secret" rows="3" readonly autocomplete="off" spellcheck="false"></textarea>
-            </div>
-            <div class="talk-dev-row">
-              <button type="button" class="btn-talk-cancel" id="talk-dev-copy-secret">秘密の文字列をコピー</button>
-            </div>
-            <div class="field">
-              <label for="talk-dev-new-public">公開用の文字列（Museに送るのはこれだけ）</label>
-              <textarea id="talk-dev-new-public" rows="3" readonly autocomplete="off" spellcheck="false"></textarea>
-            </div>
-            <div class="talk-dev-row">
-              <button type="button" class="btn-talk-cancel" id="talk-dev-copy-public">公開用の文字列をコピー</button>
-            </div>
-            <p>この2つが対になっていることを、表示する前にこのページで確認しています。ページを閉じたり再読み込みしたりすると表示は消えるので、閉じる前に両方コピーしてください。「新しい鍵を作る」をもう一度押すと、別の鍵に置き換わります。</p>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -1811,19 +1763,6 @@ var EN_TEXT = {
   "開発者モードをやめる": "Turn off developer mode",
   "開発者モード中：投稿・返信に「本人」バッジが付きます。名前の入力はいりません。": "Developer mode is on: your posts and replies carry the Verified badge. No name entry needed.",
   "秘密の文字列は、このページを開いている間だけ使われます。ページを閉じたり再読み込みしたりすると開発者モードは解除されるので、投稿・返信の前に、投稿欄の上に「開発者モード中」と出ているか確認してください。開発者モードでは、投稿の名前入力欄は表示されません。返信に名前の入力はいりません。": "The secret string is only used while this page is open. Closing or reloading the page turns developer mode off, so before posting or replying, check that “Developer mode is on” is shown above the post form. In developer mode, the name field for posting is not shown. Replies never need a name.",
-  "鍵を作り直す（いまだけ表示）": "Re-create the key (shown for now)",
-  "秘密の文字列が合わなくなったとき用です。新しい鍵のペアをこのページの中で作ります。": "For when the secret string no longer matches. A new key pair is made inside this page.",
-  "下の「新しい鍵を作る」を1回だけ押す": "Press “Make a new key” below just once",
-  "出てきた秘密の文字列（nsec1…）をコピーして、自分だけが見られる場所に保存する": "Copy the secret string (nsec1…) that appears and save it somewhere only you can see",
-  "公開用の文字列だけをコピーして、Museのチャットに送る": "Copy only the public string and send it in the Muse chat",
-  "登録が終わったと連絡を受けたら、保存した秘密の文字列を上の欄に貼って「開発者モードにする」を押す": "When you're told registration is done, paste the saved secret string into the field above and press “Turn on developer mode”",
-  "秘密の文字列は誰にも送らないでください。Museにも送るのは公開用の文字列だけです。登録が終わるまでは、新しい秘密の文字列ではまだ開発者モードになりません。": "Never send the secret string to anyone. Send Muse only the public string. Until registration is done, the new secret string won't turn on developer mode yet.",
-  "新しい鍵を作る": "Make a new key",
-  "秘密の文字列（自分用・誰にも送らない）": "Secret string (for you only — send it to no one)",
-  "秘密の文字列をコピー": "Copy the secret string",
-  "公開用の文字列（Museに送るのはこれだけ）": "Public string (this is the only one to send to Muse)",
-  "公開用の文字列をコピー": "Copy the public string",
-  "この2つが対になっていることを、表示する前にこのページで確認しています。ページを閉じたり再読み込みしたりすると表示は消えるので、閉じる前に両方コピーしてください。「新しい鍵を作る」をもう一度押すと、別の鍵に置き換わります。": "This page checks that these two form a pair before showing them. Closing or reloading the page clears them, so copy both before you close it. Pressing “Make a new key” again replaces them with a different key.",
   "GTAみたいな自由さで、一関の町でできること": "What you can do in Ichinoseki, with GTA-like freedom",
   "ブラウザゲームなのに、「自由」だけじゃなく暮らしの仕組みまで入っています。": "It's a browser game, but it has the systems of everyday life, not just “freedom.”",
   "歩く・車を運転する": "Walk and drive",
@@ -2077,7 +2016,7 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
   ];
   /* Developer's public key (hex). Only posts signed with the matching
      secret key get the developer badge. */
-  var DEV_PUBKEY = "ece42a2e119c891b7d32d486e58851e28850fd2dd5b57a20552fb105f7c74635";
+  var DEV_PUBKEY = "f408a866794457e444db0586b5bc74ba5eb275acd9ae2e13edf3e1e05c3ad27a";
   /* Moderation: add a post id or author public key here to hide it. */
   var BLOCKED_IDS = [];
   var BLOCKED_PUBKEYS = [];
@@ -2111,14 +2050,7 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       devMismatch: "この秘密の文字列は、登録された開発者のものと違います。鍵を作ったときの nsec1… で始まる文字列か確認してください。",
       devNotEnabled: "開発者モードがまだ有効になっていません。このままではバッジが付かないので、投稿を止めました。先に秘密の文字列を入れて「開発者モードにする」を押してください。バッジなしで投稿する場合は、見出しを5回タップして開発者用の欄を閉じてください。",
       devOn: "開発者モードです。名前の入力はいりません。投稿と返信に「本人」バッジが付きます。",
-      devOff: "開発者モードをやめました。",
-      genMaking: "鍵を作っています…",
-      genDone: "新しい鍵を作りました。まず秘密の文字列を保存してから、公開用の文字列だけを送ってください。",
-      genAgain: "もう一度押すと、いま表示している鍵とは別の鍵に置き換わります。いまの秘密の文字列は保存済みですか？保存済みなら、もう一度押してください。",
-      genError: "鍵を作れませんでした。通信環境を確認して、もう一度お試しください。",
-      genCopiedSecret: "秘密の文字列をコピーしました。自分だけが見られる場所に保存してください。",
-      genCopiedPublic: "公開用の文字列をコピーしました。これだけをMuseのチャットに送ってください。",
-      genCopyFailed: "コピーできませんでした。文字列を選択したので、長押し（または右クリック）でコピーしてください。"
+      devOff: "開発者モードをやめました。"
     },
     en: {
       notLoaded: "Scroll down and everyone's posts will appear.",
@@ -2148,14 +2080,7 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
       devMismatch: "This secret string doesn't match the registered developer one. Check that it's the nsec1… string from when the key was made.",
       devNotEnabled: "Developer mode isn't on yet, so this post would have no badge — it was stopped. Enter the secret string and press “Turn on developer mode” first. To post without the badge, tap the heading five times to close the developer panel.",
       devOn: "Developer mode is on. No name entry needed. Your posts and replies carry the Verified badge.",
-      devOff: "Developer mode is off.",
-      genMaking: "Making a key…",
-      genDone: "New key made. Save the secret string first, then send only the public string.",
-      genAgain: "Pressing again replaces the key now shown with a different one. Have you saved the current secret string? If so, press again.",
-      genError: "Couldn't make a key. Check your connection and try again.",
-      genCopiedSecret: "Secret string copied. Save it somewhere only you can see.",
-      genCopiedPublic: "Public string copied. Send only this one in the Muse chat.",
-      genCopyFailed: "Couldn't copy. The string is selected — long-press (or right-click) to copy it."
+      devOff: "Developer mode is off."
     }
   };
   function talkLang(){
@@ -2801,128 +2726,6 @@ if (/[?&]lang=en\b/.test(window.location.search)) applyLang("en");
     setDevStatus(t("devOff"), false);
     renderList();
   });
-
-  /* ---------- temporary key re-creation ----------
-     Shown only while the registered public key is being replaced
-     (the old secret no longer matched it). The new pair is made in
-     this browser and never sent anywhere by this page: the developer
-     saves the secret string themselves and sends only the public
-     string in to be registered as DEV_PUBKEY. Remove this block and
-     the matching guide in the panel once the new key is registered. */
-  var genBtn = document.getElementById("talk-dev-generate");
-  var genStatus = document.getElementById("talk-dev-gen-status");
-  var genBox = document.getElementById("talk-dev-generated");
-  var genSecret = document.getElementById("talk-dev-new-secret");
-  var genPublic = document.getElementById("talk-dev-new-public");
-  var copySecretBtn = document.getElementById("talk-dev-copy-secret");
-  var copyPublicBtn = document.getElementById("talk-dev-copy-public");
-  var genArmed = false;
-  var genBusy = false;
-
-  function setGenStatus(text, isError){
-    if (!genStatus) return;
-    genStatus.textContent = text || "";
-    genStatus.classList.toggle("is-error", !!isError);
-  }
-
-  function hexToBytes(hex){
-    var bytes = new Uint8Array(hex.length / 2);
-    for (var i = 0; i < bytes.length; i++) {
-      bytes[i] = parseInt(hex.substr(i * 2, 2), 16);
-    }
-    return bytes;
-  }
-
-  /* nostr-tools versions differ on whether nsecEncode takes the hex
-     string or raw bytes, so try both and keep only a result that
-     decodes back to the very same secret key. */
-  function encodeSecret(NT, skHex){
-    var candidates = [skHex, hexToBytes(skHex)];
-    for (var i = 0; i < candidates.length; i++) {
-      try {
-        var encoded = NT.nip19.nsecEncode(candidates[i]);
-        if (typeof encoded === "string" && /^nsec1[ac-hj-np-z02-9]{58}$/.test(encoded) &&
-            parseSecretKey(encoded, NT) === skHex) {
-          return encoded;
-        }
-      } catch (e) { /* try the other form */ }
-    }
-    return null;
-  }
-
-  if (genBtn && genBox && genSecret && genPublic) {
-    genBtn.addEventListener("click", function(){
-      if (genBusy) return;
-      /* A second press would silently replace a key the developer may
-         already have sent the public half of; make them confirm the
-         secret half is saved first. */
-      if (!genBox.hidden && genSecret.value && !genArmed) {
-        genArmed = true;
-        setGenStatus(t("genAgain"), true);
-        return;
-      }
-      genArmed = false;
-      genBusy = true;
-      genBtn.disabled = true;
-      setGenStatus(t("genMaking"), false);
-      loadLib().then(function(NT){
-        var sk = NT.generatePrivateKey();
-        if (sk && typeof sk !== "string") {
-          sk = Array.prototype.map.call(sk, function(b){
-            return ("0" + b.toString(16)).slice(-2);
-          }).join("");
-        }
-        sk = String(sk || "").toLowerCase();
-        var pk = /^[0-9a-f]{64}$/.test(sk) ? NT.getPublicKey(sk) : null;
-        var nsec = pk ? encodeSecret(NT, sk) : null;
-        /* Show the pair only once the displayed secret string is
-           proven to belong to the displayed public string -- a
-           mismatched pair is exactly what broke developer mode. */
-        if (!nsec || !/^[0-9a-f]{64}$/.test(pk) ||
-            NT.getPublicKey(parseSecretKey(nsec, NT)) !== pk) {
-          throw new Error("key check failed");
-        }
-        genSecret.value = nsec;
-        genPublic.value = pk;
-        genBox.hidden = false;
-        setGenStatus(t("genDone"), false);
-        genBox.scrollIntoView({ block: "nearest" });
-      }).catch(function(){
-        setGenStatus(t("genError"), true);
-      }).then(function(){
-        genBusy = false;
-        genBtn.disabled = false;
-      });
-    });
-  }
-
-  function copyGenerated(field, doneKey){
-    if (!field || !field.value) return;
-    function fallback(){
-      field.focus();
-      field.select();
-      var ok = false;
-      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-      setGenStatus(ok ? t(doneKey) : t("genCopyFailed"), !ok);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(field.value).then(function(){
-        setGenStatus(t(doneKey), false);
-      }).catch(fallback);
-    } else {
-      fallback();
-    }
-  }
-  if (copySecretBtn) {
-    copySecretBtn.addEventListener("click", function(){
-      copyGenerated(genSecret, "genCopiedSecret");
-    });
-  }
-  if (copyPublicBtn) {
-    copyPublicBtn.addEventListener("click", function(){
-      copyGenerated(genPublic, "genCopiedPublic");
-    });
-  }
 
   /* re-render dynamic labels when the page language switches */
   if ("MutationObserver" in window) {
