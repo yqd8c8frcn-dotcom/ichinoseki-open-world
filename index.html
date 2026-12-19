@@ -180,9 +180,9 @@
   .rowBtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   /* 銃砲店：銃ごとの画像付きカード */
   #gunPanel{width:min(520px,calc(var(--sw)*0.94))}
-  #bjPanel{width:min(560px,calc(var(--sw)*0.96));background:linear-gradient(160deg,#0d3b2e,#07271e 70%);border-color:#c9a24a}
-  .bjFelt{background:radial-gradient(ellipse at 50% 30%,#177a55,#0b4a34 75%);border:2px solid rgba(255,215,130,.5);border-radius:18px;padding:12px;margin:8px 0}
-  .bjRowLabel{font-size:12px;font-weight:900;letter-spacing:.12em;color:#ffe9a8;margin:4px 0}
+  #bjPanel{width:min(560px,calc(var(--sw)*0.96));background:linear-gradient(160deg,#17101f,#0a0712 72%);border-color:#b04a8a;box-shadow:0 0 34px rgba(176,74,200,.35),0 18px 50px rgba(0,0,0,.6)}
+  .bjFelt{background:radial-gradient(ellipse at 50% 28%,#3d1757,#1d0b30 78%);border:2px solid rgba(255,106,190,.55);border-radius:18px;padding:12px;margin:8px 0;box-shadow:inset 0 0 42px rgba(0,0,0,.65)}
+  .bjRowLabel{font-size:12px;font-weight:900;letter-spacing:.12em;color:#ffb8dd;margin:4px 0}
   .bjCards{display:flex;gap:6px;flex-wrap:wrap;min-height:74px;align-items:flex-start}
   .bjCard{width:52px;height:72px;background:#fffdf4;border-radius:7px;box-shadow:0 3px 8px rgba(0,0,0,.45);color:#1c2430;font-weight:900;font-size:17px;padding:4px 6px;box-sizing:border-box;line-height:1.15}
   .bjCard.red{color:#c1272d}
@@ -192,14 +192,35 @@
   .bjHandActive{outline:2px solid #ffd23f;outline-offset:4px;border-radius:10px}
   #bjMsg{min-height:44px;font-size:14.5px;line-height:1.55;color:#fff}
   .bjBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-  .bjBtns button{flex:1 1 30%;padding:12px 6px;border-radius:12px;border:1.5px solid #ffd23f;background:rgba(64,50,4,.85);color:#ffe9a8;font-weight:900;font-size:14px;cursor:pointer}
+  .bjBtns button{flex:1 1 30%;padding:12px 6px;border-radius:12px;border:1.5px solid #b04a8a;background:rgba(38,16,54,.9);color:#ffd7ee;font-weight:900;font-size:14px;cursor:pointer}
   .bjBtns button:disabled{opacity:.38;cursor:not-allowed}
-  .bjBtns button.main{background:#c1272d;border-color:#ffb3ab;color:#fff}
+  .bjBtns button.main{background:#8a1e5e;border-color:#ff8fc7;color:#fff}
   .bjChips{display:flex;gap:10px;align-items:flex-end;min-height:58px;margin:6px 0}
   .bjChipStack{display:flex;flex-direction:column-reverse;align-items:center}
   .bjChip{width:46px;height:14px;border-radius:50%;border:3px dashed #fff;box-sizing:border-box;margin-top:-7px;box-shadow:0 2px 4px rgba(0,0,0,.4);color:#fff;font-size:10px;font-weight:900;text-align:center;line-height:9px}
   .bjChip.c100{background:#c1272d}.bjChip.c50{background:#2b6cb0}.bjChip.c500{background:#26313c}
   .bjChipLabel{font-size:11px;color:#ffe9a8;font-weight:900;margin-top:3px}
+  #bjBetBtns{justify-content:center;align-items:center;padding:4px 0 2px}
+  #bjBetBtns button{flex:0 0 auto;width:62px;height:62px;border-radius:50%;
+    border:3px dashed rgba(255,255,255,.75);font-size:12.5px;padding:0;
+    color:#2a1a08;background:radial-gradient(circle at 35% 30%,#f4f6f8,#aeb8c2 70%);
+    box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 0 0 4px rgba(0,0,0,.12)}
+  #bjBetBtns button:nth-child(2){background:radial-gradient(circle at 35% 30%,#ffe9a8,#d9a83a 72%)}
+  #bjBetBtns button:nth-child(3){background:radial-gradient(circle at 35% 30%,#ffd7ee,#d63384 75%);color:#fff}
+  #bjBetBtns button:nth-child(4){background:radial-gradient(circle at 35% 30%,#d7b8ff,#7b2fbf 75%);color:#fff}
+  #bjBetBtns button:nth-child(5){background:radial-gradient(circle at 35% 30%,#b8ecff,#2b6cb0 75%);color:#fff}
+  #bjBetBtns button:nth-child(6){background:radial-gradient(circle at 35% 30%,#fff3b8,#c98a1a 70%)}
+  #bjBetBtns button.main{transform:translateY(-5px) scale(1.1);
+    border-color:#fff;box-shadow:0 0 18px rgba(255,106,190,.85),0 6px 12px rgba(0,0,0,.55)}
+  #bjBetBtns button:disabled{opacity:.32;filter:grayscale(.7)}
+  #arcadePanel{width:min(640px,calc(var(--sw)*0.97));background:linear-gradient(165deg,#1d2a52,#101736 75%);border-color:#4fd2e8}
+  #agCanvas{display:block;width:100%;height:auto;border-radius:14px;background:#0b1026;touch-action:none;box-shadow:inset 0 0 0 2px rgba(79,210,232,.35)}
+  #agMsg{min-height:42px;font-size:14.5px;line-height:1.55;color:#fff;margin-top:8px}
+  .agBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .agBtns button{flex:1 1 22%;padding:14px 6px;border-radius:12px;border:1.5px solid #4fd2e8;background:rgba(16,42,72,.92);color:#dff6ff;font-weight:900;font-size:15px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+  .agBtns button.main{background:#c1275a;border-color:#ff8fb8;color:#fff}
+  .agBtns button:disabled{opacity:.38;cursor:not-allowed}
+  .agBtns button:active{filter:brightness(1.35)}
   .gunRow{flex-direction:column;align-items:stretch;gap:8px;padding:14px 4px}
   /* 画像枠は銃の長さに合わせた横長比率。固定高さだと短い銃が小さく、
      長い銃は上下に余白が出てばらつくため、比率でそろえる。
@@ -1134,20 +1155,33 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
 </div>
 
 <div class="panel" id="bjPanel">
-  <h2>ブラックジャック（別室）</h2>
+  <h2>ブラックジャック（2階）</h2>
   <div class="sub" id="bjSub"></div>
   <div class="bjFelt">
     <div class="bjRowLabel">ディーラー<span class="bjTotal" id="bjDealerTotal"></span></div>
     <div class="bjCards" id="bjDealerCards"></div>
+    <div class="bjRowLabel">一緒に参加している常連さん</div>
+    <div id="bjNpcHands"></div>
     <div class="bjRowLabel">あなた<span class="bjTotal" id="bjPlayerTotal"></span></div>
     <div id="bjPlayerHands"></div>
     <div class="bjRowLabel">ベット（コイン）</div>
     <div class="bjChips" id="bjChips"></div>
   </div>
   <div id="bjMsg"></div>
+  <div class="bjRowLabel">受付のコインを押して賭け金を出す（100円〜1万円）</div>
+  <div class="bjBtns" id="bjBetBtns"></div>
   <div class="bjBtns" id="bjBtns"></div>
   <div class="sub" id="bjStats" style="margin-top:8px"></div>
   <button class="closeBtn" data-close="bjPanel">テーブルを離れる</button>
+</div>
+
+<div class="panel" id="arcadePanel">
+  <h2 id="agTitle">ゲーム</h2>
+  <div class="sub" id="agSub"></div>
+  <canvas id="agCanvas" width="640" height="420"></canvas>
+  <div id="agMsg"></div>
+  <div class="agBtns" id="agBtns"></div>
+  <button class="closeBtn" data-close="arcadePanel">やめる</button>
 </div>
 
 <div class="panel" id="konbiniPanel">
@@ -1176,12 +1210,12 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
 <div id="opening">
   <div id="openingTitle">ICHINOSEKI DAYS</div>
   <div id="openingSub">OPEN WORLD RPG</div>
-  <div class="versionTag">Ver. 2026.12.19-15</div>
+  <div class="versionTag">Ver. 2026.12.19-16</div>
   <div id="openingSoundHint">タップで音楽が流れます</div>
   <button id="openingSkip">スキップ ▶</button>
 </div>
 <div id="start">
-  <div id="startKicker">OPEN WORLD RPG<span class="versionTag" id="startVersion">Ver. 2026.12.19-15</span></div>
+  <div id="startKicker">OPEN WORLD RPG<span class="versionTag" id="startVersion">Ver. 2026.12.19-16</span></div>
   <div id="startTitle">ICHINOSEKI DAYS</div>
   <div id="startSub">駅、高校、商店街、公園、リンゴ畑、そして川。町の人と話して、自由に暮らそう。</div>
   <div id="locStatus">岩手県一関市の町で遊べます（マップ固定・位置情報は使いません）</div>
@@ -4516,6 +4550,11 @@ function buildHotel(){
      floorHole:{x1:3.2,z1:-7,z2:-4.7,x2:11.0}});
   interiors[interiors.length-1].hotel=true;
   mapRects[mapRects.length-1].color="#c9a2d8";
+  /* 1階の床（地下への吹き抜けを除く）にカメラ判定を付け、
+     地下大浴場からカメラが床を突き抜けないようにする */
+  addCamBox(hx-5.83,hz,18.05,13.7,-0.05,0.1);
+  addCamBox(hx+12.93,hz,3.85,13.7,-0.05,0.1);
+  addCamBox(hx+7.1,hz+1.08,7.8,11.55,-0.05,0.1);
   function hfurn(x,z,w,d,h,color,yBase){
     var m=box(w,h,d,mat(color,0.85),x,(yBase||0)+h/2,z);
     addCollider(x,z,w,d,h,yBase||0);
@@ -5307,18 +5346,19 @@ function buildArcadeInterior(x,z){
   var lampM=new THREE.MeshStandardMaterial({color:0xfff6da,
     emissive:0xffeec0,emissiveIntensity:1.5,roughness:0.4});
   [[-4,-3],[0,-3],[4,-3],[-4,2],[0,2],[4,2]].forEach(function(lp){
-    box(2.2,0.08,0.7,lampM,ax+lp[0],3.05,az+lp[1],worldGroup,false);
+    box(2.2,0.08,0.7,lampM,ax+lp[0],2.92,az+lp[1],worldGroup,false);
   });
   for(var gi=0;gi<12;gi++){
     var gx=ax-6.6+gi*1.2,gz=az+0.5;
     box(0.55,0.7,0.04,mat([0xc1272d,0xf2b03a,0x2e8b6a,0x2b6cb0,0xff6a9a][gi%5],0.9),
       gx,2.72-Math.sin(gi/11*Math.PI)*0.28,gz);
   }
-  signPlane("ゲームセンター",6.4,1.15,"#26313c","#ffd23f",ax+1,2.62,az-6.24,0);
-  signPlane("1回100円・1日5回まで　景品は回復と食べ物",7.6,0.8,"#c1272d","#ffffff",
-    ax+1,1.72,az-6.24,0);
-  signPlane("2階 ブラックジャック（大人のフロア）↑",6.8,0.85,"#07271e","#ffe9a8",
-    ax-6.1,2.3,az+5.9,Math.PI);
+  /* 建物の内壁面は z=az±6.05。看板はそれより室内側に置かないと壁に埋まる */
+  signPlane("ゲームセンター",6.4,1.15,"#26313c","#ffd23f",ax+1,2.62,az-5.94,0);
+  signPlane("1回100円・1階は1日5回まで　景品は回復と食べ物",7.6,0.8,"#c1272d","#ffffff",
+    ax+1,1.72,az-5.94,0);
+  signPlane("2階 ブラックジャック（大人のフロア）↑",6.8,0.85,"#17101f","#ff8fc7",
+    ax-6.1,2.3,az+5.94,Math.PI);
   /* 筐体（南壁沿い） */
   var cabinets=[
     {id:"crane",name:"クレーンゲーム",color:0xff6a9a,screen:0xffd7e8},
@@ -5327,7 +5367,7 @@ function buildArcadeInterior(x,z){
     {id:"shooting",name:"シューティング",color:0x2e8b6a,screen:0xb8f0c8},
     {id:"slot",name:"スロット",color:0xf2b03a,screen:0xffe9a8}];
   cabinets.forEach(function(cab,i){
-    var cx=ax-3.6+i*2.55,cz=az+5.55;
+    var cx=ax-2.6+i*2.3,cz=az+5.55;
     box(1.7,2.05,0.95,mat(cab.color,0.7),cx,1.03,cz);
     addCollider(cx,cz,1.7,0.95,2.05,0);addCamBox(cx,cz,1.7,0.95,0,2.05);
     var scr=new THREE.MeshStandardMaterial({color:cab.screen,
@@ -5347,7 +5387,7 @@ function buildArcadeInterior(x,z){
       label:cab.name+"で遊ぶ（100円）"});
   });
   /* クレーンの中の景品（ガラス越しのぬいぐるみ風） */
-  [-3.0,-2.4,-1.8].forEach(function(dx,i){
+  [-3.2,-2.6,-2.0].forEach(function(dx,i){
     var plush=new THREE.Mesh(new THREE.SphereGeometry(0.24,14,12),
       mat([0xffb3d1,0xb3e0ff,0xfff0b3][i],0.95));
     plush.position.set(ax+dx,0.62,az+5.35);worldGroup.add(plush);
@@ -5374,10 +5414,10 @@ function buildArcadeInterior(x,z){
   /* プリクラ・両替機・自販機・子供コーナー */
   box(1.5,2.2,1.1,mat(0xff8fb8,0.8),ax+6.9,1.1,az-4.6);
   addCollider(ax+6.9,az-4.6,1.5,1.1,2.2,0);
-  signPlane("プリクラ",1.3,0.45,"#c1275a","#ffffff",ax+6.9,2.0,az-5.17,Math.PI);
+  signPlane("プリクラ",1.3,0.45,"#c1275a","#ffffff",ax+6.9,2.0,az-4.02,0);
   box(0.8,1.5,0.55,mat(0x9aa4a8,0.5,0.5),ax+4.9,0.75,az-5.9);
   addCollider(ax+4.9,az-5.9,0.8,0.55,1.5,0);
-  signPlane("両替",0.7,0.4,"#26313c","#ffffff",ax+4.9,1.32,az-6.19,Math.PI);
+  signPlane("両替",0.7,0.4,"#26313c","#ffffff",ax+4.9,1.32,az-5.6,0);
   vendingMachine(ax+6.9,az-1.8,Math.PI,0x2b6cb0);
   plane(3.4,2.6,mat(0xffe3ec,1),ax-1.2,0.1,az-4.4);
   [[-2.2,-4.9,0xff6a9a],[-0.4,-4.0,0x4fd2e8],[-1.4,-3.7,0xffd23f]].forEach(function(bp){
@@ -5385,48 +5425,97 @@ function buildArcadeInterior(x,z){
     b.position.set(ax+bp[0],0.42,az+bp[1]);worldGroup.add(b);
     addCollider(ax+bp[0],az+bp[1],0.8,0.8,0.85,0);
   });
-  signPlane("キッズコーナー",2.6,0.6,"#ff8fb8","#ffffff",ax-1.2,2.2,az-6.24,0);
-  /* ---------- 階段（西側・南から北へ） ---------- */
-  for(var st=0;st<16;st++)
-    box(2.5,0.16,0.52,mat(0x8b6a48,0.85),ax-6.2,0.12+st*0.2,az+5.75-st*0.47);
-  box(0.1,1.0,7.6,mat(0x6a4a34,0.9),ax-4.85,1.5,az+2.2);           // 階段脇の壁
-  addCollider(ax-4.85,az+2.2,0.18,7.6,3.2,0);
-  addCamBox(ax-4.85,az+2.2,0.18,7.6,0,3.2);
-  /* 2階の床（階段の吹き抜けを空ける） */
-  box(12.9,0.18,12.9,mat(0x3a2e3a,0.95),ax+1.45,3.11,az);
-  box(2.9,0.18,5.0,mat(0x3a2e3a,0.95),ax-6.45,3.11,az-4.0);
-  /* 吹き抜けの手すり（2階） */
-  box(0.1,0.95,7.6,mat(0xc9a24a,0.5,0.6),ax-4.85,3.68,az+2.2);
+  signPlane("キッズコーナー",2.6,0.6,"#ff8fb8","#ffffff",ax-1.2,2.2,az-5.94,0);
+  /* ---------- 階段（西側・南から北へ。2階へ向けて暗くなる） ---------- */
+  var stepGlow=new THREE.MeshStandardMaterial({color:0xff8fc7,
+    emissive:0xd63384,emissiveIntensity:1.1,roughness:0.4});
+  for(var st=0;st<16;st++){
+    box(2.5,0.16,0.52,mat(0x241832,0.9),ax-6.2,0.12+st*0.2,az+5.75-st*0.47);
+    box(2.5,0.035,0.05,stepGlow,ax-6.2,0.21+st*0.2,az+5.98-st*0.47,worldGroup,false);
+  }
+  /* 階段脇の黒い壁。南端は大きく開けて階段への出入口にする
+     （以前は壁と筐体の隙間が狭すぎて、2階から1階へ降りられなかった） */
+  box(0.1,3.2,5.4,mat(0x17101f,0.95),ax-4.85,1.6,az+1.1);
+  addCollider(ax-4.85,az+1.1,0.18,5.4,3.2,0);
+  addCamBox(ax-4.85,az+1.1,0.18,5.4,0,3.2);
+  /* 階段下へ潜り込めないよう北側を塞ぐ（2階から降りる人の頭は当たらない） */
+  box(2.5,2.6,0.12,mat(0x17101f,0.95),ax-6.2,1.3,az-1.55);
+  addCollider(ax-6.2,az-1.55,2.5,0.18,2.6,0);
+  signPlane("2階へ ↑",1.7,0.55,"#17101f","#ff8fc7",ax-4.76,2.25,az+3.35,Math.PI/2);
+  signPlane("1階へ ↓",1.7,0.55,"#0a0712","#ff8fc7",ax-7.38,5.5,az-2.3,Math.PI/2);
+  /* 2階の床（階段の吹き抜けを空ける）。カメラが床を突き抜けないよう
+     カメラ判定も同じ形で付ける（以前は1階からカメラだけ2階へ抜けた） */
+  box(12.9,0.18,12.9,mat(0x120d1a,0.95),ax+1.45,3.11,az);
+  box(2.9,0.18,5.0,mat(0x120d1a,0.95),ax-6.45,3.11,az-4.0);
+  addCamBox(ax+1.45,az,12.9,12.9,3.02,3.2);
+  addCamBox(ax-6.45,az-4.0,2.9,5.0,3.02,3.2);
+  /* 吹き抜けの手すり（2階・ピンクのネオン手すり） */
+  box(0.1,0.95,7.6,mat(0x0d0a14,0.9),ax-4.85,3.68,az+2.2);
+  box(0.14,0.07,7.6,stepGlow,ax-4.85,4.18,az+2.2,worldGroup,false);
   addCollider(ax-4.85,az+2.2,0.18,7.6,1.0,3.2);
-  /* ---------- 2階：暗くて大人なブラックジャック ---------- */
+  addCamBox(ax-4.85,az+2.2,0.18,7.6,3.2,4.2);
+  /* ---------- 2階：黒壁・黒床、紫とピンクの暗いブラックジャック ---------- */
   var by=3.2;
-  plane(15.4,12.4,mat(0x241a2e,1),ax,by+0.06,az);
-  plane(7.5,5.2,mat(0x4a1f2e,1),ax+0.6,by+0.08,az-0.4);            // 深紅の絨毯
-  /* 暗い壁パネル（四方） */
-  awall(ax,az-6.32,15.6,0.16,by,3.2,0x1e2430);
-  awall(ax,az+6.32,15.6,0.16,by,3.2,0x1e2430);
-  awall(ax+7.72,az,0.16,12.8,by,3.2,0x232a38);
-  awall(ax-7.72,az-4.0,0.16,4.8,by,3.2,0x232a38);
-  signPlane("BLACKJACK PAYS 3 TO 2",7.8,0.95,"#07271e","#ffe9a8",ax+0.6,by+2.55,az-6.22,0);
-  signPlane("ディーラーは17でスタンド（ソフト17含む）",7.8,0.7,"#26313c","#ffffff",
-    ax+0.6,by+1.72,az-6.22,0);
-  /* ペンダントライト（低く暖かい光） */
-  var pendM=new THREE.MeshStandardMaterial({color:0xffd98a,
-    emissive:0xffb85c,emissiveIntensity:1.7,roughness:0.35});
-  [[-3.5,-2.5],[0.6,-2.5],[4.7,-2.5],[-3.5,2.5],[4.7,2.5]].forEach(function(lp){
-    cyl(0.03,0.03,0.9,mat(0x1c2430,0.7),ax+lp[0],by+2.95,az+lp[1],worldGroup,6);
+  plane(15.4,12.4,mat(0x07070c,1),ax,by+0.06,az);                 // 黒い床
+  plane(8.6,6.0,mat(0x2a1038,1),ax+0.6,by+0.075,az-0.4);          // 紫の絨毯
+  plane(7.9,5.3,mat(0x1c0a28,1),ax+0.6,by+0.085,az-0.4);
+  var neonPink=new THREE.MeshStandardMaterial({color:0xff6ab8,
+    emissive:0xe91e8c,emissiveIntensity:1.6,roughness:0.35});
+  var neonPurple=new THREE.MeshStandardMaterial({color:0xb06ae0,
+    emissive:0x7b2fbf,emissiveIntensity:1.5,roughness:0.35});
+  /* 絨毯の縁のネオンライン */
+  box(8.6,0.03,0.09,neonPink,ax+0.6,by+0.09,az-3.36,worldGroup,false);
+  box(8.6,0.03,0.09,neonPink,ax+0.6,by+0.09,az+2.56,worldGroup,false);
+  box(0.09,0.03,6.0,neonPurple,ax-3.66,by+0.09,az-0.4,worldGroup,false);
+  box(0.09,0.03,6.0,neonPurple,ax+4.86,by+0.09,az-0.4,worldGroup,false);
+  /* 黒い壁パネル（四方）。建物の内壁面（x=ax±7.55 / z=az±6.05）の
+     すぐ室内側に貼る。以前は壁の中に埋まって見えなかった。
+     当たり判定は建物の壁が持つので、パネル自体には付けない */
+  var blackWall=mat(0x0a0a10,0.96);
+  box(15.2,3.3,0.12,blackWall,ax,by+1.65,az-5.98,worldGroup,false);
+  box(15.2,3.3,0.12,blackWall,ax,by+1.65,az+5.98,worldGroup,false);
+  box(0.12,3.3,12.2,blackWall,ax+7.48,by+1.65,az,worldGroup,false);
+  box(0.12,3.3,12.2,blackWall,ax-7.48,by+1.65,az,worldGroup,false);
+  /* 黒い天井（建物の明るい天井と照明パネルを隠す） */
+  box(15.2,0.12,12.2,mat(0x08080e,0.98),ax,by+3.32,az,worldGroup,false);
+  addCamBox(ax,az,15.2,12.2,by+3.26,by+3.4);
+  /* 壁のネオンライン（紫とピンク） */
+  box(15.0,0.07,0.05,neonPurple,ax,by+2.98,az-5.9,worldGroup,false);
+  box(15.0,0.07,0.05,neonPink,ax,by+0.32,az-5.9,worldGroup,false);
+  box(15.0,0.07,0.05,neonPink,ax,by+2.98,az+5.9,worldGroup,false);
+  box(15.0,0.07,0.05,neonPurple,ax,by+0.32,az+5.9,worldGroup,false);
+  box(0.05,0.07,12.0,neonPink,ax+7.4,by+2.98,az,worldGroup,false);
+  box(0.05,0.07,12.0,neonPurple,ax+7.4,by+0.32,az,worldGroup,false);
+  box(0.05,0.07,12.0,neonPurple,ax-7.4,by+2.98,az,worldGroup,false);
+  box(0.05,0.07,12.0,neonPink,ax-7.4,by+0.32,az,worldGroup,false);
+  /* 天井のネオン枠 */
+  box(9.0,0.06,0.1,neonPurple,ax+0.6,by+3.24,az-3.4,worldGroup,false);
+  box(9.0,0.06,0.1,neonPink,ax+0.6,by+3.24,az+2.6,worldGroup,false);
+  box(0.1,0.06,6.0,neonPink,ax-3.9,by+3.24,az-0.4,worldGroup,false);
+  box(0.1,0.06,6.0,neonPurple,ax+5.1,by+3.24,az-0.4,worldGroup,false);
+  signPlane("BLACKJACK PAYS 3 TO 2",7.8,0.95,"#0a0712","#ff8fc7",ax+0.6,by+2.5,az-5.88,0);
+  signPlane("ディーラーは17でスタンド（ソフト17含む）",7.8,0.7,"#17101f","#d7b8ff",
+    ax+0.6,by+1.68,az-5.88,0);
+  /* ペンダントライト（黒い傘に紫・ピンクの光） */
+  var pendPink=new THREE.MeshStandardMaterial({color:0xffb8dd,
+    emissive:0xff4fa8,emissiveIntensity:1.9,roughness:0.35});
+  var pendPurple=new THREE.MeshStandardMaterial({color:0xd7b8ff,
+    emissive:0x9b4de0,emissiveIntensity:1.9,roughness:0.35});
+  [[-3.5,-2.5],[0.6,-2.5],[4.7,-2.5],[-3.5,2.5],[4.7,2.5]].forEach(function(lp,li){
+    cyl(0.03,0.03,0.85,mat(0x0d0a14,0.7),ax+lp[0],by+2.9,az+lp[1],worldGroup,6);
     var shade=new THREE.Mesh(new THREE.ConeGeometry(0.52,0.45,18,1,true),
-      mat(0x26313c,0.6,0.4));
-    shade.position.set(ax+lp[0],by+2.42,az+lp[1]);worldGroup.add(shade);
-    var bulb=new THREE.Mesh(new THREE.SphereGeometry(0.16,12,10),pendM);
-    bulb.position.set(ax+lp[0],by+2.28,az+lp[1]);worldGroup.add(bulb);
+      mat(0x0d0a14,0.6,0.4));
+    shade.position.set(ax+lp[0],by+2.4,az+lp[1]);worldGroup.add(shade);
+    var bulb=new THREE.Mesh(new THREE.SphereGeometry(0.16,12,10),
+      li%2?pendPurple:pendPink);
+    bulb.position.set(ax+lp[0],by+2.26,az+lp[1]);worldGroup.add(bulb);
   });
-  /* ブラックジャックテーブル（緑のフェルト・縁・コイン・トランプ） */
+  /* ブラックジャックテーブル（紫のフェルト・黒い縁・コイン・トランプ） */
   var tx=ax+0.6,tz=az-0.6;
-  cyl(2.15,2.3,0.16,mat(0x6a4a34,0.7),tx,by+0.92,tz,worldGroup,28);
-  cyl(1.95,1.95,0.07,new THREE.MeshStandardMaterial({color:0x0e6a44,roughness:0.95}),
+  cyl(2.15,2.3,0.16,mat(0x14101c,0.65),tx,by+0.92,tz,worldGroup,28);
+  cyl(1.95,1.95,0.07,new THREE.MeshStandardMaterial({color:0x3d1757,roughness:0.95}),
     tx,by+1.02,tz,worldGroup,28);
-  cyl(0.32,0.5,0.85,mat(0x4a3524,0.85),tx,by+0.43,tz,worldGroup,14);
+  cyl(0.32,0.5,0.85,mat(0x0d0a14,0.85),tx,by+0.43,tz,worldGroup,14);
   addCollider(tx,tz,4.1,4.1,1.05,by);
   addCamCyl(tx,tz,2.3,by,by+1.1);
   /* 卓上のコインの山 */
@@ -5442,52 +5531,178 @@ function buildArcadeInterior(x,z){
       tx+cd[0],by+1.07,tz+cd[1],worldGroup,false);
     card.rotation.y=cd[2];
   });
-  /* 席（椅子4脚） */
-  [-1.35,-0.45,0.45,1.35].forEach(function(dx){
-    box(0.62,0.55,0.62,mat(0x4a1f2e,0.9),tx+dx,by+0.28,tz+2.55);
-    box(0.62,0.8,0.14,mat(0x3a1824,0.9),tx+dx,by+0.85,tz+2.86);
+  /* 席（椅子4脚・黒に紫とピンク） */
+  [-1.35,-0.45,0.45,1.35].forEach(function(dx,ci){
+    box(0.62,0.55,0.62,mat(ci%2?0x2a1038:0x38102a,0.9),tx+dx,by+0.28,tz+2.55);
+    box(0.62,0.8,0.14,mat(0x120d1a,0.9),tx+dx,by+0.85,tz+2.86);
   });
   arcadePoints.push({id:"blackjack",x:tx,z:tz+2.1,y:by,
     label:"ブラックジャックで遊ぶ（100円・ヒット／スタンド）"});
-  /* バーカウンターとボトル棚（東） */
-  box(1.1,1.12,5.6,mat(0x2e2438,0.85),ax+6.6,by+0.56,az+1.2);
+  /* バーカウンターとボトル棚（東・黒にピンクのライン） */
+  box(1.1,1.12,5.6,mat(0x100c18,0.85),ax+6.6,by+0.56,az+1.2);
   addCollider(ax+6.6,az+1.2,1.1,5.6,1.12,by);
-  box(1.25,0.09,5.8,mat(0xc9a24a,0.5,0.5),ax+6.6,by+1.16,az+1.2);
+  box(1.25,0.09,5.8,mat(0x1c1426,0.5,0.4),ax+6.6,by+1.16,az+1.2);
+  box(0.05,0.06,5.6,neonPink,ax+6.02,by+1.02,az+1.2,worldGroup,false);
   [0,1].forEach(function(si){
-    box(0.45,0.07,5.2,mat(0x4a3524,0.9),ax+7.35,by+1.7+si*0.75,az+1.2);
+    box(0.45,0.07,5.2,mat(0x17101f,0.9),ax+7.15,by+1.7+si*0.75,az+1.2);
     for(var bi2=0;bi2<8;bi2++)
-      cyl(0.09,0.11,0.52,mat([0x2e8b6a,0xc1272d,0xf2b03a,0x2b6cb0][(bi2+si)%4],0.3,0.2),
-        ax+7.35,by+1.99+si*0.75,az-0.9+bi2*0.6,worldGroup,10);
+      cyl(0.09,0.11,0.52,mat([0x7b2fbf,0xd63384,0x4a1f6a,0x8a1e5e][(bi2+si)%4],0.3,0.2),
+        ax+7.15,by+1.99+si*0.75,az-0.9+bi2*0.6,worldGroup,10);
   });
-  signPlane("BAR",1.6,0.6,"#1e2430","#ffd98a",ax+7.6,by+2.8,az+1.2,-Math.PI/2);
-  /* ソファとローテーブル（南西） */
-  box(3.2,0.75,1.15,mat(0x33244a,0.95),ax-1.8,by+0.38,az+5.2);
-  box(3.2,0.95,0.3,mat(0x2a1e3e,0.95),ax-1.8,by+0.8,az+5.72);
+  signPlane("BAR",1.6,0.6,"#0a0712","#ff8fc7",ax+7.38,by+2.8,az+1.2,-Math.PI/2);
+  /* ソファとローテーブル（南西・黒と紫） */
+  box(3.2,0.75,1.15,mat(0x1c1029,0.95),ax-1.8,by+0.38,az+5.2);
+  box(3.2,0.95,0.3,mat(0x140b1f,0.95),ax-1.8,by+0.8,az+5.72);
   addCollider(ax-1.8,az+5.2,3.2,1.3,0.95,by);
-  box(1.9,0.42,0.95,mat(0x1e2430,0.85),ax-1.8,by+0.21,az+3.9);
+  box(1.9,0.42,0.95,mat(0x0d0a14,0.85),ax-1.8,by+0.21,az+3.9);
   addCollider(ax-1.8,az+3.9,1.9,0.95,0.45,by);
-  /* カーテン（北壁） */
+  /* カーテン（北壁・黒紫） */
   [-5.6,6.8].forEach(function(dx){
-    box(1.7,3.0,0.22,mat(0x4a1f2e,1),ax+dx,by+1.6,az-6.1);
+    box(1.7,3.0,0.22,mat(0x1c0a28,1),ax+dx,by+1.6,az-5.78);
   });
+}
+
+/* ---------- ゲーセンBGM（1階／2階で別曲） ----------
+   1階に入ると1階の曲がフェードインし、2階へ上がると2階の曲に
+   クロスフェードで切り替わる（1階の曲は2階では鳴らない）。
+   ループは曲の終わりと始まりを約1.4秒重ねる等パワークロスフェードで
+   つなぐので、継ぎ目の途切れやクリック音が出ない。
+   音量・ミュートは masterGain 経由で全体設定に従う。 */
+var ARCADE_BGM={want:0,playing:0,buffers:{},raw:{},loading:{},
+  gain:null,sources:[],timer:null,gen:0};
+var ARCADE_BGM_VOL={1:0.65,2:0.5};
+function arcadeBgmDesired(){
+  if(!S.started||!player||!S.inside||!S.inside.arcade)return 0;
+  var y=player.group.position.y||0;
+  if(y>2.2)return 2;
+  if(y<1.0)return 1;
+  return ARCADE_BGM.want||1;   /* 階段の途中は今の曲のまま（切り替わりで震えない） */
+}
+function arcadeBgmPreload(floor){
+  if(ARCADE_BGM.buffers[floor]||ARCADE_BGM.loading[floor])return;
+  ARCADE_BGM.loading[floor]=true;
+  function done(buf){
+    ARCADE_BGM.loading[floor]=false;
+    if(buf){ARCADE_BGM.buffers[floor]=buf;
+      if(ARCADE_BGM.want===floor&&ARCADE_BGM.playing!==floor)arcadeBgmStart(floor)}
+  }
+  function decode(ab){
+    if(!audioCtx){ARCADE_BGM.raw[floor]=ab;ARCADE_BGM.loading[floor]=false;return}
+    try{audioCtx.decodeAudioData(ab,function(buf){done(buf)},
+      function(){done(null)})}catch(e){done(null)}
+  }
+  if(ARCADE_BGM.raw[floor]){
+    var ab=ARCADE_BGM.raw[floor];delete ARCADE_BGM.raw[floor];decode(ab);return;
+  }
+  fetch("assets/arcade-"+floor+"f.mp3")
+    .then(function(r){return r.arrayBuffer()}).then(decode)
+    .catch(function(){ARCADE_BGM.loading[floor]=false});
+}
+function arcadeBgmStopSources(fade){
+  if(ARCADE_BGM.timer){clearTimeout(ARCADE_BGM.timer);ARCADE_BGM.timer=null}
+  ARCADE_BGM.gen++;
+  var oldGain=ARCADE_BGM.gain,oldSrc=ARCADE_BGM.sources;
+  ARCADE_BGM.gain=null;ARCADE_BGM.sources=[];ARCADE_BGM.playing=0;
+  if(!audioCtx||!oldGain)return;
+  var t=audioCtx.currentTime;
+  try{
+    oldGain.gain.cancelScheduledValues(t);
+    oldGain.gain.setValueAtTime(oldGain.gain.value,t);
+    oldGain.gain.linearRampToValueAtTime(0,t+fade);
+  }catch(e){}
+  setTimeout(function(){
+    oldSrc.forEach(function(s){try{s.stop()}catch(e){}});
+    try{oldGain.disconnect()}catch(e){}
+  },fade*1000+200);
+}
+function arcadeBgmSchedule(floor,buf,when,gen,first){
+  if(gen!==ARCADE_BGM.gen||!audioCtx||!ARCADE_BGM.gain)return;
+  var X=Math.min(1.4,buf.duration/4);
+  var src=audioCtx.createBufferSource();src.buffer=buf;
+  var sg=audioCtx.createGain();
+  var curveIn=[],curveOut=[];
+  for(var i=0;i<=16;i++){
+    var a=i/16*Math.PI/2;
+    curveIn.push(Math.sin(a));curveOut.push(Math.cos(a));
+  }
+  if(first)sg.gain.value=1;   /* 入口のフェードインは全体ゲイン側で行う */
+  else{
+    sg.gain.setValueAtTime(0,when);
+    sg.gain.setValueCurveAtTime(curveIn,when,X);
+  }
+  sg.gain.setValueCurveAtTime(curveOut,when+buf.duration-X,X);
+  src.connect(sg);sg.connect(ARCADE_BGM.gain);
+  src.start(when);src.stop(when+buf.duration+0.05);
+  ARCADE_BGM.sources.push(src);
+  src.onended=function(){
+    var i=ARCADE_BGM.sources.indexOf(src);
+    if(i>=0)ARCADE_BGM.sources.splice(i,1);
+  };
+  var nextAt=when+buf.duration-X;
+  var delay=Math.max(50,(nextAt-audioCtx.currentTime-5)*1000);
+  ARCADE_BGM.timer=setTimeout(function(){
+    arcadeBgmSchedule(floor,buf,nextAt,gen,false);
+  },delay);
+}
+function arcadeBgmStart(floor){
+  if(!audioCtx||!masterGain)return;
+  var buf=ARCADE_BGM.buffers[floor];
+  if(!buf){arcadeBgmPreload(floor);return}
+  arcadeBgmStopSources(1.6);   /* 前の階の曲をフェードアウト */
+  var g=audioCtx.createGain();
+  g.gain.value=0;g.connect(masterGain);
+  ARCADE_BGM.gain=g;
+  var t=audioCtx.currentTime;
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(ARCADE_BGM_VOL[floor]||0.6,t+2.2);
+  ARCADE_BGM.playing=floor;
+  arcadeBgmSchedule(floor,buf,t+0.05,ARCADE_BGM.gen,true);
+}
+function updateArcadeBgm(){
+  var want=arcadeBgmDesired();
+  if(want!==ARCADE_BGM.want){
+    ARCADE_BGM.want=want;
+    if(want===0){arcadeBgmStopSources(1.8);return}
+    if(!audioCtx){try{initAudio()}catch(e){}}
+    if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();
+    /* ゲーセン内は人の話し声を消す（読み上げ中なら止める） */
+    try{if(window.speechSynthesis&&speechSynthesis.speaking)
+      speechSynthesis.cancel()}catch(e){}
+    arcadeBgmPreload(want);arcadeBgmPreload(want===1?2:1);
+    if(ARCADE_BGM.buffers[want])arcadeBgmStart(want);
+  }else if(want&&ARCADE_BGM.playing!==want){
+    /* 読み込み待ち・AudioContext未生成からの復帰 */
+    if(!audioCtx){try{initAudio()}catch(e){}}
+    if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();
+    if(ARCADE_BGM.buffers[want])arcadeBgmStart(want);
+    else arcadeBgmPreload(want);
+  }
+  /* 近づいたら先読みして、入った瞬間からフェードインできるようにする */
+  if(!want&&player&&S.started&&
+     Math.hypot(player.group.position.x-ARCADE_POS.x,
+       player.group.position.z-ARCADE_POS.z)<46){
+    arcadeBgmPreload(1);arcadeBgmPreload(2);
+  }
 }
 
 /* ---------- 共通：料金・回数・景品 ---------- */
 var ARCADE_FEE=100,ARCADE_DAY_LIMIT=5;
 function arcadePlaysToday(){return dailyValue("arcadeDay","arcadePlays")}
 function arcadeLeftToday(){return Math.max(0,ARCADE_DAY_LIMIT-arcadePlaysToday())}
-function arcadePay(gameName){
-  if(arcadeLeftToday()<=0){
+function arcadePay(gameName,unlimited,fee){
+  /* ブラックジャックだけは何回でも遊べる（1日5回制限の対象外） */
+  if(!unlimited&&arcadeLeftToday()<=0){
     showDialogue([{name:"店員・れおさん",text:"今日はもう"+ARCADE_DAY_LIMIT+
       "回遊んだね。ゲームは1日"+ARCADE_DAY_LIMIT+"回まで。また明日来てね！"}]);
     return false;
   }
-  if(S.money<ARCADE_FEE){
-    showDialogue([{name:gameName,text:"1回"+fmtMoney(ARCADE_FEE)+"です。お金が足りない。"}]);
+  fee=fee||ARCADE_FEE;
+  if(S.money<fee){
+    showDialogue([{name:gameName,text:"1回"+fmtMoney(fee)+"です。お金が足りない。"}]);
     return false;
   }
-  S.money-=ARCADE_FEE;recordTx("ゲームセンター："+gameName,-ARCADE_FEE);
-  addDaily("arcadeDay","arcadePlays",1);
+  S.money-=fee;recordTx("ゲームセンター："+gameName,-fee);
+  if(!unlimited)addDaily("arcadeDay","arcadePlays",1);
   advanceGameTime(10);updateHUD();
   return true;
 }
@@ -5506,12 +5721,47 @@ function arcadePrize(tier){
   updateHUD();sfx(tier>=2?"quest":"pickup");
   return items.map(function(k){return ITEMS[k].name}).join("と");
 }
-function arcadeResult(gameName,tier,text){
-  var prize=arcadePrize(tier);
-  var head=tier>=3?"大当たり！":tier===2?"当たり！":tier===1?"小当たり":"はずれ…";
-  showDialogue([{name:gameName,text:head+" "+text+
-    (prize?"\n景品："+prize+"を受け取った（持ち物に入っている）。":"")+
-    "\n（今日あと"+arcadeLeftToday()+"回遊べる）"}]);
+/* ---------- 1階のゲーム（実際に操作して遊べる） ----------
+   クレーン／レーシング／リズム／シューティング／スロット／エアホッケー。
+   どれも1回100円・景品は回復と食べ物・全部合わせて1日5回まで。
+   成績で景品のランク（大当たり／当たり／小当たり／はずれ）が決まる。 */
+var AG_NAMES={crane:"クレーンゲーム",racing:"レーシング",rhythm:"リズムゲーム",
+  shooting:"シューティング",slot:"スロット",hockey:"エアホッケー"};
+var AG_HELP={
+  crane:"左右に動くアームが景品の真上に来たら「つかむ」を押そう。ぴったり真ん中だと大当たり！",
+  racing:"◀ ▶ ボタン（または画面をドラッグ／矢印キー）で車を操り、障害物を避けてコインを集めよう。20秒勝負！",
+  rhythm:"音符が判定ラインに重なった瞬間に、そのレーンのボタン（または画面タップ／D・F・J・Kキー）を押そう。",
+  shooting:"窓から出てくる的をタップして撃とう。金色の的は3点。20秒で何個当てられる？",
+  slot:"回るリールを「止める」ボタンで1つずつ止めよう。3つそろえば当たり、💎がそろえば大当たり！",
+  hockey:"自分のパドルをドラッグしてパックを打ち返し、相手ゴールに入れよう。先に3点取るか、30秒で多い方の勝ち。"};
+var AG={id:null,name:"",phase:"idle",raf:0,last:0,t:0,state:null,
+  pointer:{x:320,y:210,down:false},keys:{}};
+function agCanvas(){return $("agCanvas")}
+function agCtx(){return agCanvas().getContext("2d")}
+function agBtns(list){
+  var wrap=$("agBtns");wrap.innerHTML="";
+  list.forEach(function(b){
+    var el=document.createElement("button");
+    el.textContent=b.label;
+    if(b.main)el.className="main";
+    el.disabled=!!b.disabled;
+    if(b.hold){
+      var on=function(ev){ev.preventDefault();b.hold(true)};
+      var off=function(ev){ev.preventDefault();b.hold(false)};
+      el.addEventListener("pointerdown",on);
+      el.addEventListener("pointerup",off);
+      el.addEventListener("pointerleave",off);
+      el.addEventListener("pointercancel",off);
+    }else{
+      el.addEventListener("click",function(){if(b.action)b.action()});
+    }
+    wrap.appendChild(el);
+  });
+}
+function agMsg(text){$("agMsg").innerHTML=text}
+function agSub(){
+  $("agSub").innerHTML="1回100円・今日あと<b>"+arcadeLeftToday()+
+    "回</b>／所持金 <b>"+fmtMoney(S.money)+"</b>　景品は回復と食べ物";
 }
 function arcadeInteract(id){
   if(S.sleeping||S.dialogue)return;
@@ -5519,87 +5769,605 @@ function arcadeInteract(id){
     showDialogue([{name:"店員・れおさん",text:
       "いらっしゃい！　ここは年中無休・24時間営業のゲームセンターだよ。\n"+
       "1階はクレーン・レーシング・リズム・シューティング・スロット・エアホッケー。"+
-      "2階は暗くて大人な雰囲気のブラックジャック専用フロアだよ。\n"+
-      "どのゲームも1回100円、景品は回復と食べ物。遊べるのは全部合わせて1日5回まで。"+
-      "今日はあと"+arcadeLeftToday()+"回遊べるよ。"}]);
+      "どれも実際に操作して遊べるよ。2階は暗くて大人な雰囲気のブラックジャック専用フロアだよ。\n"+
+      "1階のゲームは1回100円、景品は回復と食べ物で、全部合わせて1日5回まで。"+
+      "今日はあと"+arcadeLeftToday()+"回遊べるよ。"+
+      "2階のブラックジャックは賭け金100円〜1万円で何回でも遊べるけど、"+
+      "長く遊びすぎると体調を崩すから気をつけてね。"}]);
     return;
   }
   if(id==="blackjack"){openBlackjack();return}
-  var names={crane:"クレーンゲーム",racing:"レーシング",rhythm:"リズムゲーム",
-    shooting:"シューティング",slot:"スロット",hockey:"エアホッケー"};
-  var name=names[id]||"ゲーム";
-  showDialogue([{name:name,text:name+"（1回100円・今日あと"+arcadeLeftToday()+
-    "回）。景品は回復と食べ物だよ。遊ぶ？"}],null,[
-    {label:"100円で遊ぶ",action:function(){arcadePlay(id,name)}},
-    {label:"やめる",action:null}]);
+  AG.id=id;AG.name=AG_NAMES[id]||"ゲーム";AG.phase="ready";AG.state=null;
+  $("agTitle").textContent=AG.name;
+  agSub();
+  agMsg(AG_HELP[id]||"");
+  agBtns([{label:"100円で遊ぶ",main:true,
+    disabled:arcadeLeftToday()<=0||S.money<ARCADE_FEE,
+    action:function(){agStart()}}]);
+  openPanel("arcadePanel");
+  agDrawIdle();
 }
-function arcadePlay(id,name){
-  if(!arcadePay(name))return;
-  if(id==="crane"){
-    var pos=Math.floor(Math.random()*3);
-    showDialogue([{name:name,text:"景品が3つ並んでいる。アームをどこに落とす？"}],null,
-      ["左","真ん中","右"].map(function(lbl,i){
-        return{label:lbl,action:function(){
-          if(i===pos)arcadeResult(name,Math.random()<0.35?3:2,"アームが景品をしっかりつかんだ！");
-          else if(Math.abs(i-pos)===1)arcadeResult(name,1,"惜しい！　景品が転がって小さな景品が落ちた。");
-          else arcadeResult(name,0,"アームが空を切った…");
-        }};
-      }));
-  }else if(id==="racing"){
-    showDialogue([{name:name,text:"最終コーナー！　どう走る？"}],null,[
-      {label:"インを攻める",action:function(){
-        var r=Math.random();
-        arcadeResult(name,r<0.42?3:r<0.72?2:0,
-          r<0.72?"見事なオーバーテイクで優勝！":"攻めすぎてスピンしてしまった…");}},
-      {label:"安全に走る",action:function(){
-        var r=Math.random();
-        arcadeResult(name,r<0.55?2:r<0.85?1:0,
-          r<0.85?"安定した走りで表彰台！":"後ろから抜かれてしまった…");}}]);
-  }else if(id==="rhythm"){
-    var seq=[],notes=["♪","♫","♬","♩"];
-    for(var i=0;i<3;i++)seq.push(Math.floor(Math.random()*4));
-    var step=0;
-    (function ask(){
-      if(step>=3){arcadeResult(name,Math.random()<0.4?3:2,"フルコンボ！　会場が沸いた！");return}
-      showDialogue([{name:name,text:"お手本："+seq.map(function(n){return notes[n]}).join(" ")+
-        "\n"+(step+1)+"つ目の音は？"}],null,
-        notes.map(function(nt,ni){
-          return{label:nt,action:function(){
-            if(ni===seq[step]){step++;ask()}
-            else arcadeResult(name,step>=2?1:0,"リズムがずれてしまった…");
-          }};
-        }));
-    })();
-  }else if(id==="shooting"){
-    var target=Math.floor(Math.random()*3);
-    showDialogue([{name:name,text:"的が3つの窓のどこかに出る。どこを狙う？"}],null,
-      ["左の窓","真ん中の窓","右の窓"].map(function(lbl,i){
-        return{label:lbl,action:function(){
-          if(i===target)arcadeResult(name,Math.random()<0.4?3:2,"ど真ん中に命中！");
-          else if(Math.abs(i-target)===1)arcadeResult(name,1,"かすった！　小さな景品ゲット。");
-          else arcadeResult(name,0,"外れてしまった…");
-        }};
-      }));
-  }else if(id==="slot"){
-    var syms=["🍎","🍒","⭐","🔔","💎"];
-    var reels=[0,0,0].map(function(){
-      return syms[Math.floor(Math.random()*syms.length)]});
-    var same=reels[0]===reels[1]&&reels[1]===reels[2];
-    var pair=reels[0]===reels[1]||reels[1]===reels[2]||reels[0]===reels[2];
-    arcadeResult(name,same?(reels[0]==="💎"?3:2):pair?1:0,
-      "リールは「"+reels.join(" ")+"」だった。");
-  }else if(id==="hockey"){
-    showDialogue([{name:name,text:"相手のスマッシュが来た！　どう返す？"}],null,[
-      {label:"強く打ち返す",action:function(){
-        var r=Math.random();
-        arcadeResult(name,r<0.45?2:r<0.7?1:0,
-          r<0.7?"鋭いシュートが決まった！":"勢い余ってオウンゴール…");}},
-      {label:"フェイントをかける",action:function(){
-        var r=Math.random();
-        arcadeResult(name,r<0.3?3:r<0.6?2:0,
-          r<0.6?"フェイント成功！　相手が空を切った。":"読まれてしまった…");}}]);
+function agStart(){
+  if(!AG.id||AG.phase==="playing")return;
+  if(!arcadePay(AG.name)){closePanels(true);return}
+  AG.phase="playing";AG.t=0;AG.last=performance.now();
+  AG.state=AG_INIT[AG.id]();
+  agSub();
+  agMsg(AG_HELP[AG.id]||"");
+  AG_BUTTONS[AG.id]();
+  if(AG.raf)cancelAnimationFrame(AG.raf);
+  AG.raf=requestAnimationFrame(agLoop);
+}
+function arcadeGameStop(){
+  if(AG.raf)cancelAnimationFrame(AG.raf);
+  AG.raf=0;
+  if(AG.phase==="playing")AG.phase="idle";
+  AG.keys={};AG.pointer.down=false;
+}
+function agFinish(tier,text){
+  if(AG.phase!=="playing")return;
+  AG.phase="done";
+  if(AG.raf)cancelAnimationFrame(AG.raf);
+  AG.raf=0;
+  var prize=arcadePrize(tier);
+  var head=tier>=3?"大当たり！":tier===2?"当たり！":tier===1?"小当たり":"はずれ…";
+  agSub();
+  agMsg("<b>"+head+"</b> "+text+
+    (prize?"<br>景品："+prize+"を受け取った（持ち物に入っている）。":"")+
+    "<br>（今日あと"+arcadeLeftToday()+"回遊べる）");
+  agBtns([
+    {label:"もう一度（100円）",main:true,
+     disabled:arcadeLeftToday()<=0||S.money<ARCADE_FEE,
+     action:function(){AG.phase="ready";agStart()}},
+    {label:"終わる",action:function(){closePanels()}}]);
+  agDraw();
+}
+function agLoop(now){
+  if(AG.phase!=="playing")return;
+  var dt=Math.min(0.05,(now-AG.last)/1000);AG.last=now;AG.t+=dt;
+  AG_UPDATE[AG.id](dt);
+  if(AG.phase!=="playing")return;
+  agDraw();
+  AG.raf=requestAnimationFrame(agLoop);
+}
+function agDraw(){
+  var c=agCtx();
+  c.clearRect(0,0,640,420);
+  if(AG.state&&AG_DRAW[AG.id])AG_DRAW[AG.id](c);
+}
+function agDrawIdle(){
+  var c=agCtx();
+  c.clearRect(0,0,640,420);
+  var g=c.createLinearGradient(0,0,0,420);
+  g.addColorStop(0,"#16245c");g.addColorStop(1,"#0b1026");
+  c.fillStyle=g;c.fillRect(0,0,640,420);
+  c.fillStyle="#ffd23f";c.font="900 44px sans-serif";c.textAlign="center";
+  c.fillText(AG.name,320,190);
+  c.fillStyle="#dff6ff";c.font="700 20px sans-serif";
+  c.fillText("100円で遊べるよ",320,240);
+  c.textAlign="left";
+}
+function agText(c,text,x,y,size,color,align){
+  c.fillStyle=color||"#fff";c.font="900 "+(size||22)+"px sans-serif";
+  c.textAlign=align||"left";c.fillText(text,x,y);c.textAlign="left";
+}
+/* 画面タップ／ドラッグとキー入力 */
+(function(){
+  var cv=null;
+  function pos(ev){
+    var r=cv.getBoundingClientRect();
+    return{x:(ev.clientX-r.left)*640/r.width,
+           y:(ev.clientY-r.top)*420/r.height};
+  }
+  document.addEventListener("pointerdown",function(ev){
+    if(!cv)cv=agCanvas();
+    if(ev.target!==cv||AG.phase!=="playing")return;
+    var p=pos(ev);AG.pointer.x=p.x;AG.pointer.y=p.y;AG.pointer.down=true;
+    if(AG_TAP[AG.id])AG_TAP[AG.id](p.x,p.y);
+  });
+  document.addEventListener("pointermove",function(ev){
+    if(!cv)cv=agCanvas();
+    if(!AG.pointer.down)return;
+    var p=pos(ev);AG.pointer.x=p.x;AG.pointer.y=p.y;
+  });
+  document.addEventListener("pointerup",function(){AG.pointer.down=false});
+  document.addEventListener("pointercancel",function(){AG.pointer.down=false});
+  document.addEventListener("keydown",function(ev){
+    if(AG.phase!=="playing")return;
+    AG.keys[ev.code]=true;
+    if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space"].indexOf(ev.code)>=0)
+      ev.preventDefault();
+    if(AG_KEY[AG.id])AG_KEY[AG.id](ev.code);
+  });
+  document.addEventListener("keyup",function(ev){AG.keys[ev.code]=false});
+})();
+
+/* ===== クレーンゲーム ===== */
+function agCraneInit(){
+  return{clawX:320,phase:"move",pt:0,grab:null,slip:false,
+    plush:[{x:170,c:"#ff8fb8"},{x:320,c:"#8fd4e8"},{x:470,c:"#ffd23f"}]};
+}
+function agCraneUpdate(dt){
+  var s=AG.state;
+  if(s.phase==="move"){
+    s.clawX=320+Math.sin(AG.t*1.9)*215;
+  }else{
+    s.pt+=dt;
+    if(s.phase==="down"&&s.pt>0.75){s.phase="up";s.pt=0}
+    else if(s.phase==="up"&&s.pt>0.85){
+      if(s.grab&&!s.slip){
+        var off=Math.abs(s.clawX-s.grab.x);
+        agFinish(off<17?3:2,off<17?
+          "真ん中をしっかりつかんだ！　ぬいぐるみゲット！":
+          "ぬいぐるみをつかんで落とし口へ運んだ！");
+      }else if(s.grab&&s.slip){
+        agFinish(1,"つかんだけど途中で落ちて、小さな景品だけ落ちてきた。");
+      }else{
+        agFinish(0,"アームが空を切った…。次は真上を狙おう。");
+      }
+    }
   }
 }
+function agCraneDraw(c){
+  var s=AG.state;
+  var g=c.createLinearGradient(0,0,0,420);
+  g.addColorStop(0,"#3a2a5c");g.addColorStop(1,"#1d1440");
+  c.fillStyle=g;c.fillRect(0,0,640,420);
+  c.fillStyle="#ff8fb8";c.fillRect(0,352,640,68);
+  c.fillStyle="#c1275a";c.fillRect(0,352,640,10);
+  s.plush.forEach(function(p){
+    if(s.grab===p&&(s.phase==="up"))return;
+    c.fillStyle=p.c;
+    c.beginPath();c.arc(p.x,322,34,0,7);c.fill();
+    c.beginPath();c.arc(p.x-24,292,13,0,7);c.arc(p.x+24,292,13,0,7);c.fill();
+    c.fillStyle="#26313c";
+    c.beginPath();c.arc(p.x-11,318,4,0,7);c.arc(p.x+11,318,4,0,7);c.fill();
+    c.beginPath();c.arc(p.x,332,5,0,7);c.fill();
+  });
+  var clawY=s.phase==="move"?92:
+    s.phase==="down"?92+Math.min(1,s.pt/0.75)*196:
+    288-Math.min(1,s.pt/0.85)*196;
+  c.strokeStyle="#cfd8e3";c.lineWidth=5;
+  c.beginPath();c.moveTo(s.clawX,34);c.lineTo(s.clawX,clawY);c.stroke();
+  c.fillStyle="#26313c";c.fillRect(40,18,560,30);
+  c.fillStyle="#ffd23f";c.fillRect(s.clawX-34,24,68,18);
+  var open=s.phase==="down"?26:15;
+  c.strokeStyle="#e8eef4";c.lineWidth=7;c.lineCap="round";
+  c.beginPath();
+  c.moveTo(s.clawX,clawY);c.lineTo(s.clawX-open,clawY+34);
+  c.moveTo(s.clawX,clawY);c.lineTo(s.clawX+open,clawY+34);
+  c.stroke();
+  if(s.grab&&s.phase==="up"&&!(s.slip&&s.pt>0.45)){
+    c.fillStyle=s.grab.c;
+    c.beginPath();c.arc(s.clawX,clawY+58,32,0,7);c.fill();
+    c.beginPath();c.arc(s.clawX-22,clawY+30,12,0,7);
+    c.arc(s.clawX+22,clawY+30,12,0,7);c.fill();
+  }
+  agText(c,s.phase==="move"?"真上に来たら「つかむ」！":"……",320,410,20,"#fff","center");
+}
+
+/* ===== レーシング ===== */
+function agRacingInit(){
+  return{carX:320,obs:[],coins:[],spawn:0,coinSpawn:0.6,dist:0,coin:0,crash:0,slow:0,road:0};
+}
+function agRacingUpdate(dt){
+  var s=AG.state;
+  var steer=0;
+  if(AG.keys.ArrowLeft||AG.keys.KeyA||s.left)steer-=1;
+  if(AG.keys.ArrowRight||AG.keys.KeyD||s.right)steer+=1;
+  if(AG.pointer.down){
+    var dx=AG.pointer.x-s.carX;
+    s.carX+=clamp(dx,-520*dt,520*dt);
+  }
+  s.carX=clamp(s.carX+steer*430*dt,118,522);
+  var speed=(s.slow>0?150:330)+AG.t*7;
+  if(s.slow>0)s.slow-=dt;
+  s.dist+=speed*dt/46;
+  s.road=(s.road+speed*dt)%72;
+  s.spawn-=dt;
+  if(s.spawn<=0){
+    s.spawn=Math.max(0.42,0.85-AG.t*0.02);
+    s.obs.push({x:140+Math.random()*360,y:-50});
+  }
+  s.coinSpawn-=dt;
+  if(s.coinSpawn<=0){
+    s.coinSpawn=0.9+Math.random()*0.9;
+    s.coins.push({x:140+Math.random()*360,y:-30});
+  }
+  s.obs.forEach(function(o){o.y+=speed*dt});
+  s.coins.forEach(function(o){o.y+=speed*dt});
+  s.obs=s.obs.filter(function(o){
+    if(o.y>460)return false;
+    if(Math.abs(o.x-s.carX)<52&&Math.abs(o.y-348)<58){
+      s.crash++;s.slow=0.9;return false;
+    }
+    return true;
+  });
+  s.coins=s.coins.filter(function(o){
+    if(o.y>460)return false;
+    if(Math.abs(o.x-s.carX)<46&&Math.abs(o.y-348)<52){s.coin++;return false}
+    return true;
+  });
+  if(AG.t>=20){
+    var score=Math.floor(s.dist)+s.coin*18-s.crash*22;
+    agFinish(score>=235?3:score>=185?2:score>=130?1:0,
+      "走行スコア "+score+"（コイン"+s.coin+"枚・接触"+s.crash+"回）。"+
+      (score>=235?"見事なオーバーテイクで優勝！":
+       score>=185?"表彰台に上がった！":
+       score>=130?"まずまずの走りだった。":"もっとコインを集めて接触を減らそう。"));
+  }
+}
+function agRacingDraw(c){
+  var s=AG.state;
+  c.fillStyle="#2e8b6a";c.fillRect(0,0,640,420);
+  c.fillStyle="#333c46";c.fillRect(88,0,464,420);
+  c.fillStyle="#f2f2ea";c.fillRect(88,0,10,420);c.fillRect(542,0,10,420);
+  c.fillStyle="#ffd23f";
+  [238,392].forEach(function(x){
+    for(var y=-72;y<420;y+=72)c.fillRect(x,y+s.road,9,42);
+  });
+  s.coins.forEach(function(o){
+    c.fillStyle="#ffd23f";
+    c.beginPath();c.arc(o.x,o.y,17,0,7);c.fill();
+    c.fillStyle="#c98a1a";
+    c.beginPath();c.arc(o.x,o.y,10,0,7);c.fill();
+  });
+  s.obs.forEach(function(o){
+    c.fillStyle="#26313c";c.fillRect(o.x-34,o.y-44,68,88);
+    c.fillStyle="#5a6a7a";c.fillRect(o.x-26,o.y-24,52,34);
+    c.fillStyle="#ffb03a";c.fillRect(o.x-30,o.y+30,16,9);
+    c.fillRect(o.x+14,o.y+30,16,9);
+  });
+  c.fillStyle=s.slow>0?"#8a4a3a":"#c1272d";
+  c.fillRect(s.carX-36,304,72,92);
+  c.fillStyle="#8fd4e8";c.fillRect(s.carX-27,326,54,36);
+  c.fillStyle="#26313c";
+  c.fillRect(s.carX-44,316,12,28);c.fillRect(s.carX+32,316,12,28);
+  c.fillRect(s.carX-44,362,12,28);c.fillRect(s.carX+32,362,12,28);
+  c.fillStyle="#ffd23f";c.fillRect(s.carX-8,304,16,92);
+  agText(c,"残り "+Math.max(0,Math.ceil(20-AG.t))+"秒　コイン "+s.coin+
+    "　接触 "+s.crash,18,32,21,"#fff");
+}
+
+/* ===== リズムゲーム ===== */
+function agRhythmInit(){
+  var notes=[];
+  for(var i=0;i<20;i++)
+    notes.push({lane:Math.floor(Math.random()*4),at:1.4+i*0.58,hit:0});
+  return{notes:notes,perfect:0,good:0,miss:0,combo:0,maxCombo:0,flash:[0,0,0,0],judge:""};
+}
+function agRhythmTap(lane){
+  var s=AG.state;if(!s)return;
+  s.flash[lane]=0.18;
+  var best=null,bestD=9;
+  s.notes.forEach(function(n){
+    if(n.lane!==lane||n.hit)return;
+    var d=Math.abs(n.at-AG.t);
+    if(d<bestD){bestD=d;best=n}
+  });
+  if(best&&bestD<0.24){
+    best.hit=bestD<0.11?2:1;
+    if(best.hit===2){s.perfect++;s.judge="PERFECT!"}else{s.good++;s.judge="GOOD"}
+    s.combo++;s.maxCombo=Math.max(s.maxCombo,s.combo);
+  }else{
+    s.judge="MISS";s.combo=0;
+  }
+}
+function agRhythmUpdate(dt){
+  var s=AG.state;
+  s.flash=s.flash.map(function(f){return Math.max(0,f-dt)});
+  s.notes.forEach(function(n){
+    if(!n.hit&&AG.t-n.at>0.24){n.hit=-1;s.miss++;s.combo=0;s.judge="MISS"}
+  });
+  if(AG.t>1.4+19*0.58+0.5){
+    var score=s.perfect*2+s.good;
+    agFinish(score>=34?3:score>=25?2:score>=15?1:0,
+      "PERFECT "+s.perfect+"・GOOD "+s.good+"・MISS "+s.miss+
+      "（最大"+s.maxCombo+"コンボ）。"+
+      (score>=34?"フルコンボ級の演奏で会場が沸いた！":
+       score>=25?"いいリズムだった！":
+       score>=15?"まずまず。判定ラインをよく見よう。":"音符がラインに重なる瞬間を狙おう。"));
+  }
+}
+function agRhythmDraw(c){
+  var s=AG.state;
+  c.fillStyle="#17102e";c.fillRect(0,0,640,420);
+  var laneW=110,x0=100,lineY=348;
+  var cols=["#ff6a9a","#4fd2e8","#ffd23f","#7ee787"];
+  for(var i=0;i<4;i++){
+    c.fillStyle=s.flash[i]>0?"rgba(255,255,255,.28)":"rgba(255,255,255,.06)";
+    c.fillRect(x0+i*laneW,0,laneW-8,420);
+    c.strokeStyle=cols[i];c.lineWidth=3;
+    c.beginPath();c.arc(x0+i*laneW+51,lineY,34,0,7);c.stroke();
+    agText(c,"♪",x0+i*laneW+51,lineY+10,30,cols[i],"center");
+  }
+  s.notes.forEach(function(n){
+    if(n.hit)return;
+    var y=lineY-(n.at-AG.t)/1.5*(lineY+40);
+    if(y<-40||y>430)return;
+    c.fillStyle=cols[n.lane];
+    c.beginPath();c.arc(x0+n.lane*laneW+51,y,30,0,7);c.fill();
+    agText(c,"♪",x0+n.lane*laneW+51,y+10,30,"#17102e","center");
+  });
+  agText(c,s.judge,320,52,30,"#ffd23f","center");
+  agText(c,"コンボ "+s.combo+"　PERFECT "+s.perfect+"　GOOD "+s.good+
+    "　MISS "+s.miss,320,412,19,"#fff","center");
+}
+
+/* ===== シューティング ===== */
+function agShootingInit(){
+  return{targets:[],spawn:0,hits:0,shots:0,score:0,flash:null};
+}
+function agShootingTap(x,y){
+  var s=AG.state;if(!s)return;
+  s.shots++;s.flash={x:x,y:y,t:0.15};
+  for(var i=0;i<s.targets.length;i++){
+    var t=s.targets[i];
+    if(Math.hypot(t.x-x,t.y-y)<46){
+      s.hits++;s.score+=t.gold?3:1;
+      s.targets.splice(i,1);
+      return;
+    }
+  }
+}
+function agShootingUpdate(dt){
+  var s=AG.state;
+  if(s.flash){s.flash.t-=dt;if(s.flash.t<=0)s.flash=null}
+  s.spawn-=dt;
+  if(s.spawn<=0&&s.targets.length<3){
+    s.spawn=0.55;
+    var col=Math.floor(Math.random()*3),row=Math.floor(Math.random()*3);
+    var x=130+col*190,y=105+row*115;
+    if(!s.targets.some(function(t){return t.x===x&&t.y===y}))
+      s.targets.push({x:x,y:y,life:1.05,gold:Math.random()<0.18});
+  }
+  s.targets.forEach(function(t){t.life-=dt});
+  s.targets=s.targets.filter(function(t){return t.life>0});
+  if(AG.t>=20){
+    agFinish(s.score>=26?3:s.score>=18?2:s.score>=10?1:0,
+      "命中 "+s.hits+"発（スコア"+s.score+"）。"+
+      (s.score>=26?"神がかった腕前で会場がどよめいた！":
+       s.score>=18?"よく当たった！":
+       s.score>=10?"まずまずの腕前。":"的が出たらすぐタップしよう。"));
+  }
+}
+function agShootingDraw(c){
+  var s=AG.state;
+  c.fillStyle="#24304a";c.fillRect(0,0,640,420);
+  for(var col=0;col<3;col++)for(var row=0;row<3;row++){
+    var x=130+col*190,y=105+row*115;
+    c.fillStyle="#101736";c.fillRect(x-62,y-48,124,96);
+    c.strokeStyle="#4fd2e8";c.lineWidth=3;c.strokeRect(x-62,y-48,124,96);
+  }
+  s.targets.forEach(function(t){
+    var r=42*Math.min(1,(1.05-t.life)*6+0.3);
+    c.fillStyle=t.gold?"#ffd23f":"#f2f2ea";
+    c.beginPath();c.arc(t.x,t.y,r,0,7);c.fill();
+    c.fillStyle="#c1272d";
+    c.beginPath();c.arc(t.x,t.y,r*0.66,0,7);c.fill();
+    c.fillStyle="#fff";
+    c.beginPath();c.arc(t.x,t.y,r*0.36,0,7);c.fill();
+    c.fillStyle="#c1272d";
+    c.beginPath();c.arc(t.x,t.y,r*0.16,0,7);c.fill();
+    if(t.gold)agText(c,"3点",t.x,t.y-r-8,17,"#ffd23f","center");
+  });
+  if(s.flash){
+    c.strokeStyle="#ffd23f";c.lineWidth=4;
+    c.beginPath();
+    c.moveTo(s.flash.x-22,s.flash.y);c.lineTo(s.flash.x+22,s.flash.y);
+    c.moveTo(s.flash.x,s.flash.y-22);c.lineTo(s.flash.x,s.flash.y+22);
+    c.stroke();
+  }
+  agText(c,"残り "+Math.max(0,Math.ceil(20-AG.t))+"秒　命中 "+s.hits+
+    "　スコア "+s.score,18,32,21,"#fff");
+}
+
+/* ===== スロット ===== */
+var AG_SLOT_SYMS=["🍎","🍒","⭐","🔔","💎","🍋"];
+function agSlotInit(){
+  return{reels:[0,1,2].map(function(i){
+    return{pos:Math.random()*6,speed:9+i*2.2,stopped:false}}),done:false};
+}
+function agSlotStop(i){
+  var s=AG.state;if(!s||s.reels[i].stopped)return;
+  s.reels[i].stopped=true;
+  s.reels[i].pos=Math.round(s.reels[i].pos)%6;
+  AG_BUTTONS.slot();
+  if(s.reels.every(function(r){return r.stopped})&&!s.done){
+    s.done=true;
+    var v=s.reels.map(function(r){return AG_SLOT_SYMS[((r.pos%6)+6)%6]});
+    var same=v[0]===v[1]&&v[1]===v[2];
+    var pair=v[0]===v[1]||v[1]===v[2]||v[0]===v[2];
+    setTimeout(function(){
+      agFinish(same?(v[0]==="💎"?3:2):pair?1:0,
+        "リールは「"+v.join(" ")+"」だった。"+
+        (same?(v[0]==="💎"?"💎が3つそろって大当たり！":"3つそろって当たり！"):
+         pair?"2つそろって小当たり。":"そろわなかった…。止めるタイミングを狙おう。"));
+    },650);
+  }
+}
+function agSlotUpdate(dt){
+  var s=AG.state;
+  s.reels.forEach(function(r){
+    if(!r.stopped)r.pos=(r.pos+r.speed*dt)%6;
+  });
+}
+function agSlotDraw(c){
+  var s=AG.state;
+  c.fillStyle="#2a1440";c.fillRect(0,0,640,420);
+  c.fillStyle="#f2b03a";c.fillRect(70,52,500,300);
+  c.fillStyle="#fff8e8";c.fillRect(92,74,456,256);
+  for(var i=0;i<3;i++){
+    var x=118+i*152,r=s.reels[i];
+    c.save();
+    c.beginPath();c.rect(x,84,128,236);c.clip();
+    for(var k=-1;k<=1;k++){
+      var idx=((Math.floor(r.pos)+k)%6+6)%6;
+      var y=202+k*118-(r.pos-Math.floor(r.pos))*118;
+      c.font="84px sans-serif";c.textAlign="center";
+      c.fillText(AG_SLOT_SYMS[idx],x+64,y+32);
+    }
+    c.restore();
+    c.strokeStyle=r.stopped?"#c1272d":"#8b6a48";c.lineWidth=r.stopped?6:3;
+    c.strokeRect(x,84,128,236);
+  }
+  c.strokeStyle="rgba(193,39,45,.65)";c.lineWidth=4;
+  c.beginPath();c.moveTo(92,202);c.lineTo(548,202);c.stroke();
+  agText(c,"赤いラインで止めよう",320,398,20,"#ffd7ee","center");
+}
+
+/* ===== エアホッケー ===== */
+function agHockeyInit(){
+  return{px:320,py:356,ax:320,ay:64,
+    puck:{x:320,y:210,vx:130,vy:190},mine:0,ai:0,freeze:0};
+}
+function agHockeyGoal(mine){
+  var s=AG.state;
+  if(mine)s.mine++;else s.ai++;
+  if(s.mine>=3||s.ai>=3||AG.t>=30){agHockeyFinish();return}
+  s.puck={x:320,y:210,vx:(Math.random()<0.5?-1:1)*130,
+    vy:mine?190:-190};
+  s.freeze=0.7;
+}
+function agHockeyFinish(){
+  var s=AG.state;
+  var tier=s.mine>s.ai?(s.mine-s.ai>=2?3:2):s.mine===s.ai?1:0;
+  agFinish(tier,"スコア "+s.mine+" 対 "+s.ai+"。"+
+    (tier===3?"圧勝！　鋭いシュートが何度も決まった。":
+     tier===2?"勝った！　いい試合だった。":
+     tier===1?"引き分け。互角の勝負だった。":
+     "負けてしまった…。パドルを速く動かして守ろう。"));
+}
+function agHockeyUpdate(dt){
+  var s=AG.state;
+  if(AG.pointer.down){
+    s.px=clamp(AG.pointer.x,64,576);
+    s.py=clamp(AG.pointer.y,238,392);
+  }
+  var aiSpeed=265;
+  var targetX=s.puck.vy<0?s.puck.x:320;
+  s.ax+=clamp(targetX-s.ax,-aiSpeed*dt,aiSpeed*dt);
+  s.ax=clamp(s.ax,64,576);
+  s.ay=64+Math.sin(AG.t*1.7)*10;
+  if(s.freeze>0){s.freeze-=dt;return}
+  var p=s.puck;
+  p.x+=p.vx*dt;p.y+=p.vy*dt;
+  if(p.x<42){p.x=42;p.vx=Math.abs(p.vx)}
+  if(p.x>598){p.x=598;p.vx=-Math.abs(p.vx)}
+  function hitPaddle(x,y,isMine){
+    var dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);
+    if(d<52&&d>0.01){
+      var sp=Math.min(560,Math.hypot(p.vx,p.vy)*1.06+30);
+      p.vx=dx/d*sp;p.vy=dy/d*sp;
+      if(isMine&&p.vy>0)p.vy=-Math.abs(p.vy);
+      if(!isMine&&p.vy<0)p.vy=Math.abs(p.vy);
+      p.x=x+dx/d*53;p.y=y+dy/d*53;
+    }
+  }
+  hitPaddle(s.px,s.py,true);
+  hitPaddle(s.ax,s.ay,false);
+  if(p.y<30){
+    if(p.x>238&&p.x<402){agHockeyGoal(true);return}
+    p.y=30;p.vy=Math.abs(p.vy);
+  }
+  if(p.y>390){
+    if(p.x>238&&p.x<402){agHockeyGoal(false);return}
+    p.y=390;p.vy=-Math.abs(p.vy);
+  }
+  if(AG.t>=30)agHockeyFinish();
+}
+function agHockeyDraw(c){
+  var s=AG.state;
+  c.fillStyle="#eaf6ff";c.fillRect(0,0,640,420);
+  c.strokeStyle="#2b6cb0";c.lineWidth=6;c.strokeRect(24,12,592,396);
+  c.strokeStyle="#c1272d";c.lineWidth=4;
+  c.beginPath();c.moveTo(24,210);c.lineTo(616,210);c.stroke();
+  c.beginPath();c.arc(320,210,58,0,7);c.stroke();
+  c.fillStyle="#26313c";
+  c.fillRect(238,4,164,16);c.fillRect(238,400,164,16);
+  function paddle(x,y,color){
+    c.fillStyle=color;
+    c.beginPath();c.arc(x,y,34,0,7);c.fill();
+    c.fillStyle="rgba(255,255,255,.75)";
+    c.beginPath();c.arc(x,y,19,0,7);c.fill();
+    c.fillStyle=color;
+    c.beginPath();c.arc(x,y,9,0,7);c.fill();
+  }
+  paddle(s.ax,s.ay,"#2b6cb0");
+  paddle(s.px,s.py,"#c1272d");
+  c.fillStyle="#f2b03a";
+  c.beginPath();c.arc(s.puck.x,s.puck.y,18,0,7);c.fill();
+  c.strokeStyle="#c98a1a";c.lineWidth=3;
+  c.beginPath();c.arc(s.puck.x,s.puck.y,18,0,7);c.stroke();
+  agText(c,"あなた "+s.mine+"　対　"+s.ai+" 相手　残り "+
+    Math.max(0,Math.ceil(30-AG.t))+"秒",320,404,19,"#26313c","center");
+}
+
+var AG_INIT={crane:agCraneInit,racing:agRacingInit,rhythm:agRhythmInit,
+  shooting:agShootingInit,slot:agSlotInit,hockey:agHockeyInit};
+var AG_UPDATE={crane:agCraneUpdate,racing:agRacingUpdate,rhythm:agRhythmUpdate,
+  shooting:agShootingUpdate,slot:agSlotUpdate,hockey:agHockeyUpdate};
+var AG_DRAW={crane:agCraneDraw,racing:agRacingDraw,rhythm:agRhythmDraw,
+  shooting:agShootingDraw,slot:agSlotDraw,hockey:agHockeyDraw};
+var AG_TAP={
+  rhythm:function(x){agRhythmTap(clamp(Math.floor((x-100)/110),0,3))},
+  shooting:function(x,y){agShootingTap(x,y)},
+  slot:function(x){agSlotStop(clamp(Math.floor((x-118)/152),0,2))}
+};
+var AG_KEY={
+  rhythm:function(code){
+    var lane={KeyD:0,KeyF:1,KeyJ:2,KeyK:3}[code];
+    if(lane!=null)agRhythmTap(lane);
+  },
+  crane:function(code){if(code==="Space")agCraneGrab()},
+  slot:function(code){
+    var i={Digit1:0,Digit2:1,Digit3:2}[code];
+    if(i!=null)agSlotStop(i);
+  }
+};
+function agCraneGrab(){
+  var s=AG.state;
+  if(!s||s.phase!=="move")return;
+  s.phase="down";s.pt=0;
+  var best=null,bestD=999;
+  s.plush.forEach(function(p){
+    var d=Math.abs(p.x-s.clawX);
+    if(d<bestD){bestD=d;best=p}
+  });
+  s.grab=bestD<46?best:null;
+  s.slip=!!(s.grab&&bestD>=30&&Math.random()<0.5);
+  agBtns([{label:"つかんでいる…",disabled:true}]);
+}
+var AG_BUTTONS={
+  crane:function(){
+    agBtns([{label:"つかむ！",main:true,action:agCraneGrab}]);
+  },
+  racing:function(){
+    agBtns([
+      {label:"◀ 左",hold:function(v){if(AG.state)AG.state.left=v}},
+      {label:"右 ▶",hold:function(v){if(AG.state)AG.state.right=v}}]);
+  },
+  rhythm:function(){
+    agBtns(["♪ 左","♫","♬","♩ 右"].map(function(label,i){
+      return{label:label,action:function(){agRhythmTap(i)}};
+    }));
+  },
+  shooting:function(){
+    agBtns([{label:"的をタップして撃とう",disabled:true}]);
+  },
+  slot:function(){
+    var s=AG.state;
+    agBtns([0,1,2].map(function(i){
+      return{label:"止める "+(i+1),main:i===0,
+        disabled:!s||s.reels[i].stopped,
+        action:function(){agSlotStop(i)}};
+    }));
+  },
+  hockey:function(){
+    agBtns([{label:"パドルをドラッグして守って攻めよう",disabled:true}]);
+  }
+};
+
 
 /* ---------- ブラックジャック（2階・本格ルール） ----------
    調べた一般的なカジノルールで実装：
@@ -5614,7 +6382,8 @@ function arcadePlay(id,name){
      ブラックジャックならその場で決着（プレイヤーもBJならプッシュ）
    トランプとコインは画面に実物として表示する。 */
 var BJ={shoe:[],hands:[],active:0,dealer:[],phase:"idle",
-  insurance:0,msg:"",history:[]};
+  insurance:0,msg:"",history:[],locked:false,bet:100,npcs:[]};
+var BJ_BETS=[100,500,1000,3000,5000,10000];
 function bjNewShoe(){
   var suits=["♠","♥","♦","♣"],ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
   BJ.shoe=[];
@@ -5649,14 +6418,17 @@ function bjChipsHTML(){
   var stacks=[];
   BJ.hands.forEach(function(h,i){
     stacks.push({label:"手"+(BJ.hands.length>1?i+1:"")+" "+fmtMoney(h.bet),
-      coins:Math.round(h.bet/100),cls:"c100",val:"100"});
+      coins:Math.min(10,Math.max(1,Math.round(h.bet/500))),
+      cls:h.bet>=5000?"c500":h.bet>=1000?"c50":"c100",
+      val:h.bet>=1000?(h.bet/1000)+"千":"100"});
   });
   if(BJ.insurance>0)stacks.push({label:"保険 "+fmtMoney(BJ.insurance),
-    coins:1,cls:"c50",val:"50"});
+    coins:Math.min(5,Math.max(1,Math.round(BJ.insurance/500))),cls:"c50",
+    val:BJ.insurance>=1000?(BJ.insurance/1000)+"千":"50"});
   if(BJ.phase==="settled"&&BJ.payout>0)
     stacks.push({label:"配当 "+fmtMoney(BJ.payout),
       coins:Math.min(8,Math.round(BJ.payout/100)),cls:"c500",val:"払"});
-  if(!stacks.length)return '<span class="bjChipLabel">コインを置いてベットしよう（1回100円）</span>';
+  if(!stacks.length)return '<span class="bjChipLabel">賭け金を選んでコインを置こう（100円〜1万円・何回でも）</span>';
   return stacks.map(function(st){
     var coins="";
     for(var i=0;i<Math.max(1,st.coins);i++)
@@ -5686,9 +6458,11 @@ function bjHint(){
 }
 function bjRender(){
   var e=econState();
-  $("bjSub").innerHTML="1回100円・今日あと<b>"+arcadeLeftToday()+"回</b>／所持金 <b>"+
-    fmtMoney(S.money)+"</b>　シュー残り"+BJ.shoe.length+"枚（4デッキ）";
-  var hideHole=BJ.phase==="player"||BJ.phase==="insurance";
+  var _e=econState();
+  $("bjSub").innerHTML="賭け金100円〜1万円・<b>何回でも遊べる</b>／所持金 <b>"+
+    fmtMoney(S.money)+"</b>　シュー残り"+BJ.shoe.length+"枚（4デッキ）"+
+    ((_e.bjStreak||0)>=6?"　連続プレイ約"+(_e.bjStreak*10)+"分":"");
+  var hideHole=BJ.phase==="player"||BJ.phase==="insurance"||BJ.phase==="npc";
   $("bjDealerCards").innerHTML=BJ.dealer.map(function(c,i){
     return bjCardHTML(c,hideHole&&i===1)}).join("");
   $("bjDealerTotal").textContent=BJ.dealer.length?
@@ -5705,30 +6479,39 @@ function bjRender(){
       "／ベット"+fmtMoney(h.bet)+(h.doubled?"（ダブル）":"")+
       (h.surrendered?"（サレンダー）":"")+'</span></div>';
   }).join("");
+  $("bjNpcHands").innerHTML=(BJ.npcs||[]).map(function(n){
+    var v=bjHandValue(n.cards);
+    return '<div style="margin-bottom:6px"><span class="bjChipLabel">'+n.name+
+      "　ベット"+fmtMoney(n.bet)+'</span><div class="bjCards">'+
+      n.cards.map(function(c){return bjCardHTML(c,false)}).join("")+
+      '</div><span class="bjTotal">'+(v.soft&&v.total!==21?"ソフト":"")+v.total+
+      (v.blackjack?"（ブラックジャック！）":v.bust?"（バースト）":"")+
+      (n.result?"　"+n.result:"")+'</span></div>';
+  }).join("");
   $("bjPlayerTotal").textContent="";
   $("bjChips").innerHTML=bjChipsHTML();
   $("bjMsg").innerHTML=BJ.msg+(BJ.phase==="player"?
     '<div style="opacity:.85;font-size:12.5px;margin-top:4px">ヒント：'+bjHint()+"</div>":"");
   $("bjStats").innerHTML="通算 "+(e.bjHands||0)+"戦・"+(e.bjWins||0)+"勝・ブラックジャック"+
-    (e.bjBlackjacks||0)+"回"+
+    (e.bjBlackjacks||0)+"回・累計プレイ約"+Math.floor((e.bjMinutes||0)/60)+"時間"+((e.bjMinutes||0)%60)+"分"+
     (BJ.history.length?"　直近："+BJ.history.slice(-5).join("／"):"");
   var btns=[];
   function btn(label,fn,main,disabled){
     btns.push({label:label,fn:fn,main:main,disabled:disabled});
   }
   if(BJ.phase==="idle"||BJ.phase==="settled"){
-    btn("コイン100円を置いて配る",bjDeal,true,arcadeLeftToday()<=0||S.money<100);
+    btn("コイン"+fmtMoney(BJ.bet)+"を置いて配る",bjDeal,true,S.money<BJ.bet);
   }else if(BJ.phase==="insurance"){
-    btn("インシュランス（50円）",function(){bjInsurance(true)},false,S.money<50);
+    btn("インシュランス（"+fmtMoney(BJ.bet/2)+"）",function(){bjInsurance(true)},false,S.money<BJ.bet/2);
     btn("保険なしで続ける",function(){bjInsurance(false)},true,false);
   }else if(BJ.phase==="player"){
     var h=BJ.hands[BJ.active];
     btn("ヒット（もう1枚）",bjHit,true,false);
     btn("スタンド（止める）",bjStand,false,false);
-    btn("ダブルダウン（+100円・1枚だけ）",bjDouble,false,
-      !(h.cards.length===2&&!h.splitAce&&S.money>=100));
-    btn("スプリット（+100円）",bjSplit,false,
-      !(h.cards.length===2&&BJ.hands.length<4&&S.money>=100&&
+    btn("ダブルダウン（+"+fmtMoney(h.bet)+"・1枚だけ）",bjDouble,false,
+      !(h.cards.length===2&&!h.splitAce&&S.money>=h.bet));
+    btn("スプリット（+"+fmtMoney(BJ.bet)+"）",bjSplit,false,
+      !(h.cards.length===2&&BJ.hands.length<4&&S.money>=BJ.bet&&
         bjCardVal(h.cards[0])===bjCardVal(h.cards[1])));
     btn("サレンダー（半分返却）",bjSurrender,false,
       !(h.cards.length===2&&BJ.hands.length===1&&!h.fromSplit));
@@ -5737,40 +6520,70 @@ function bjRender(){
   btns.forEach(function(b){
     var el=document.createElement("button");
     el.textContent=b.label;if(b.main)el.className="main";
-    el.disabled=!!b.disabled;
+    el.disabled=!!b.disabled||BJ.locked;   /* 演出待ちの間は連打で二重に進めない */
     el.addEventListener("click",function(){sfx("talk");b.fn()});
     wrap.appendChild(el);
+  });
+  /* 賭け金セレクタ（100円〜1万円。配る前だけ変更できる） */
+  var betWrap=$("bjBetBtns");betWrap.innerHTML="";
+  BJ_BETS.forEach(function(amount){
+    var el=document.createElement("button");
+    el.textContent=fmtMoney(amount);
+    if(amount===BJ.bet)el.className="main";
+    el.disabled=BJ.locked||(BJ.phase!=="idle"&&BJ.phase!=="settled")||S.money<amount;
+    el.addEventListener("click",function(){
+      BJ.bet=amount;sfx("talk");bjRender();
+    });
+    betWrap.appendChild(el);
   });
 }
 function openBlackjack(){
   if(!BJ.shoe.length)bjNewShoe();
   if(BJ.phase==="idle"||BJ.phase==="settled"){
-    BJ.hands=[];BJ.dealer=[];BJ.insurance=0;BJ.payout=0;BJ.phase="idle";
-    BJ.msg="ディーラー・葵「いらっしゃいませ。ブラックジャックは1回100円、"+
-      "配当は勝ちで2倍、ブラックジャックで3対2です。"+
-      "私は17でスタンドします。コインを置いてください」";
+    BJ.hands=[];BJ.dealer=[];BJ.npcs=[];BJ.insurance=0;BJ.payout=0;BJ.phase="idle";
+    BJ.msg="ディーラー・葵「いらっしゃいませ。賭け金は100円から1万円まで選べて、"+
+      "何回でも遊べます。配当は勝ちで2倍、ブラックジャックで3対2。"+
+      "私は17でスタンドします。席の常連さんも一緒に参加しますよ。"+
+      "ただし、長く遊びすぎると体調を崩しますからね」";
   }
   openPanel("bjPanel");bjRender();
 }
 function bjDeal(){
-  if(!arcadePay("ブラックジャック")){closePanels(true);return}
-  BJ.hands=[{cards:[bjDraw(),bjDraw()],bet:100,doubled:false,
+  if(BJ.locked||(BJ.phase!=="idle"&&BJ.phase!=="settled"))return;
+  if(!arcadePay("ブラックジャック",true,BJ.bet)){closePanels(true);return}
+  /* 何回でも遊べるが、1回で10分進む。連続で長く遊ぶと体調が下がり、
+     累計プレイ時間で称号が付く。90分以上あけると連続記録は切れる */
+  var e=econState();
+  if(absMin()-(e.bjLastAbs||-99999)>90)e.bjStreak=0;
+  e.bjStreak=(e.bjStreak||0)+1;
+  e.bjLastAbs=absMin();
+  e.bjMinutes=(e.bjMinutes||0)+10;
+  if(e.bjStreak===13)
+    toast("ブラックジャックを2時間以上続けている。少し体がだるくなってきた…","#ffb03a");
+  if(e.bjStreak>12)changeCondition(e.bjStreak>30?-4:-2,"ブラックジャックの長時間プレイ");
+  if(typeof checkTitleUps==="function")checkTitleUps();
+  BJ.hands=[{cards:[bjDraw(),bjDraw()],bet:BJ.bet,doubled:false,
     surrendered:false,fromSplit:false,splitAce:false,done:false}];
   BJ.dealer=[bjDraw(),bjDraw()];
+  BJ.npcs=[
+    {name:"常連・健二さん",cards:[bjDraw(),bjDraw()],bet:500,result:""},
+    {name:"常連・美咲さん",cards:[bjDraw(),bjDraw()],bet:1000,result:""}];
   BJ.active=0;BJ.insurance=0;BJ.payout=0;
   var pv=bjHandValue(BJ.hands[0].cards);
   if(BJ.dealer[0].rank==="A"&&!pv.blackjack){
     BJ.phase="insurance";
-    BJ.msg="ディーラーの表はAです。インシュランス（保険50円・当たれば2対1）をかけますか？";
+    BJ.msg="ディーラーの表はAです。インシュランス（保険"+fmtMoney(BJ.bet/2)+"・当たれば2対1）をかけますか？";
     bjRender();return;
   }
   bjAfterInsurance();
 }
 function bjInsurance(take){
+  if(BJ.locked||BJ.phase!=="insurance")return;
   if(take){
-    if(S.money<50){toast("お金が足りない","#ff8a7a");return}
-    S.money-=50;recordTx("ブラックジャック：インシュランス",-50);
-    BJ.insurance=50;updateHUD();
+    var ins=BJ.bet/2;
+    if(S.money<ins){toast("お金が足りない","#ff8a7a");return}
+    S.money-=ins;recordTx("ブラックジャック：インシュランス",-ins);
+    BJ.insurance=ins;updateHUD();
   }
   bjAfterInsurance();
 }
@@ -5779,7 +6592,7 @@ function bjAfterInsurance(){
   var up=bjCardVal(BJ.dealer[0]);
   /* ピーク：表がAか10点札でディーラーがBJなら即決着 */
   if((up===11||up===10)&&dv.blackjack){
-    BJ.phase="settled";
+    BJ.phase="settled";BJ.locked=false;
     var lines=["ディーラーはブラックジャックでした。"];
     BJ.payout=0;
     if(BJ.insurance>0){
@@ -5789,8 +6602,8 @@ function bjAfterInsurance(){
       lines.push("インシュランスが当たって"+fmtMoney(insPay)+"戻りました。");
     }
     if(pv.blackjack){
-      S.money+=100;recordTx("ブラックジャック：プッシュ返却",100);
-      BJ.payout+=100;
+      S.money+=BJ.bet;recordTx("ブラックジャック：プッシュ返却",BJ.bet);
+      BJ.payout+=BJ.bet;
       lines.push("あなたもブラックジャックなのでプッシュ（引き分け）、賭け金が戻ります。");
       BJ.history.push("プッシュ");
       arcadePrize(1);
@@ -5799,7 +6612,7 @@ function bjAfterInsurance(){
       BJ.history.push("ディーラーBJ");
     }
     econState().bjHands=(econState().bjHands||0)+1;
-    BJ.msg=lines.join("");
+    BJ.msg=lines.join("")+bjResolveNpcs(dv);
     updateHUD();bjRender();return;
   }
   if(BJ.insurance>0){
@@ -5807,8 +6620,8 @@ function bjAfterInsurance(){
     BJ.insurance=0;
   }else BJ.msg="";
   if(pv.blackjack){
-    BJ.phase="settled";
-    var pay=250;   /* 賭け金100+3対2の配当150 */
+    BJ.phase="settled";BJ.locked=false;
+    var pay=Math.floor(BJ.bet*2.5);   /* 賭け金+3対2の配当 */
     S.money+=pay;recordTx("ブラックジャック：BJ配当",pay);
     BJ.payout=pay;
     econState().bjHands=(econState().bjHands||0)+1;
@@ -5817,7 +6630,7 @@ function bjAfterInsurance(){
     BJ.history.push("BJ!");
     var prize=arcadePrize(3);
     BJ.msg="ブラックジャック！　3対2の配当で"+fmtMoney(pay)+"戻りました。"+
-      "景品："+prize+"も受け取った。";
+      "景品："+prize+"も受け取った。"+bjResolveNpcs(dv);
     updateHUD();bjRender();return;
   }
   BJ.phase="player";
@@ -5828,72 +6641,114 @@ function bjAfterInsurance(){
 function bjNextHand(){
   BJ.active++;
   while(BJ.active<BJ.hands.length&&BJ.hands[BJ.active].done)BJ.active++;
-  if(BJ.active>=BJ.hands.length){bjDealerPlay();return}
+  if(BJ.active>=BJ.hands.length){bjNpcPlay(0);return}
   var h=BJ.hands[BJ.active];
   if(h.cards.length===1)h.cards.push(bjDraw());
   if(h.splitAce||bjHandValue(h.cards).total>=21){h.done=true;bjNextHand();return}
+  BJ.locked=false;
   BJ.msg="手"+(BJ.active+1)+"の番です。ヒットかスタンドかを選んでください。";
   bjRender();
 }
 function bjHit(){
+  if(BJ.locked||BJ.phase!=="player")return;
   var h=BJ.hands[BJ.active];
   h.cards.push(bjDraw());
   var v=bjHandValue(h.cards);
-  if(v.bust){h.done=true;BJ.msg="バースト！　"+v.total+"で21を超えました。";bjRender();
-    setTimeout(bjNextHand,900);return}
-  if(v.total===21){h.done=true;BJ.msg="21！　そのままスタンドします。";bjRender();
-    setTimeout(bjNextHand,900);return}
+  if(v.bust){h.done=true;BJ.locked=true;
+    BJ.msg="バースト！　"+v.total+"で21を超えました。";bjRender();
+    setTimeout(function(){BJ.locked=false;bjNextHand()},900);return}
+  if(v.total===21){h.done=true;BJ.locked=true;
+    BJ.msg="21！　そのままスタンドします。";bjRender();
+    setTimeout(function(){BJ.locked=false;bjNextHand()},900);return}
   BJ.msg="合計"+v.total+"です。ヒットかスタンドかを選んでください。";
   bjRender();
 }
 function bjStand(){
+  if(BJ.locked||BJ.phase!=="player")return;
   BJ.hands[BJ.active].done=true;
   bjNextHand();
 }
 function bjDouble(){
+  if(BJ.locked||BJ.phase!=="player")return;
   var h=BJ.hands[BJ.active];
-  if(S.money<100)return;
-  S.money-=100;recordTx("ブラックジャック：ダブルダウン",-100);
-  h.bet+=100;h.doubled=true;updateHUD();
+  if(S.money<h.bet||h.cards.length!==2)return;
+  S.money-=h.bet;recordTx("ブラックジャック：ダブルダウン",-h.bet);
+  h.bet+=h.bet;h.doubled=true;updateHUD();
   h.cards.push(bjDraw());h.done=true;
   var v=bjHandValue(h.cards);
+  BJ.locked=true;
   BJ.msg="ダブルダウン！　引いたのは"+h.cards[2].rank+"で合計"+v.total+
     (v.bust?"、バーストです。":"です。");
-  bjRender();setTimeout(bjNextHand,1000);
+  bjRender();setTimeout(function(){BJ.locked=false;bjNextHand()},1000);
 }
 function bjSplit(){
+  if(BJ.locked||BJ.phase!=="player")return;
   var h=BJ.hands[BJ.active];
-  if(S.money<100)return;
-  S.money-=100;recordTx("ブラックジャック：スプリット",-100);
+  if(S.money<BJ.bet||h.cards.length!==2||BJ.hands.length>=4||
+     bjCardVal(h.cards[0])!==bjCardVal(h.cards[1]))return;
+  S.money-=BJ.bet;recordTx("ブラックジャック：スプリット",-BJ.bet);
   updateHUD();
   var isAce=h.cards[0].rank==="A";
-  var second={cards:[h.cards.pop()],bet:100,doubled:false,surrendered:false,
+  var second={cards:[h.cards.pop()],bet:BJ.bet,doubled:false,surrendered:false,
     fromSplit:true,splitAce:isAce,done:false};
   h.fromSplit=true;h.splitAce=isAce;
   h.cards.push(bjDraw());
   BJ.hands.splice(BJ.active+1,0,second);
   BJ.msg="スプリットしました。"+(isAce?"Aのスプリットは各手1枚だけ引いて終了です。":
     "手"+(BJ.active+1)+"からプレイします。");
-  if(isAce||bjHandValue(h.cards).total>=21){h.done=true;bjRender();
-    setTimeout(bjNextHand,1000);return}
+  if(isAce||bjHandValue(h.cards).total>=21){h.done=true;BJ.locked=true;bjRender();
+    setTimeout(function(){BJ.locked=false;bjNextHand()},1000);return}
   bjRender();
 }
 function bjSurrender(){
+  if(BJ.locked||BJ.phase!=="player")return;
   var h=BJ.hands[BJ.active];
+  if(h.cards.length!==2||BJ.hands.length!==1||h.fromSplit)return;
   h.surrendered=true;h.done=true;
-  BJ.phase="settled";BJ.payout=50;
-  S.money+=50;recordTx("ブラックジャック：サレンダー返却",50);
+  BJ.phase="settled";BJ.locked=false;BJ.payout=Math.floor(h.bet/2);
+  S.money+=BJ.payout;recordTx("ブラックジャック：サレンダー返却",BJ.payout);
   econState().bjHands=(econState().bjHands||0)+1;
   BJ.history.push("サレンダー");
   var prize=arcadePrize(1);
-  BJ.msg="サレンダーしました。賭け金の半分"+fmtMoney(50)+"が戻ります。"+
-    "景品："+prize+"を受け取った。";
+  BJ.msg="サレンダーしました。賭け金の半分"+fmtMoney(BJ.payout)+"が戻ります。"+
+    "景品："+prize+"を受け取った。"+bjResolveNpcs(bjHandValue(BJ.dealer));
   updateHUD();bjRender();
 }
+function bjNpcPlay(i){
+  BJ.phase="npc";BJ.locked=true;
+  if(i>=(BJ.npcs||[]).length){bjDealerPlay();return}
+  var n=BJ.npcs[i],v=bjHandValue(n.cards);
+  if(v.blackjack||v.bust||v.total>=17){
+    BJ.msg=n.name+"は"+v.total+"でスタンドしました。";
+    bjRender();
+    setTimeout(function(){bjNpcPlay(i+1)},650);
+    return;
+  }
+  n.cards.push(bjDraw());
+  var v2=bjHandValue(n.cards);
+  BJ.msg=n.name+"はヒットして"+v2.total+(v2.bust?"でバーストしました。":"になりました。");
+  bjRender();
+  setTimeout(function(){bjNpcPlay(i)},800);
+}
+function bjResolveNpcs(dv){
+  var lines=[];
+  (BJ.npcs||[]).forEach(function(n){
+    var v=bjHandValue(n.cards);
+    if(v.bust)n.result="バーストで負け";
+    else if(dv.blackjack)n.result=v.blackjack?"プッシュ":"負け";
+    else if(v.blackjack)n.result="ブラックジャックで勝ち（+"+fmtMoney(Math.floor(n.bet*1.5))+"）";
+    else if(dv.bust||v.total>dv.total)n.result=v.total+"対"+dv.total+"で勝ち（+"+fmtMoney(n.bet)+"）";
+    else if(v.total===dv.total)n.result=v.total+"対"+dv.total+"でプッシュ";
+    else n.result=v.total+"対"+dv.total+"で負け";
+    lines.push(n.name+"は"+n.result);
+  });
+  return lines.length?"　"+lines.join("、")+"。":"";
+}
 function bjDealerPlay(){
-  BJ.phase="dealer";
+  BJ.phase="dealer";BJ.locked=true;
   var anyAlive=BJ.hands.some(function(h){
-    return!h.surrendered&&!bjHandValue(h.cards).bust});
+    return!h.surrendered&&!bjHandValue(h.cards).bust})||
+    (BJ.npcs||[]).some(function(n){return!bjHandValue(n.cards).bust});
   BJ.msg="ディーラーのホールカードを開きます。";
   bjRender();
   function step(){
@@ -5908,7 +6763,7 @@ function bjDealerPlay(){
   setTimeout(step,850);
 }
 function bjSettle(){
-  BJ.phase="settled";
+  BJ.phase="settled";BJ.locked=false;
   var dv=bjHandValue(BJ.dealer);
   var lines=[],totalPay=0,wins=0;
   BJ.hands.forEach(function(h,i){
@@ -5935,9 +6790,9 @@ function bjSettle(){
     totalPay>0?1:0;
   var prize=arcadePrize(tier);
   BJ.msg=(dv.bust?"ディーラーは"+dv.total+"でバースト！　":
-    "ディーラーは"+dv.total+"でスタンド。")+lines.join("、")+"。"+
+    "ディーラーは"+dv.total+"でスタンド。")+lines.join("、")+"。"+bjResolveNpcs(dv)+
     (prize?"景品："+prize+"を受け取った。":"")+
-    "（今日あと"+arcadeLeftToday()+"回）";
+    "（ブラックジャックは何回でも遊べる）";
   updateHUD();bjRender();
 }
 
@@ -6953,11 +7808,18 @@ function buildExpansion(){
     }
     interiorNpcDefs.push({name:shop.clerk,role:isGunShop?"gunshop":isArcade?"clerk":"konbini",
       x:isArcade?x+5.5:x+3,z:isArcade?z+2.6:z+1.2,
-      wander:isArcade?0:1.5,heading:isArcade?0:Math.PI/2,stationary:isArcade,
+      wander:isArcade?0:1.5,heading:isArcade?Math.PI:Math.PI/2,stationary:isArcade,
       look:{top:shop.a,bottom:0x33404e,hat:"cap",hatColor:shop.a}});
     if(isArcade)interiorNpcDefs.push({name:"ディーラー・葵さん",role:"clerk",
       x:x,z:z-3.4,y:3.2,wander:0,heading:0,stationary:true,
       look:{top:0x26313c,bottom:0x1c2430,longHair:true}});
+    /* ブラックジャックの席に座って参加する常連さん2人 */
+    if(isArcade)interiorNpcDefs.push({name:"常連・健二さん",role:"passenger",
+      x:x-0.75,z:z+1.95,y:3.2,wander:0,heading:Math.PI,stationary:true,seated:true,
+      look:{top:0x2e5f43,bottom:0x33404e}});
+    if(isArcade)interiorNpcDefs.push({name:"常連・美咲さん",role:"passenger",
+      x:x+1.95,z:z+1.95,y:3.2,wander:0,heading:Math.PI,stationary:true,seated:true,
+      look:{top:0x8a1e5e,bottom:0x241832,longHair:true}});
     if(isKonbini)signPlane("24時間営業",5.5,1.0,"#e0261c","#ffffff",x+8.15,3.4,z+4,Math.PI/2);
     else signPlane(shopHoursLabel(shop.n),6.5,0.95,"#f6f0e4","#26313c",x+8.15,3.4,z+4,Math.PI/2);
     if(isGunShop)signPlane("射撃場は南へ",5.5,1.0,"#26313c","#ffe9a8",x+8.15,3.4,z-4,Math.PI/2);
@@ -9605,8 +10467,11 @@ var town=(0.008+0.034*clamp(1-townD/95,0,1))*
   if(S.riding&&S.riding.kind==="taxi")wind+=0.03*clamp(TAXI.speed/13,0,1);
   if(indoor){town*=0.10;river*=0.07;road*=0.16;trainLvl*=0.25;wind*=0.08}
   if(S.riding&&S.riding.kind==="train"){town*=0.35;river*=0.4;road*=0.3}
+  /* ゲーセン内は人の話し声（ざわめき）を消して、BGMだけにする */
+  var inArcade=indoor&&S.inside&&S.inside.arcade;
+  if(inArcade)town=0;
   ambSet(AMB.town,town);
-  ambSet(AMB.crowd,indoor?town*0.25:town*0.85);
+  ambSet(AMB.crowd,inArcade?0:indoor?town*0.25:town*0.85);
   ambSet(AMB.river,river);
   ambSet(AMB.road,road);
   ambSet(AMB.train,trainLvl);
@@ -10403,6 +11268,7 @@ function drawBubble(b,text){
   b.tex.needsUpdate=true;
 }
 function murmurVoice(npc,dist,text){
+  if(S.inside&&S.inside.arcade)return;   /* ゲーセン内は人の話し声を消す */
   if(S.ttsOn&&window.speechSynthesis)return;  /* 読み上げON時は実際の言葉を優先 */
   if(!audioCtx||!masterGain||S.muted||!player)return;
   if(audioCtx.state==="suspended")audioCtx.resume();
@@ -10583,6 +11449,7 @@ function speakTextNow(npc,clean,retry){
   }catch(e){}
 }
 function speakNpc(npc,text,dist,force){
+  if(S.inside&&S.inside.arcade)return;   /* ゲーセン内は人の話し声を消す */
   if(!S.ttsOn||S.muted||!S.started)return;
   if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined")return;
   if(!force&&dist!=null&&dist>14)return;      /* 近距離のみ（会話はforce） */
@@ -11039,6 +11906,7 @@ function spawnInteriorNPCs(){
     if(def.clubSpot){npc.clubSpot=def.clubSpot;npc.classSpot=def.classSpot;npc.clubWander=def.clubWander}
     npc.inside=indoorAt(def.x,def.z)||{name:"建物の中"};
     if(def.stationary)npc.stationary=true;
+    if(def.seated)npc.sitting=true;
     if(def.y)npc.group.position.y=def.y;
   });
 }
@@ -11755,7 +12623,8 @@ function econState(){
   if(!S.econ||typeof S.econ!=="object")S.econ={};
   ["studyDay","studyPaid","fishDay","fishSold","subDay","subPaid","carSellDay","carSales",
    "crimeBonusDay","crimeBonus","propDay","propLoot","shopliftDay","shopliftCount",
-   "appleDay","applesPicked","arcadeDay","arcadePlays","bjHands","bjWins","bjBlackjacks"].forEach(function(k){
+   "appleDay","applesPicked","arcadeDay","arcadePlays","bjHands","bjWins","bjBlackjacks",
+   "bjMinutes","bjStreak","bjLastAbs"].forEach(function(k){
     if(typeof S.econ[k]!=="number"||!isFinite(S.econ[k]))S.econ[k]=0;
   });
   return S.econ;
@@ -11894,7 +12763,9 @@ tiers:[[20,"食いしん坊"],[60,"グルメ"],[140,"町の美食家"],[280,"食
 {id:"gym",label:"運動",unit:"回",value:function(){return records().gymSessions},
 tiers:[[10,"運動好き"],[30,"トレーニー"],[70,"筋トレの達人"],[140,"アスリート"],[250,"町の鉄人"]]},
 {id:"explore",label:"探索",unit:"種発見",value:function(){return subProgress().found},
-tiers:[[4,"町歩き好き"],[8,"探索者"],[12,"町の探検家"],[14,"発見の達人"],[16,"一関を知り尽くした者"]]}
+tiers:[[4,"町歩き好き"],[8,"探索者"],[12,"町の探検家"],[14,"発見の達人"],[16,"一関を知り尽くした者"]]},
+{id:"blackjack",label:"ブラックジャック",unit:"分",value:function(){return econState().bjMinutes||0},
+tiers:[[180,"カード好き"],[600,"ブラックジャック常連"],[1500,"紫の部屋の住人"],[3600,"カードの魔物"],[7200,"伝説のギャンブラー"]]}
 ];
 /* マイナスの称号は「今の状態」で判定する。以前は生涯累計（借金は過去最高額）
    だったため、一度付くと二度と消えず、犯罪指数が下がって「善良な市民」に
@@ -12194,7 +13065,7 @@ function releaseDialogueNpc(){
 function anyPanelVisible(){
   var ids=["shopPanel","itemPanel","objectivePanel","policePanel","mapPanel",
     "notePanel","sellPanel","vendingPanel","saveCodePanel","libraryPanel",
-    "bookPanel","konbiniPanel","gunPanel","phoneWrap","weaponWheel"];
+    "bookPanel","konbiniPanel","gunPanel","bjPanel","arcadePanel","phoneWrap","weaponWheel"];
   for(var i=0;i<ids.length;i++){
     var el=$(ids[i]);
     if(el&&el.style.display&&el.style.display!=="none")return true;
@@ -12749,8 +13620,9 @@ function closePanels(force){
     return false;
   }
   S.panelOpen=false;phoneDeleteArm=false;phoneSaveSlotArm=0;
+  if(typeof arcadeGameStop==="function")arcadeGameStop();
   if(typeof weaponWheelOpen!=="undefined")weaponWheelOpen=false;
-  ["shopPanel","itemPanel","objectivePanel","policePanel","mapPanel","notePanel","sellPanel","vendingPanel","saveCodePanel","libraryPanel","bookPanel","konbiniPanel","gunPanel","phoneWrap","weaponWheel"].forEach(function(id){$(id).style.display="none"});
+  ["shopPanel","itemPanel","objectivePanel","policePanel","mapPanel","notePanel","sellPanel","vendingPanel","saveCodePanel","libraryPanel","bookPanel","konbiniPanel","gunPanel","bjPanel","arcadePanel","phoneWrap","weaponWheel"].forEach(function(id){$(id).style.display="none"});
   return true;
 }
 document.querySelectorAll("[data-close]").forEach(function(b){
@@ -20806,6 +21678,21 @@ body:"ご指摘のあったところを直しました。\n\n"+
  title:"ホテルのフロントの桜の木を今度こそ取り除きました（Ver. 2026.12.19-15）",
  body:"ご指摘のあったところを直しました。\n\n"+
  "・一関ステーションホテルのフロントに立っていた桜の木が、まだ残っていました。前回取り除いたのは通常の木だけで、線路沿いの桜並木の1本がちょうどフロントカウンターの位置に植わっていたのが原因です。その桜を植えないようにしました。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-19-arcade-fix16",date:"2026年12月19日",
+ title:"ゲームセンターのエラー修正と音楽・2階の内装（Ver. 2026.12.19-16）",
+ body:"ゲームセンターを重点的に調べ直して、エラーと表示の問題を直しました。\n\n"+
+ "・ブラックジャックの画面が「テーブルを離れる」でもEscでも閉じられなかった問題を直しました。\n"+
+ "・バーストやダブルダウンの直後に連打すると二重に進んでしまう問題を直しました。\n"+
+ "・景品カウンターの前に立ってもドアや自販機が優先されて押せなかった問題を直しました。\n"+
+ "・壁の中に埋まって見えなかった1階・2階の看板と、カメラが2階の床を突き抜ける問題を直しました。\n"+
+ "・ゲーセン2階への階段の入口が壁で塞がれていた問題と、階段・ホテル地下大浴場の床判定（段に足が沈む／端で落ちる）を直しました。階段脇の壁が横に出過ぎて2階から1階へ降りられなかった問題も直し、出入口を広げました。\n"+
+ "・2階ブラックジャックの部屋を、黒壁・黒床に紫とピンクのネオンが光る暗い部屋に作り替えました。\n"+
+ "・1階に入ると音楽がフェードインで流れ、継ぎ目なくループします。2階へ上がると別の音楽に切り替わり、1階の音楽は2階では鳴りません。\n"+
+ "・ゲームセンター内では人の話し声が聞こえなくなりました。\n"+
+ "・1階の6ゲーム（クレーン・レーシング・リズム・シューティング・スロット・エアホッケー）が、字幕の選択ではなく実際に操作して遊べる形になりました。成績で景品が変わります。\n"+
+ "・ブラックジャックは賭け金を100円から1万円まで選べて、何回でも遊べるようになりました。ただし長く遊び続けると体調が下がり、累計プレイ時間で称号が付きます。\n"+
+ "・ブラックジャックの賭け金は受付のコイン型ボタンを押して出す形になり、席に座った常連さん2人も一緒に参加するようになりました。\n\n"+
  "気づいたことがあれば、スマホの「開発者へ」から教えてください。"}
 ];
 function developerThread(){
@@ -28236,10 +29123,14 @@ function hotelFloorY(x,z,yHint){
   var hx=HOTEL_POS.x,hz=HOTEL_POS.z;
   if(Math.abs(x-hx)>15||Math.abs(z-hz)>7)return null;
   var y=(typeof yHint==="number"&&isFinite(yHint))?yHint:0;
-  /* 地下大浴場（東側 x+2.6〜+11.4）。北側の階段で下りる */
-  if(y<0.4&&x>hx+2.4&&x<hx+11.6&&z>hz-6.9&&z<hz+6.9){
-    if(z<hz-4.7&&x>hx+3.2&&x<hx+10.5)
-      return -3.2*clamp((x-(hx+3.2))/7.3,0,1);
+  /* 地下大浴場（東側 x+2.6〜+11.4）。北側の階段で下りる。
+     階段の段の上面（x=hx+3.55で-0.04、0.45進むごとに0.2下がる）に
+     合わせた斜面にする。階段の南端（z=hz-4.8）ぎりぎりでも
+     落ちないよう、判定は手すりの内側まで広げる
+     （1階では手すりの当たり判定で z<hz-4.55 には入れない） */
+  if(y<0.4&&x>hx+2.2&&x<hx+11.6&&z>hz-6.9&&z<hz+6.9){
+    if(z<hz-4.55&&x>hx+3.2&&x<hx+10.7)
+      return clamp(-0.04-((x-(hx+3.55))/0.45)*0.2,-3.2,0);
     if(y<-1.2)return -3.2;
   }
   var cand=[0];
@@ -28256,11 +29147,15 @@ function hotelFloorY(x,z,yHint){
 var ARCADE_POS={x:158,z:80};
 function arcadeFloorY(x,z,yHint){
   var ax=ARCADE_POS.x,az=ARCADE_POS.z;
-  if(Math.abs(x-ax)>8||Math.abs(z-az)>6.5)return null;
+  if(Math.abs(x-ax)>7.7||Math.abs(z-az)>6.2)return null;
   var y=(typeof yHint==="number"&&isFinite(yHint))?yHint:0;
-  /* 西側の階段（南から北へ上る） */
-  if(x<ax-4.7&&z>az-1.5&&z<az+6.5&&(y>0.15||z>az+5.2))
-    return 3.2*clamp((az+6.0-z)/7.5,0,1);
+  /* 西側の階段（南から北へ上る）。段の上面（z=az+5.75で0.2、
+     0.47進むごとに0.2上がる）に合わせた斜面にする。
+     入口は階段脇の壁が開いた南端（z>az+4.55）からで、
+     一度上がり始めたら（y>0.15）そのまま斜面をたどる */
+  if(x<ax-4.7&&z>az-1.5&&z<az+6.05&&
+     (y>0.15||z>az+4.55||(x>ax-5.7&&z>az+3.4)))
+    return clamp(0.2+((az+5.75-z)/0.47)*0.2,0,3.2);
   if(y>=1.6)return 3.2;
   return 0;
 }
@@ -31095,6 +31990,17 @@ function nearestInteract(){
   }
   if(PARK&&PARK.playerRide)return parkRidePrompt();
   var pp=player.group.position,best=null,bestD=3.4*3.4;
+  /* ゲーセン内では筐体・景品カウンター・ブラックジャックを最優先する。
+     以前はドア・自販機・店員が先に判定され、景品カウンターの前に
+     立っても「出る」や自販機が出て押せなかった */
+  if(S.inside&&S.inside.arcade){
+    for(var ai0=0;ai0<arcadePoints.length;ai0++){
+      var apt0=arcadePoints[ai0];
+      if(Math.abs((pp.y||0)-(apt0.y||0))>1.6)continue;
+      if(dist2(pp.x,pp.z,apt0.x,apt0.z)<2.9*2.9)
+        return{type:"arcade",point:apt0,label:apt0.label};
+    }
+  }
   /* 近くに人がいたら、電車・授業・投票より話しかけを優先する
      （駅員や先生・生徒に話しかけられなくなるのを防ぐ） */
   var nearNpc=nearestNpcInteract(pp,3.6);
@@ -31160,14 +32066,6 @@ function nearestInteract(){
       var gpt=gymPoints[gi];
       if(dist2(pp.x,pp.z,gpt.x,gpt.z)<2.9*2.9)
         return{type:"gym",point:gpt,label:gpt.label};
-    }
-  }
-  if(S.inside&&S.inside.arcade){
-    for(var ai=0;ai<arcadePoints.length;ai++){
-      var apt=arcadePoints[ai];
-      if(Math.abs((pp.y||0)-(apt.y||0))>1.6)continue;
-      if(dist2(pp.x,pp.z,apt.x,apt.z)<2.9*2.9)
-        return{type:"arcade",point:apt,label:apt.label};
     }
   }
   if(S.inside&&S.inside.hotel){
@@ -33749,6 +34647,15 @@ function updateEnvironment(dt){
   hemi.color.copy(_skyTop).lerp(_skyHor,0.45).lerp(_sunNoon,0.18);
   if(S.inside)hemi.intensity=Math.max(hemi.intensity,S.inside.home?1.05:1.0);   // 室内照明
   renderer.toneMappingExposure=lerp(1.10,0.88,dark)+warm*0.03;
+  /* ゲーセン2階は暗い大人のフロア。階段を上がるにつれて照明を落とす */
+  if(S.inside&&S.inside.arcade&&player){
+    var dimT=clamp(((player.group.position.y||0)-0.8)/2.4,0,1);
+    if(dimT>0){
+      hemi.intensity=lerp(hemi.intensity,0.30,dimT);
+      sun.intensity*=lerp(1,0.16,dimT);
+      renderer.toneMappingExposure=lerp(renderer.toneMappingExposure,0.92,dimT);
+    }
+  }
   if(scene.background)scene.background.copy(_skyHor);
   if(anim.skyMat){
     anim.skyMat.uniforms.topColor.value.copy(_skyTop);
@@ -35273,6 +36180,7 @@ if(!S.started){
 elapsed+=dt;
     if(S.driving)updateDriving(dt);else if(player)updatePlayer(dt);
     updateInside();
+    updateArcadeBgm();
     updateNPCs(dt);
     updatePark(dt);
     updateTrafficAndTrain(dt);
