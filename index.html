@@ -1137,12 +1137,12 @@ border-top:1px solid #dde4ea;padding:7px 12px;font-size:11px;color:#5b6b78;font-
 <div id="opening">
   <div id="openingTitle">ICHINOSEKI DAYS</div>
   <div id="openingSub">OPEN WORLD RPG</div>
-  <div class="versionTag">Ver. 2026.12.19-6</div>
+  <div class="versionTag">Ver. 2026.12.19-7</div>
   <div id="openingSoundHint">タップで音楽が流れます</div>
   <button id="openingSkip">スキップ ▶</button>
 </div>
 <div id="start">
-  <div id="startKicker">OPEN WORLD RPG<span class="versionTag" id="startVersion">Ver. 2026.12.19-6</span></div>
+  <div id="startKicker">OPEN WORLD RPG<span class="versionTag" id="startVersion">Ver. 2026.12.19-7</span></div>
   <div id="startTitle">ICHINOSEKI DAYS</div>
   <div id="startSub">駅、高校、商店街、公園、リンゴ畑、そして川。町の人と話して、自由に暮らそう。</div>
   <div id="locStatus">岩手県一関市の町で遊べます（マップ固定・位置情報は使いません）</div>
@@ -18176,6 +18176,14 @@ body:"ご指摘のあったところを直しました。\n\n"+
  "・地図の施設名を読みやすくし、重ならないようにしました。全体表示ではバス停の点も小さくして密集を減らしました。\n"+
  "・不審者イベントで「逃げる」「警察を呼ぶ」のどちらでもお金を取られる問題を直しました。警察が間に合わなくても、その場では取られず、逃げ切れば無事です。終わった後の通知が残る問題も直しました。\n"+
  "・車が斜めに停まって信号柱や横断歩道に重なる問題を直しました。駐車中の車は衝突で動きません。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-19-bus-route-smooth-fix7",date:"2026年12月19日",
+ title:"バスの路線と停まり方を直しました（Ver. 2026.12.19-7）",
+ body:"バスの路線全体を作り直しました。\n\n"+
+ "・東岸・コンビニ前バス停が交差点の真ん中にあって、バスが斜めに停まっていた問題を直しました。バス停はコンビニいわい東岸店の前の直線区間へ移し、待つ場所・標識・ベンチは店の前庭側の歩道に置きました。バスは道路と平行に停まります。\n"+
+ "・南通り・東、東岸・スーパー前、学校前でも、バスが停留所で反対車線へ横切って道路に直角に停まっていたため、停車順と経路を一方向の循環路線に作り直しました。13のバス停すべて、直進のまま道路と平行に停まります。停車順は駅前→病院前→西環状通り→リンゴ畑前→リンゴ畑駅前→南環状通り→南通り・東→東岸・スーパー前→カーディーラー前→商店街→学校前→東岸・コンビニ前→交番前です。\n"+
+ "・待つ場所は全てのバス停で乗降口側の歩道にそろえました。南通り・東は北側、商店街は西側で待つようになります。南環状通りバス停は交差点の手前へ少し移しました。\n"+
+ "・交差点の曲がり方を半径9mの大きな円弧にし、加減速にも上限を付けたので、発車・停車・カーブでぎくしゃくしなくなりました。\n\n"+
  "気づいたことがあれば、スマホの「開発者へ」から教えてください。"}
 ];
 function developerThread(){
@@ -26202,20 +26210,29 @@ $("rideExitBtn").addEventListener("click",function(){
 
 /* ============================== バス（町内循環） ============================== */
 var BUS_FARE=200;
+/* 停車順は一方向の循環路線そのままの順番。fx,fz は停車時の進行方向で、
+   どの停留所も交差点の角ではなく直線区間で、道路と平行に停まる。
+   待つ場所（sx,sz）は全て進行方向の左側＝乗降口側の歩道。
+   以前は停留所同士を最短経路で結んでいたため、南通り・東／東岸スーパー前／
+   学校前では停留所で反対車線へ横切って（実質Uターン）道路に直角に停まり、
+   東岸・コンビニ前は交差点(176,18)の真ん中で斜めに停まっていた */
 var BUS_STOPS=[
-  {name:"駅前",x:-34,z:-78,sx:-34,sz:-73.4},
-  {name:"病院前",x:-68,z:-78,sx:-68,sz:-73.4},
-  {name:"西環状通り",x:-118,z:-30,sx:-113.4,sz:-30},
-  {name:"リンゴ畑前",x:-46,z:90,sx:-41.4,sz:90},
-  {name:"リンゴ畑駅前",x:-60,z:140.5,sx:-60,sz:137.8},  /* 駅前広場東側のバスロータリーを回って東向きに停車。待つ場所はホーム側（北） */
-  {name:"南環状通り",x:0,z:150,sx:0,sz:145.4},
-  {name:"南通り・東",x:68,z:96,sx:68,sz:101.4},
-  {name:"カーディーラー前",x:84,z:18,sx:84,sz:23.6},
-  {name:"東岸・コンビニ前",x:176,z:18,sx:171.4,sz:18},
-  {name:"東岸・スーパー前",x:176,z:72,sx:171.4,sz:72},
-  {name:"学校前",x:38,z:-30,sx:42.6,sz:-30},
-  {name:"商店街",x:0,z:-6,sx:5.6,sz:-6},
-  {name:"交番前",x:-18,z:-78,sx:-18,sz:-73.4}  /* 交差点(0,-78)の歩行者信号・横断歩道と重ならないよう西へ寄せた */
+  {name:"駅前",x:-34,z:-78,sx:-34,sz:-73.4,fx:-1,fz:0},
+  {name:"病院前",x:-68,z:-78,sx:-68,sz:-73.4,fx:-1,fz:0},
+  {name:"西環状通り",x:-118,z:-30,sx:-113.4,sz:-30,fx:0,fz:1},
+  {name:"リンゴ畑前",x:-46,z:90,sx:-41.4,sz:90,fx:0,fz:1},
+  {name:"リンゴ畑駅前",x:-60,z:140.5,sx:-60,sz:137.8,fx:1,fz:0},  /* バスロータリーを回って東向きに停車。待つ場所はホーム側（北） */
+  /* 交差点(0,150)の真上だと発車直後に急な切り返しになるため、手前（西）へ寄せた */
+  {name:"南環状通り",x:-20,z:150,sx:-20,sz:145.4,fx:1,fz:0},
+  {name:"南通り・東",x:68,z:96,sx:68,sz:90.6,fx:1,fz:0},
+  {name:"東岸・スーパー前",x:176,z:72,sx:170.9,sz:72,fx:0,fz:-1},
+  {name:"カーディーラー前",x:84,z:18,sx:84,sz:23.6,fx:-1,fz:0},
+  {name:"商店街",x:0,z:-6,sx:-5.6,sz:-6,fx:0,fz:-1},
+  {name:"学校前",x:38,z:-30,sx:42.6,sz:-30,fx:0,fz:1},
+  /* 交差点(176,18)の中ではなく、コンビニいわい東岸店（z=-40）の前の直線区間。
+     待つ場所は店の前庭側の歩道で、車道には出ない */
+  {name:"東岸・コンビニ前",x:176,z:-40,sx:170.9,sz:-40,fx:0,fz:-1},
+  {name:"交番前",x:-18,z:-78,sx:-18,sz:-73.4,fx:-1,fz:0}  /* 交差点(0,-78)の歩行者信号・横断歩道と重ならないよう西へ寄せた */
 ];
 var BUS={route:[],cum:[],total:0,stopS:[],buses:[]};
 function busPointAt(sv){
@@ -26251,8 +26268,9 @@ function smoothBusRoute(pts){
     var dot=Math.max(-1,Math.min(1,ux*vx+uz*vz));
     var theta=Math.acos(dot);   // 曲がる角度
     if(theta<0.12){push({x:c.x,z:c.z});continue}
-    /* 半径7mの円弧を基本に、前後の直線が短い所では切り取り量を抑える */
-    var trim=Math.min(7*Math.tan(theta/2),lenIn*0.45,lenOut*0.45,10);
+    /* 半径9mの円弧を基本に、前後の直線が短い所（ロータリー等）では切り取り量を抑える。
+       車長9.6mのバスが半径7mで回ると首振りが速く、横滑りに見えていた */
+    var trim=Math.min(9*Math.tan(theta/2),lenIn*0.45,lenOut*0.45,11);
     if(trim<0.4){push({x:c.x,z:c.z});continue}
     var radius=trim/Math.tan(theta/2);
     var pA={x:c.x-ux*trim,z:c.z-uz*trim};   // 円弧の始点
@@ -26338,39 +26356,58 @@ function buildBusSystem(){
     addCamOBB(signX,signZ,1.4,0.18,
       Math.atan2(stop.x-signX,stop.z-signZ),2.18,3.06);
     addCamCyl(signX,signZ,0.18,0,3.2);
-    /* 駅前バス停のベンチはバスロータリーの待合エプロン内にそのまま置く */
-    benchSet(stop.sx+(stop.sx<stop.x?-1.6:1.6),stop.sz+(stop.sz<stop.z?-1.6:1.6),
-      Math.atan2(stop.x-stop.sx,stop.z-stop.sz),i===0||i===4);
+    /* ベンチは待つ場所から車道と反対へ0.8m下げ、進行方向の手前（上流）へ2.4m寄せる。
+       以前は斜めにずらしていたため、停留所によっては車道側や建物側へ出ていた。
+       駅前とリンゴ畑駅前はロータリーのエプロン内にそのまま置く */
+    benchSet(stop.sx+sdx/sl*0.8-stop.fx*2.4,stop.sz+sdz/sl*0.8-stop.fz*2.4,
+      Math.atan2(stop.x-stop.sx,stop.z-stop.sz),
+      stop.name==="駅前"||stop.name==="リンゴ畑駅前");
     landmarks.push({name:"バス停・"+stop.name,x:stop.sx,z:stop.sz,type:"bus",color:"#2e8b6a"});
   });
-  /* 路線：バス停を順に結ぶループ（道路グラフ経由・左側通行） */
   /* リンゴ畑駅前のバスロータリー（駅前広場の東側を回る舗装） */
   layeredPlane(20,17,new THREE.MeshStandardMaterial(
     {map:groundTex(TEX.paving,20,17,6),roughness:0.95}),-48,"plaza",145.5);
-  var pts=[];
-  BUS.stopS=[];
-  for(var i=0;i<BUS_STOPS.length;i++){
-    var from=BUS_STOPS[i],to=BUS_STOPS[(i+1)%BUS_STOPS.length];
-    var seg;
-    if(i===4){
-      /* リンゴ畑駅前発：ロータリー東向き車線から南環状通りの東行き車線へ合流。
-         以前は停車位置のすぐ先で車線を横切る急な切り返しになり、
-         車体が横滑りしてホーム側へ大きくはみ出していた */
-      seg=[{x:-54,z:140.5},{x:-48,z:142.8},{x:-42.5,z:146.2},
-           {x:-34,z:147.1},{x:0,z:147.1}];
-    }else{
-      var r=routeTaxi({x:from.x,z:from.z},{x:to.x,z:to.z});
-      seg=r.points.slice(1);   // 先頭（停留所中心）を除く
-      if(i===3){
-        /* リンゴ畑駅前着：南環状通りを西へ進み、駅前広場東側のロータリーを
-           大きく回って（半径約5mの円弧×2）東向きで停車する。
-           駅舎（x<=-74）とホーム（z<=135.8）には車体が届かない */
-        seg=seg.concat([{x:-70.5,z:152.9},{x:-70.5,z:140.5},{x:-60,z:140.5}]);
-      }
-    }
-    BUS.stopS.push(null);
-    seg.forEach(function(pt){pts.push(pt)});
-  }
+  /* 路線：一方向の循環ループを、左側通行の車線中心の点列で固定する。
+     停留所同士を最短経路（routeTaxi）で結ぶと、到着方向と出発方向が逆になる
+     停留所で反対車線へ横切り、道路に直角・斜めに停まってしまうため、
+     全停留所を直進で通過できる順番と経路をここで決める。
+     点は「停車位置の車線中心」と「交差点で車線同士が交わる角」だけ。
+     角は smoothBusRoute が半径9mの円弧に置き換える */
+  var pts=[
+    {x:-34,z:-75.1},    /* 駅前（西向き） */
+    {x:-68,z:-75.1},    /* 病院前 */
+    {x:-115.1,z:-75.1}, /* 駅前通り→西環状通り（南向き） */
+    {x:-115.1,z:-30},   /* 西環状通り */
+    {x:-115.1,z:15.1},  /* →大通り（東向き） */
+    {x:-43.1,z:15.1},   /* →リンゴ畑通り（南向き） */
+    {x:-43.1,z:90},     /* リンゴ畑前 */
+    {x:-43.1,z:152.9},  /* →南環状通り西行き車線でロータリーへ */
+    {x:-70.5,z:152.9},  /* ロータリー西側を北へ（駅舎x<=-74・ホームz<=135.8には届かない） */
+    {x:-70.5,z:140.5},  /* →東向き */
+    {x:-60,z:140.5},    /* リンゴ畑駅前 */
+    /* 南環状通りの東行き車線へ緩いS字で合流する */
+    {x:-53.8,z:141.2},{x:-49.1,z:142.8},{x:-44.9,z:144.8},{x:-40.2,z:146.4},
+    {x:-34,z:147.1},
+    {x:-20,z:147.1},    /* 南環状通り */
+    {x:-2.9,z:147.1},   /* →メインストリート（北向き） */
+    {x:-2.9,z:93.1},    /* →南通り（東向き） */
+    {x:68,z:93.1},      /* 南通り・東 */
+    {x:173.1,z:93.1},   /* →東岸通り（北向き） */
+    {x:173.1,z:72},     /* 東岸・スーパー前 */
+    {x:173.1,z:20.9},   /* →大通り（西向き） */
+    {x:84,z:20.9},      /* カーディーラー前 */
+    {x:-2.9,z:20.9},    /* →メインストリート（北向き） */
+    {x:-2.9,z:-6},      /* 商店街 */
+    {x:-2.9,z:-80.9},   /* →駅前通り（東向き） */
+    {x:40.9,z:-80.9},   /* →学校通り（南向き） */
+    {x:40.9,z:-30},     /* 学校前 */
+    {x:40.9,z:15.1},    /* →大通り（東向き。カーディーラー前は反対車線を通過） */
+    {x:173.1,z:15.1},   /* →東岸通り（北向き。交差点の角は切らず直進してから曲がる） */
+    {x:173.1,z:-40},    /* 東岸・コンビニ前（店の前で道路と平行に停車） */
+    {x:173.1,z:-75.1},  /* →駅前通り（西向き） */
+    {x:-18,z:-75.1}     /* 交番前→駅前へ戻る */
+  ];
+  BUS.stopS=BUS_STOPS.map(function(){return null});
   var rawRoute=pts.filter(function(pt,i){
     return i===0||Math.hypot(pt.x-pts[i-1].x,pt.z-pts[i-1].z)>0.8;
   });
@@ -26382,10 +26419,9 @@ function buildBusSystem(){
   }
   BUS.total=BUS.cum[BUS.cum.length-1];
   /* 各バス停の路線上の位置は、停留所の順番どおりに路線を前へたどって決める。
-     全体から最も近い点を探すと、カーディーラー前（84,18）のように
-     往路（z=15.1）と復路（z=20.9）の両方が同じ距離にある停留所で
-     復路側を拾ってしまい、停車順が路線順とずれてバスが余分に一周し、
-     リンゴ畑駅前などへなかなか来なくなる。順番に探し、同距離なら
+     路線はカーディーラー前の反対車線（東向き z=15.1）や駅前通りの東向き車線
+     （交番前・駅前・病院前の反対側）も通るため、全体から最も近い点を探すと
+     反対車線側を拾って停車順が路線順とずれる。順番に探し、同距離なら
      先に来る側（進行方向の車線）を選ぶ小さな距離ペナルティを付ける */
   var stopSearchFrom=0;
   BUS_STOPS.forEach(function(stop,i){
@@ -26434,7 +26470,9 @@ function busDistToStop(bus,stopIdx){
 }
 function nextBusEta(stopIdx){
   if(!BUS.buses.length)return null;
-  var avg=BUS.total/(BUS.total/10.5+BUS_STOPS.length*3.6);   // 実時間 m/s（停車込み）
+  /* 実時間 m/s（停車込み）。最高速度10.5ではなく、加減速・カーブ・停車手前の
+     減速まで入れた実走の平均（約5.9m/s）で割る。以前は到着予想が早すぎた */
+  var avg=BUS.total/(BUS.total/5.9+BUS_STOPS.length*3.6);
   var best=1e18;
   BUS.buses.forEach(function(bus){
     var d=busDistToStop(bus,stopIdx);
@@ -26553,13 +26591,14 @@ function updateBus(dt){
         target=Math.min(target,Math.max(0,(busGap-7.2)*0.85));
       /* カーブの手前で減速し、曲がり切ってから加速する。
          現在位置からの曲がりも見る（停留所発車直後の切り返しで
-         加速してしまい、車体の回転が追いつかず横滑りに見えていた） */
-      var qA=busPointAt(bus.s+3),qB=busPointAt(bus.s+11);
+         加速してしまい、車体の回転が追いつかず横滑りに見えていた）。
+         先読みを14mまで伸ばし、直角の角（半径9m）へは約4m/sで入る */
+      var qA=busPointAt(bus.s+4),qB=busPointAt(bus.s+14);
       var turnAhead=Math.max(
         Math.abs(Math.atan2(q.fx*qB.fz-q.fz*qB.fx,q.fx*qB.fx+q.fz*qB.fz)),
         Math.abs(Math.atan2(qA.fx*qB.fz-qA.fz*qB.fx,qA.fx*qB.fx+qA.fz*qB.fz)));
       if(turnAhead>0.12)
-        target=Math.min(target,Math.max(2.6,10.5-turnAhead*4.6));
+        target=Math.min(target,Math.max(3.0,10.5-turnAhead*4.2));
       /* 止まり続けるバス対策：歩行者・NPCが進路に居座ると永遠に止まっていた。
          16秒止まったら徐行で進み（歩行者は車体に押されて避ける）、
          それでも35秒止まったままなら、見えていない所でだけ先へ回す */
@@ -26572,10 +26611,16 @@ function updateBus(dt){
         if(pdStuck>42){bus.s=(bus.s+16)%BUS.total;bus.laneShift=0;
           bus.nextStop=busNextStopIndex(bus.s);bus.stuckT=0;bus.blockedT=0}
       }
-      bus.speed=lerp(bus.speed,target,dt*(target<bus.speed?2.4:1.1));
+      /* 加減速に上限を付ける。目標速度への指数的な追従だと、発車・停車・
+         カーブ手前で速度が急に変わってぎくしゃくしていた。
+         加速1.6m/s²・減速3.6m/s²なら、信号（17m手前で検知）や
+         前方の車両（21m手前で検知）にも余裕を持って止まれる */
+      var dv=target-bus.speed;
+      bus.speed+=clamp(dv,-3.6*dt,1.6*dt);
       if(target===0&&bus.speed<0.12)bus.speed=0;
       bus.s=(bus.s+bus.speed*dt)%BUS.total;
-      if(distStop<1.6&&bus.speed<1.8&&!blocked){
+      /* 停車位置の1m手前まで進んでから停まる（標識・待つ場所と車体中心をそろえる） */
+      if(distStop<1.0&&bus.speed<1.8&&!blocked){
         bus.state="dwell";bus.dwellT=3.6;bus.speed=0;
         refreshPassengers(bus.passengers);
         var stop=BUS_STOPS[bus.nextStop];
