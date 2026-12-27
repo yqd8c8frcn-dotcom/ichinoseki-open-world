@@ -28,7 +28,45 @@ Object.assign(I18N_EXTRA,{
 "ミケにご飯":"Feed Mike","ご飯のあげ方を聞く":"How to feed the cat","チュートリアル":"Tutorial",
 "メインミッション":"Main mission","サブクエスト":"Side quest","ナビ目的地":"Navigation destination",
 "仕事で開く遊び":"Activities unlocked by work","あとでね":"Maybe later","引き受ける":"Accept",
-"断る":"Decline","やめる":"Cancel"
+"断る":"Decline","やめる":"Cancel",
+"ホームから駅舎に入る":"Enter the station building from the platform",
+"駅前から駅舎に入る":"Enter the station building from the station front",
+"ドアからホームへ出る":"Exit to the platform",
+"ドアから駅前へ出る":"Exit to the station front",
+"ドアから東口へ出る":"Exit through the east entrance",
+"ドアから南口へ出る":"Exit through the south entrance",
+"ドアから西口へ出る":"Exit through the west entrance",
+"東口から駅舎に入る":"Enter the station building from the east entrance",
+"南口から駅舎に入る":"Enter the station building from the south entrance",
+"西口から駅舎に入る":"Enter the station building from the west entrance",
+"ホームから駅舎に入れる":"You can enter the station building from the platform",
+"駅前から駅舎に入れる":"You can enter the station building from the station front"
+});
+Object.assign(I18N_EXTRA,{
+/* 鉄道会社 */
+"鉄道会社":"Railway Company","開通準備中":"Opening in preparation",
+"外周気まぐれ線":"Outer Kimagure Line","会社設立の条件":"Requirements to found your company",
+"経営経験":"Management experience","設立費用":"Founding cost",
+"会社名（自由入力・20文字まで）":"Company name (free text, up to 20 characters)",
+"会社名を変更（自由入力）":"Change company name (free text)",
+"会社名を変更する":"Change company name",
+"会社を設立して開通する":"Found the company and open the line",
+"社員運転（自動運行）":"Staff operation (automatic)",
+"社員運転を始める":"Start staff operation","社員運転を止める":"Stop staff operation",
+"運賃プラン（選択制）":"Fare plan (choose one)",
+"運行計画・ダイヤ（選択制）":"Service plan / timetable (choose one)",
+"車両（選択制）":"Train (choose one)",
+"社員（選択制・給料は毎日精算）":"Staff (choose; wages settled daily)",
+"安い運賃":"Low fare","標準運賃":"Standard fare","高い運賃":"High fare",
+"朝夕重視ダイヤ":"Morning/evening timetable",
+"終日バランスダイヤ":"All-day balanced timetable",
+"昼間・観光ダイヤ":"Daytime sightseeing timetable",
+"各駅停車型（初期車両）":"Local train (starting train)",
+"快速型":"Rapid train","観光型":"Sightseeing train",
+"運転士":"Driver","車掌":"Conductor","駅員":"Station staff",
+"雇う":"Hire","解雇する":"Fire","評判":"Reputation",
+"累計運賃収入":"Total fare revenue","運んだ乗客":"Passengers carried",
+"自分で運転する":"Drive it yourself","求人アプリを開く":"Open the Jobs app"
 });
 Object.assign(I18N_EXTRA,{
 /* 恋人：手を繋ぐ／お泊まり */
@@ -769,6 +807,9 @@ Object.assign(I18N_EXTRA,{
 "レストラン（朝食・食事）":"Restaurant (breakfast & meals)",
 "大浴場":"Large Bath",
 "大浴場に入る":"Use the large bath",
+"駅構内・出口":"Station & Exit",
+"のりば":"Platforms",
+"線路内立入禁止":"Keep off the tracks",
 "全12室・大浴場・レストラン":"12 rooms, large bath & restaurant",
 "工事中・立ち入り禁止":"Under construction - keep out",
 "改装工事中":"Renovation in progress",
@@ -783,7 +824,17 @@ Object.assign(I18N_EXTRA,{
 "ベルスタッフ・健さん":"Ken (bell staff)",
 "シェフ・大輔さん":"Chef Daisuke",
 "清掃・さくらさん":"Sakura (housekeeping)",
-"結衣さん":"Yui","大輔さん":"Daisuke"
+"結衣さん":"Yui","大輔さん":"Daisuke",
+"超大当たり":"JACKPOT","超大当たり！":"JACKPOT!","★ 超レア景品 ★":"★ Ultra-rare prize ★",
+"公共交通機関1日無料券":"1-Day Public Transit Pass","ホテル2泊無料券":"2-Night Hotel Pass",
+"プリクラ台のそばの無料券交換台で引き換えよう。引き換えた時点から24時間、電車（環状線）とバスが無料！":
+"Redeem it at the Free Pass Exchange by the photo booth. Trains (loop line) and buses are free for 24 hours from redemption!",
+"プリクラ台のそばの無料券交換台で引き換えよう。引き換えた時点から24時間以内にチェックインで2泊分無料！":
+"Redeem it at the Free Pass Exchange by the photo booth. Check in within 24 hours of redemption for 2 free nights!",
+"無料券交換台":"Free Pass Exchange",
+"無料券交換台で引き換える":"Redeem at the Free Pass Exchange",
+"無料券交換台（無料券を持っていない）":"Free Pass Exchange (no pass held)",
+"タップで閉じる":"Tap to close"
 });
 for(var _ek in I18N_EXTRA)I18N_DICT[_ek]=I18N_EXTRA[_ek];
 var JP_RE=/[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f\u2103]/;
@@ -1449,7 +1500,7 @@ function showFriendlyError(err){
   _errShownAt=now;
   var b=document.getElementById("errBox");
   if(!b)return;
-  b.style.display="block";
+  b.style.display="block";b.style.pointerEvents="none";
   b.textContent="ごめんね、ちょっとした不具合が起きたよ。そのまま遊び続けられるはずだよ。気づいたらスマホの「開発者へ」から教えてね。";
   if(_errHideTimer)clearTimeout(_errHideTimer);
   _errHideTimer=setTimeout(function(){b.style.display="none"},4500);
@@ -1457,16 +1508,56 @@ function showFriendlyError(err){
 /* クラッシュ時の自動リスタート：エラーが起きたらセーブして再読み込みし、
    セーブデータから続きを自動で再開する。短時間に繰り返す場合は
    無限ループにならないよう止めて案内を出す（記録はタブを閉じるまで保持）。 */
+/* 起動ループ検知：OSやブラウザにタブを落とされるとJSのエラー処理は
+   走らず、ページだけが再読み込みされてオープニングに戻る。安定して
+   遊べる／タイトルで止まれた起動は記録を消し、安定前に繰り返し
+   起動した回数で次回を段階的に軽くする（SAFE_MODE 1→2）。
+   これにより、落ちても次はもっと軽い表示で必ず入れる方向へ進む。 */
+var BOOT_GUARD_KEY="ichinoseki-days-boot-guard-v1";
+var BOOT_COUNT=1,SAFE_MODE=0;
+function isCoarsePointerEarly(){
+  try{return !!(window.matchMedia&&matchMedia("(pointer:coarse)").matches)}
+  catch(e){return false}
+}
+/* 端末の自動判定（開いた時に1回だけ決める。ユーザーが版を選ぶ形にはしない）。
+   主なポインターがタッチ（pointer:coarse）ならスマホ版、それ以外はパソコン版。
+   タッチ対応ノートPCは主なポインターがマウスなのでパソコン版になる。
+   スマホ版：近くは高解像度・MSAA・異方性フィルタで鮮明に保ち、遠方・影の
+   範囲・草や葉の量だけを抑えてクラッシュを避ける（段階読み込みも維持）。
+   パソコン版：解像度・影・反射（環境マップ）・遠方描画を上げて綺麗にする。 */
+var DEVICE_PROFILE=isCoarsePointerEarly()?"phone":"pc";
+function deviceProfileLabel(){return DEVICE_PROFILE==="pc"?"パソコン版":"スマホ版"}
+try{window.__deviceProfile=DEVICE_PROFILE}catch(e){}
+(function(){
+  try{
+    var now=Date.now();
+    var g=JSON.parse(localStorage.getItem(BOOT_GUARD_KEY)||"null");
+    var boots=(g&&Array.isArray(g.boots))?
+      g.boots.filter(function(t){return typeof t==="number"&&now-t<600000}):[];
+    boots.push(now);BOOT_COUNT=boots.length;
+    localStorage.setItem(BOOT_GUARD_KEY,JSON.stringify({boots:boots}));
+  }catch(e){}
+  if(isCoarsePointerEarly()){
+    if(BOOT_COUNT>=3)SAFE_MODE=2;
+    else if(BOOT_COUNT>=2)SAFE_MODE=1;
+  }
+  try{window.__bootInfo={bootCount:BOOT_COUNT,safeMode:SAFE_MODE,
+    coarse:isCoarsePointerEarly()}}catch(e){}
+})();
+function markBootStable(){
+  try{localStorage.removeItem(BOOT_GUARD_KEY)}catch(e){}
+  BOOT_COUNT=1;
+}
 var CRASH_LOG_KEY="openworld-rpg-crash-restarts-v1";
 var CRASH_AUTO_KEY="openworld-rpg-crash-auto-continue-v1";
 var _crashRestarting=false,_crashStopped=false;
 function crashRestartLog(){
   try{
-    var raw=sessionStorage.getItem(CRASH_LOG_KEY);
+    var raw=localStorage.getItem(CRASH_LOG_KEY);
     var arr=raw?JSON.parse(raw):[];
     if(!Array.isArray(arr))return[];
     var now=Date.now();
-    return arr.filter(function(t){return typeof t==="number"&&now-t<120000});
+    return arr.filter(function(t){return typeof t==="number"&&now-t<600000});
   }catch(e){return[]}
 }
 function isBenignError(err){
@@ -1477,24 +1568,29 @@ function isBenignError(err){
   if(name==="AbortError"||name==="NotAllowedError")return true;
   return false;
 }
-function showCrashStopped(){
+function showCrashStopped(msg){
   _crashStopped=true;
-  try{sessionStorage.removeItem(CRASH_AUTO_KEY)}catch(e){}
+  try{localStorage.removeItem(CRASH_AUTO_KEY)}catch(e){}
   var b=document.getElementById("errBox");
   if(!b)return;
   if(_errHideTimer)clearTimeout(_errHideTimer);
-  b.style.display="block";
-  b.innerHTML="ごめんね、不具合が繰り返し起きているため、自動再起動を止めました。"+
+  b.style.display="block";b.style.pointerEvents="auto";
+  b.innerHTML=(msg||("ごめんね、不具合が繰り返し起きているため、自動再起動を止めました。"+
     "セーブデータは残っています。少し時間をおいてから手動で再読み込みするか、"+
     "ブラウザを再起動して開き直してみてください。直らない場合は、"+
-    "スマホの「開発者へ」から状況を教えてください。"+
+    "スマホの「開発者へ」から状況を教えてください。"))+
     '<div style="margin-top:10px"><button id="crashReloadBtn" '+
     'style="background:#ffd23f;color:#201a00;border:none;border-radius:999px;'+
     'padding:9px 18px;font-weight:900;font-size:13px;cursor:pointer">手動で再読み込みする</button></div>';
   var btn=document.getElementById("crashReloadBtn");
   if(btn)btn.addEventListener("click",function(){
-    try{sessionStorage.removeItem(CRASH_LOG_KEY);
-      sessionStorage.setItem(CRASH_AUTO_KEY,"1")}catch(e){}
+    try{localStorage.removeItem(CRASH_LOG_KEY);
+      /* 自動で続きから再開するのはプレイ中だったときだけ。
+         開始前は再読み込み後にタイトルで止まり、勝手に進まない */
+      if(typeof S!=="undefined"&&S&&S.started)
+        localStorage.setItem(CRASH_AUTO_KEY,String(Date.now()));
+      else localStorage.removeItem(CRASH_AUTO_KEY);
+    }catch(e){}
     location.reload();
   });
 }
@@ -1502,13 +1598,44 @@ function handleCrash(err,source){
   try{console.error("crash",source,err)}catch(e){}
   if(_crashRestarting||_crashStopped)return;
   if(isBenignError(err)){showFriendlyError(err);return}
+  /* 開始前（オープニング／タイトル／「つづきから」直後）の不具合で
+     再読み込み＋自動で続きからを繰り返すと、オープニングに戻り続ける
+     ループになる。開始前は再起動せず、セーブを残してタイトルに留まる。
+     WebGLコンテキスト喪失だけは描画を復旧できないため、自動で続きから
+     はせずに再読み込みする（回数は下のログで上限を付ける）。 */
+  var startedNow=(typeof S!=="undefined"&&S&&S.started);
+  if(!startedNow){
+    /* 開始前は理由を問わず自動で再読み込みしない。再読み込みすると
+       オープニングに戻って同じ重さでまた落ち、永遠に繰り返すため。
+       タイトルに留めて手動ボタンだけ出す（次回起動は起動ガードで
+       自動的に軽くなる）。構築中の単発エラーは表示だけして続行する。 */
+    try{localStorage.removeItem(CRASH_AUTO_KEY)}catch(e){}
+    if(source==="build"){showFriendlyError(err);return}
+    showCrashStopped("ごめんね、開始前に描画が止まってしまいました。"+
+      "セーブデータは残っています。下のボタンで再読み込みすると、"+
+      "次は軽い表示で起動します。タイトルで止まったら「つづきから」を押してね。");
+    return;
+  }
+  /* 自動で続きから再開した直後にまた落ちる場合は、同じ再開を
+     繰り返さずに止める（オープニングへ戻り続けるループ防止） */
+  if(startedNow){
+    try{
+      var autoAt=Number(localStorage.getItem("openworld-rpg-auto-continue-at")||0);
+      if(autoAt&&Date.now()-autoAt<60000){
+        localStorage.removeItem(CRASH_AUTO_KEY);
+        showCrashStopped();return;
+      }
+    }catch(e){}
+  }
   var log=crashRestartLog();
-  if(log.length>=3){showCrashStopped();return}
+  if(log.length>=2){showCrashStopped();return}
   _crashRestarting=true;
   log.push(Date.now());
   try{
-    sessionStorage.setItem(CRASH_LOG_KEY,JSON.stringify(log));
-    sessionStorage.setItem(CRASH_AUTO_KEY,"1");
+    localStorage.setItem(CRASH_LOG_KEY,JSON.stringify(log));
+    /* 自動で続きから再開するのは、プレイ中に落ちたときだけ */
+    if(startedNow)localStorage.setItem(CRASH_AUTO_KEY,String(Date.now()));
+    else localStorage.removeItem(CRASH_AUTO_KEY);
   }catch(e){}
   /* 続きから再開できるよう、今の状態をセーブしてから再起動する */
   try{
@@ -1519,8 +1646,9 @@ function handleCrash(err,source){
   if(b){
     if(_errHideTimer)clearTimeout(_errHideTimer);
     b.style.display="block";
-    b.textContent="ごめんね、不具合が起きたので自動で再起動します。"+
-      "セーブデータから続きを再開します…";
+    b.textContent=startedNow
+      ?"ごめんね、不具合が起きたので自動で再起動します。セーブデータから続きを再開します…"
+      :"ごめんね、描画が止まったので再読み込みします。セーブデータは残っています。タイトルから「つづきから」を押してね。";
   }
   setTimeout(function(){location.reload()},900);
 }
@@ -1576,7 +1704,7 @@ health:{condition:100,rainMin:0,awakeSinceAbs:0,lastSleepMin:0,lastSleepEndAbs:0
   academic:{"地理":0,"倫理":0,"国語":0,"英語":0},lastSchoolDay:0,schoolStreak:0,schoolScold:false,
   absenceNoticeDay:0,absenceMsgDay:0,schoolMsg:{morningDay:0,afterDay:0,classDay:0,classChatDay:0,weekendDay:0},orders:[],pet:{owned:false,name:"ミケ",hunger:70,happiness:50,escaped:false,lastFeedAbs:0},
   tutorial:{welcomed:false,moved:false,looked:false,checked:false,done:false},
-  objective:{track:"main",hidden:false},townQuest:null,topicLog:{},jobPlay:{},
+  objective:{track:"main",hidden:false},townQuest:null,topicLog:{},jobPlay:{},railCo:null,
   furniture:{},fish:{},rod:false,festivalCount:0,
   homeMealAt:-99999,homeBathAt:-99999,studyCount:0,homeReno:{stage:0,work:0,untilDay:0},taxiPass:false,hotelStay:null,arcadePrizePass:{transitTickets:0,hotelTickets:0,transitUntil:0,hotelUntil:0,hotelNights:0},
   econ:{studyDay:0,studyPaid:0,fishDay:0,fishSold:0,subDay:0,subPaid:0,
@@ -1774,7 +1902,12 @@ try{
   }
 }catch(e){}
 var _savedQualityMode="";try{_savedQualityMode=localStorage.getItem("ichinoseki-days-quality")||""}catch(e){}
-var renderer=new THREE.WebGLRenderer({antialias:!_softwareGLPre&&_savedQualityMode!=="saver",
+var _coarsePre=isCoarsePointerEarly();
+var ANISO_CAP=DEVICE_PROFILE==="pc"?16:12;
+var renderer=new THREE.WebGLRenderer({
+  /* MSAAはスマホでも有効にする（切ると高画質でも輪郭がザラつく）。
+     省電力保存時とソフトウェア描画だけ切って負荷を抑える */
+  antialias:!_softwareGLPre&&_savedQualityMode!=="saver",
   powerPreference:_savedQualityMode==="saver"?"low-power":"high-performance"});
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
@@ -1782,6 +1915,14 @@ renderer.outputColorSpace=THREE.SRGBColorSpace;
 $("game").appendChild(renderer.domElement);
 renderer.domElement.addEventListener("webglcontextlost",function(e){
   e.preventDefault();handleCrash(new Error("WebGL context lost"),"webgl")});
+renderer.domElement.addEventListener("webglcontextrestored",function(){
+  /* 復旧できたら案内を消して描画を続ける（再読み込みはしない） */
+  _crashStopped=false;
+  var b=document.getElementById("errBox");
+  if(b)b.style.display="none";
+  try{renderer.shadowMap.needsUpdate=true;
+    if(typeof applyQuality==="function")applyQuality()}catch(e){}
+});
 var IS_SOFTWARE_GL=_softwareGLPre;
 try{
   var glCtx=renderer.getContext();
@@ -1790,44 +1931,49 @@ try{
   IS_SOFTWARE_GL=/swiftshader|llvmpipe|software|angle \(google/i.test(rendererName);
 }catch(e){}
 if(IS_SOFTWARE_GL)S.quality=3;
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,IS_SOFTWARE_GL?1.1:_savedQualityMode==="saver"?0.85:1.6));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,
+  IS_SOFTWARE_GL?1.1:DEVICE_PROFILE==="phone"?(SAFE_MODE>=2?0.8:SAFE_MODE===1?0.95:1.15):2.0));
 var _ls0=logicalSize();renderer.setSize(_ls0.w,_ls0.h);
 renderer.shadowMap.autoUpdate=false;
 if(IS_SOFTWARE_GL)renderer.shadowMap.enabled=false;
 var scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0xcfe4f2,120,430);
-var camera=new THREE.PerspectiveCamera(58,1,0.35,760);
-if(!IS_SOFTWARE_GL&&THREE.RoomEnvironment&&THREE.PMREMGenerator){
+var camera=new THREE.PerspectiveCamera(gfxCamFov(),1,0.5,760); /* 近面を少し遠ざけ、重なった地面の深度競合（素材の急な切り替わり）を減らす */
+if(!IS_SOFTWARE_GL&&SAFE_MODE===0&&THREE.RoomEnvironment&&THREE.PMREMGenerator){
   var pmrem=new THREE.PMREMGenerator(renderer);
   scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
 }
 var hemi=new THREE.HemisphereLight(0xbfd9ee,0x5d7a4a,0.85);scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xfff2d8,2.6);
-sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+sun.castShadow=true;sun.shadow.mapSize.set(DEVICE_PROFILE==="phone"?1024:2048,DEVICE_PROFILE==="phone"?1024:2048);
 sun.shadow.camera.left=-70;sun.shadow.camera.right=70;sun.shadow.camera.top=70;sun.shadow.camera.bottom=-70;
 sun.shadow.camera.near=10;sun.shadow.camera.far=320;sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.35;
 scene.add(sun);scene.add(sun.target);
 var worldGroup=null,player=null;
 var colliders=[],circles=[],npcs=[],police=[],props=[],applePickups=[],cars=[],traffic=[],landmarks=[],mapRects=[],gasStations=[];
+var rentalBikes=[],bikePorts=[];   /* レンタル自転車（車とは別管理。判定も自転車サイズ） */
 var camBlockers=[];   /* カメラ専用の立体（屋根・木の枝葉・信号機など。歩行・車の判定には使わない） */
 var interiors=[],carBlockers=[],interiorNpcDefs=[];
 var camShake=0;
 function addShake(a){camShake=Math.min(1,camShake+a)}
 var anim={clouds:[],birds:[],train:null,trainT:8,water:null,flag:null,petals:null,marker:null,markerRing:null,jobRing:null,grass:null};
-var camYaw=2.65,camPitch=0.34,camDist=9.5,fpPitch=0;
+var camYaw=2.65,camPitch=gfxCamPitch(),camDist=gfxCamDist(),fpPitch=0;
 /* ユーザーが視点をドラッグした直後は、運転・乗車中の自動正面復帰を
    止める期限（performance.now()基準）。これがないと左右へ振っても
    すぐ正面へ引き戻され、左右の視点移動が効かないように感じる */
 var camDragUntil=0;
 function refreshPlayerVisibility(){
-  if(player)player.group.visible=!S.driving&&!S.riding&&!S.firstPerson;
+  if(!player)return;
+  /* 自転車は乗っている姿が見えるようにする（一人称のときだけ隠す） */
+  if(S.driving&&S.driving.bike){player.group.visible=!S.firstPerson;return}
+  player.group.visible=!S.driving&&!S.riding&&!S.firstPerson;
 }
 function setFirstPerson(on,quiet){
   S.firstPerson=!!on;
   if(S.firstPerson){
     fpPitch=0;
     camYaw=S.driving?S.driving.heading:(S.riding&&S.riding.heading!=null?S.riding.heading:(player?player.heading:camYaw));
-  }else camPitch=0.34;
+  }else camPitch=gfxCamPitch();
   refreshPlayerVisibility();
   $("btnView").textContent=S.firstPerson?"視点：一人称":"視点：三人称";
   if(!quiet&&S.started)
@@ -1837,8 +1983,25 @@ $("btnView").addEventListener("click",function(){setFirstPerson(!S.firstPerson)}
 
 /* ============================== テクスチャ生成 ============================== */
 function canvasTex(w,h,draw,repX,repY){
-  var c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);
-  var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+  /* スマホは大きな生成テクスチャ（外壁・看板・ラベル等）を半分の
+     解像度で作り、メモリを1/4にする。描画座標は従来どおり512基準の
+     まま拡大縮小で合わせるので、配置や文字の位置は変わらない。 */
+  /* 近くで見る看板・壁（512以下）はスマホでも原寸で作る。
+     大きい生成テクスチャだけ縮めてメモリを抑える（近くを粗くしない） */
+  var scale=1;
+  if(DEVICE_PROFILE==="phone"){
+    if(Math.max(w,h)>512)scale=SAFE_MODE>=2?0.5:(SAFE_MODE===1?0.65:0.8);
+    else if(SAFE_MODE>=2)scale=0.5;
+    else if(SAFE_MODE===1)scale=0.8;
+  }
+  var c=document.createElement("canvas");
+  c.width=Math.max(2,Math.round(w*scale));
+  c.height=Math.max(2,Math.round(h*scale));
+  var ctx=c.getContext("2d");
+  if(scale!==1)ctx.scale(scale,scale);
+  draw(ctx,w,h);
+  var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+  t.anisotropy=Math.min(ANISO_CAP,(typeof renderer!=="undefined"&&renderer.capabilities)?renderer.capabilities.getMaxAnisotropy():8);
   if(repX){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(repX,repY||repX)}
   return t;
 }
@@ -1851,19 +2014,19 @@ var TEX={};
 function makeTextures(){
   TEX.grass=canvasTex(512,512,function(x,w,h){x.fillStyle="#5d8f3e";x.fillRect(0,0,w,h);
     noiseOver(x,w,h,900,["#4c7c32","#6da34a","#7db356","#557f36","#8fbf62"],4,26,0.5);
-    x.strokeStyle="rgba(40,70,25,.5)";for(var i=0;i<2600;i++){var px=Math.random()*w,py=Math.random()*h;x.beginPath();x.moveTo(px,py);x.lineTo(px+(Math.random()-0.5)*3,py-3-Math.random()*5);x.stroke()}},60,60);
+    x.strokeStyle="rgba(40,70,25,.3)";for(var i=0;i<1800;i++){var px=Math.random()*w,py=Math.random()*h;x.beginPath();x.moveTo(px,py);x.lineTo(px+(Math.random()-0.5)*3,py-3-Math.random()*5);x.stroke()}},60,60);
   /* 道：アスファルト（骨材の粒・補修跡・ひび） */
   TEX.asphalt=canvasTex(256,256,function(x,w,h){x.fillStyle="#383c41";x.fillRect(0,0,w,h);
     noiseOver(x,w,h,900,["#31353a","#42474d","#2b2f34"],4,16,0.45);
-    for(var i=0;i<5200;i++){x.globalAlpha=0.25+Math.random()*0.55;
+    for(var i=0;i<2400;i++){x.globalAlpha=0.14+Math.random()*0.3;
       x.fillStyle=["#565c63","#23272c","#6a7076","#454a50"][i%4];
-      x.fillRect(Math.random()*w,Math.random()*h,1.6,1.6)}
+      x.fillRect(Math.random()*w,Math.random()*h,2.2,2.2)}
     x.globalAlpha=1;x.fillStyle="rgba(20,22,25,.35)";x.fillRect(28,150,86,58);x.fillRect(168,36,64,44);
     x.strokeStyle="rgba(12,13,15,.5)";x.lineWidth=1.4;
     for(var j=0;j<9;j++){x.beginPath();var px=Math.random()*w,py=Math.random()*h;x.moveTo(px,py);
       for(var k=0;k<4;k++){px+=(Math.random()-0.5)*46;py+=18+Math.random()*26;x.lineTo(px,py)}x.stroke()}},1,24);
   TEX.concrete=canvasTex(256,256,function(x,w,h){x.fillStyle="#b7b3aa";x.fillRect(0,0,w,h);
-    noiseOver(x,w,h,700,["#a8a49a","#c4c0b6","#9d998f"],2,9,0.5);
+    noiseOver(x,w,h,500,["#a8a49a","#c4c0b6","#9d998f"],3,11,0.3);
     x.strokeStyle="rgba(90,88,80,.65)";x.lineWidth=3;x.strokeRect(0,0,w,h);x.beginPath();x.moveTo(w/2,0);x.lineTo(w/2,h);x.stroke()},8,8);
   /* 土の広場・踏み固めた土（小石混じり） */
   TEX.dirt=canvasTex(256,256,function(x,w,h){x.fillStyle="#8a6f4d";x.fillRect(0,0,w,h);
@@ -1932,7 +2095,7 @@ function makeTextures(){
     for(var ty=0;ty<h;ty+=64)for(var tx=0;tx<w;tx+=64){
       x.fillStyle=((tx+ty)/64)%2?"#c2bcb0":"#b2aca0";x.fillRect(tx,ty,64,64);
       x.fillStyle="rgba(255,255,255,.20)";x.fillRect(tx,ty,64,3);x.fillRect(tx,ty,3,64)}
-    noiseOver(x,w,h,900,["#a49e90","#cdc7ba","#989284"],1,5,0.5);
+    noiseOver(x,w,h,600,["#a49e90","#cdc7ba","#989284"],2,7,0.28);
     x.strokeStyle="rgba(84,80,70,.8)";x.lineWidth=3;
     for(var l=0;l<=w;l+=64){x.beginPath();x.moveTo(l,0);x.lineTo(l,h);x.stroke();
       x.beginPath();x.moveTo(0,l);x.lineTo(w,l);x.stroke()}},8,8);
@@ -1960,6 +2123,26 @@ function makeTextures(){
         :["#c8b88e","#7d9b52","#a8936a"][i%3];
       x.beginPath();x.ellipse(px,Math.random()*h,1.6+Math.random()*3,1.2+Math.random()*2,Math.random()*3,0,7);x.fill()}
     x.globalAlpha=1},1,1);
+  /* 大浴場の壁タイル（淡い水色の横長タイル・目地） */
+  TEX.bathTile=canvasTex(256,256,function(x,w,h){
+    x.fillStyle="#6f9a94";x.fillRect(0,0,w,h);
+    var cols=["#cfe8e2","#bcdeda","#d9efe8","#c4e2dc"];
+    for(var ty=0;ty<8;ty++)for(var tx=-1;tx<4;tx++){
+      x.fillStyle=cols[(tx+ty*2+8)%4];
+      x.fillRect(tx*64+(ty%2)*32+2,ty*32+2,60,28);
+      x.fillStyle="rgba(255,255,255,.35)";x.fillRect(tx*64+(ty%2)*32+2,ty*32+2,60,4);
+      x.fillStyle="rgba(70,110,105,.18)";x.fillRect(tx*64+(ty%2)*32+2,ty*32+25,60,5);
+    }
+    noiseOver(x,w,h,260,["rgba(255,255,255,.25)","rgba(90,140,135,.20)"],1,4,0.3)},1,1);
+  /* 大浴場の床タイル（小さなモザイク・滑り止めの粒） */
+  TEX.bathFloor=canvasTex(256,256,function(x,w,h){
+    x.fillStyle="#3f6a64";x.fillRect(0,0,w,h);
+    var cols=["#6fa8a0","#5f9890","#7db3aa","#679e96"];
+    for(var ty=0;ty<8;ty++)for(var tx=0;tx<8;tx++){
+      x.fillStyle=cols[(tx*3+ty*5)%4];x.fillRect(tx*32+2,ty*32+2,28,28);
+      x.fillStyle="rgba(255,255,255,.22)";x.fillRect(tx*32+2,ty*32+2,28,3);
+    }
+    noiseOver(x,w,h,900,["rgba(255,255,255,.30)","rgba(30,60,58,.30)"],1,2.4,0.35)},1,1);
   TEX.soft=canvasTex(128,128,function(x,w,h){var g=x.createRadialGradient(64,64,4,64,64,62);
     g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(0.55,"rgba(255,255,255,.55)");g.addColorStop(1,"rgba(255,255,255,0)");
     x.fillStyle=g;x.fillRect(0,0,w,h)});
@@ -1969,11 +2152,44 @@ function makeTextures(){
 }
 /* 建物の種類ごとの外観。同じ箱でも、ホテル・駅・店の種類で
    窓の形・1階の店先・陳列・色味が変わって見分けられるようにする */
-function facadeTex(base,cols,rows,doorColor,band,kind){
+/* グラフィック試作の窓プラン：用途ごとに窓の数・大きさ・高さを変える。
+   駅舎は1階がガラス張りの店先なので上階だけに1つおきに置き、
+   交番は中央（入口・赤色灯）を空けて両脇だけに小さめの窓を置く。
+   戻り値 w/h は従来サイズへの倍率、dy はテクスチャ座標での上下ずらし。
+   null はその位置に窓を描かない（外壁と窓枠形状の両方で同じ判定を使う） */
+function trialWindowPlan(kind,cols,rows,c,r){
+  if(kind==="station"){
+    if(r>0||c%2===1)return null;
+    return {w:0.58,h:0.70,dy:-12};
+  }
+  if(kind==="police"){
+    if(c===Math.floor(cols/2))return null;
+    return {w:0.60,h:0.90,dy:36};
+  }
+  return {w:0.72,h:0.82,dy:0};
+}
+function facadeTex(base,cols,rows,doorColor,band,kind,detail){
   kind=kind||"";
   return canvasTex(512,512,function(x,w,h){
     x.fillStyle=base;x.fillRect(0,0,w,h);
     noiseOver(x,w,h,260,["rgba(0,0,0,.10)","rgba(255,255,255,.13)"],6,30,0.35);
+    if(detail){
+      /* グラフィック試作（一関駅前だけ）：外壁タイルの目地・型枠の継ぎ目・
+         セパレーター跡・細かい粒子。窓や1階ガラスはこの上に描くので、
+         壁の部分にだけ素材感が残る */
+      for(var ti=0;ti<2400;ti++){x.globalAlpha=0.05+Math.random()*0.10;
+        x.fillStyle=ti%2?"#000":"#fff";
+        x.fillRect(Math.random()*w,Math.random()*h,1.6,1.6)}
+      x.globalAlpha=1;
+      x.strokeStyle="rgba(70,64,54,.16)";x.lineWidth=1.4;
+      for(var tx2=0;tx2<=w;tx2+=42){x.beginPath();x.moveTo(tx2,0);x.lineTo(tx2,h);x.stroke()}
+      for(var ty2=0;ty2<=h;ty2+=21){x.beginPath();x.moveTo(0,ty2);x.lineTo(w,ty2);x.stroke()}
+      x.strokeStyle="rgba(60,54,44,.38)";x.lineWidth=2.6;
+      for(var px2=0;px2<=w;px2+=128){x.beginPath();x.moveTo(px2,0);x.lineTo(px2,h);x.stroke()}
+      x.fillStyle="rgba(60,54,44,.35)";
+      for(var hx2=64;hx2<w;hx2+=128)for(var hy2=64;hy2<h;hy2+=128){
+        x.beginPath();x.arc(hx2,hy2,3.2,0,7);x.fill()}
+    }
     /* 壁の素材感（種類ごと） */
     if(kind==="arcade"||kind==="gunshop"){
       x.fillStyle=kind==="arcade"?"rgba(24,20,48,.62)":"rgba(38,34,30,.55)";
@@ -2022,14 +2238,20 @@ function facadeTex(base,cols,rows,doorColor,band,kind){
       var cellW=(w-68)/cols,cellH=areaH/rows;
       var ww=Math.min(cellW-22,96),wh=Math.min(cellH-26,118);
       if(kind==="station"||kind==="dealer"||kind==="gym")ww=Math.min(cellW-10,120);
-      var wx=34+c*cellW+(cellW-ww)/2,wy=top+r*cellH+(cellH-wh)/2;
-      x.fillStyle=frameCol;
+      var plan=detail?trialWindowPlan(kind,cols,rows,c,r):null;
+      if(detail&&!plan)continue;
+      if(plan){ww*=plan.w;wh*=plan.h}
+      var wx=34+c*cellW+(cellW-ww)/2,
+        wy=top+r*cellH+(cellH-wh)/2+(plan?plan.dy:0);
+      x.fillStyle=detail?"#d9d4c8":frameCol;
       if(arch){x.beginPath();x.moveTo(wx-4,wy+wh+4);x.lineTo(wx-4,wy+ww/2);
         x.arc(wx+ww/2,wy+ww/2,ww/2+4,Math.PI,0);x.lineTo(wx+ww+4,wy+wh+4);x.closePath();x.fill()}
-      else x.fillRect(wx-4,wy-4,ww+8,wh+8);
+      else{var fp=detail?2.5:4;x.fillRect(wx-fp,wy-fp,ww+fp*2,wh+fp*2)}
       var g=x.createLinearGradient(wx,wy,wx+ww,wy+wh);
       if(kind==="arcade"){g.addColorStop(0,"#3a2a6e");g.addColorStop(0.5,"#14102e");g.addColorStop(1,"#5a2a7a")}
       else if(kind==="hotel"){g.addColorStop(0,"#ffe2ae");g.addColorStop(0.5,"#8a6a4a");g.addColorStop(1,"#5a4632")}
+      else if(detail){g.addColorStop(0,"#8fb2c4");g.addColorStop(0.45,"#3d5a6e");
+        g.addColorStop(0.55,"#6d93a8");g.addColorStop(1,"#2c4456")}
       else{g.addColorStop(0,"#9fc6dd");g.addColorStop(0.45,"#33566e");
         g.addColorStop(0.55,"#7fb0c9");g.addColorStop(1,"#223e52")}
       x.fillStyle=g;
@@ -2040,8 +2262,10 @@ function facadeTex(base,cols,rows,doorColor,band,kind){
         x.fillStyle="rgba(255,250,238,.85)";
         x.fillRect(wx,wy,ww*0.24,wh);x.fillRect(wx+ww*0.76,wy,ww*0.24,wh);
       }
-      x.fillStyle=kind==="arcade"?"rgba(255,79,216,.8)":"rgba(255,255,255,.75)";
-      x.fillRect(wx+ww/2-2,wy,4,wh);x.fillRect(wx,wy+wh/2-2,ww,4);
+      x.fillStyle=kind==="arcade"?"rgba(255,79,216,.8)":
+        detail?"rgba(38,46,54,.55)":"rgba(255,255,255,.75)";
+      var mw=detail?2:4;
+      x.fillRect(wx+ww/2-mw/2,wy,mw,wh);x.fillRect(wx,wy+wh/2-mw/2,ww,mw);
       if(kind==="gunshop"){ /* 格子 */
         x.fillStyle="rgba(20,18,16,.85)";
         for(var gb=1;gb<5;gb++)x.fillRect(wx+ww*gb/5-2,wy,4,wh);
@@ -2053,8 +2277,20 @@ function facadeTex(base,cols,rows,doorColor,band,kind){
         for(var hb=0;hb<=6;hb++){x.beginPath();
           x.moveTo(wx-4+hb*(ww+8)/6,wy+wh-16);x.lineTo(wx-4+hb*(ww+8)/6,wy+wh+2);x.stroke()}
       }
-      x.fillStyle="rgba(255,255,255,.28)";x.beginPath();x.moveTo(wx+6,wy+wh);
+      x.fillStyle=detail?"rgba(255,255,255,.15)":"rgba(255,255,255,.28)";
+      x.beginPath();x.moveTo(wx+6,wy+wh);
       x.lineTo(wx+ww*0.45,wy);x.lineTo(wx+ww*0.68,wy);x.lineTo(wx+ww*0.3,wy+wh);x.fill();
+      if(detail&&!arch){
+        /* 試作：窓枠の内側の陰・枠上端の光・水切り下の影と雨だれ（控えめに） */
+        x.strokeStyle="rgba(30,36,42,.38)";x.lineWidth=2;
+        x.strokeRect(wx+1,wy+1,ww-2,wh-2);
+        x.fillStyle="rgba(255,255,255,.22)";x.fillRect(wx-2.5,wy-2.5,ww+5,2);
+        var sg=x.createLinearGradient(0,wy+wh+3,0,wy+wh+22);
+        sg.addColorStop(0,"rgba(40,38,32,.22)");sg.addColorStop(1,"rgba(40,38,32,0)");
+        x.fillStyle=sg;x.fillRect(wx-2.5,wy+wh+3,ww+5,19);
+        x.fillStyle="rgba(70,66,58,.07)";
+        x.fillRect(wx+ww*0.18,wy+wh+3,4,30);x.fillRect(wx+ww*0.78,wy+wh+3,3,24);
+      }
     }
     /* ---- 1階の店先・玄関まわり（種類ごとの陳列） ---- */
     var gy=h-groundH;
@@ -2204,6 +2440,15 @@ function facadeTex(base,cols,rows,doorColor,band,kind){
       x.fillStyle="#e0261c";x.beginPath();x.arc(w/2,27,17,0,7);x.fill();
       x.fillStyle="rgba(255,255,255,.75)";x.beginPath();x.arc(w/2-5,21,6,0,7);x.fill();
     }
+    if(detail){
+      /* 試作：巾木（石張り）と帯下の見切り */
+      x.fillStyle="#4c4a46";x.fillRect(0,h-30,w,30);
+      x.fillStyle="rgba(255,255,255,.16)";x.fillRect(0,h-30,w,3);
+      for(var jx=0;jx<w;jx+=64){x.fillStyle="rgba(0,0,0,.4)";x.fillRect(jx,h-30,2,30);
+        x.fillStyle="rgba(255,255,255,.07)";x.fillRect(jx+2,h-30,26,30)}
+      if(band){x.fillStyle="rgba(0,0,0,.28)";x.fillRect(0,54,w,4);
+        x.fillStyle="rgba(255,255,255,.20)";x.fillRect(0,58,w,2)}
+    }
     x.fillStyle="rgba(0,0,0,.30)";x.fillRect(0,h-12,w,12);
   });
 }
@@ -2352,7 +2597,7 @@ function groundTex(tex,w,d,scale){
   var t=tex.clone();t.needsUpdate=true;
   t.wrapS=t.wrapT=THREE.RepeatWrapping;
   t.repeat.set(Math.max(1,w/(scale||7)),Math.max(1,d/(scale||7)));
-  t.userData={grassy:tex===TEX.grass||tex===TEX.lawn};
+  t.userData={grassy:tex===TEX.grass||tex===TEX.lawn,ground:true,baseRepeat:[t.repeat.x,t.repeat.y]};
   return t;
 }
 var groundPatches=[];
@@ -2365,6 +2610,28 @@ function layeredPlane(w,d,material,x,layerName,z,parent,sub){
       grassy:!!(material&&material.map&&typeof TEX!=="undefined"&&
         (material.map===TEX.grass||material.map===TEX.lawn||
          (material.map.userData&&material.map.userData.grassy)))});
+  return m;
+}
+/* ホテル地下大浴場の吹き抜けを空けた地面。全面の地面が残っていると、
+   温泉へ降りる階段で地面を貫通して見える（ゲーセン2階の床と同じ問題）。
+   形状のY軸は回転で -Z になるので、穴のYは世界のZを反転して入れる */
+function groundWithBasementHole(w,d,cx,cz,material,y,layerName){
+  var hx=HOTEL_POS.x,hz=HOTEL_POS.z;
+  var shape=new THREE.Shape();
+  shape.moveTo(cx-w/2,-(cz+d/2));shape.lineTo(cx+w/2,-(cz+d/2));
+  shape.lineTo(cx+w/2,-(cz-d/2));shape.lineTo(cx-w/2,-(cz-d/2));
+  shape.closePath();
+  var hole=new THREE.Path();
+  hole.moveTo(hx+2.3,-(hz+7.2));hole.lineTo(hx+11.7,-(hz+7.2));
+  hole.lineTo(hx+11.7,-(hz-7.2));hole.lineTo(hx+2.3,-(hz-7.2));
+  hole.closePath();shape.holes.push(hole);
+  var m=new THREE.Mesh(new THREE.ShapeGeometry(shape),material);
+  m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;worldGroup.add(m);
+  if(layerName){
+    applyGroundLayer(m,layerName,true);
+    if(layerName==="base")
+      groundPatches.push({x:cx,z:cz,w:w,d:d,y:GROUND_LAYERS[layerName].y,grassy:true});
+  }
   return m;
 }
 function surfacePatchAt(x,z){
@@ -2423,6 +2690,7 @@ function isClear(x,z,margin){
     if(b.park)continue; /* 公園の中は歩ける・花も咲く */
     if(x>b.x-b.w/2-margin&&x<b.x+b.w/2+margin&&z>b.z-b.d/2-margin&&z<b.z+b.d/2+margin)return false}
   if(nearTrack(x,z,margin+3.5))return false;   /* 線路の上・すぐ脇には生やさない／立たせない */
+  if(typeof nearKimagure==="function"&&nearKimagure(x,z,margin))return false;   /* 高架・駅・車庫用地 */
   return true;
 }
 function buildSky(){
@@ -2466,7 +2734,7 @@ function buildSky(){
     cl.scale.set(rr(50,110),rr(12,24),1);worldGroup.add(cl);anim.clouds.push(cl);
   }
   // 遠景の山並み（2層）
-  anim.mtnMats=[];
+  anim.mtnMats=[];anim.mtnMeshes=[];
   var layers=[{r:430,hMin:60,hMax:115,c1:0x7d9cae,c2:0x93b2c2,n:34},{r:320,hMin:36,hMax:74,c1:0x557a5e,c2:0x6d9070,n:30}];
   layers.forEach(function(L){
     for(var i=0;i<L.n;i++){
@@ -2474,13 +2742,13 @@ function buildSky(){
       var col=new THREE.Color(L.c1).lerp(new THREE.Color(L.c2),rng());
       var m=new THREE.Mesh(new THREE.ConeGeometry(w,h,7),new THREE.MeshBasicMaterial({color:col,fog:false,toneMapped:false}));
       m.position.set(Math.cos(a)*rad,h/2-4,Math.sin(a)*rad);m.rotation.y=rng()*3;worldGroup.add(m);
-      anim.mtnMats.push({mat:m.material,base:col.clone()});
+      anim.mtnMats.push({mat:m.material,base:col.clone()});anim.mtnMeshes.push(m);
       /* 雪冠は山体と面がぴったり重なると深度競合で点滅するので、少し大きく・少し浮かせ、
          polygonOffsetでも手前に寄せる */
       if(h>L.hMax*0.90){var cap=new THREE.Mesh(new THREE.ConeGeometry(w*0.23,h*0.224,7),
           new THREE.MeshBasicMaterial({color:0xe8f0f2,fog:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
         cap.position.set(m.position.x,h-4-h*0.112+0.25,m.position.z);cap.rotation.y=m.rotation.y;worldGroup.add(cap);
-        anim.mtnMats.push({mat:cap.material,base:new THREE.Color(0xe8f0f2)})}
+        anim.mtnMats.push({mat:cap.material,base:new THREE.Color(0xe8f0f2)});anim.mtnMeshes.push(cap)}
     }
   });
   // 鳥
@@ -2496,12 +2764,20 @@ function buildSky(){
   }
 }
 function buildTerrain(){
-  var ground=plane(1500,1500,new THREE.MeshStandardMaterial({map:TEX.grass,color:0x9db98a,roughness:1}),0,-0.25,0);
-  ground.receiveShadow=true;
-  layeredPlane(392,392,new THREE.MeshStandardMaterial({map:TEX.grass,roughness:1}),0,"base",0);
+  /* 地面はホテル地下の吹き抜けを空けて張る。形状UVは世界座標なので、
+     テクスチャの繰り返しは 60/一辺 にして従来の粒の大きさを保つ */
+  var farGrass=TEX.grass.clone();farGrass.needsUpdate=true;
+  farGrass.wrapS=farGrass.wrapT=THREE.RepeatWrapping;farGrass.repeat.set(60/1500,60/1500);
+  groundWithBasementHole(1500,1500,0,0,
+    new THREE.MeshStandardMaterial({map:farGrass,color:0x9db98a,roughness:1}),-0.25,null);
+  var baseGrass=TEX.grass.clone();baseGrass.needsUpdate=true;
+  baseGrass.wrapS=baseGrass.wrapT=THREE.RepeatWrapping;baseGrass.repeat.set(60/392,60/392);
+  groundWithBasementHole(392,392,0,0,
+    new THREE.MeshStandardMaterial({map:baseGrass,roughness:1}),0,"base")
+    .userData.trReplaceGround=true; /* 作り替えONでは新しい草地だけを描く */
   // 町区画の地面パッチ
   /* 町区画は舗装ブロック、田んぼ側は草地にして田畑が際立つようにする */
-  layeredPlane(120,105,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,120,105,7),color:0xd6d0c0,roughness:1}),-52,"patch",-28);
+  layeredPlane(120,105,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,120,105,7),color:0xd6d0c0,roughness:1}),-52,"patch",-28).userData.trReplaceGround=true; /* 住宅敷地のコンクリタイル。作り替え側にも同じ範囲のタイルを用意し、ONでは旧タイルだけ隠して重なり・深度競合を避ける（コンクリ自体は常時表示） */
   layeredPlane(68,120,new THREE.MeshStandardMaterial({map:groundTex(TEX.grass,68,120,6.5),roughness:1}),43,"patch",72); /* 東端は川の砂地に被せない */
   // 道路
   /* 道路はすべてループ状につながっていて、行き止まりがない */
@@ -2528,8 +2804,8 @@ function buildTerrain(){
     /* 交差点で同じ高さの面同士が重なってちらつかないよう、道路ごとに描画優先度をずらす */
     function drawRoadSeg(x0,x1){
       var w=x1-x0,cx=(x0+x1)/2;
-      layeredPlane(w,r.d+3.4,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,w,r.d+3.4,5),roughness:0.95}),cx,"sidewalk",r.z,null,ri*0.35);
-      layeredPlane(w,r.d,new THREE.MeshStandardMaterial({map:groundTex(TEX.asphalt,w,r.d,9),roughness:0.92}),cx,"road",r.z,null,ri*0.35);
+      layeredPlane(w,r.d+3.4,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,w,r.d+3.4,5),roughness:0.95}),cx,"sidewalk",r.z,null,ri*0.35).userData.trReplaceGround=true;
+      layeredPlane(w,r.d,new THREE.MeshStandardMaterial({map:groundTex(TEX.asphalt,w,r.d,9),roughness:0.92}),cx,"road",r.z,null,ri*0.35).userData.trReplaceGround=true;
     }
     if(r.w>r.d&&BRIDGE_ZS.indexOf(r.z)>=0){
       /* 橋の区間は橋本体（坂道つき）が担う。歩道・車道の平面を川の上に
@@ -2538,8 +2814,8 @@ function buildTerrain(){
       drawRoadSeg(r.x-(r.w+3.4)/2,bx-16);
       drawRoadSeg(bx+16,r.x+(r.w+3.4)/2);
     }else{
-      layeredPlane(r.w+3.4,r.d+3.4,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,r.w+3.4,r.d+3.4,5),roughness:0.95}),r.x,"sidewalk",r.z,null,ri*0.35);
-      layeredPlane(r.w,r.d,new THREE.MeshStandardMaterial({map:groundTex(TEX.asphalt,r.w,r.d,9),roughness:0.92}),r.x,"road",r.z,null,ri*0.35);
+      layeredPlane(r.w+3.4,r.d+3.4,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,r.w+3.4,r.d+3.4,5),roughness:0.95}),r.x,"sidewalk",r.z,null,ri*0.35).userData.trReplaceGround=true;
+      layeredPlane(r.w,r.d,new THREE.MeshStandardMaterial({map:groundTex(TEX.asphalt,r.w,r.d,9),roughness:0.92}),r.x,"road",r.z,null,ri*0.35).userData.trReplaceGround=true;
     }
   });
   // 中央線（インスタンス）
@@ -2777,18 +3053,111 @@ function buildFields(){
   fieldPatch(-44,-133,34,16,TEX.rice,0xb9d98a);
   fieldPatch(66,-130,40,24,TEX.fieldSoil,0xf2e2c8);
 }
+/* ================= グラフィック試作（一関駅前の一区画だけ） =================
+   第1段階（建物・道路・歩道・線路・光と影）の試作。街全体には適用せず、
+   一関駅前 x[-62,-6] z[-122,-63] の範囲だけに、素材の違いが分かる
+   テクスチャと軽量な形状（窓枠・水切り・巾木・縁石・点字ブロック・
+   コンクリート枕木・レール断面など）を重ねる（buildGfxTrial）。
+   既存の建物位置・道路形状・線路・当たり判定・操作・UI配置・
+   セーブデータは変更しない（重ねる形状に判定は付けない）。
+   スマホの設定「グラフィック試作」でOFFにすると、重ねた形状を隠し
+   外壁テクスチャも元の画像に戻すので、同じ場所・同じ時間帯で
+   改善前後を比較できる。ON/OFFはセーブではなく端末側に保存する。 */
+var GFX_TRIAL={group:null,texSwaps:[],matSwaps:[],on:true};
+var BUILDING_RECTS=[];
+var STATION_REBUILD={group:null,detailMeshes:[],stats:{}};
+var OLD_STATION_ROOFS=[];  /* 駅前作り替えで置き換える旧屋根（新旧二重描画を防ぐ） */
+var OLD_TOWN_ROOFS=[];  /* 街全体作り替えで置き換える旧屋根（旧切妻の三角が新屋根を突き抜ける） */
+var GFX2={group:null,mats:[],matSet:new Set(),texSwaps:[],texSet:new Set(),
+  detailMeshes:[],instColors:[],built:false,on:true,carShadow:null,
+  peopleShadow:null,carTrim:null,carPlate:null,
+  stats:{drawCalls:0,instances:0,materials:0,textures:0}};
+function gfxTrialPref(){
+  try{return localStorage.getItem("ichinoseki-days-gfx-trial")!=="off"}catch(e){return true}
+}
+/* カメラ既定値：改善ONは低く近く（屋根より壁面と目線）、OFFは従来値 */
+function gfxCamPitch(){return gfxTrialPref()?0.24:0.34}
+function gfxCamDist(){return gfxTrialPref()?8.3:9.5}
+function gfxCamFov(){return gfxTrialPref()?54:58}
+function gfxFogApply(q){
+  if(gfxTrialPref()){
+    /* 近く・中距離にモヤをかけない。霧は遠景の空気感だけに使う */
+    scene.fog.near=q.fog*(DEVICE_PROFILE==="phone"?0.62:0.52);
+    scene.fog.far=Math.max(q.fog*(DEVICE_PROFILE==="phone"?2.35:1.75),700);
+  }else{
+    scene.fog.near=q.fog*0.28;scene.fog.far=q.fog;
+  }
+}
+function applyGfxTrial(fromToggle){
+  GFX_TRIAL.on=gfxTrialPref();
+  if(GFX_TRIAL.group)GFX_TRIAL.group.visible=GFX_TRIAL.on;
+  GFX_TRIAL.texSwaps.forEach(function(s){
+    s.tex.image=GFX_TRIAL.on?s.enh:s.orig;s.tex.needsUpdate=true;
+  });
+  GFX_TRIAL.matSwaps.forEach(function(s){
+    s.mat.roughness=GFX_TRIAL.on?s.on:s.off;
+  });
+  if(STATION_REBUILD.group)STATION_REBUILD.group.visible=GFX_TRIAL.on;
+  STATION_REBUILD.detailMeshes.forEach(function(m){m.visible=GFX_TRIAL.on});
+  /* 作り替えが入った後は旧屋根（陸屋根スラブ・パラペット・旧切妻）を隠し、
+     屋根が二重に見えないようにする。OFFでは従来の屋根へ戻る */
+  if(STATION_REBUILD.group)OLD_STATION_ROOFS.forEach(function(m){m.visible=!GFX_TRIAL.on});
+  if(typeof TOWN_REBUILD!=="undefined"&&TOWN_REBUILD.built)
+    applyTownRebuild(GFX_TRIAL.on);
+  else if(!GFX_TRIAL.on)
+    OLD_TOWN_ROOFS.forEach(function(m){m.visible=true});
+  if(typeof applyGfx2==="function")applyGfx2(GFX_TRIAL.on,fromToggle);
+  if(typeof renderer!=="undefined"&&renderer.shadowMap)
+    renderer.shadowMap.needsUpdate=true;
+}
+function setGfxTrial(on){
+  try{localStorage.setItem("ichinoseki-days-gfx-trial",on?"on":"off")}catch(e){}
+  applyGfxTrial(true);
+}
 var facadeCache={};
 function getFacade(base,cols,rows,band,kind){
   var k=base+cols+"x"+rows+(band||"")+"|"+(kind||"");
-  if(!facadeCache[k])facadeCache[k]=facadeTex(base,cols,rows,"#5a4030",band,kind);
+  if(!facadeCache[k]){
+    facadeCache[k]=facadeTex(base,cols,rows,"#5a4030",band,kind);
+    facadeCache[k].userData.facade={base:base,cols:cols,rows:rows,
+      band:band||null,kind:kind||""};
+  }
   return facadeCache[k];
 }
 function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
   opts=opts||{};
   var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotY||0;worldGroup.add(g);
   var kind=opts.kind||"";
-  var side=new THREE.MeshStandardMaterial({map:getFacade(base,Math.max(2,Math.round(cols*d/w)),rows,band,kind),roughness:0.88});
-  var front=new THREE.MeshStandardMaterial({map:getFacade(base,cols,rows,band,kind),roughness:0.88});
+  var _district=gfxDistrict(x,z,kind);
+  var _rect={x:x,z:z,w:w,d:d,h:h,rotY:rotY||0,cols:cols,rows:rows,
+    band:band,kind:kind,trial:!!opts.trial,base:base,roofColor:roofColor,
+    hollow:!!opts.hollow,doorSide:opts.doorSide||"south",
+    doorW:opts.doorW||2.0,doorOff:opts.doorOff||0,doorH:opts.doorH||2.45,
+    extraDoors:opts.extraDoors||[]};
+  BUILDING_RECTS.push(_rect);
+  var side,front,trialPairs=null;
+  if(opts.trial){
+    /* グラフィック試作の建物だけ、共有キャッシュを使わず専用の外壁を持ち、
+       改善前／改善後の画像を切り替えられるように登録する */
+    var sideCols=Math.max(2,Math.round(cols*d/w));
+    var sOrig=facadeTex(base,sideCols,rows,"#5a4030",band,kind);
+    var sEnh=facadeTex(base,sideCols,rows,"#5a4030",band,kind,true);
+    var fOrig=facadeTex(base,cols,rows,"#5a4030",band,kind);
+    var fEnh=facadeTex(base,cols,rows,"#5a4030",band,kind,true);
+    side=new THREE.MeshStandardMaterial({map:sEnh,roughness:0.82});
+    front=new THREE.MeshStandardMaterial({map:fEnh,roughness:0.82});
+    trialPairs={side:[sOrig.image,sEnh.image],front:[fOrig.image,fEnh.image]};
+    GFX_TRIAL.texSwaps.push({tex:sEnh,orig:sOrig.image,enh:sEnh.image});
+    GFX_TRIAL.texSwaps.push({tex:fEnh,orig:fOrig.image,enh:fEnh.image});
+    GFX_TRIAL.matSwaps.push({mat:side,on:0.82,off:0.88});
+    GFX_TRIAL.matSwaps.push({mat:front,on:0.82,off:0.88});
+  }else{
+    side=new THREE.MeshStandardMaterial({map:getFacade(base,Math.max(2,Math.round(cols*d/w)),rows,band,kind),roughness:0.88});
+    front=new THREE.MeshStandardMaterial({map:getFacade(base,cols,rows,band,kind),roughness:0.88});
+  }
+  var _tint=_district==="urban"?[0.98,0.99,1.0]:
+    _district==="rural"?[1.0,0.98,0.92]:[1.0,0.99,0.96];
+  side.userData.gfxTint=_tint;front.userData.gfxTint=_tint;
   var topM=mat(0x8a8d90,1);
   if(opts.hollow){
     /* 入れる建物：壁・ドア開口・床・天井を作る（rotY=0 前提） */
@@ -2807,6 +3176,10 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
         m.map.repeat.set(Math.max(0.01,seg/total),Math.max(0.01,segH/h));
         m.map.offset.set(left/total,bottom/h);
         m.map.needsUpdate=true;
+        if(trialPairs){
+          var pair=(baseMat===front)?trialPairs.front:trialPairs.side;
+          GFX_TRIAL.texSwaps.push({tex:m.map,orig:pair[0],enh:pair[1]});
+        }
       }
       return m;
     }
@@ -2823,7 +3196,7 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
       var horiz=(wallSide==="south"||wallSide==="north");
       var len=horiz?w:d;
       var openings=allDoors.filter(function(dr){return dr.side===wallSide})
-        .map(function(dr){return{a:(dr.off||0)-(dr.w||2.0)/2,b:(dr.off||0)+(dr.w||2.0)/2}})
+        .map(function(dr){return{a:(dr.off||0)-(dr.w||2.0)/2,b:(dr.off||0)+(dr.w||2.0)/2,h:dr.h||doorH}})
         .sort(function(p,q){return p.a-q.a});
       var edges=[-len/2];
       openings.forEach(function(o){edges.push(o.a,o.b)});
@@ -2842,7 +3215,7 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
       for(var ei=0;ei+1<edges.length;ei+=2)
         place(edges[ei+1]-edges[ei],(edges[ei]+edges[ei+1])/2,h,h/2,true,edges[ei]+len/2,0);
       openings.forEach(function(o){
-        place(o.b-o.a,(o.a+o.b)/2,h-doorH,doorH+(h-doorH)/2,false,o.a+len/2,doorH);
+        place(o.b-o.a,(o.a+o.b)/2,h-o.h,o.h+(h-o.h)/2,false,o.a+len/2,o.h);
       });
     }
     wallWithDoors("south");wallWithDoors("north");
@@ -2972,34 +3345,55 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
     else if(doorSide==="west")addCamBox(x-w/2+t/2,z+doorOff,t,doorW,doorH,h);
     else addCamBox(x+w/2-t/2,z+doorOff,t,doorW,doorH,h);
     (opts.extraDoors||[]).forEach(function(ed){
-      var ew=ed.w||2.6,eo=ed.off||0;
+      var ew=ed.w||2.6,eo=ed.off||0,eh=ed.h||doorH; /* ホーム側の入口など、個別に高くできる */
       var eGlass=new THREE.MeshStandardMaterial({color:0xa8d4e8,roughness:0.12,metalness:0.4,transparent:true,opacity:0.55});
       if(ed.side==="west"||ed.side==="east"){
         var ex=ed.side==="west"?-w/2:w/2,esx=ed.side==="west"?-1:1;
-        box(0.6,doorH,0.16,frameM,ex-esx*t/2,doorH/2,eo-ew/2,g);
-        box(0.6,doorH,0.16,frameM,ex-esx*t/2,doorH/2,eo+ew/2,g);
-        box(0.6,0.18,ew+0.3,frameM,ex-esx*t/2,doorH+0.06,eo,g);
-        box(0.08,doorH-0.1,ew/2-0.06,eGlass,ex+esx*0.10,(doorH-0.1)/2,eo-ew*0.72,g,false);
-        box(0.08,doorH-0.1,ew/2-0.06,eGlass,ex+esx*0.10,(doorH-0.1)/2,eo+ew*0.72,g,false);
-        box(0.16,0.14,ew+0.8,frameM,ex+esx*0.10,doorH-0.03,eo,g);
+        box(0.6,eh,0.16,frameM,ex-esx*t/2,eh/2,eo-ew/2,g);
+        box(0.6,eh,0.16,frameM,ex-esx*t/2,eh/2,eo+ew/2,g);
+        box(0.6,0.18,ew+0.3,frameM,ex-esx*t/2,eh+0.06,eo,g);
+        box(0.08,eh-0.1,ew/2-0.06,eGlass,ex+esx*0.10,(eh-0.1)/2,eo-ew*0.72,g,false);
+        box(0.08,eh-0.1,ew/2-0.06,eGlass,ex+esx*0.10,(eh-0.1)/2,eo+ew*0.72,g,false);
+        box(0.16,0.14,ew+0.8,frameM,ex+esx*0.10,eh-0.03,eo,g);
         plane(1.1,ew+0.8,mat(0x4a5a6a,1),ex-esx*0.9,0.085,eo,g);
-        addCamBox(x+ex-esx*t/2,z+eo,t,ew,doorH,h);
+        addCamBox(x+ex-esx*t/2,z+eo,t,ew,eh,h);
         carBlockers.push({x:x+ex,z:z+eo,r:ew/2+0.5});
       }else{
         var ez=ed.side==="north"?-d/2:d/2,esz=ed.side==="north"?-1:1;
-        box(0.16,doorH,0.6,frameM,eo-ew/2,doorH/2,ez-esz*t/2,g);
-        box(0.16,doorH,0.6,frameM,eo+ew/2,doorH/2,ez-esz*t/2,g);
-        box(ew+0.3,0.18,0.6,frameM,eo,doorH+0.06,ez-esz*t/2,g);
-        box(ew/2-0.06,doorH-0.1,0.08,eGlass,eo-ew*0.72,(doorH-0.1)/2,ez+esz*0.10,g,false);
-        box(ew/2-0.06,doorH-0.1,0.08,eGlass,eo+ew*0.72,(doorH-0.1)/2,ez+esz*0.10,g,false);
-        box(ew+0.8,0.14,0.16,frameM,eo,doorH-0.03,ez+esz*0.10,g);
+        box(0.16,eh,0.6,frameM,eo-ew/2,eh/2,ez-esz*t/2,g);
+        box(0.16,eh,0.6,frameM,eo+ew/2,eh/2,ez-esz*t/2,g);
+        box(ew+0.3,0.18,0.6,frameM,eo,eh+0.06,ez-esz*t/2,g);
+        box(ew/2-0.06,eh-0.1,0.08,eGlass,eo-ew*0.72,(eh-0.1)/2,ez+esz*0.10,g,false);
+        box(ew/2-0.06,eh-0.1,0.08,eGlass,eo+ew*0.72,(eh-0.1)/2,ez+esz*0.10,g,false);
+        box(ew+0.8,0.14,0.16,frameM,eo,eh-0.03,ez+esz*0.10,g);
         plane(ew+0.8,1.1,mat(0x4a5a6a,1),eo,0.085,ez-esz*0.9,g);
-        addCamBox(x+eo,z+ez-esz*t/2,ew,t,doorH,h);
+        addCamBox(x+eo,z+ez-esz*t/2,ew,t,eh,h);
         carBlockers.push({x:x+eo,z:z+ez,r:ew/2+0.5});
       }
     });
     carBlockers.push({x:doorX,z:doorZ,r:doorW/2+0.5});
-    interiors.push({name:opts.name||"建物",x:x,z:z,w:w,d:d,ceilH:ceilH,doorX:doorX,doorZ:doorZ,doorW:doorW,doorSide:doorSide});
+    /* 場所の種類を判定に持たせる。駅・公共施設をお店として扱わない。
+       ドアは主出入口と追加出入口（ホーム側など）をすべて登録し、
+       場所ごとに正しい案内・判定になるようにする */
+    var placeType=kind==="station"?"station":
+      ["konbini","supermarket","restaurant","ramen","bakery","cafe",
+       "clothing","bookstore","produce","electronics","arcade",
+       "gunshop","dealer"].indexOf(kind)>=0?"shop":
+      ["hospital","library","school","schoolgym","police","gym"]
+        .indexOf(kind)>=0?"public":
+      kind==="hotel"?"hotel":kind==="home"?"home":"building";
+    var doorList=[{x:doorX,z:doorZ,w:doorW,side:doorSide,extra:false,
+      label:opts.doorLabel||null}];
+    (opts.extraDoors||[]).forEach(function(ed){
+      var eo2=ed.off||0;
+      doorList.push({
+        x:ed.side==="west"?x-w/2:ed.side==="east"?x+w/2:x+eo2,
+        z:ed.side==="north"?z-d/2:ed.side==="south"?z+d/2:z+eo2,
+        w:ed.w||2.6,side:ed.side,extra:true,label:ed.label||null});
+    });
+    interiors.push({name:opts.name||"建物",kind:kind,placeType:placeType,
+      x:x,z:z,w:w,d:d,ceilH:ceilH,doorX:doorX,doorZ:doorZ,doorW:doorW,
+      doorSide:doorSide,doors:doorList});
     var _sh=typeof shopHoursFor==="function"?shopHoursFor(opts.name):null;
     if(_sh&&!_sh.always&&doorParts.length){
       if(!anim.shopDoors)anim.shopDoors=[];
@@ -3022,23 +3416,35 @@ function building(x,z,w,d,h,base,cols,rows,roofColor,rotY,band,opts){
     var roofSwap=Math.abs(Math.sin(rotY||0))>0.5;
     var flatKinds=["konbini","supermarket","arcade","gunshop","dealer","gym",
       "station","gas","electronics","produce","hospital"];
+    /* 駅前作り替え区画の建物は、作り替え側の屋根と二重にならないよう
+       旧屋根を登録しておき、作り替えONの間だけ隠す（距離カリング対象外） */
+    var _stationFrontRoof=(x>-82&&x<34&&z>-104&&z<-54&&
+      ["station","police","hospital","library","konbini"].indexOf(kind)>=0);
+    function regOldRoof(m){
+      if(_stationFrontRoof){m.userData.visManaged=true;OLD_STATION_ROOFS.push(m)}
+      else if(!opts.trial){m.userData.visManaged=true;OLD_TOWN_ROOFS.push(m)}
+      return m;
+    }
     if(flatKinds.indexOf(kind)>=0){
       /* 商業施設・駅・病院は陸屋根＋パラペット＋屋上設備 */
       var slabM=mat(roofColor,0.85);
-      box(w+0.7,0.35,d+0.7,slabM,0,h+0.17,0,g);
-      box(w+0.7,0.6,0.28,slabM,0,h+0.45,d/2+0.2,g);
-      box(w+0.7,0.6,0.28,slabM,0,h+0.45,-d/2-0.2,g);
-      box(0.28,0.6,d+0.7,slabM,w/2+0.2,h+0.45,0,g);
-      box(0.28,0.6,d+0.7,slabM,-w/2-0.2,h+0.45,0,g);
-      box(2.2,1.0,1.6,mat(0x9aa4a8,0.6,0.4),-w/4,h+0.85,-d/5,g);
-      box(1.6,0.8,1.3,mat(0x8a949c,0.6,0.4),w/4,h+0.75,d/5,g);
-      cyl(0.45,0.45,0.9,mat(0xb9c4ca,0.5,0.5),w/3.2,h+0.8,-d/3.4,g,12);
+      slabM.userData.gfxTint=_district==="rural"?[0.94,0.95,1.0]:[0.97,0.98,1.0];
+      regOldRoof(box(w+0.7,0.35,d+0.7,slabM,0,h+0.17,0,g));
+      regOldRoof(box(w+0.7,0.6,0.28,slabM,0,h+0.45,d/2+0.2,g));
+      regOldRoof(box(w+0.7,0.6,0.28,slabM,0,h+0.45,-d/2-0.2,g));
+      regOldRoof(box(0.28,0.6,d+0.7,slabM,w/2+0.2,h+0.45,0,g));
+      regOldRoof(box(0.28,0.6,d+0.7,slabM,-w/2-0.2,h+0.45,0,g));
+      regOldRoof(box(2.2,1.0,1.6,mat(0x9aa4a8,0.6,0.4),-w/4,h+0.85,-d/5,g));
+      regOldRoof(box(1.6,0.8,1.3,mat(0x8a949c,0.6,0.4),w/4,h+0.75,d/5,g));
+      regOldRoof(cyl(0.45,0.45,0.9,mat(0xb9c4ca,0.5,0.5),w/3.2,h+0.8,-d/3.4,g,12));
       addCamBox(x,z,roofSwap?d+0.7:w+0.7,roofSwap?w+0.7:d+0.7,h,h+0.8);
     }else{
       var roofH=Math.min(3.2,w*0.30);
-      var roof=roofPrism(w+1.1,roofH,d+1.1,
-        new THREE.MeshStandardMaterial({map:TEX.roof,color:roofColor,roughness:0.9}));
-      roof.position.y=h;g.add(roof);
+      var roofMat2=new THREE.MeshStandardMaterial({map:TEX.roof,color:roofColor,roughness:0.9});
+      roofMat2.userData.gfxTint=_district==="rural"?[0.92,0.94,1.0]:
+        _district==="urban"?[0.98,0.99,1.0]:[0.96,0.96,0.99];
+      var roof=roofPrism(w+1.1,roofH,d+1.1,roofMat2);
+      roof.position.y=h;g.add(roof);regOldRoof(roof);
       /* 屋根は壁より張り出すので、張り出し分まで含めてカメラを通さない */
       addCamBox(x,z,roofSwap?d+1.1:w+1.1,roofSwap?w+1.1:d+1.1,h,h+roofH);
     }
@@ -3189,12 +3595,17 @@ function footprintViolations(fp,indoor){
      植栽が扉や壁にめり込む原因になるため強めに避ける。 */
   for(i=0;i<interiors.length;i++){
     r=interiors[i];
-    if(r.doorSide==="south"||r.doorSide==="north"){
-      if(Math.abs(fp.x-r.doorX)<fp.hw+r.doorW/2+0.3&&
-         Math.abs(fp.z-r.doorZ)<fp.hd+1.0)v+=3;
-    }else{
-      if(Math.abs(fp.z-r.doorZ)<fp.hd+r.doorW/2+0.3&&
-         Math.abs(fp.x-r.doorX)<fp.hw+1.0)v+=3;
+    var fpDoors=(r.doors&&r.doors.length)?r.doors:
+      [{x:r.doorX,z:r.doorZ,w:r.doorW,side:r.doorSide}];
+    for(var fd=0;fd<fpDoors.length;fd++){
+      var fdoor=fpDoors[fd];
+      if(fdoor.side==="south"||fdoor.side==="north"){
+        if(Math.abs(fp.x-fdoor.x)<fp.hw+fdoor.w/2+0.3&&
+           Math.abs(fp.z-fdoor.z)<fp.hd+1.0)v+=3;
+      }else{
+        if(Math.abs(fp.z-fdoor.z)<fp.hd+fdoor.w/2+0.3&&
+           Math.abs(fp.x-fdoor.x)<fp.hw+1.0)v+=3;
+      }
     }
   }
   return v;
@@ -3329,7 +3740,7 @@ function buildHome(){
   mapRects[mapRects.length-1].color="#e8b7c8";   // 地図で目立つ色に
   /* ---- 階ごとの家具・間仕切り用ヘルパー（当たり判定に階の高さを持たせる） ---- */
   function hfurn(x,z,w,d,h,color,yBase){
-    var m=box(w,h,d,mat(color,0.85),x,(yBase||0)+h/2,z);
+    var m=box(w,h,d,(color&&color.isMaterial)?color:mat(color,0.85),x,(yBase||0)+h/2,z);
     addCollider(x,z,w,d,h,yBase||0);
     return m;
   }
@@ -3727,7 +4138,7 @@ function buildHotel(){
     emissive:0xe86a1a,emissiveIntensity:1.6,roughness:0.6}),hx-13.9,0.55,hz-0.5);
   hfurn(hx-12.6,hz+4.9,3.4,1.5,1.05,0x22262a,0);                      // ピアノ
   box(3.0,0.08,0.5,mat(0xf2f2ea,0.6),hx-12.6,0.78,hz+4.05);
-  hplant(hx-13.8,hz-5.9,0);hplant(hx+0.6,hz-5.9,0);
+  hplant(hx-13.8,hz-5.9,0);hplant(hx+2.7,hz-2.9,0);   /* 温泉階段の入口前には物を置かない */
   /* 荷物カート（入り口から離して西壁際へ） */
   box(1.7,0.14,0.95,mat(0xc9a24a,0.4,0.7),hx-13.8,0.42,hz+2.85);
   [-0.75,0.75].forEach(function(dx){
@@ -3736,7 +4147,7 @@ function buildHotel(){
   });
   box(1.0,0.75,0.6,mat(0x2b6cb0,0.8),hx-13.8,0.88,hz+2.85);
   addCollider(hx-13.8,hz+2.85,1.8,1.05,1.2,0);
-  vendingMachine(hx+1.8,hz-6.1,0,0x7a2e4a);
+  vendingMachine(hx-2.4,hz-6.15,0,0x7a2e4a);   /* 階段入口（東側）を塞がない位置へ */
   /* ================= 1F レストラン（南東） ================= */
   plane(11,5.6,mat(0xe8dcc2,1),hx+5.6,0.08,hz+4.1);
   hfurn(hx+8.4,hz+4.9,2.4,1.1,1.05,0x6a4a34,0);                       // レストラン受付（壁・階段との距離を確保）
@@ -3765,9 +4176,33 @@ function buildHotel(){
      1F北東の階段から地下へ下りる。地下は東側（x+2.6〜+11.4）で、
      東の廊下から男湯（北）と女湯（南）に入る。性別が合わない湯には入れない */
   signPlane("大浴場（地下）",2.2,0.6,"#2e5f7a","#ffffff",hx+6.8,2.7,hz-6.74,0);
-  /* 下り階段（西から東へ） */
-  for(var bst=0;bst<16;bst++)
-    box(0.5,0.16,1.6,mat(0x9a7a54,0.85),hx+3.55+bst*0.45,-0.12-bst*0.2,hz-5.6);
+  /* 下り階段（西から東へ）。段板だけ浮かせず、地下床まで詰めた
+     実体のある階段にする（横から見ても貫通・浮遊して見えない） */
+  for(var bst=0;bst<16;bst++){
+    var bTop=-0.04-bst*0.2,bH=bTop+3.2;
+    box(0.5,bH,1.6,mat(0x8b6a48,0.85),hx+3.55+bst*0.45,-3.2+bH/2,hz-5.6);
+    box(0.52,0.045,1.62,mat(0xc9a876,0.75),hx+3.55+bst*0.45,bTop+0.01,hz-5.6);
+  }
+  /* 階段の手すり（両側・斜めの笠木と支柱） */
+  [hz-4.86,hz-6.34].forEach(function(rz){
+    /* 南側の手すりは階段下の踊り場手前（x+9.9）で止める。東壁まで
+       伸ばすと、降りた先で東の廊下へ曲がる隙間が人の幅より狭く
+       なって降りられなくなる（北側は壁際なので最後まで伸ばす） */
+    var southRail=rz>hz-5;
+    var rail=southRail?box(7.15,0.09,0.12,mat(0x6a4a34,0.7),hx+6.65,-0.47,rz)
+      :box(7.9,0.09,0.12,mat(0x6a4a34,0.7),hx+7.0,-0.55,rz);
+    rail.rotation.z=-Math.atan2(3.2,7.2);
+    for(var rp3=0;rp3<=4;rp3++){
+      var px3=hx+3.7+rp3*1.65,stepY3=-0.04-((px3-(hx+3.55))/0.45)*0.2;
+      if(southRail&&px3>hx+9.8)continue;
+      box(0.08,0.95,0.08,mat(0x7a5c40,0.8),px3,stepY3+0.47,rz);
+    }
+    /* 南側の手すりには当たり判定も付ける（横から浴室へ落ちない）。
+       入口のある西端（x<hx+5.1）と踊り場（x>hx+9.9）は空けておく */
+    if(southRail)[[6.0,1.8],[7.8,1.8],[9.3,1.2]].forEach(function(seg){
+      addCollider(hx+seg[0],rz,seg[1],0.16,0.95,-0.04-((seg[0]-3.55)/0.45)*0.2);
+    });
+  });
   /* 吹き抜けの手すり（南側。西端が入口） */
   box(6.2,0.09,0.12,mat(0x7a5c40,0.8),hx+7.9,1.0,hz-4.72);
   for(var brp=0;brp<=6;brp++)
@@ -3779,22 +4214,38 @@ function buildHotel(){
   hfurn(hx+6.8,hz-1.4,2.0,0.95,0.45,0x9a7a54,0);
   /* ---- 地下の床・壁・天井照明 ---- */
   var by=-3.2;
-  box(9.2,0.18,13.9,mat(0xbfe0e4,0.6),hx+7.0,by-0.09,hz);
-  function bwall(x,z,w,d){
-    box(w,3.2,d,mat(0xe8f0ee,0.95),x,by+1.6,z);
+  /* 大浴場はタイル、廊下・階段まわりは木の質感にする（白一色にしない） */
+  function texClone(tex,rx,ry){
+    var t=tex.clone();t.needsUpdate=true;
+    t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);return t;
+  }
+  var tileWallM=new THREE.MeshStandardMaterial({map:texClone(TEX.bathTile,7,2.2),roughness:0.32});
+  var tileFloorM=new THREE.MeshStandardMaterial({map:texClone(TEX.bathFloor,7,5),roughness:0.3});
+  var bathCeilM=new THREE.MeshStandardMaterial({map:texClone(TEX.bathTile,7,5),color:0xe8f2ee,roughness:0.6});
+  var woodWallM=new THREE.MeshStandardMaterial({map:texClone(TEX.wood,7,2.2),color:0xe2c294,roughness:0.85});
+  var woodFloorM=new THREE.MeshStandardMaterial({map:texClone(TEX.wood,1.2,9),color:0xe8cc9e,roughness:0.8});
+  box(9.2,0.18,13.9,mat(0x8a6a4a,0.9),hx+7.0,by-0.09,hz);
+  /* 東の廊下と階段下の床は木の板張り */
+  plane(1.7,13.9,woodFloorM,hx+10.6,by+0.06,hz);
+  plane(8.9,2.05,new THREE.MeshStandardMaterial({map:texClone(TEX.wood,6,1.4),color:0xe8cc9e,roughness:0.8}),
+    hx+7.0,by+0.055,hz-5.82);
+  function bwall(x,z,w,d,mats){
+    box(w,3.2,d,mats||tileWallM,x,by+1.6,z);
     addCollider(x,z,w,d,3.2,by);
     addCamBox(x,z,w,d,by,by+3.2);
   }
-  bwall(hx+2.6,hz,0.18,13.9);                       // 西壁
-  bwall(hx+11.4,hz,0.18,13.9);                      // 東壁
-  bwall(hx+7.0,hz+6.85,9.0,0.18);                   // 南壁
-  bwall(hx+7.0,hz-6.85,9.0,0.18);                   // 北壁
-  bwall(hx+6.2,hz-4.8,7.2,0.18);                    // 階段と男湯の境
-  bwall(hx+6.2,hz+0.8,7.2,0.18);                    // 男湯と女湯の境
+  /* 面の順は [+x,-x,+y,-y,+z,-z]。浴室側はタイル、廊下・階段側は木 */
+  bwall(hx+2.6,hz,0.18,13.9,[tileWallM,woodWallM,woodWallM,woodWallM,tileWallM,tileWallM]);   // 西壁
+  bwall(hx+11.4,hz,0.18,13.9,woodWallM);                                                       // 東壁（廊下）
+  bwall(hx+7.0,hz+6.85,9.0,0.18,[tileWallM,tileWallM,woodWallM,woodWallM,woodWallM,tileWallM]); // 南壁
+  bwall(hx+7.0,hz-6.85,9.0,0.18,woodWallM);                                                    // 北壁（階段・廊下）
+  bwall(hx+6.2,hz-4.8,7.2,0.18,[tileWallM,tileWallM,woodWallM,woodWallM,tileWallM,woodWallM]); // 階段と男湯の境
+  bwall(hx+6.2,hz+0.8,7.2,0.18,tileWallM);                                                     // 男湯と女湯の境
   /* 東の廊下との壁（男湯・女湯の入口を開ける） */
-  bwall(hx+9.8,hz-3.2,0.18,3.2);
-  bwall(hx+9.8,hz+1.1,0.18,3.4);
-  bwall(hx+9.8,hz+5.4,0.18,2.9);
+  var corrWallM=[woodWallM,tileWallM,woodWallM,woodWallM,tileWallM,tileWallM];
+  bwall(hx+9.8,hz-3.2,0.18,3.2,corrWallM);
+  bwall(hx+9.8,hz+1.1,0.18,3.4,corrWallM);
+  bwall(hx+9.8,hz+5.4,0.18,2.9,corrWallM);
   /* 天井の照明パネル */
   var blampM=new THREE.MeshStandardMaterial({color:0xfff6da,
     emissive:0xffeec0,emissiveIntensity:1.4,roughness:0.4});
@@ -3809,9 +4260,12 @@ function buildHotel(){
     tubZ:-3.7,gateZ:-1.0,washZ:[-1.9,-0.7,0.45]},
    {gender:"female",label:"女湯",color:0x9a3a5a,signBg:"#9a3a5a",
     tubZ:5.4,gateZ:3.4,washZ:[1.5,2.7,3.9]}].forEach(function(bth){
-    plane(7.0,5.2,mat(0xcfe8ec,0.55),hx+6.2,by+0.06,hz+(bth.gender==="male"?-2.0:3.8));
-    /* 大浴槽（木枠の縁・湯面・湯気） */
-    hfurn(hx+6.0,hz+bth.tubZ,5.6,1.9,0.72,0xe8f0ee,by);
+    plane(7.0,5.2,tileFloorM,hx+6.2,by+0.06,hz+(bth.gender==="male"?-2.0:3.8));
+    /* 浴室の天井もタイル調に（廊下の木天井と分ける） */
+    box(7.2,0.06,bth.gender==="male"?5.6:6.05,bathCeilM,
+      hx+6.2,by+3.17,hz+(bth.gender==="male"?-2.0:3.82),worldGroup,false);
+    /* 大浴槽（タイル張りの槽・木枠の縁・湯面・湯気） */
+    hfurn(hx+6.0,hz+bth.tubZ,5.6,1.9,0.72,tileWallM,by);
     box(5.8,0.14,0.26,mat(0x9a7a54,0.8),hx+6.0,by+0.78,hz+bth.tubZ-0.92);
     box(5.8,0.14,0.26,mat(0x9a7a54,0.8),hx+6.0,by+0.78,hz+bth.tubZ+0.92);
     box(0.26,0.14,1.9,mat(0x9a7a54,0.8),hx+3.25,by+0.78,hz+bth.tubZ);
@@ -3829,7 +4283,8 @@ function buildHotel(){
       box(0.06,0.95,0.72,mat(0xbfe0ee,0.25,0.5),hx+2.74,by+1.5,hz+dz);
       cyl(0.035,0.035,0.75,mat(0x9aa4a8,0.4,0.7),hx+2.88,by+1.85,hz+dz,worldGroup,8);
       box(0.22,0.07,0.22,mat(0x9aa4a8,0.4,0.7),hx+2.98,by+2.22,hz+dz);
-      box(0.55,0.42,0.55,mat(0xf2f6f6,0.8),hx+3.4,by+0.21,hz+dz);
+      box(0.5,0.08,1.1,tileWallM,hx+3.02,by+0.85,hz+dz);   // 洗い場のタイル台
+      box(0.55,0.42,0.55,mat(0x9a7a54,0.85),hx+3.4,by+0.21,hz+dz);   // 木の風呂椅子
       cyl(0.2,0.15,0.18,mat(0x4a90c2,0.55),hx+3.4,by+0.5,hz+dz,worldGroup,14);
       addCollider(hx+3.4,hz+dz,0.65,0.65,0.55,by);
     });
@@ -4170,10 +4625,18 @@ function startHotelPath(npc,tx,tz,ty){
   npc.pathBuilding="hotel";
   npc.state="walk";npc.sitting=false;npc.routineTravel=true;
 }
-/* チェックイン・宿泊 */
+/* チェックイン・宿泊（1〜14泊の事前支払い＋デポジット。
+   鍵は持ち物に表示され、チェックアウトで鍵を取り消して
+   デポジットを返却する） */
+var HOTEL_DEPOSIT=5000,HOTEL_MAX_NIGHTS=14;
+function hotelCheckoutDay(stay){
+  if(!stay)return 0;
+  return stay.checkoutDay||((stay.day||0)+(stay.nights||1));
+}
 function hotelStayValid(){
-  return !!(S.hotelStay&&S.hotelStay.room&&
-    (S.dayCount<S.hotelStay.day+1||(S.dayCount===S.hotelStay.day+1&&hourNow()<10)));
+  if(!S.hotelStay||!S.hotelStay.room||S.hotelStay.key===false)return false;
+  var cd=hotelCheckoutDay(S.hotelStay);
+  return S.dayCount<cd||(S.dayCount===cd&&hourNow()<10);
 }
 function canHotelCompanion(npc){
   if(!npc||npc.crowd||npc.inside)return false;
@@ -4197,24 +4660,58 @@ function hotelCompanionCandidates(){
   });
   return list;
 }
-function hotelCheckIn(companion){
-  var listPrice=companion?HOTEL_TWIN:HOTEL_SINGLE;
-  /* ホテル2泊無料券を引き換えた後24時間以内なら、チェックイン時に1泊分を使って無料 */
-  var usePass=hotelPassActive();
-  var price=usePass?0:listPrice;
-  if(S.money<price){
-    showDialogue([{name:"結衣さん",text:"申し訳ございません。"+(companion?"ツイン":"シングル")+
-      "は1泊"+fmtMoney(price)+"でございます。お手持ちが足りないようでございます。"}]);
+/* 泊数分の料金（無料券で無料になる泊数を引いた宿泊費＋デポジット） */
+function hotelQuote(companion,nights){
+  var per=companion?HOTEL_TWIN:HOTEL_SINGLE;
+  var freeNights=hotelPassActive()?
+    Math.min(nights,prizePassState().hotelNights):0;
+  var roomCharge=(nights-freeNights)*per;
+  return{per:per,freeNights:freeNights,roomCharge:roomCharge,
+    deposit:HOTEL_DEPOSIT,total:roomCharge+HOTEL_DEPOSIT};
+}
+function hotelNightsMenu(companion){
+  var per=companion?HOTEL_TWIN:HOTEL_SINGLE;
+  var lines=[{name:"結衣さん",text:(companion?
+      companion.name+"様とのツインでございますね。":"シングルでございますね。")+
+    "何泊いたしますか？　1泊"+fmtMoney(per)+"で、最大14泊（2週間）まで"+
+    "事前にお支払いいただけます。料金には朝食と大浴場が含まれます。"+
+    "あわせてデポジット"+fmtMoney(HOTEL_DEPOSIT)+"をお預かりし、"+
+    "チェックアウトの際に鍵と引き換えに全額お返しいたします。"+
+    (hotelPassActive()?"ホテル2泊無料券が適用中で、残り"+
+      prizePassState().hotelNights+"泊分が無料になります。":"")}];
+  var choices=[];
+  for(var n=1;n<=HOTEL_MAX_NIGHTS;n++){
+    (function(n){
+      var q=hotelQuote(companion,n);
+      choices.push({label:n+"泊 合計"+fmtMoney(q.total),
+        disabled:S.money<q.total,
+        action:function(){hotelCheckIn(companion,n)}});
+    })(n);
+  }
+  choices.push({label:"やめる",action:function(){hotelFrontDeskMenu()}});
+  showDialogue(lines,null,choices);
+}
+function hotelCheckIn(companion,nights){
+  nights=clamp(Math.floor(nights)||1,1,HOTEL_MAX_NIGHTS);
+  var q=hotelQuote(companion,nights);
+  if(S.money<q.total){
+    showDialogue([{name:"結衣さん",text:"申し訳ございません。"+nights+"泊ですと、"+
+      "宿泊費"+fmtMoney(q.roomCharge)+"とデポジット"+fmtMoney(q.deposit)+
+      "で合計"+fmtMoney(q.total)+"でございます。お手持ちが足りないようでございます。"}],
+      null,[{label:"泊数を選び直す",action:function(){hotelNightsMenu(companion)}},
+            {label:"やめる",action:null}]);
     return;
   }
   var free=HOTEL_ROOMS.filter(function(r){
     return HOTEL_GUEST_ROOMS.indexOf(r.no)<0;
   });
   var room=free[(S.dayCount*2+(companion?1:0))%free.length];
-  S.money-=price;
-  if(usePass)prizePassState().hotelNights--;
-  else recordTx(HOTEL_NAME+" 宿泊費（"+room.no+"号室）",-price);
-  S.hotelStay={room:room.no,day:S.dayCount,
+  S.money-=q.total;
+  if(q.freeNights>0)prizePassState().hotelNights-=q.freeNights;
+  if(q.roomCharge>0)recordTx(HOTEL_NAME+" 宿泊費（"+room.no+"号室・"+nights+"泊）",-q.roomCharge);
+  recordTx(HOTEL_NAME+" デポジット（"+room.no+"号室）",-q.deposit);
+  S.hotelStay={room:room.no,day:S.dayCount,nights:nights,
+    checkoutDay:S.dayCount+nights,deposit:q.deposit,
     companion:companion?companion.name:null,twin:!!companion,key:true};
   if(companion){
     companion.followUntil=absMin()+(1440-S.gameMin+10*60);
@@ -4225,55 +4722,79 @@ function hotelCheckIn(companion){
     addAffinity(companion,6);
   }
   sfx("quest");
-  toast(room.no+"号室にチェックインした（鍵を受け取った"+(usePass?"・ホテル無料券で0円":"")+"）","#e8a0d8");
+  toast(room.no+"号室に"+nights+"泊チェックインした（部屋の鍵を受け取った・持ち物に入れた）","#e8a0d8");
   showDialogue([
-    {name:"結衣さん",text:"ありがとうございます。"+room.no+"号室をご用意いたしました。"+
-      (usePass?"ホテル2泊無料券をご利用ですね。今回の宿泊は無料でございます（無料券の残りはあと"+
-        prizePassState().hotelNights+"泊分、"+prizePassUntilText(prizePassState().hotelUntil)+
-        "までにチェックイン分まで有効でございます）。":"")+
-      "こちらがお部屋の鍵でございます。ドアにお近づきいただきますと開錠いたします。"+
-      "大浴場は地下の男湯・女湯でございます。朝食はレストランで6時からでございます。チェックアウトは明日10時でございます。"},
+    {name:"結衣さん",text:"ありがとうございます。"+room.no+"号室を"+nights+
+      "泊ご用意いたしました。宿泊費"+fmtMoney(q.roomCharge)+
+      (q.freeNights>0?"（ホテル無料券で"+q.freeNights+"泊分無料）":"")+
+      "とデポジット"+fmtMoney(q.deposit)+"、合計"+fmtMoney(q.total)+
+      "を事前にお預かりいたしました。こちらがお部屋の鍵でございます"+
+      "（持ち物に入れておきました）。ドアにお近づきいただきますと開錠いたします。"+
+      "大浴場は地下の男湯・女湯でございます。朝食はレストランで毎朝6時からでございます。"+
+      "チェックアウトは"+(S.dayCount+nights)+"日目の10時でございますので、"+
+      "そのときに鍵をお持ちになって、またフロントまでお越しくださいませ。"+
+      "鍵のご返却とあわせて、デポジット"+fmtMoney(q.deposit)+"を全額お返しいたします。"},
     companion?{name:companion.name,text:"ホテルにお泊まり、楽しみ！　部屋、見に行こう。"}:
-      {name:"あなた",text:"（部屋のベッドで眠れる。工事中や旅行気分にぴったりだ）"}]);
+      {name:"あなた",text:"（部屋のベッドで眠れる。鍵は持ち物で確認できる）"}]);
   saveGame(false);updateHUD();
+}
+function hotelCheckOut(){
+  var stay=S.hotelStay;
+  if(!stay||!stay.room)return;
+  var dep=stay.deposit||0,roomNo=stay.room;
+  S.hotelStay=null;   /* 鍵は取り消され、持ち物からも消える */
+  if(dep>0){S.money+=dep;recordTx(HOTEL_NAME+" デポジット返却（"+roomNo+"号室）",dep)}
+  saveGame(false);updateHUD();
+  showDialogue([{name:"結衣さん",text:"鍵のご返却、ありがとうございます。"+
+    roomNo+"号室の鍵は取り消しいたしました。"+
+    (dep>0?"お預かりしておりましたデポジット"+fmtMoney(dep)+
+      "を全額お返しいたします。":"")+
+    "またのご利用を心よりお待ち申し上げております。"}]);
 }
 function hotelFrontDeskMenu(){
   var lines=[{name:"結衣さん",text:"いらっしゃいませ。一関ステーションホテルへようこそ。全12室、大浴場とレストランがございます。"}];
-  if(hotelStayValid()){
-    var room=hotelRoomByNo(S.hotelStay.room);
-    lines.push({name:"結衣さん",text:"お客様は"+S.hotelStay.room+"号室にご宿泊中でございます"+
-      (S.hotelStay.companion?"（"+S.hotelStay.companion+"様とツイン）":"")+
-      "。お部屋の鍵はお持ちですね。ドアにお近づきいただきますと開錠いたします。"+
-      "チェックアウトは明日10時、朝食と大浴場は料金に含まれております。"});
+  var stay=(S.hotelStay&&S.hotelStay.room)?S.hotelStay:null;
+  if(stay){
+    var cd=hotelCheckoutDay(stay);
+    if(hotelStayValid())
+      lines.push({name:"結衣さん",text:"お客様は"+stay.room+"号室に"+(stay.nights||1)+
+        "泊でご宿泊中でございます"+
+        (stay.companion?"（"+stay.companion+"様とツイン）":"")+
+        "。お部屋の鍵は持ち物に入っておりますね。"+
+        "チェックアウトは"+cd+"日目の10時でございます。そのときに鍵をお持ちになって、"+
+        "またフロントまでお越しくださいませ。デポジット"+
+        fmtMoney(stay.deposit||0)+"をお返しいたします。"+
+        "朝食と大浴場は料金に含まれております。"});
+    else
+      lines.push({name:"結衣さん",text:"お客様の"+stay.room+"号室は、チェックアウトの"+
+        cd+"日目10時を過ぎております。鍵はもう使えませんので、"+
+        "フロントでチェックアウトのお手続きをお願いいたします。"+
+        "鍵のご返却とあわせて、デポジット"+fmtMoney(stay.deposit||0)+
+        "をお返しいたします。"});
   }
   if(homeUnderConstruction())
     lines.push({name:"結衣さん",text:"ご自宅の改装工事中でいらっしゃいますね。完成は"+
       homeRenoState().untilDay+"日目と伺っております。それまでどうぞごゆっくりお過ごしくださいませ。"});
-  if(hotelPassActive())
+  if(!stay&&hotelPassActive())
     lines.push({name:"結衣さん",text:"ホテル2泊無料券が適用中でございます。"+
       prizePassUntilText(prizePassState().hotelUntil)+"までにチェックインいただければ、残り"+
       prizePassState().hotelNights+"泊分が無料でございます。"});
-  else if(prizePassState().hotelTickets>0)
+  else if(!stay&&prizePassState().hotelTickets>0)
     lines.push({name:"結衣さん",text:"ホテル2泊無料券をお持ちですね。こちらでお使いになる前に、"+
-      "ゲームセンターの景品カウンターでスタッフに伝えて引き換えてくださいませ。"+
+      "ゲームセンターのプリクラ台のそばにある無料券交換台で引き換えてくださいませ。"+
       "引き換えた時点から24時間以内にチェックインする宿泊が2泊分無料になります。"});
   var choices=[];
-  if(!hotelStayValid()){
-    choices.push({label:hotelPassActive()?
-        "シングルに泊まる（ホテル無料券で0円・残り"+prizePassState().hotelNights+"泊分・朝食・大浴場つき）":
-        "シングルに泊まる（1泊"+fmtMoney(HOTEL_SINGLE)+"・朝食・大浴場つき）",
-      action:function(){hotelCheckIn(null)}});
+  if(!stay){
+    choices.push({label:"シングルに泊まる（1泊"+fmtMoney(HOTEL_SINGLE)+"・朝食・大浴場つき）",
+      action:function(){hotelNightsMenu(null)}});
     hotelCompanionCandidates().forEach(function(n){
-      choices.push({label:hotelPassActive()?
-          "ツインに"+n.name+"と泊まる（ホテル無料券で0円・残り"+prizePassState().hotelNights+"泊分）":
-          "ツインに"+n.name+"と泊まる（1泊"+fmtMoney(HOTEL_TWIN)+"）",
-        action:function(){hotelCheckIn(n)}});
+      choices.push({label:"ツインに"+n.name+"と泊まる（1泊"+fmtMoney(HOTEL_TWIN)+"）",
+        action:function(){hotelNightsMenu(n)}});
     });
   }else{
-    choices.push({label:"チェックアウトする",action:function(){
-      S.hotelStay=null;saveGame(false);
-      showDialogue([{name:"結衣さん",text:"鍵のご返却、ありがとうございます。またのご利用を心よりお待ち申し上げております。"}]);
-    }});
+    choices.push({label:"チェックアウトする（鍵を返してデポジット"+
+      fmtMoney(stay.deposit||0)+"を受け取る）",
+      action:function(){hotelCheckOut()}});
   }
   choices.push({label:"やめる",action:null});
   showDialogue(lines,null,choices);
@@ -4300,6 +4821,7 @@ function hotelInteract(id){
       return;
     }
     if(fee){S.money-=fee;recordTx("ホテル大浴場（日帰り）",-fee)}
+    if(typeof bathDrip==="function"){bathDrip(0.07);setTimeout(function(){bathDrip(0.05)},260)}
     S.homeBathAt=absMin();recordBath();advanceGameTime(40);
     S.hp=clamp(S.hp+40,0,100);S.stamina=S.maxStamina;S.exhausted=false;changeCondition(7);
     if(S.health)S.health.rainMin*=0.3;
@@ -4482,6 +5004,7 @@ function updateBathGates(dt){
    2階は暗くて大人な雰囲気のブラックジャック専用フロア。
    各種ゲーム1回300円、景品は回復に使えるお菓子や飲み物。超低確率で無料券も当たる。何回でも遊べる。 */
 var arcadePoints=[];
+var exchangeScreenMat=null,exchangeLampMat=null,exchangeGlowState=null;
 function buildArcadeInterior(x,z){
   arcadePoints=[];
   var ax=x,az=z;
@@ -4570,6 +5093,31 @@ function buildArcadeInterior(x,z){
   box(1.5,2.2,1.1,mat(0xff8fb8,0.8),ax+6.9,1.1,az-4.6);
   addCollider(ax+6.9,az-4.6,1.5,1.1,2.2,0);
   signPlane("プリクラ",1.3,0.45,"#c1275a","#ffffff",ax+6.9,2.0,az-4.02,0);
+  /* 無料券交換台（プリクラと自販機の間・東壁沿い）。
+     無料券を持っているときだけ画面とランプが金色に光り、
+     持っていないときは灰色になる（refreshExchangeMachine） */
+  box(0.8,1.55,1.2,mat(0x6a4a34,0.75),ax+7.08,0.78,az-3.2);
+  box(0.86,0.1,1.28,mat(0xf2b03a,0.6),ax+7.08,1.6,az-3.2);
+  box(0.7,0.14,1.05,mat(0x333c46,0.8),ax+7.05,0.07,az-3.2);
+  exchangeScreenMat=new THREE.MeshStandardMaterial({color:0x565e66,
+    emissive:0x2c3238,emissiveIntensity:0.35,roughness:0.35});
+  box(0.06,0.58,0.88,exchangeScreenMat,ax+6.66,1.14,az-3.2,worldGroup,false);
+  exchangeLampMat=new THREE.MeshStandardMaterial({color:0x6b7680,
+    emissive:0x3a4148,emissiveIntensity:0.4,roughness:0.4});
+  box(0.06,0.09,0.95,exchangeLampMat,ax+6.66,1.5,az-3.2,worldGroup,false);
+  box(0.05,0.07,0.62,mat(0x1c2430,0.6),ax+6.66,0.74,az-3.2,worldGroup,false);
+  box(0.05,0.16,0.3,mat(0xffd23f,0.55),ax+6.66,0.52,az-3.42,worldGroup,false);
+  box(0.05,0.16,0.3,mat(0xff8fb8,0.55),ax+6.66,0.52,az-2.98,worldGroup,false);
+  addCollider(ax+7.08,az-3.2,0.85,1.25,1.65,0);
+  addCamBox(ax+7.08,az-3.2,0.85,1.25,0,1.65);
+  /* 壁の小さな表示 */
+  signPlane("無料券交換台",1.15,0.34,"#26313c","#ffd23f",ax+7.5,2.02,az-3.2,-Math.PI/2);
+  signPlane("無料券はここで交換",1.0,0.26,"#6a4a34","#ffe9a8",ax+7.5,1.78,az-3.2,-Math.PI/2);
+  /* 認識範囲は交換台の正面（西側）だけ。無料券が無いときは
+     nearestInteract 側で灰色・押せない表示にする */
+  arcadePoints.push({id:"exchange",x:ax+6.15,z:az-3.2,y:0,hw:0.55,
+    zMin:az-3.9,zMax:az-2.5,label:"無料券交換台で引き換える"});
+  exchangeGlowState=null;refreshExchangeMachine();
   box(0.8,1.5,0.55,mat(0x9aa4a8,0.5,0.5),ax+4.9,0.75,az-5.9);
   addCollider(ax+4.9,az-5.9,0.8,0.55,1.5,0);
   signPlane("両替",0.7,0.4,"#26313c","#ffffff",ax+4.9,1.32,az-5.6,0);
@@ -4587,7 +5135,9 @@ function buildArcadeInterior(x,z){
   /* 段の間隔を詰め、最下段の南（南壁との間）と最上段の北（吹き抜けの縁）に
      踊り場の余裕を持たせる（arcadeFloorYの斜面も同じ数値に合わせる） */
   for(var st=0;st<16;st++){
-    box(2.5,0.16,0.52,mat(0x241832,0.9),ax-6.2,0.12+st*0.2,az+5.5-st*0.44);
+    /* 段板だけ浮かせず床まで詰めた実体のある階段にする */
+    var stTop=0.2+st*0.2;
+    box(2.5,stTop,0.52,mat(0x241832,0.9),ax-6.2,stTop/2,az+5.5-st*0.44);
     box(2.5,0.035,0.05,stepGlow,ax-6.2,0.21+st*0.2,az+5.73-st*0.44,worldGroup,false);
   }
   /* 階段脇の仕切り。南端は大きく開けて階段への出入口にする
@@ -5062,8 +5612,9 @@ function arcadePay(gameName,fee){
    景品が出るプレイ（小当たり以上・ブラックジャックの勝ち／引き分け／
    サレンダー含む）ごとに、非常に低い確率で当たる。
    公共交通機関1日無料券 0.1%（1000回に1回）／ホテル2泊無料券 0.05%（2000回に1回）。
-   当たった券はそのままでは使えず、景品カウンターのスタッフに伝えて
-   引き換えた時点から24時間適用される。引き換えるまで期限はない。 */
+   当たった券はそのままでは使えず、プリクラ台のそばの無料券交換台
+   （または景品カウンターのスタッフ）で引き換えた時点から24時間
+   適用される。引き換えるまで期限はない。 */
 var PRIZE_TRANSIT_RATE=0.001,PRIZE_HOTEL_RATE=0.0005;
 function prizePassState(){
   if(!S.arcadePrizePass||typeof S.arcadePrizePass!=="object")
@@ -5088,17 +5639,38 @@ function prizePassRemainText(until){
   var r=Math.max(0,Math.ceil(until-absMin()));
   return Math.floor(r/60)+"時間"+(r%60)+"分";
 }
-/* スタッフに伝えて引き換える：その時点から24時間適用（適用中に重ねて
-   引き換えたら、期限が24時間延びて泊分も増えるので無駄にならない） */
-function redeemPrizeTicket(kind){
+/* 交換台の画面とランプ：無料券を持っているときだけ金色に光らせ、
+   持っていないときは灰色にする */
+function refreshExchangeMachine(){
+  if(!exchangeScreenMat&&!exchangeLampMat)return;
+  var has=false;
+  try{var pp0=prizePassState();has=(pp0.transitTickets+pp0.hotelTickets)>0}catch(e){}
+  if(exchangeGlowState===has)return;
+  exchangeGlowState=has;
+  if(exchangeScreenMat){
+    exchangeScreenMat.color.setHex(has?0xffe9a8:0x565e66);
+    exchangeScreenMat.emissive.setHex(has?0xffc93f:0x2c3238);
+    exchangeScreenMat.emissiveIntensity=has?1.15:0.35;
+  }
+  if(exchangeLampMat){
+    exchangeLampMat.color.setHex(has?0xffd23f:0x6b7680);
+    exchangeLampMat.emissive.setHex(has?0xffb400:0x3a4148);
+    exchangeLampMat.emissiveIntensity=has?1.5:0.4;
+  }
+}
+/* 交換台（またはスタッフ）で引き換える：その時点から24時間適用
+   （適用中に重ねて引き換えたら、期限が24時間延びて泊分も増えるので
+   無駄にならない） */
+function redeemPrizeTicket(kind,fromMachine){
   var p=prizePassState(),now=absMin();
   if(kind==="transit"){
     if(p.transitTickets<=0)return;
     p.transitTickets--;
     p.transitUntil=Math.max(p.transitUntil,now)+1440;
-    sfx("quest");saveGame(false);updateHUD();
-    showDialogue([{name:"店員・れおさん",text:
-      "公共交通機関1日無料券だね、引き換えたよ！\n"+
+    sfx("quest");saveGame(false);updateHUD();refreshExchangeMachine();
+    showDialogue([{name:fromMachine?"無料券交換台":"店員・れおさん",text:
+      (fromMachine?"公共交通機関1日無料券を引き換えました！\n":
+       "公共交通機関1日無料券だね、引き換えたよ！\n")+
       "今から24時間、"+prizePassUntilText(p.transitUntil)+"まで、電車（環状線）とバスの運賃が無料になるよ。"+
       "タクシーは対象外だから気をつけて。たくさん乗ってきてね！"}]);
   }else{
@@ -5106,14 +5678,97 @@ function redeemPrizeTicket(kind){
     p.hotelTickets--;
     p.hotelUntil=Math.max(p.hotelUntil,now)+1440;
     p.hotelNights+=2;
-    sfx("quest");saveGame(false);updateHUD();
-    showDialogue([{name:"店員・れおさん",text:
-      "ホテル2泊無料券だね、引き換えたよ！\n"+
+    sfx("quest");saveGame(false);updateHUD();refreshExchangeMachine();
+    showDialogue([{name:fromMachine?"無料券交換台":"店員・れおさん",text:
+      (fromMachine?"ホテル2泊無料券を引き換えました！\n":
+       "ホテル2泊無料券だね、引き換えたよ！\n")+
       "今から24時間、"+prizePassUntilText(p.hotelUntil)+"までに一関ステーションホテルへチェックインすれば、"+
       "2泊分が無料になるよ（シングルでもツインでも1泊分として使えるよ。今の残りは"+p.hotelNights+"泊分）。"+
       "期限を過ぎると残りの泊分は使えなくなるから、計画的に泊まってね！"}]);
   }
 }
+
+/* 超大当たり演出：無料券が出たときだけ、金色フラッシュ＋紙吹雪＋
+   大きな文字＋ファンファーレで数秒止める（タップ／キーでも閉じられる）。
+   1階のゲームでも2階のブラックジャックでも、arcadePrize 経由で共通。 */
+var jackpotTimer=null,jackpotShownAt=0;
+function jackpotFanfare(){
+  if(S.muted||typeof tone!=="function")return;
+  if(!audioCtx){try{initAudio()}catch(e){}}
+  if(!audioCtx)return;
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  var notes=[[523.25,0,0.17],[659.25,0.14,0.17],[783.99,0.28,0.17],
+    [1046.5,0.42,0.44],[783.99,0.9,0.15],[1046.5,1.05,0.72]];
+  notes.forEach(function(n){
+    tone(n[0],n[2],"triangle",0.11,n[1]);
+    tone(n[0]/2,n[2],"sawtooth",0.022,n[1]);
+    tone(n[0]*2,n[2]*0.8,"sine",0.028,n[1]);
+  });
+  [523.25,659.25,783.99].forEach(function(f){tone(f,0.85,"triangle",0.045,1.05)});
+  tone(1567.98,0.35,"sine",0.04,1.18);
+  tone(2093,0.5,"sine",0.035,1.34);
+}
+function hideJackpotFx(){
+  clearTimeout(jackpotTimer);jackpotTimer=null;
+  var el=$("jackpotFx");if(el)el.classList.remove("show");
+  var box=$("jackpotConfetti");if(box)box.innerHTML="";
+}
+function showJackpotFx(special){
+  var el=$("jackpotFx");if(!el)return;
+  $("jackpotTicket").textContent=special==="hotel"?
+    "ホテル2泊無料券":"公共交通機関1日無料券";
+  $("jackpotSub").textContent=special==="hotel"?
+    "プリクラ台のそばの無料券交換台で引き換えよう。引き換えた時点から24時間以内にチェックインで2泊分無料！":
+    "プリクラ台のそばの無料券交換台で引き換えよう。引き換えた時点から24時間、電車（環状線）とバスが無料！";
+  var box=$("jackpotConfetti");box.innerHTML="";
+  var colors=["#ffd23f","#ff9d00","#fff3b0","#ff5d73","#4fd2e8","#7ee787","#ffffff"];
+  for(var i=0;i<110;i++){
+    var piece=document.createElement("span");
+    piece.className="jackpotConfettiPiece";
+    var size=6+Math.random()*8;
+    piece.style.left=(Math.random()*100)+"%";
+    piece.style.width=size+"px";
+    piece.style.height=(size*(0.45+Math.random()*0.9))+"px";
+    piece.style.animationDelay=(Math.random()*0.75)+"s";
+    piece.style.animationDuration=(2.7+Math.random()*1.7)+"s";
+    piece.style.setProperty("--drift",((Math.random()*36-18).toFixed(1))+"vw");
+    piece.style.setProperty("--spin",((Math.random()*900-450).toFixed(0))+"deg");
+    if(i%6===0){
+      piece.textContent="★";
+      piece.style.background="transparent";
+      piece.style.color=colors[i%colors.length];
+      piece.style.fontSize=(14+Math.random()*14)+"px";
+      piece.style.lineHeight="1";
+      piece.style.textShadow="0 0 10px rgba(255,210,63,.95)";
+    }else{
+      piece.style.background=colors[i%colors.length];
+      piece.style.borderRadius=Math.random()<0.35?"50%":"2px";
+      piece.style.boxShadow="0 0 7px rgba(255,210,63,.55)";
+    }
+    box.appendChild(piece);
+  }
+  el.classList.remove("show");
+  void el.offsetWidth;   /* 連続で当たってもアニメーションを最初から */
+  el.classList.add("show");
+  jackpotShownAt=Date.now();
+  clearTimeout(jackpotTimer);
+  jackpotTimer=setTimeout(hideJackpotFx,4600);
+  jackpotFanfare();
+}
+(function(){
+  var el=$("jackpotFx");if(!el)return;
+  el.addEventListener("click",function(){
+    if(Date.now()-jackpotShownAt<700)return;
+    hideJackpotFx();
+  });
+  document.addEventListener("keydown",function(ev){
+    if(!el.classList.contains("show"))return;
+    if(ev.key==="Escape"||ev.key==="Enter"||ev.key===" "){
+      ev.preventDefault();ev.stopPropagation();
+      if(Date.now()-jackpotShownAt>=700)hideJackpotFx();
+    }
+  },true);
+})();
 function arcadePrize(tier){
   /* tier: 3=大当たり 2=当たり 1=小当たり 0=はずれ。
      景品は回復に使えるお菓子や飲み物（持ち物に入り、所持品から使える） */
@@ -5138,18 +5793,17 @@ function arcadePrize(tier){
     var p=prizePassState();
     if(special==="hotel")p.hotelTickets++;else p.transitTickets++;
     names.push(special==="hotel"?
-      "★ホテル2泊無料券（超レア！景品カウンターのスタッフに伝えて引き換え）":
-      "★公共交通機関1日無料券（超レア！景品カウンターのスタッフに伝えて引き換え）");
-    toast("★超レア景品が当たった！ "+
-      (special==="hotel"?"ホテル2泊無料券":"公共交通機関1日無料券")+
-      "／景品カウンターのスタッフに伝えて引き換えよう（引き換えた時点から24時間適用）","#ffd23f");
+      "★ホテル2泊無料券（超レア！プリクラ台のそばの無料券交換台で引き換え）":
+      "★公共交通機関1日無料券（超レア！プリクラ台のそばの無料券交換台で引き換え）");
     saveGame(false);   /* 超レアなので即セーブして失わないようにする */
+    refreshExchangeMachine();
+    showJackpotFx(special);   /* 超大当たり演出（金色・紙吹雪・ファンファーレ） */
   }
   if(tier>=3){
     S.hp=clamp(S.hp+35,0,100);
     S.stamina=clamp(S.stamina+45,0,S.maxStamina);changeCondition(3);
   }else if(tier===2){S.hp=clamp(S.hp+12,0,100)}
-  updateHUD();sfx(special||tier>=2?"quest":"pickup");
+  updateHUD();if(!special)sfx(tier>=2?"quest":"pickup");
   return names.join("と");
 }
 /* ---------- 1階のゲーム（実際に操作して遊べる） ----------
@@ -5212,7 +5866,7 @@ function arcadeInteract(id){
       "どれも実際に操作して遊べるよ。2階は暗くて大人な雰囲気のブラックジャック専用フロアだよ。\n"+
       "1階のゲームは1回300円で何回でも遊べるよ。景品は回復に使えるお菓子や飲み物だよ。"+
       "それと、ものすごく低い確率で「公共交通機関1日無料券」や「ホテル2泊無料券」が当たることもあるよ。"+
-      "当たったら私に伝えてね。引き換えた時点から24時間適用されるよ（引き換えるまでは期限なしで持っておけるから、使うタイミングに合わせてね）。\n"+
+      "当たったら、プリクラ台のそばにある無料券交換台で引き換えてね（私に伝えてくれてもいいよ）。引き換えた時点から24時間適用されるよ（引き換えるまでは期限なしで持っておけるから、使うタイミングに合わせてね）。\n"+
       "2階のブラックジャックは、常連さんも参加する住民の台と、ディーラーと1対1の台が選べるよ。賭け金100円〜1万円で何回でも遊べるけど、"+
       "長く遊びすぎると体調を崩すから気をつけてね。"}];
     if(pp.transitTickets>0||pp.hotelTickets>0)
@@ -5239,6 +5893,33 @@ function arcadeInteract(id){
       choices.push({label:"今は引き換えない",action:null});
       showDialogue(lines,null,choices);
     }else showDialogue(lines);
+    return;
+  }
+  if(id==="exchange"){
+    var ep=prizePassState();
+    var eLines=[{name:"無料券交換台",text:
+      "持っている無料券を選んでね。引き換えた時点から24時間適用されるよ"+
+      "（引き換えるまでは期限なし）。\n"+
+      "公共交通機関1日無料券："+ep.transitTickets+"枚／"+
+      "ホテル2泊無料券："+ep.hotelTickets+"枚"}];
+    if(transitPassActive()||hotelPassActive())
+      eLines.push({name:"無料券交換台",text:"今適用中なのは、"+
+        [transitPassActive()?"公共交通機関1日無料券（"+prizePassUntilText(ep.transitUntil)+
+           "まで・あと"+prizePassRemainText(ep.transitUntil)+"）":null,
+         hotelPassActive()?"ホテル2泊無料券（"+prizePassUntilText(ep.hotelUntil)+
+           "までにチェックインで残り"+ep.hotelNights+"泊分無料）":null]
+          .filter(Boolean).join("と")+"だよ。"});
+    /* 持っていない券のボタンは灰色で押せない */
+    showDialogue(eLines,null,[
+      {label:"🎫 公共交通機関1日無料券を引き換える（所持"+ep.transitTickets+
+         "枚・今から24時間・電車とバスが無料）",
+       disabled:ep.transitTickets<=0,
+       action:function(){redeemPrizeTicket("transit",true)}},
+      {label:"🏨 ホテル2泊無料券を引き換える（所持"+ep.hotelTickets+
+         "枚・今から24時間以内に2泊分無料）",
+       disabled:ep.hotelTickets<=0,
+       action:function(){redeemPrizeTicket("hotel",true)}},
+      {label:"やめる",action:null}]);
     return;
   }
   if(id==="blackjack"){openBlackjack("npc");return}
@@ -6027,6 +6708,10 @@ function bjHint(){
   return"合計が小さいのでヒットが基本。";
 }
 function bjRender(){
+  /* 対局中は台選択・賭け金コインを隠し、アクションボタンを常に見せる */
+  var _bp=$("bjPanel");
+  if(_bp)_bp.classList.toggle("bj-playing",
+    BJ.phase==="player"||BJ.phase==="insurance"||BJ.phase==="npc"||BJ.phase==="dealer");
   var e=econState();
   var _e=econState();
   $("bjSub").innerHTML="<b>"+bjModeLabel()+"</b>／賭け金100円〜1万円・<b>何回でも遊べる</b>／所持金 <b>"+
@@ -6101,8 +6786,8 @@ function bjRender(){
   });
   /* 台の選択（住民の台／ディーラーと1v1。配る前だけ変更できる） */
   var modeWrap=$("bjModeBtns");modeWrap.innerHTML="";
-  [["npc","住民とプレイする台（常連さんも参加）"],
-   ["solo","ディーラーと1v1の台"]].forEach(function(md){
+  [["npc","住民とプレイ（常連さん参加）"],
+   ["solo","ディーラーと1v1"]].forEach(function(md){
     var el=document.createElement("button");
     el.textContent=md[1];
     if(BJ.mode===md[0])el.className="main";
@@ -6862,33 +7547,49 @@ function buildTrack(){
   }
 }
 
-/* ホームの待合屋根と駅名標（ホーム上面 y=1.0。屋根は全駅共通で
-   ホーム面から約3.95mの高さに上げ、柱・駅名標・カメラ判定も合わせる） */
-function buildPlatformShelter(cx,len,name,cz,showName){
+/* ホームの待合屋根と駅名標（ホーム上面 y=1.0）。
+   これは駅施設であり、お店ではない。判定・表示・機能は駅として扱い、
+   店先の庇や営業時間の判定には入れない。
+   backDir は駅舎側（背後）の向き：+1=南側が背後、-1=北側が背後。
+   屋根は背後へ緩く下って軒樋へ流し、柱とベンチは背後側に置く。
+   線路側の縁には幕板を付け、屋根板には厚みを持たせる */
+function buildPlatformShelter(cx,len,name,cz,showName,backDir){
   cz=cz==null?-104:cz;
-  var roofM=mat(0x51606e,0.55,0.4);
-  box(len,0.22,4.6,roofM,cx,4.95,cz+0.4);
-  box(len,0.5,0.18,mat(0x2e5f7a,0.6),cx,4.62,cz+2.55);
-  addCamBox(cx,cz+0.4,len,4.6,4.72,5.18);
-  addCamBox(cx,cz+2.55,len,0.4,4.28,4.96);
+  var bd=backDir==null?1:backDir;
+  var roofM=mat(0x51606e,0.55,0.4),darkM=mat(0x333a41,0.6,0.4),
+      soffitM=mat(0xf6f3ea,0.8),fasciaM=mat(0x2e5f7a,0.6);
+  var roof=new THREE.Mesh(new THREE.BoxGeometry(len,0.2,4.8),
+    [darkM,darkM,roofM,soffitM,darkM,darkM]);
+  roof.position.set(cx,5.02,cz+bd*0.2);roof.rotation.x=bd*0.07;
+  roof.castShadow=true;roof.receiveShadow=true;worldGroup.add(roof);
+  /* 線路側の幕板と、背後側の軒樋 */
+  var fascia=box(len,0.5,0.18,fasciaM,cx,4.78,cz-bd*2.18);
+  fascia.rotation.x=bd*0.07;
+  var gutter=cyl(0.09,0.09,len,darkM,cx,4.68,cz+bd*2.66,worldGroup,10);
+  gutter.rotation.z=Math.PI/2;
+  addCamBox(cx,cz+bd*0.2,len,4.8,4.62,5.3);
+  addCamBox(cx,cz-bd*2.18,len,0.4,4.45,5.1);
   for(var x=cx-len/2+2;x<=cx+len/2-1;x+=8){
-    cyl(0.11,0.13,3.95,mat(0x5c686f,0.4,0.7),x,2.97,cz-1.6,worldGroup,8);
-    circles.push({x:x,z:cz-1.6,r:0.32});
-    addCamCyl(x,cz-1.6,0.22,1.0,4.95);
+    cyl(0.11,0.13,3.9,mat(0x5c686f,0.4,0.7),x,2.95,cz+bd*1.55,worldGroup,8);
+    /* 柱頭の腕木で屋根下面へつなぐ */
+    var arm=box(0.14,0.14,2.6,darkM,x,4.72,cz+bd*0.45);
+    arm.rotation.x=bd*0.07;
+    circles.push({x:x,z:cz+bd*1.55,r:0.32});
+    addCamCyl(x,cz+bd*1.55,0.22,1.0,4.95);
   }
   /* 駅名標は構内に1枚だけ（両面表示なのでどちらから見ても読める）。
      対向駅の下りホームでは出さず、上りホームの1枚に集約する */
   if(showName!==false){
-    signPlane(name,5.6,0.95,"#173f57","#ffffff",cx,3.65,cz+0.4,0);
-    addCamBox(cx,cz+0.4,7.5,0.35,2.92,4.38);
+    signPlane(name,5.6,0.95,"#173f57","#ffffff",cx,3.65,cz+bd*0.4,0);
+    addCamBox(cx,cz+bd*0.4,7.5,0.35,2.92,4.38);
   }
-  /* ホームのベンチ */
+  /* ホームのベンチ：背後側に置き、線路を向いて座れる向きにする */
   [-len/4,len/4].forEach(function(dx){
-    box(3.2,0.14,0.75,mat(0x8b6a48,0.9),cx+dx,1.48,cz-1.2);
-    box(3.2,0.65,0.12,mat(0x8b6a48,0.9),cx+dx,1.85,cz-1.55);
-    box(0.16,0.48,0.65,mat(0x4c565e,0.5,0.6),cx+dx-1.35,1.24,cz-1.2);
-    box(0.16,0.48,0.65,mat(0x4c565e,0.5,0.6),cx+dx+1.35,1.24,cz-1.2);
-    addCollider(cx+dx,cz-1.2,3.2,0.8,0.6);
+    box(3.2,0.14,0.75,mat(0x8b6a48,0.9),cx+dx,1.48,cz+bd*1.15);
+    box(3.2,0.65,0.12,mat(0x8b6a48,0.9),cx+dx,1.85,cz+bd*1.5);
+    box(0.16,0.48,0.65,mat(0x4c565e,0.5,0.6),cx+dx-1.35,1.24,cz+bd*1.15);
+    box(0.16,0.48,0.65,mat(0x4c565e,0.5,0.6),cx+dx+1.35,1.24,cz+bd*1.15);
+    addCollider(cx+dx,cz+bd*1.2,3.2,0.8,0.6);
   });
 }
 /* ホーム端の階段。edgeX=ホーム端のx、dir=+1で東へ下る／-1で西へ下る（5段・幅4） */
@@ -6911,7 +7612,7 @@ function buildPassingStationExtras(){
     box(len,1.0,4.6,conc,cx,0.5,cz);
     box(len,0.14,0.5,mat(0xf2d13c,0.8),cx,1.04,edgeZ);
     mapRects.push({x:cx,z:cz,w:len,d:4.6,color:"#b9c4ca"});
-    buildPlatformShelter(shelterCx,shelterLen,name,cz,false);
+    buildPlatformShelter(shelterCx,shelterLen,name,cz,false,-1); /* 対向ホームは北側が背後 */
   }
   /* 一関駅・北ホーム（下り）。南向きに線路を見る */
   loopPlatform(-46,-119.2,72,-116.9,-44,32,place.station,0);
@@ -6998,6 +7699,79 @@ function buildPassingStationExtras(){
       mapRects.push({x:(b.stairLowX+b.stairHighX)/2,z:zc,w:Math.abs(run)+1,d:3.2,color:"#b9c4ca"});
     });
   });
+}
+/* ---- 一関駅のフェンス ----
+   駅構内・ホームまわりを金網フェンスで囲い、ホームからは駅舎北口
+   （構内）を通らないと外へ出られない形にする。対向（下り）ホームも
+   同じ囲いの中にあり、外へは跨線橋→上りホーム→駅構内の順にしか
+   出られない。線路が横切る東西の端は電車が通る部分だけ金網を空けて
+   「線路内立入禁止」の看板を付け、当たり判定は線路部分も含めて通す
+   （線路を歩いて出ることもできない。電車自体は判定に当たらないので
+   線路は塞がない）。跨線橋デッキ（y=5.5）に近い東端と、北側・南側の
+   東寄りは、橋の上から飛び降りてフェンスを越えられないよう判定だけ
+   高くする */
+function buildIchinosekiStationFence(){
+  var postM=mat(0x5c686f,0.45,0.7);
+  function meshTex(len){
+    return canvasTex(128,128,function(x,w,h){
+      x.clearRect(0,0,w,h);
+      x.strokeStyle="rgba(190,200,205,0.95)";x.lineWidth=5;
+      for(var i=-2;i<6;i++){
+        x.beginPath();x.moveTo(i*32-32,h+8);x.lineTo(i*32+32,-8);x.stroke();
+        x.beginPath();x.moveTo(i*32-32,-8);x.lineTo(i*32+32,h+8);x.stroke();
+      }
+    },Math.max(1,Math.round(len*1.4)),3);
+  }
+  function fenceRun(x1,z1,x2,z2,gaps,colH){
+    var horiz=z1===z2,len=Math.abs(horiz?x2-x1:z2-z1);
+    var cx=(x1+x2)/2,cz=(z1+z2)/2;
+    addCollider(cx,cz,horiz?len:0.18,horiz?0.18:len,colH||2.7,0);
+    mapRects.push({x:cx,z:cz,w:horiz?len:0.5,d:horiz?0.5:len,color:"#8a949c"});
+    var cuts=[[0,len]];
+    (gaps||[]).forEach(function(g){
+      var next=[];
+      cuts.forEach(function(c){
+        if(g[1]<=c[0]||g[0]>=c[1]){next.push(c);return}
+        if(g[0]>c[0])next.push([c[0],g[0]]);
+        if(g[1]<c[1])next.push([g[1],c[1]]);
+      });
+      cuts=next;
+    });
+    cuts.forEach(function(c){
+      var segLen=c[1]-c[0];if(segLen<0.2)return;
+      var mid=(c[0]+c[1])/2;
+      var mx=horiz?x1+Math.sign(x2-x1)*mid:x1;
+      var mz=horiz?z1:z1+Math.sign(z2-z1)*mid;
+      var panel=new THREE.Mesh(new THREE.PlaneGeometry(segLen,2.45),
+        new THREE.MeshStandardMaterial({map:meshTex(segLen),transparent:true,
+          alphaTest:0.3,side:THREE.DoubleSide,roughness:0.5,metalness:0.6}));
+      panel.position.set(mx,1.42,mz);
+      if(!horiz)panel.rotation.y=Math.PI/2;
+      panel.castShadow=false;panel.receiveShadow=true;worldGroup.add(panel);
+      [2.68,0.22].forEach(function(ry){
+        if(horiz)box(segLen,0.09,0.09,postM,mx,ry,mz);
+        else box(0.09,0.09,segLen,postM,mx,ry,mz);
+      });
+      addCamBox(mx,mz,horiz?segLen:0.3,horiz?0.3:segLen,0,2.7);
+      var nPost=Math.max(2,Math.round(segLen/3.1)+1);
+      for(var i=0;i<nPost;i++){
+        var t=c[0]+segLen*i/(nPost-1);
+        var px=horiz?x1+Math.sign(x2-x1)*t:x1;
+        var pz=horiz?z1:z1+Math.sign(z2-z1)*t;
+        cyl(0.06,0.07,2.75,postM,px,1.37,pz,worldGroup,8);
+      }
+    });
+  }
+  fenceRun(-83,-122.3,-26,-122.3);                  /* 北側・西（下りホームの裏） */
+  fenceRun(-26,-122.3,-8.6,-122.3,null,7);          /* 北側・東（跨線橋から飛び越えられない判定） */
+  fenceRun(-83,-100.7,-49,-100.7);                  /* 南側・西（病院の裏から駅舎まで） */
+  fenceRun(-19,-100.7,-8.6,-100.7,null,7);          /* 南側・東（駅舎から交番の裏まで。跨線橋から飛び越えられない判定） */
+  fenceRun(-83,-122.3,-83,-100.7,[[6.1,15.3]]);     /* 西端（線路2本の開口。金網は空けて電車を通す） */
+  fenceRun(-8.6,-122.3,-8.6,-100.7,[[5.6,15.3]],7); /* 東端（線路2本の開口。跨線橋から飛び越えられない判定） */
+  signPlane("線路内立入禁止",2.6,0.65,"#c1272d","#ffffff",-8.78,1.75,-105.9,-Math.PI/2);
+  signPlane("線路内立入禁止",2.6,0.65,"#c1272d","#ffffff",-82.82,1.75,-105.9,Math.PI/2);
+  /* 下りホームからは直接外へ出られないので、出口の行き方を階段の手前に出す */
+  signPlane("出口は跨線橋から駅構内へ",5.2,0.75,"#173f57","#ffffff",-23,1.9,-122.12,0);
 }
 /* ---- 図書館（本を借りて読める。延滞料金あり） ---- */
 var LIBRARY_COUNTER={x:26,z:-91.2};
@@ -7198,11 +7972,5932 @@ function buildMunicipalParking(){
   mapRects.push({x:px,z:pz,w:24,d:17,color:"#9fb4c0"});
   landmarks.push({name:"市営駐車場",x:-9,z:pz,type:"parking",color:"#4a90d9"});
 }
+/* グラフィック試作の本体：一関駅前の一区画だけに素材と形状を重ねる。
+   判定（collider/circle/camBlocker）は一切付けない見た目だけの追加で、
+   OFFにすればグループごと隠れて改善前の状態に戻る */
+function buildGfxTrial(){
+  var g=new THREE.Group();worldGroup.add(g);GFX_TRIAL.group=g;
+  function tbox(w,h,d,material,x,y,z,ry,cast){
+    var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+    m.position.set(x,y,z);if(ry)m.rotation.y=ry;
+    m.castShadow=cast!==false;m.receiveShadow=true;g.add(m);return m;
+  }
+  function tplane(w,d,material,x,y,z,order){
+    var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),material);
+    m.rotation.x=-Math.PI/2;m.position.set(x,y,z);
+    m.receiveShadow=true;if(order!=null)m.renderOrder=order;g.add(m);return m;
+  }
+  function inst(geo,material,list,cast){
+    var m=new THREE.InstancedMesh(geo,material,list.length);
+    var dm=new THREE.Object3D();
+    list.forEach(function(t,i){
+      dm.position.set(t[0],t[1],t[2]);
+      dm.rotation.set(t[3]||0,t[4]||0,t[5]||0);
+      dm.scale.set(t[6]==null?1:t[6],t[7]==null?1:t[7],t[8]==null?1:t[8]);
+      dm.updateMatrix();m.setMatrixAt(i,dm.matrix);
+    });
+    m.castShadow=cast!==false;m.receiveShadow=true;g.add(m);return m;
+  }
+  function groundMat(tex,w,d,scale,rough,off){
+    return new THREE.MeshStandardMaterial({map:groundTex(tex,w,d,scale),
+      roughness:rough,polygonOffset:true,
+      polygonOffsetFactor:off,polygonOffsetUnits:off});
+  }
+  /* ---- 試作専用テクスチャ（小さい繰り返しを共有し、容量を抑える） ---- */
+  var asphalt2=canvasTex(512,512,function(x,w,h){
+    /* 経年で少し白けた灰色。元の濃いアスファルトとの違いが分かる明るさにし、
+       大きな色むら（舗装の継ぎ目や日当たりの差）と骨材の粒で質感を出す。
+       補修跡は繰り返し模様にならないよう、後段で個別の面として置く */
+    x.fillStyle="#42474e";x.fillRect(0,0,w,h);
+    noiseOver(x,w,h,60,["#4a5058","#3a3f46","#51575f","#363b42"],40,130,0.30);
+    noiseOver(x,w,h,700,["#3b4047","#4d535b","#33383f"],5,22,0.45);
+    for(var i=0;i<5000;i++){x.globalAlpha=0.25+Math.random()*0.6;
+      x.fillStyle=["#646a72","#262a2f","#7d838b","#50565e"][i%4];
+      x.fillRect(Math.random()*w,Math.random()*h,1.7,1.7)}
+    x.globalAlpha=1;
+    x.strokeStyle="rgba(18,20,23,.42)";x.lineWidth=1.4;
+    for(var c=0;c<6;c++){x.beginPath();var px=Math.random()*w,py=Math.random()*h;
+      x.moveTo(px,py);
+      for(var k=0;k<5;k++){px+=(Math.random()-0.5)*52;py+=16+Math.random()*30;
+        x.lineTo(px,py)}x.stroke()}
+    noiseOver(x,w,h,16,["rgba(20,22,25,.45)"],8,26,0.30); /* 油染み */
+  },1,1);
+  /* 補修跡（新しい舗装）：タール目地で囲まれた濃い面。場所ごとに
+     大きさと向きを変えて置くので、同じ形の繰り返しにはならない */
+  var patchTex=canvasTex(256,160,function(x,w,h){
+    x.fillStyle="#2e3237";x.fillRect(0,0,w,h);
+    noiseOver(x,w,h,160,["#34393f","#282c31","#3a3f46"],4,18,0.5);
+    for(var i=0;i<2600;i++){x.globalAlpha=0.25+Math.random()*0.55;
+      x.fillStyle=["#565c63","#1e2226","#6a7076"][i%3];
+      x.fillRect(Math.random()*w,Math.random()*h,1.6,1.6)}
+    x.globalAlpha=1;
+    x.strokeStyle="rgba(12,13,15,.88)";x.lineWidth=9;
+    x.strokeRect(4.5,4.5,w-9,h-9);
+    x.strokeStyle="rgba(120,126,132,.28)";x.lineWidth=2;
+    x.strokeRect(11,11,w-22,h-22);
+  });
+  var paving2=canvasTex(512,512,function(x,w,h){
+    x.fillStyle="#8f8a7e";x.fillRect(0,0,w,h);
+    for(var ty=0;ty<4;ty++)for(var tx=0;tx<4;tx++){
+      var tone=["#bdb7aa","#b3ada0","#c4beb1","#aca698"][(tx+ty*2)%4];
+      x.fillStyle=tone;x.fillRect(tx*128+3,ty*128+3,122,122);
+      x.fillStyle="rgba(255,255,255,.22)";x.fillRect(tx*128+3,ty*128+3,122,4);
+      x.fillRect(tx*128+3,ty*128+3,4,122);
+      x.fillStyle="rgba(60,56,48,.28)";x.fillRect(tx*128+3,ty*128+121,122,4);
+      x.fillRect(tx*128+121,ty*128+3,4,122);
+    }
+    noiseOver(x,w,h,1100,["#9d978a","#cdc7ba","#8f897c"],1,5,0.5);
+    for(var i=0;i<2600;i++){x.globalAlpha=0.2+Math.random()*0.45;
+      x.fillStyle=i%2?"#7e786c":"#d8d2c4";
+      x.fillRect(Math.random()*w,Math.random()*h,1.5,1.5)}
+    x.globalAlpha=1;
+  },1,1);
+  var tactile=canvasTex(256,64,function(x,w,h){
+    x.fillStyle="#d8b13c";x.fillRect(0,0,w,h);
+    noiseOver(x,w,h,160,["#cda824","#eed04a"],2,7,0.4);
+    for(var cx=0;cx<4;cx++)for(var cy=0;cy<2;cy++){
+      var px=32+cx*64,py=16+cy*32;
+      x.fillStyle="rgba(120,90,10,.55)";
+      x.beginPath();x.arc(px+2,py+3,10,0,7);x.fill();
+      x.fillStyle="#e6c44e";x.beginPath();x.arc(px,py,10,0,7);x.fill();
+      x.fillStyle="rgba(255,246,200,.8)";
+      x.beginPath();x.arc(px-3,py-3,4,0,7);x.fill();
+    }
+  },40,1);
+  var gravel2=canvasTex(512,512,function(x,w,h){
+    x.fillStyle="#5d5a54";x.fillRect(0,0,w,h);
+    for(var i=0;i<2600;i++){
+      var px=Math.random()*w,py=Math.random()*h,r=3+Math.random()*7;
+      x.globalAlpha=0.6+Math.random()*0.4;
+      x.fillStyle=["#8f8c84","#6a675f","#a09d94","#57544d","#b0aa9e","#7a7264"][i%6];
+      x.beginPath();x.moveTo(px-r,py+r*0.55);x.lineTo(px-r*0.35,py-r);
+      x.lineTo(px+r*0.8,py-r*0.45);x.lineTo(px+r,py+r*0.4);
+      x.lineTo(px+r*0.3,py+r);x.closePath();x.fill();
+      x.fillStyle="rgba(255,255,255,.14)";
+      x.beginPath();x.moveTo(px-r*0.35,py-r);x.lineTo(px+r*0.8,py-r*0.45);
+      x.lineTo(px,py);x.closePath();x.fill();
+    }
+    x.globalAlpha=1;
+    /* 路肩の端だけ草の気配（u方向の両端） */
+    for(var j=0;j<420;j++){
+      var ex=j%2?Math.random()*26:w-Math.random()*26;
+      x.strokeStyle="rgba(86,122,54,.75)";x.lineWidth=1.8;
+      var ey=Math.random()*h;
+      x.beginPath();x.moveTo(ex,ey);x.lineTo(ex+(Math.random()-0.5)*6,ey-5-Math.random()*6);
+      x.stroke();
+    }
+  },1,1);
+  var sleeperTex=canvasTex(256,128,function(x,w,h){
+    x.fillStyle="#a9a49a";x.fillRect(0,0,w,h);
+    noiseOver(x,w,h,500,["#98938a","#bab4a8","#8b867c"],2,8,0.5);
+    x.fillStyle="rgba(70,66,60,.35)";x.fillRect(0,0,w,5);x.fillRect(0,h-5,w,5);
+    x.fillStyle="rgba(52,48,44,.30)";
+    x.fillRect(w*0.16,10,34,h-20);x.fillRect(w*0.76,10,34,h-20); /* レール下の汚れ */
+  },1,1);
+  var curbTex=canvasTex(256,64,function(x,w,h){
+    x.fillStyle="#a8a296";x.fillRect(0,0,w,h);
+    noiseOver(x,w,h,420,["#989284","#bab4a6","#8a8478"],1,5,0.5);
+    x.fillStyle="rgba(255,255,255,.25)";x.fillRect(0,0,w,4);
+    x.fillStyle="rgba(60,56,48,.6)";x.fillRect(0,0,3,h);x.fillRect(w/2,0,3,h);
+    x.fillStyle="rgba(52,50,44,.35)";x.fillRect(0,h-9,w,9);
+  },26,1);
+  var plinthTex=canvasTex(256,128,function(x,w,h){
+    x.fillStyle="#55524c";x.fillRect(0,0,w,h);
+    for(var bx=0;bx<4;bx++){
+      x.fillStyle=["#5d5a53","#4f4c46","#625f57","#54514b"][bx];
+      x.fillRect(bx*64+2,2,60,h-4);
+      x.fillStyle="rgba(255,255,255,.14)";x.fillRect(bx*64+2,2,60,4);
+    }
+    noiseOver(x,w,h,600,["#6a675f","#403e39","#7a766c"],1,4,0.5);
+  },8,1);
+  var roofTex=canvasTex(512,512,function(x,w,h){
+    x.fillStyle="#4a4d4a";x.fillRect(0,0,w,h);
+    noiseOver(x,w,h,900,["#3f423f","#585c56","#353835"],3,12,0.5);
+    for(var i=0;i<5200;i++){x.globalAlpha=0.25+Math.random()*0.5;
+      x.fillStyle=["#6a6e66","#2e312e","#7d8078"][i%3];
+      x.fillRect(Math.random()*w,Math.random()*h,1.6,1.6)}
+    x.globalAlpha=1;
+    for(var sy=0;sy<=h;sy+=86){
+      x.fillStyle="rgba(20,22,20,.55)";x.fillRect(0,sy,w,4);
+      x.fillStyle="rgba(255,255,255,.10)";x.fillRect(0,sy+4,w,2);
+    }
+  },1,1);
+  var platSideTex=canvasTex(512,128,function(x,w,h){
+    x.fillStyle="#a39d90";x.fillRect(0,0,w,h);
+    noiseOver(x,w,h,700,["#948e80","#b2ac9e","#878173"],2,8,0.5);
+    x.strokeStyle="rgba(84,80,70,.55)";x.lineWidth=2.4;
+    for(var vx=0;vx<=w;vx+=128){x.beginPath();x.moveTo(vx,0);x.lineTo(vx,h);x.stroke()}
+    x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke();
+    for(var s=0;s<26;s++){ /* 上端からの雨だれ */
+      var sx=Math.random()*w;
+      var gr=x.createLinearGradient(0,0,0,h*0.8);
+      gr.addColorStop(0,"rgba(66,62,54,.34)");gr.addColorStop(1,"rgba(66,62,54,0)");
+      x.fillStyle=gr;x.fillRect(sx,0,3+Math.random()*5,h*0.8);
+    }
+    x.fillStyle="rgba(48,46,40,.4)";x.fillRect(0,h-14,w,14);
+  },13,1);
+  var wornTex=canvasTex(256,64,function(x,w,h){
+    x.fillStyle="#e3dfd2";x.fillRect(0,0,w,h);
+    for(var i=0;i<320;i++){ /* タイヤの擦れと、剥げてアスファルトが覗く粒 */
+      x.globalAlpha=0.14+Math.random()*0.42;
+      x.fillStyle=["#83868a","#555a60","#c2bdae","#3c4147"][i%4];
+      x.fillRect(Math.random()*w,Math.random()*h,10+Math.random()*52,1.6);
+    }
+    for(var j=0;j<500;j++){x.globalAlpha=0.2+Math.random()*0.45;
+      x.fillStyle=j%2?"#4a4f55":"#f2eee2";
+      x.fillRect(Math.random()*w,Math.random()*h,1.7,1.7)}
+    x.globalAlpha=1;
+  },16,1);
+  var manholeTex=canvasTex(128,128,function(x,w,h){
+    x.clearRect(0,0,w,h);
+    x.fillStyle="#3c4046";x.beginPath();x.arc(64,64,60,0,7);x.fill();
+    x.strokeStyle="#565c63";x.lineWidth=5;
+    x.beginPath();x.arc(64,64,52,0,7);x.stroke();
+    x.beginPath();x.arc(64,64,34,0,7);x.stroke();
+    x.fillStyle="#4a4f56";
+    for(var i=0;i<12;i++){var a=i/12*Math.PI*2;
+      x.beginPath();x.arc(64+Math.cos(a)*43,64+Math.sin(a)*43,4.5,0,7);x.fill()}
+    noiseOver(x,w,h,200,["#2e3238","#646a72"],1,4,0.5);
+  });
+  var aoTex=canvasTex(128,128,function(x,w,h){
+    var gr=x.createLinearGradient(0,0,0,h);
+    gr.addColorStop(0,"rgba(18,22,26,.38)");
+    gr.addColorStop(0.55,"rgba(18,22,26,.18)");
+    gr.addColorStop(1,"rgba(18,22,26,0)");
+    x.fillStyle=gr;x.fillRect(0,0,w,h);
+  });
+  /* ---- 共通マテリアル ---- */
+  var glassM=new THREE.MeshStandardMaterial({color:0x33485c,roughness:0.12,
+    metalness:0.9,envMapIntensity:1.25});
+  var aluM=mat(0xb8bcc0,0.35,0.8);
+  var sillM=mat(0xd8d2c4,0.9);
+  var pilasterM=mat(0xd6cdb8,0.88);
+  var plinthM=new THREE.MeshStandardMaterial({map:plinthTex,roughness:0.92});
+  var curbM=new THREE.MeshStandardMaterial({map:curbTex,roughness:0.95});
+  var wornM=new THREE.MeshStandardMaterial({map:wornTex,roughness:0.9,
+    polygonOffset:true,polygonOffsetFactor:-7,polygonOffsetUnits:-7});
+  var tactileM=new THREE.MeshStandardMaterial({map:tactile,roughness:0.85,
+    polygonOffset:true,polygonOffsetFactor:-7,polygonOffsetUnits:-7});
+  var aoM=new THREE.MeshBasicMaterial({map:aoTex,transparent:true,depthWrite:false,
+    polygonOffset:true,polygonOffsetFactor:-7,polygonOffsetUnits:-7});
+  var flatGeo=new THREE.PlaneGeometry(1,1);flatGeo.rotateX(-Math.PI/2);
+  /* ---- 建物：窓枠・水切り・ガラス・巾木・帯の見切り ---- */
+  var glassList=[],lintelList=[],sillList=[],jambList=[],pilasterList=[];
+  function trialWindows(bx,bz,w,d,h,cols,rows,band,kind,skipSouthCenter){
+    var top=band?74:44;
+    var groundH=(kind==="station"||kind==="hotel"||kind==="hospital")?134:86;
+    var areaH=512-top-groundH,cellH=areaH/rows;
+    var wh0=Math.min(cellH-26,118);
+    var sideCols=Math.max(2,Math.round(cols*d/w));
+    var faces=[
+      {len:w,cols:cols,ry:0,dir:"S"},{len:w,cols:cols,ry:Math.PI,dir:"N"},
+      {len:d,cols:sideCols,ry:Math.PI/2,dir:"E"},
+      {len:d,cols:sideCols,ry:-Math.PI/2,dir:"W"}];
+    faces.forEach(function(f){
+      var cellW=(512-68)/f.cols;
+      var ww0=Math.min(cellW-(kind==="station"?10:22),kind==="station"?120:96);
+      for(var r=0;r<rows;r++)for(var c=0;c<f.cols;c++){
+        if(skipSouthCenter&&f.dir==="S"&&c===Math.floor(f.cols/2))continue;
+        var plan=trialWindowPlan(kind,f.cols,rows,c,r);
+        if(!plan)continue;
+        var ww=ww0*plan.w,wh=wh0*plan.h;
+        var winW=ww/512*f.len,winH=wh/512*h;
+        var wx=34+c*cellW+(cellW-ww)/2,
+          wy=top+r*cellH+(cellH-wh)/2+plan.dy;
+        var s=-f.len/2+(wx+ww/2)/512*f.len;
+        var yTop=h*(1-wy/512),yC=yTop-winH/2;
+        var px,pz;
+        if(f.dir==="S"){px=bx+s;pz=bz+d/2+0.035}
+        else if(f.dir==="N"){px=bx+s;pz=bz-d/2-0.035}
+        else if(f.dir==="E"){px=bx+w/2+0.035;pz=bz+s}
+        else{px=bx-w/2-0.035;pz=bz+s}
+        glassList.push([px,yC,pz,0,f.ry,0,winW,winH,1]);
+        /* まぐさ（上枠）と水切り（下枠）。壁面から少し出して影を作る */
+        var out=0.055;
+        var lx=f.dir==="E"?px+out:f.dir==="W"?px-out:px;
+        var lz=f.dir==="S"?pz+out:f.dir==="N"?pz-out:pz;
+        lintelList.push([lx,yTop+0.035,lz,0,f.ry,0,winW+0.12,0.07,0.08]);
+        sillList.push([lx,yTop-winH-0.035,lz,0,f.ry,0,winW+0.16,0.07,0.11]);
+        [-1,1].forEach(function(sd){
+          var jx=f.dir==="S"||f.dir==="N"?px+sd*(winW/2+0.03):lx;
+          var jz=f.dir==="E"||f.dir==="W"?pz+sd*(winW/2+0.03):lz;
+          jambList.push([jx,yC,jz,0,f.ry,0,0.06,winH+0.08,0.08]);
+        });
+      }
+    });
+  }
+  function trialPlinth(bx,bz,w,d,gapSouth,gapNorth){
+    function run(len,cx,cz,ry,gap){
+      if(!gap){tbox(len,0.42,0.07,plinthM,cx,0.26,cz,ry);return}
+      var seg=(len-gap)/2,off=gap/2+seg/2;
+      if(ry){tbox(0.07,0.42,seg,plinthM,cx,0.26,cz-off);
+        tbox(0.07,0.42,seg,plinthM,cx,0.26,cz+off)}
+      else{tbox(seg,0.42,0.07,plinthM,cx-off,0.26,cz);
+        tbox(seg,0.42,0.07,plinthM,cx+off,0.26,cz)}
+    }
+    run(w+0.14,bx,bz+d/2+0.035,0,gapSouth);
+    run(w+0.14,bx,bz-d/2-0.035,0,gapNorth);
+    run(d+0.14,bx+w/2+0.035,bz,1,0);
+    run(d+0.14,bx-w/2-0.035,bz,1,0);
+  }
+  /* 駅舎（-34,-94, 30x12, h6.4） */
+  trialWindows(-34,-94,30,12,6.4,7,2,"#2e5f7a","station",false);
+  trialPlinth(-34,-94,30,12,4.0,5.0);
+  /* 柱型（ピラスター）：窓の列の境目に縦の凹凸を作る。入口前は空ける */
+  (function(){
+    var cellW=(512-68)/7;
+    for(var c=0;c<=7;c++){
+      var s=-15+(34+c*cellW)/512*30;
+      if(Math.abs(s)>=2.3)
+        pilasterList.push([-34+s,3.1,-87.93,0,0,0,0.3,5.25,0.09]);
+      if(Math.abs(s)>=2.8)
+        pilasterList.push([-34+s,3.1,-100.07,0,0,0,0.3,5.25,0.09]);
+    }
+  })();
+  /* 帯の下の見切り金物・入口まぐさ */
+  tbox(30.1,0.09,0.09,aluM,-34,5.72,-87.95,0,false);
+  tbox(30.1,0.09,0.09,aluM,-34,5.72,-100.05,0,false);
+  tbox(4.7,0.34,0.16,mat(0x2e5f7a,0.55,0.35),-34,2.72,-87.92);
+  /* 屋上：防水シートの面とパラペットの笠木 */
+  tplane(29.6,11.6,groundMat(roofTex,29.6,11.6,6,0.96,-2),-34,6.76,-94,1);
+  tbox(30.9,0.09,0.42,sillM,-34,7.19,-87.8);
+  tbox(30.9,0.09,0.42,sillM,-34,7.19,-100.2);
+  tbox(0.42,0.09,12.9,sillM,-18.8,7.19,-94);
+  tbox(0.42,0.09,12.9,sillM,-49.2,7.19,-94);
+  /* 駅前ひさし：鼻先の幕板と天井照明（夜に光る） */
+  tbox(34,0.44,0.1,mat(0x2e5f7a,0.5,0.4),-34,4.2,-81.7);
+  var canopyLightM=new THREE.MeshStandardMaterial({color:0xfff6da,
+    emissive:0xffeec0,emissiveIntensity:0.05,roughness:0.4});
+  (anim.signMats=anim.signMats||[]).push(canopyLightM);
+  var canopyLights=[];
+  for(var cli=0;cli<8;cli++)canopyLights.push([-48.75+cli*4.2,4.0,-84.5,0,0,0,2.6,0.05,1.1]);
+  inst(new THREE.BoxGeometry(1,1,1),canopyLightM,canopyLights,false);
+  /* 交番（-13,-92, 9x8, h4.2） */
+  trialWindows(-13,-92,9,8,4.2,3,1,"#274b73","police",true);
+  trialPlinth(-13,-92,9,8,2.1,0);
+  tbox(9.1,0.09,0.09,aluM,-13,3.76,-87.95,0,false);
+  tbox(9.1,0.09,0.09,aluM,-13,3.76,-96.05,0,false);
+  /* 交番の屋根まわり：棟包み・軒先の破風と雨樋 */
+  tbox(0.34,0.16,9.2,mat(0x2e3c4c,0.55,0.4),-13,6.92,-92);
+  [-1,1].forEach(function(sd){
+    tbox(0.08,0.24,9.1,mat(0xe8e2d4,0.85),-13+sd*5.02,4.12,-92);
+    var gutter=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,9.1,10,1,true),
+      mat(0x6a747c,0.45,0.7));
+    gutter.rotation.x=Math.PI/2;
+    gutter.position.set(-13+sd*5.14,4.02,-92);
+    gutter.castShadow=true;g.add(gutter);
+  });
+  inst(new THREE.PlaneGeometry(1,1),glassM,glassList,false);
+  inst(new THREE.BoxGeometry(1,1,1),aluM,lintelList,false);
+  inst(new THREE.BoxGeometry(1,1,1),sillM,sillList,false);
+  inst(new THREE.BoxGeometry(1,1,1),aluM,jambList,false);
+  inst(new THREE.BoxGeometry(1,1,1),pilasterM,pilasterList,true);
+  /* ---- 道路・歩道（駅前通りとロータリー、x -60〜-8） ---- */
+  tplane(52,9,groundMat(asphalt2,52,9,6,0.94,-5.5),-34,0.187,-78,5);
+  tplane(52,7.6,groundMat(asphalt2,52,7.6,6,0.94,-5.5),-34,0.187,-69.7,5);
+  /* 補修跡とタールの目地（横断歩道・バス帯・タクシー帯を避けて数か所だけ） */
+  var patchMesh=inst(flatGeo,new THREE.MeshStandardMaterial({map:patchTex,
+    roughness:0.9,polygonOffset:true,polygonOffsetFactor:-5.8,
+    polygonOffsetUnits:-5.8}),[
+    [-52,0.1885,-80.2,0,0.02,0,3.6,1,1.9],
+    [-30,0.1885,-80.6,0,-0.015,0,3.4,1,1.7],
+    [-20,0.1885,-79.8,0,0.03,0,2.8,1,1.6],
+    [-56,0.1885,-75.6,0,-0.02,0,2.6,1,1.5],
+    [-48,0.1885,-71.9,0,0.025,0,2.6,1,1.3],
+    [-16,0.1885,-68.4,0,-0.03,0,3.2,1,1.7]],false);
+  patchMesh.renderOrder=6;
+  var seamMesh=inst(flatGeo,new THREE.MeshStandardMaterial({color:0x1d2024,
+    roughness:0.55,polygonOffset:true,polygonOffsetFactor:-5.8,
+    polygonOffsetUnits:-5.8}),[
+    [-50,0.1888,-76.9,0,0.06,0,4.2,1,0.07],
+    [-22,0.1888,-81.3,0,-0.04,0,3.4,1,0.07],
+    [-57,0.1888,-79.2,0,0.03,0,2.8,1,0.07],
+    [-36,0.1888,-72.2,0,-0.05,0,3.8,1,0.07],
+    [-14,0.1888,-71.0,0,0.05,0,3.0,1,0.07],
+    [-27,0.1888,-67.3,0,-0.04,0,3.6,1,0.07]],false);
+  seamMesh.renderOrder=6;
+  /* 車輪の通る帯だけ少し黒く磨かれた路面 */
+  var wheelList=[];
+  [-81.0,-79.5,-76.5,-75.0,-72.35,-70.85,-68.55,-67.05].forEach(function(wz){
+    wheelList.push([-34,0.19,wz,0,0,0,52,1,0.55]);
+  });
+  var wheelMesh=inst(flatGeo,new THREE.MeshBasicMaterial({color:0x14171a,
+    transparent:true,opacity:0.12,depthWrite:false,
+    polygonOffset:true,polygonOffsetFactor:-7,polygonOffsetUnits:-7}),
+    wheelList,false);
+  wheelMesh.renderOrder=6;
+  /* 路面表示：外側線・中央線（摩耗した白） */
+  var wornList=[
+    [-34,0.192,-82.05,0,0,0,52,1,0.18],[-34,0.192,-73.95,0,0,0,52,1,0.18],
+    [-34,0.192,-73.3,0,0,0,52,1,0.18],[-34,0.192,-66.1,0,0,0,52,1,0.18]];
+  for(var dx=-57.5;dx<=-10.5;dx+=7)
+    wornList.push([dx,0.192,-78,0,0,0,2.6,1,0.2]);
+  var wornMesh=inst(flatGeo,wornM,wornList,false);wornMesh.renderOrder=6;
+  /* マンホール */
+  var manholeMesh=inst(new THREE.CircleGeometry(0.45,24).rotateX(-Math.PI/2),
+    new THREE.MeshStandardMaterial({map:manholeTex,transparent:true,roughness:0.7,
+      metalness:0.5,polygonOffset:true,polygonOffsetFactor:-7,
+      polygonOffsetUnits:-7}),
+    [[-44,0.193,-79.5],[-24,0.193,-76.2],[-38,0.193,-68.1]],false);
+  manholeMesh.renderOrder=6;
+  /* 縁石と側溝（北側は駅前広場との境、南側はロータリーの南端） */
+  tbox(52,0.13,0.28,curbM,-34,0.115,-82.62);
+  tbox(52,0.13,0.28,curbM,-34,0.115,-65.78);
+  tplane(52,0.5,new THREE.MeshStandardMaterial({color:0x2b2f34,roughness:0.55,
+    metalness:0.1,polygonOffset:true,polygonOffsetFactor:-7,
+    polygonOffsetUnits:-7}),-34,0.189,-82.18,6);
+  /* 歩道・駅前広場の舗装と点字ブロック */
+  tplane(52,5.6,groundMat(paving2,52,5.6,4,0.95,-4),-34,0.107,-85.3,3);
+  tplane(52,2.4,groundMat(paving2,52,2.4,4,0.95,-4),-34,0.072,-64.4,2);
+  var tactileMesh=inst(flatGeo,tactileM,[
+    [-34,0.114,-84.6,0,0,0,52,1,0.4],
+    [-34,0.079,-64.4,0,0,0,52,1,0.4],
+    [-34,1.014,-106.05,0,0,0,52,1,0.4],
+    [-40,1.014,-117.55,0,0,0,44,1,0.4]],false);
+  tactileMesh.renderOrder=6;
+  /* ---- ホーム（上り・下り）：舗装面・白線・側面のコンクリート ---- */
+  tplane(52,5.5,groundMat(paving2,52,5.5,4,0.95,-4),-34,1.008,-104,3);
+  tplane(44,4.6,groundMat(paving2,44,4.6,4,0.95,-4),-40,1.008,-119.2,3);
+  var platLineMesh=inst(flatGeo,wornM,[
+    [-34,1.015,-106.5,0,0,0,52,1,0.15],
+    [-40,1.015,-117.08,0,0,0,44,1,0.15]],false);
+  platLineMesh.renderOrder=6;
+  var platSideM=new THREE.MeshStandardMaterial({map:platSideTex,roughness:0.95});
+  var sideN=new THREE.Mesh(new THREE.PlaneGeometry(52,1.0),platSideM);
+  sideN.rotation.y=Math.PI;sideN.position.set(-34,0.5,-106.76);
+  sideN.receiveShadow=true;g.add(sideN);
+  var sideS=new THREE.Mesh(new THREE.PlaneGeometry(44,1.0),platSideM);
+  sideS.position.set(-40,0.5,-116.89);sideS.receiveShadow=true;g.add(sideS);
+  /* ---- 線路（本線と待避線、x -58〜-14の直線区間） ---- */
+  function ballastRibbon(cz){
+    var prof=[[-3.3,0.03],[-2.55,0.175],[2.55,0.175],[3.3,0.03]];
+    var xs=[[-60,0.12],[-58,1],[-16,1],[-14,0.12]];
+    var pos=[],uv=[],idx=[];
+    xs.forEach(function(xr){
+      prof.forEach(function(p){
+        pos.push(xr[0],0.02+p[1]*xr[1],cz+p[0]);
+        uv.push((p[0]+3.3)/6.6,(xr[0]+60)/5);
+      });
+    });
+    for(var i=0;i<xs.length-1;i++)for(var j=0;j<prof.length-1;j++){
+      var a=i*4+j;idx.push(a,a+4,a+1,a+1,a+4,a+5);
+    }
+    var geo=new THREE.BufferGeometry();
+    geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+    geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+    geo.setIndex(idx);geo.computeVertexNormals();
+    var m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:gravel2,
+      roughness:1,polygonOffset:true,polygonOffsetFactor:-4.5,
+      polygonOffsetUnits:-4.5}));
+    m.receiveShadow=true;m.renderOrder=4;g.add(m);
+  }
+  var sleeperList=[],padList=[];
+  [-109.35,-114.35].forEach(function(cz){
+    ballastRibbon(cz);
+    for(var sx=-57.6;sx<=-14.4;sx+=0.92){
+      sleeperList.push([sx,0.245,cz]);
+      padList.push([sx,0.335,cz-0.75]);padList.push([sx,0.335,cz+0.75]);
+    }
+    /* レール断面：錆色の底部と、磨かれて光る頭部 */
+    [-0.75,0.75].forEach(function(off){
+      tbox(44.4,0.05,0.15,mat(0x6a4a38,0.7,0.6),-36,0.345,cz+off);
+      tbox(44.4,0.06,0.09,new THREE.MeshStandardMaterial({color:0xd6dde2,
+        roughness:0.2,metalness:1.0,envMapIntensity:1.3}),-36,0.4,cz+off);
+    });
+  });
+  inst(new THREE.BoxGeometry(0.55,0.15,2.6),
+    new THREE.MeshStandardMaterial({map:sleeperTex,roughness:0.95}),
+    sleeperList,true);
+  inst(new THREE.BoxGeometry(0.34,0.03,0.3),mat(0x2c2e30,0.9),padList,false);
+  /* ---- 光と影：壁際・ひさし下の接触影（全体の太陽は変えない） ---- */
+  var aoMesh=inst(flatGeo,aoM,[
+    [-34,0.112,-87.2,0,0,0,31,1,1.6],
+    [-13,0.112,-87.3,0,0,0,9.6,1,1.4],
+    [-34,1.012,-100.55,0,Math.PI,0,31,1,1.3]],false);
+  aoMesh.renderOrder=7;
+  var canopyAo=tplane(34,5.5,new THREE.MeshBasicMaterial({color:0x1a2028,
+    transparent:true,opacity:0.15,alphaMap:TEX.soft,depthWrite:false,
+    polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),
+    -34,0.11,-84.5,6);
+  canopyAo.receiveShadow=false;
+  applyGfxTrial();
+}
+/* ================= グラフィック全体改善（優先1〜3＋材質・カメラ・小物） =================
+   駅前試作と同じON/OFF（スマホ「設定・セーブ」）で切り替える。
+   ON: 光・色・影・霧・材質（粗さ/バンプ・色むら・外壁detail）・接触影・
+       小物・窓・カメラ既定値・稜線の遠景・地区ごとの色味をまとめて適用。
+   OFF: 従来の見た目へ戻す（材質の色・反射・テクスチャ画像・影・霧・
+        カメラ既定値・円錐の山まで復元する）。
+   建物・道路・線路の位置と形、当たり判定、操作、セーブには触れない。
+   小物と接触影はインスタンス化し、判定は付けない。 */
+function gfxDistrict(x,z,kind){
+  var urbanKinds=["konbini","supermarket","restaurant","ramen","bakery","cafe",
+    "bookstore","clothing","produce","electronics","arcade","gunshop",
+    "dealer","gym","gas","station","hotel","hospital","school","police"];
+  if(urbanKinds.indexOf(kind)>=0)return "urban";
+  if(kind==="barn"||kind==="shrine")return "rural";
+  var dStation=Math.hypot(x+34,z+78);
+  if(dStation<58||(Math.abs(x)<30&&z>-95&&z<45))return "urban";
+  if(Math.hypot(x,z)>98||x<-72||z>108||x>132)return "rural";
+  return "residential";
+}
+function resetGfx2(){
+  GFX2.group=null;GFX2.mats=[];GFX2.matSet=new Set();
+  GFX2.texSwaps=[];GFX2.texSet=new Set();GFX2.detailMeshes=[];
+  GFX2.instColors=[];GFX2.built=false;GFX2.carShadow=null;
+  GFX2.peopleShadow=null;GFX2.carTrim=null;GFX2.carPlate=null;
+  GFX2.stats={drawCalls:0,instances:0,materials:0,textures:0};
+}
+function gfxDesatColor(col,amt){
+  var c=col.clone(),hsl={};
+  c.getHSL(hsl);
+  if(hsl.s>0.16)c.setHSL(hsl.h,hsl.s*(1-(amt||0.13)),hsl.l);
+  return c;
+}
+function gfxNoiseCanvas(size,base,spread,specks){
+  var c=document.createElement("canvas");c.width=c.height=size;
+  var x=c.getContext("2d");
+  x.fillStyle=base;x.fillRect(0,0,size,size);
+  var rnd=mulberry(987654);
+  for(var i=0;i<specks;i++){
+    var v=Math.floor((rnd()-0.5)*spread);
+    x.globalAlpha=0.25+rnd()*0.55;
+    x.fillStyle="rgb("+(128+v)+","+(128+v)+","+(128+v)+")";
+    var px=rnd()*size,py=rnd()*size,r=0.6+rnd()*2.6;
+    x.fillRect(px,py,r,r);
+    if(px<size-4)x.fillRect(px-size,py,r,r);
+    if(py<size-4)x.fillRect(px,py-size,r,r);
+  }
+  x.globalAlpha=1;
+  return c;
+}
+var _gfxGenericBump=null,_gfxGenericRough=null;
+function gfxGenericMaps(){
+  if(!_gfxGenericBump){
+    _gfxGenericBump=gfxNoiseCanvas(256,"#808080",90,9000);
+    _gfxGenericRough=gfxNoiseCanvas(256,"#d8d8d8",56,7000);
+  }
+  return {bump:_gfxGenericBump,rough:_gfxGenericRough};
+}
+var _gfxDerivedCache=new Map();
+function gfxDerivedMaps(image){
+  if(_gfxDerivedCache.has(image))return _gfxDerivedCache.get(image);
+  var S=128;
+  var src=document.createElement("canvas");src.width=src.height=S;
+  var sx=src.getContext("2d");
+  try{sx.drawImage(image,0,0,S,S)}catch(e){}
+  var data=null;
+  try{data=sx.getImageData(0,0,S,S)}catch(e){}
+  var bump=document.createElement("canvas");bump.width=bump.height=S;
+  var rough=document.createElement("canvas");rough.width=rough.height=S;
+  var bx=bump.getContext("2d"),rx=rough.getContext("2d");
+  if(data){
+    var bd=bx.createImageData(S,S),rd=rx.createImageData(S,S);
+    var rnd=mulberry(13579);
+    for(var i=0;i<S*S;i++){
+      var r=data.data[i*4],g=data.data[i*4+1],b=data.data[i*4+2];
+      var lum=0.299*r+0.587*g+0.114*b;
+      var grain=(rnd()-0.5)*16;
+      var bv=Math.max(0,Math.min(255,128+(lum-128)*0.25+grain*0.3));
+      bd.data[i*4]=bd.data[i*4+1]=bd.data[i*4+2]=bv;bd.data[i*4+3]=255;
+      /* 明るい所（白線・ガラス反射）は少し滑らか、暗い所は粗く */
+      var rv=Math.max(206,Math.min(240,234-lum*0.12+grain*0.35));
+      rd.data[i*4]=rd.data[i*4+1]=rd.data[i*4+2]=rv;rd.data[i*4+3]=255;
+    }
+    bx.putImageData(bd,0,0);rx.putImageData(rd,0,0);
+  }else{
+    bx.fillStyle="#808080";bx.fillRect(0,0,S,S);
+    rx.fillStyle="#d8d8d8";rx.fillRect(0,0,S,S);
+  }
+  var out={bump:bump,rough:rough};
+  _gfxDerivedCache.set(image,out);
+  return out;
+}
+var _gfxDerivedTexCache=new Map(),_gfxCanvasIds=new WeakMap(),_gfxCanvasSeq=0;
+function gfxDerivedTex(canvas,map){
+  if(!_gfxCanvasIds.has(canvas))_gfxCanvasIds.set(canvas,++_gfxCanvasSeq);
+  var rx=map?map.repeat.x:1,ry=map?map.repeat.y:1;
+  var ox=map?map.offset.x:0,oy=map?map.offset.y:0;
+  var clamp=map&&map.wrapS===THREE.ClampToEdgeWrapping;
+  var key=_gfxCanvasIds.get(canvas)+"|"+rx.toFixed(3)+"|"+ry.toFixed(3)+
+    "|"+ox.toFixed(3)+"|"+oy.toFixed(3)+"|"+(clamp?1:0);
+  if(_gfxDerivedTexCache.has(key))return _gfxDerivedTexCache.get(key);
+  var t=new THREE.CanvasTexture(canvas);
+  t.wrapS=t.wrapT=clamp?THREE.ClampToEdgeWrapping:THREE.RepeatWrapping;
+  t.anisotropy=ANISO_CAP;
+  t.repeat.set(rx,ry);t.offset.set(ox,oy);
+  _gfxDerivedTexCache.set(key,t);
+  return t;
+}
+var _gfxEnhCache=new Map();
+function gfxEnhancedImage(tex){
+  var img=tex.image;
+  if(_gfxEnhCache.has(img))return _gfxEnhCache.get(img);
+  var src=img;
+  var fac=tex.userData&&tex.userData.facade;
+  if(fac){
+    /* 外壁は試作detail版（目地・型枠・小さめの窓プラン）を全体へ広げる */
+    src=facadeTex(fac.base,fac.cols,fac.rows,"#5a4030",fac.band,fac.kind,true).image;
+  }
+  var w=src.width||256,h=src.height||256;
+  var c=document.createElement("canvas");c.width=w;c.height=h;
+  var x=c.getContext("2d");
+  var isGround=!!(tex.userData&&tex.userData.ground);
+  try{x.filter=isGround?"saturate(0.93) contrast(1.01) brightness(1.0)"
+    :"saturate(0.88) contrast(1.03) brightness(1.015)"}catch(e){}
+  x.drawImage(src,0,0,w,h);
+  try{x.filter="none"}catch(e){}
+  /* プロシージャルノイズの色むら（繰り返しの継ぎ目が出ないよう巻き描き） */
+  var rnd=mulberry(w*31+h*17+7);
+  var blotches=isGround?0:20;
+  for(var i=0;i<blotches;i++){
+    var px=rnd()*w,py=rnd()*h,pr=(0.03+rnd()*0.09)*Math.max(w,h);
+    var dark=isGround?true:rnd()<0.62;
+    x.globalAlpha=0.015+rnd()*0.028;
+    x.fillStyle=dark?"#20242a":"#ffffff";
+    for(var ox=-1;ox<=1;ox++)for(var oy=-1;oy<=1;oy++){
+      x.beginPath();
+      x.ellipse(px+ox*w,py+oy*h,pr,pr*(0.45+rnd()*0.4),rnd()*3,0,7);
+      x.fill();
+    }
+  }
+  var specks=isGround?0:Math.floor(w*h/220);
+  for(var j=0;j<specks;j++){
+    x.globalAlpha=0.02+rnd()*0.045;
+    x.fillStyle=isGround?"#14181c":(rnd()<0.5?"#14181c":"#ffffff");
+    x.fillRect(rnd()*w,rnd()*h,1.5,1.5);
+  }
+  x.globalAlpha=1;
+  if(fac){
+    /* 足元まわりの汚れ（外壁の下端だけ薄く落とす） */
+    var gr=x.createLinearGradient(0,h*0.86,0,h);
+    gr.addColorStop(0,"rgba(38,36,30,0)");
+    gr.addColorStop(1,"rgba(38,36,30,.20)");
+    x.fillStyle=gr;x.fillRect(0,h*0.86,w,h*0.14);
+  }
+  _gfxEnhCache.set(img,c);
+  return c;
+}
+function gfxRegisterTex(tex){
+  if(!tex||!tex.image||GFX2.texSet.has(tex))return;
+  if(GFX_TRIAL.texSwaps.some(function(s){return s.tex===tex}))return;
+  if(tex===TEX.soft||tex===TEX.blade)return;
+  if((tex.image.width||0)>1024||(tex.image.height||0)>1024)return;
+  GFX2.texSet.add(tex);
+  GFX2.texSwaps.push({tex:tex,orig:tex.image,enh:null});
+}
+function gfxRegisterMat(m){
+  if(!m||!m.isMeshStandardMaterial||GFX2.matSet.has(m))return;
+  GFX2.matSet.add(m);
+  var e={mat:m,
+    color:m.color?m.color.clone():new THREE.Color(0xffffff),
+    env:(m.envMapIntensity==null?1:m.envMapIntensity),
+    rough:(m.roughness==null?1:m.roughness),
+    metal:(m.metalness==null?0:m.metalness),
+    bumpMap:m.bumpMap||null,bumpScale:m.bumpScale||1,
+    roughMap:m.roughnessMap||null,map:m.map||null};
+  e.glassMetal=(e.metal>=0.35&&e.rough<=0.52)||
+    (m.transparent&&e.rough<=0.32);
+  e.skipColor=!!m.emissiveMap||
+    (m.emissive&&m.emissiveIntensity>=0.2&&m.emissive.getHex()!==0);
+  e.colorOn=gfxDesatColor(e.color,0.13);
+  var tint=m.userData&&m.userData.gfxTint;
+  if(tint)e.colorOn.multiply(new THREE.Color(tint[0],tint[1],tint[2]));
+  e.envOn=e.glassMetal?Math.max(e.env,e.rough<=0.2?1.3:1.15)
+    :(e.rough>=0.55&&e.metal<0.35?0.40:(e.rough>=0.4?0.60:0.85));
+  e.useBump=!m.transparent&&!m.alphaTest&&!m.emissiveMap&&
+    e.rough>=0.5&&e.metal<0.4&&
+    (!!e.map||m===anim.leafMat||
+     (anim.trunkMesh&&m===anim.trunkMesh.material));
+  if(e.useBump){
+    var maps=e.map?gfxDerivedMaps(e.map.image):gfxGenericMaps();
+    var fac=e.map&&e.map.userData&&e.map.userData.facade;
+    var gnd=e.map&&e.map.userData&&e.map.userData.ground;
+    var dmap=e.map;
+    if(gnd&&e.map.userData.baseRepeat){
+      dmap={repeat:{x:e.map.userData.baseRepeat[0]*1.3,
+        y:e.map.userData.baseRepeat[1]*1.3},
+        offset:e.map.offset,wrapS:e.map.wrapS};
+    }
+    e.bumpTex=gnd?null:gfxDerivedTex(maps.bump,dmap);
+    e.roughTex=(fac||gnd)?gfxDerivedTex(maps.rough,dmap):null;
+    if(!e.map)e.bumpTex.repeat.set(3,3);
+    e.bumpScaleOn=e.map?(fac?0.002:0.0015):0.005;
+    e.roughOn=Math.min(1,e.rough/0.82);
+  }
+  if(e.map){
+    var ud=e.map.userData||{};
+    if(ud.ground&&ud.baseRepeat)e.groundBase=ud.baseRepeat.slice();
+    else if(typeof TEX!=="undefined"&&
+      (e.map.image===(TEX.grass&&TEX.grass.image)||
+       e.map.image===(TEX.lawn&&TEX.lawn.image)))
+      e.groundBase=[e.map.repeat.x,e.map.repeat.y];
+    if(!m.transparent&&!m.alphaTest&&!m.emissiveMap)gfxRegisterTex(e.map);
+  }
+  GFX2.mats.push(e);
+}
+function gfxRegisterMaterials(){
+  scene.traverse(function(o){
+    if(!o.isMesh||(o.userData&&o.userData.gfx2))return;
+    var mats=Array.isArray(o.material)?o.material:[o.material];
+    mats.forEach(gfxRegisterMat);
+  });
+  /* 葉・幹は個別に強める */
+  GFX2.mats.forEach(function(e){
+    if(anim.leafMat&&e.mat===anim.leafMat){
+      e.skipColor=true;e.bumpScaleOn=0.02;e.envOn=0.30;
+    }
+    if(anim.trunkMesh&&e.mat===anim.trunkMesh.material){
+      e.bumpScaleOn=0.012;
+      e.colorOn=gfxDesatColor(e.color,0.10).multiplyScalar(0.86);
+    }
+  });
+  GFX2.stats.materials=GFX2.mats.length;
+  GFX2.stats.textures=GFX2.texSwaps.length;
+}
+function gfxApplyMaterials(on){
+  GFX2.mats.forEach(function(e){
+    var m=e.mat,need=false;
+    if(!e.skipColor&&m.color)m.color.copy(on?e.colorOn:e.color);
+    m.envMapIntensity=on?e.envOn:e.env;
+    if(e.useBump){
+      var bm=on?(e.bumpTex||e.bumpMap):e.bumpMap;
+      var rm=on?e.roughTex:e.roughMap;
+      if(m.bumpMap!==bm){m.bumpMap=bm;need=true}
+      if(m.roughnessMap!==rm){m.roughnessMap=rm;need=true}
+      m.bumpScale=on?e.bumpScaleOn:e.bumpScale;
+      m.roughness=(on&&e.roughTex)?e.roughOn:e.rough;
+    }
+    if(e.groundBase&&e.map){
+      var k=on?1.3:1;
+      e.map.repeat.set(e.groundBase[0]*k,e.groundBase[1]*k);
+    }
+    if(need)m.needsUpdate=true;
+  });
+  GFX2.texSwaps.forEach(function(s){
+    if(on&&!s.enh)s.enh=gfxEnhancedImage(s.tex);
+    var img=on?s.enh:s.orig;
+    if(s.tex.image!==img){s.tex.image=img;s.tex.needsUpdate=true}
+  });
+  GFX2.instColors.forEach(function(ic){
+    var arr=ic.mesh.instanceColor.array,orig=ic.orig;
+    for(var i=0;i<arr.length;i+=3){
+      var r=orig[i],g=orig[i+1],b=orig[i+2];
+      if(on){
+        var lum=0.299*r+0.587*g+0.114*b;
+        arr[i]=r+(lum-r)*0.16;arr[i+1]=g+(lum-g)*0.16;
+        arr[i+2]=b+(lum-b)*0.16;
+      }else{arr[i]=r;arr[i+1]=g;arr[i+2]=b}
+    }
+    ic.mesh.instanceColor.needsUpdate=true;
+  });
+  if(anim.leafMat&&anim.leafMat.flatShading!==on){
+    anim.leafMat.flatShading=on;anim.leafMat.needsUpdate=true;
+  }
+}
+function applyGfx2(on,fromToggle){
+  GFX2.on=!!on;
+  /* 街全体作り替えが重なるため、旧GFX2の重ね描きは止める */
+  var showGfx2=!!on&&!(typeof TOWN_REBUILD!=="undefined"&&TOWN_REBUILD.built);
+  if(GFX2.group)GFX2.group.visible=showGfx2;
+  GFX2.detailMeshes.forEach(function(m){m.visible=showGfx2});
+  if(anim.mtnMeshes)anim.mtnMeshes.forEach(function(m){m.visible=!on});
+  var type=(on&&!IS_SOFTWARE_GL)?THREE.PCFSoftShadowMap:THREE.PCFShadowMap; /* スマホでも影の縁を柔らかく（ザラつき対策） */
+  if(renderer.shadowMap.type!==type){
+    renderer.shadowMap.type=type;
+    scene.traverse(function(o){
+      if(!o.isMesh)return;
+      (Array.isArray(o.material)?o.material:[o.material]).forEach(function(m){
+        if(m)m.needsUpdate=true;
+      });
+    });
+  }
+  var ext=on?(DEVICE_PROFILE==="pc"?74:52):70;
+  sun.shadow.camera.left=-ext;sun.shadow.camera.right=ext;
+  sun.shadow.camera.top=ext;sun.shadow.camera.bottom=-ext;
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.normalBias=on?0.16:0.35;
+  sun.shadow.bias=on?-0.00015:-0.0004;
+  sun.shadow.radius=on?2:1;
+  renderer.shadowMap.needsUpdate=true;
+  if(typeof QUALITY!=="undefined"&&QUALITY[S.quality])
+    gfxFogApply(QUALITY[S.quality]);
+  if(fromToggle||!S.started){
+    camPitch=gfxCamPitch();camDist=gfxCamDist();
+    camera.fov=gfxCamFov();camera.updateProjectionMatrix();
+  }
+  if(GFX2.mats.length)gfxApplyMaterials(!!on);
+  updateGfx2Dynamic(true);
+}
+/* ---- 小物・接触影・遠景の構築（インスタンス化、判定なし） ---- */
+function gfxMergeBoxes(list){
+  var pos=[],nor=[],uv=[],idx=[],base=0;
+  list.forEach(function(b){
+    var g=new THREE.BoxGeometry(b[0],b[1],b[2]);
+    var m=new THREE.Matrix4();
+    if(b[6])m.makeRotationY(b[6]);
+    m.setPosition(b[3],b[4],b[5]);
+    g.applyMatrix4(m);
+    var p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv;
+    for(var i=0;i<p.count;i++){
+      pos.push(p.getX(i),p.getY(i),p.getZ(i));
+      nor.push(n.getX(i),n.getY(i),n.getZ(i));
+      uv.push(u.getX(i),u.getY(i));
+    }
+    var ix=g.index.array;
+    for(var j=0;j<ix.length;j++)idx.push(ix[j]+base);
+    base+=p.count;
+    g.dispose();
+  });
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  geo.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));
+  geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+  geo.setIndex(idx);
+  return geo;
+}
+function buildGfx2(){
+  var _t0=performance.now();
+  resetGfx2();
+  var g=new THREE.Group();g.userData.gfx2=true;
+  worldGroup.add(g);GFX2.group=g;
+  var rnd=mulberry(20261227);
+  function rr2(a,b){return a+rnd()*(b-a)}
+  var dummy=new THREE.Object3D();
+  function inst(geo,material,list,cast,order){
+    if(!list.length)return null;
+    var m=new THREE.InstancedMesh(geo,material,list.length);
+    list.forEach(function(t,i){
+      dummy.position.set(t[0],t[1],t[2]);
+      dummy.rotation.set(t[3]||0,t[4]||0,t[5]||0);
+      dummy.scale.set(t[6]==null?1:t[6],t[7]==null?1:t[7],t[8]==null?1:t[8]);
+      dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
+      if(t[9])m.setColorAt(i,t[9]);
+    });
+    m.castShadow=cast!==false;m.receiveShadow=true;
+    m.frustumCulled=false;m.userData.gfx2=true;
+    if(order!=null)m.renderOrder=order;
+    g.add(m);
+    GFX2.stats.drawCalls++;GFX2.stats.instances+=list.length;
+    return m;
+  }
+  function flatTex(draw,w,h){
+    var c=document.createElement("canvas");c.width=w||128;c.height=h||128;
+    draw(c.getContext("2d"),c.width,c.height);
+    var t=new THREE.CanvasTexture(c);
+    t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ANISO_CAP;
+    return t;
+  }
+  var radialTex=flatTex(function(x,w,h){
+    var gr=x.createRadialGradient(64,64,4,64,64,62);
+    gr.addColorStop(0,"rgba(10,14,18,.85)");
+    gr.addColorStop(0.55,"rgba(10,14,18,.45)");
+    gr.addColorStop(1,"rgba(10,14,18,0)");
+    x.fillStyle=gr;x.fillRect(0,0,w,h);
+  });
+  var stripTex=flatTex(function(x,w,h){
+    var gr=x.createLinearGradient(0,0,0,h);
+    gr.addColorStop(0,"rgba(10,14,18,.72)");
+    gr.addColorStop(0.5,"rgba(10,14,18,.34)");
+    gr.addColorStop(1,"rgba(10,14,18,0)");
+    x.fillStyle=gr;x.fillRect(0,0,w,h);
+  });
+  var flatGeo=new THREE.PlaneGeometry(1,1);flatGeo.rotateX(-Math.PI/2);
+  var stripMat=new THREE.MeshBasicMaterial({map:stripTex,transparent:true,
+    opacity:0.45,depthWrite:false,polygonOffset:true,
+    polygonOffsetFactor:-6.5,polygonOffsetUnits:-6.5});
+  var circleMat=new THREE.MeshBasicMaterial({map:radialTex,transparent:true,
+    opacity:0.22,depthWrite:false,polygonOffset:true,
+    polygonOffsetFactor:-6.5,polygonOffsetUnits:-6.5});
+  var glassM=new THREE.MeshStandardMaterial({color:0x2e4658,roughness:0.12,
+    metalness:0.85,envMapIntensity:1.3});
+  var frameM=new THREE.MeshStandardMaterial({color:0xd8d2c4,roughness:0.8,
+    envMapIntensity:0.35});
+  var aluM=new THREE.MeshStandardMaterial({color:0xaeb4ba,roughness:0.38,
+    metalness:0.75,envMapIntensity:1.0});
+  var plinthM=new THREE.MeshStandardMaterial({color:0x5a564e,roughness:0.95,
+    envMapIntensity:0.3});
+  var pipeM=new THREE.MeshStandardMaterial({color:0x7d858c,roughness:0.5,
+    metalness:0.55,envMapIntensity:0.8});
+  var acM=new THREE.MeshStandardMaterial({color:0xd6d6ce,roughness:0.62,
+    metalness:0.25,envMapIntensity:0.5});
+  var darkM=new THREE.MeshStandardMaterial({color:0x2c3136,roughness:0.85,
+    envMapIntensity:0.3});
+  var curbM=new THREE.MeshStandardMaterial({color:0xa9a397,roughness:0.95,
+    envMapIntensity:0.3});
+  var woodM=new THREE.MeshStandardMaterial({color:0x7a6248,roughness:0.95,
+    envMapIntensity:0.28});
+  var poleM=new THREE.MeshStandardMaterial({color:0x6e6257,roughness:0.95,
+    envMapIntensity:0.28});
+  /* ---- 建物まわり：窓・巾木・雨樋・室外機・接触影・地区の小物 ---- */
+  var glassL=[],lintelL=[],sillL=[],jambL=[],plinthL=[],pipeL=[],
+    acL=[],acFanL=[],stripL=[],awningL=[],vsignL=[],mailL=[];
+  var shopKinds2=["konbini","supermarket","restaurant","ramen","bakery",
+    "cafe","bookstore","clothing","produce","electronics","arcade",
+    "gunshop","dealer","gym","gas"];
+  var archKinds=["hotel","library","schoolgym","home"];
+  var awningCols=[0x7a3b34,0x2e5f4a,0x33506e,0x8a6a3a,0x5c4a6e,0x74584a];
+  BUILDING_RECTS.forEach(function(b,bi){
+    var cos=Math.cos(b.rotY),sin=Math.sin(b.rotY);
+    function W(lx,lz){return [b.x+lx*cos+lz*sin,b.z-lx*sin+lz*cos]}
+    var district=gfxDistrict(b.x,b.z,b.kind);
+    /* 接触影（壁際の帯） */
+    [[0,b.d/2+0.55,b.w+1.1,0],[0,-b.d/2-0.55,b.w+1.1,Math.PI],
+     [b.w/2+0.55,0,b.d+1.1,Math.PI/2],[-b.w/2-0.55,0,b.d+1.1,-Math.PI/2]
+    ].forEach(function(s){
+      var p=W(s[0],s[1]);
+      stripL.push([p[0],0.088,p[1],0,b.rotY+s[3],0,s[2],1,1.15]);
+    });
+    /* 巾木（正面は入口の中央を空ける） */
+    function plinth(lx,lz,len,ry){
+      var p=W(lx,lz);
+      plinthL.push([p[0],0.17,p[1],0,b.rotY+ry,0,len,0.34,0.08]);
+    }
+    plinth(0,-b.d/2-0.04,b.w+0.12,0);
+    plinth(b.w/2+0.04,0,b.d+0.12,Math.PI/2);
+    plinth(-b.w/2-0.04,0,b.d+0.12,Math.PI/2);
+    var seg=(b.w-2.8)/2;
+    if(seg>0.4){
+      plinth(-(1.4+seg/2),b.d/2+0.04,seg,0);
+      plinth(1.4+seg/2,b.d/2+0.04,seg,0);
+    }
+    /* 雨樋（背面の両角と正面の片角）＋配管 */
+    [[-b.w/2+0.25,-b.d/2-0.10],[b.w/2-0.25,-b.d/2-0.10],
+     [b.w/2-0.25,b.d/2+0.10]].forEach(function(c){
+      var p=W(c[0],c[1]);
+      pipeL.push([p[0],b.h*0.46,p[1],0,0,0,1,b.h*0.92,1]);
+    });
+    /* 室外機（背面。住宅は既にあるので除く） */
+    if(b.kind!=="house"&&b.kind!=="home"&&b.kind!=="barn"&&
+       b.kind!=="shrine"){
+      var nAc=b.w>19?2:1;
+      for(var ai=0;ai<nAc;ai++){
+        var lx=(ai-(nAc-1)/2)*b.w*0.42+((bi*37)%5-2)*0.4;
+        var p2=W(lx,-b.d/2-0.28);
+        acL.push([p2[0],0.42,p2[1],0,b.rotY,0,1,1,1]);
+        var pf=W(lx,-b.d/2-0.50);
+        acFanL.push([pf[0],0.42,pf[1],0,b.rotY+Math.PI,0,1,1,1]);
+      }
+    }
+    /* 市街地：店先の日よけと縦看板 */
+    if(district==="urban"&&shopKinds2.indexOf(b.kind)>=0){
+      var east=b.x>132;
+      var ap=east?W(b.w/2+0.85,0):W(0,b.d/2+0.85);
+      awningL.push([ap[0],2.95,ap[1],east?0:-0.42,
+        b.rotY+(east?Math.PI/2:0),east?0.42:0,
+        Math.min(b.w*0.72,11),0.07,1.7,
+        new THREE.Color(awningCols[bi%awningCols.length])]);
+      var vp=east?W(b.w/2+0.35,-b.d/2+0.8):W(b.w/2-0.7,b.d/2+0.35);
+      vsignL.push([vp[0],3.6,vp[1],0,b.rotY+(east?Math.PI/2:0),0,
+        0.62,2.6,0.16,
+        new THREE.Color(awningCols[(bi+3)%awningCols.length])
+          .lerp(new THREE.Color(0xffffff),0.18)]);
+    }
+    /* 住宅・田舎：郵便受け */
+    if(b.kind==="house"||b.kind==="home"){
+      var mp=W(b.w/2-0.6,b.d/2+1.9);
+      mailL.push([mp[0],0.62,mp[1],0,b.rotY,0,1,1,1]);
+    }
+    /* 窓（試作方式のインスタンス形状を全体へ。試作区画とアーチ窓は除く） */
+    if(b.trial||archKinds.indexOf(b.kind)>=0||b.kind==="barn"||
+       b.kind==="shrine"||b.kind==="arcade"||b.h<3.4)return;
+    var top=b.band?74:44;
+    var groundH=shopKinds2.indexOf(b.kind)>=0?152:
+      (["hotel","station","hospital"].indexOf(b.kind)>=0?134:86);
+    var areaH=512-top-groundH,cellH=areaH/Math.max(1,b.rows);
+    var wh0=Math.min(cellH-26,118);
+    var sideCols=Math.max(2,Math.round(b.cols*b.d/b.w));
+    var faces=[{len:b.w,cols:b.cols,ry:0,dir:"S"},
+      {len:b.w,cols:b.cols,ry:Math.PI,dir:"N"},
+      {len:b.d,cols:sideCols,ry:Math.PI/2,dir:"E"},
+      {len:b.d,cols:sideCols,ry:-Math.PI/2,dir:"W"}];
+    faces.forEach(function(f){
+      var cellW=(512-68)/f.cols;
+      var ww0=Math.min(cellW-22,96);
+      for(var r=0;r<b.rows;r++)for(var c=0;c<f.cols;c++){
+        var plan=trialWindowPlan(b.kind,f.cols,b.rows,c,r);
+        if(!plan)continue;
+        var ww=ww0*plan.w,wh=wh0*plan.h;
+        var winW=ww/512*f.len,winH=wh/512*b.h;
+        if(winW<0.35||winH<0.4)continue;
+        var wx=34+c*cellW+(cellW-ww)/2;
+        var wy=top+r*cellH+(cellH-wh)/2+plan.dy;
+        var s=-f.len/2+(wx+ww/2)/512*f.len;
+        var yTop=b.h*(1-wy/512),yC=yTop-winH/2;
+        var lx,lz,nx,nz;
+        if(f.dir==="S"){lx=s;lz=b.d/2+0.04;nx=0;nz=1}
+        else if(f.dir==="N"){lx=s;lz=-b.d/2-0.04;nx=0;nz=-1}
+        else if(f.dir==="E"){lx=b.w/2+0.04;lz=s;nx=1;nz=0}
+        else{lx=-b.w/2-0.04;lz=s;nx=-1;nz=0}
+        var p=W(lx,lz),ry=b.rotY+f.ry;
+        glassL.push([p[0],yC,p[1],0,ry,0,winW,winH,1]);
+        var po=W(lx+nx*0.05,lz+nz*0.05);
+        lintelL.push([po[0],yTop+0.035,po[1],0,ry,0,winW+0.12,0.07,0.08]);
+        sillL.push([po[0],yTop-winH-0.035,po[1],0,ry,0,winW+0.16,0.07,0.11]);
+        [-1,1].forEach(function(sd){
+          var jx=f.dir==="S"||f.dir==="N"?lx+sd*(winW/2+0.03):lx+nx*0.05;
+          var jz=f.dir==="E"||f.dir==="W"?lz+sd*(winW/2+0.03):lz+nz*0.05;
+          var pj=W(jx,jz);
+          jambL.push([pj[0],yC,pj[1],0,ry,0,0.06,winH+0.08,0.08]);
+        });
+      }
+    });
+  });
+  inst(flatGeo,stripMat,stripL,false,7);
+  inst(new THREE.BoxGeometry(1,1,1),plinthM,plinthL,true);
+  inst(new THREE.CylinderGeometry(0.045,0.045,1,7),pipeM,pipeL,false);
+  inst(new THREE.BoxGeometry(0.86,0.58,0.32),acM,acL,true);
+  inst(new THREE.CircleGeometry(0.21,18),darkM,acFanL,false);
+  inst(new THREE.PlaneGeometry(1,1),glassM,glassL,false);
+  inst(new THREE.BoxGeometry(1,1,1),aluM,lintelL,false);
+  inst(new THREE.BoxGeometry(1,1,1),frameM,sillL,false);
+  inst(new THREE.BoxGeometry(1,1,1),aluM,jambL,false);
+  var awningM=new THREE.MeshStandardMaterial({roughness:0.85,
+    envMapIntensity:0.3,side:THREE.DoubleSide});
+  inst(new THREE.BoxGeometry(1,1,1),awningM,awningL,true);
+  var vsignM=new THREE.MeshStandardMaterial({roughness:0.55,
+    envMapIntensity:0.45,emissive:0x222222,emissiveIntensity:0.35});
+  inst(new THREE.BoxGeometry(1,1,1),vsignM,vsignL,false);
+  inst(gfxMergeBoxes([[0.07,0.85,0.07,0,-0.2,0],[0.42,0.34,0.30,0,0.32,0],
+    [0.46,0.06,0.34,0,0.52,0]]),
+    new THREE.MeshStandardMaterial({color:0x8a4a42,roughness:0.7,
+      envMapIntensity:0.4}),mailL,true);
+  /* ---- 小物・木の下の接触影（circles＝木・電柱・小物） ---- */
+  var circleL=[];
+  circles.forEach(function(c){
+    if(Math.abs(c.x)>185||Math.abs(c.z)>185)return;
+    var r=Math.min(0.80,Math.max(0.40,c.r*1.55));
+    circleL.push([c.x,0.085,c.z,0,0,0,r*2,1,r*2]);
+  });
+  props.forEach(function(p){
+    circleL.push([p.x,0.09,p.z,0,0,0,1.5,1,1.5]);
+  });
+  inst(flatGeo,circleMat,circleL,false,7);
+  /* ---- 道路まわり：縁石・側溝・排水桝・マンホール・雑草・落ち葉 ---- */
+  var curbL=[],gutterL=[],drainL=[],manholeL=[],weedL=[],leafL=[],
+    delineatorL=[];
+  function roadBlocked(x,z,self){
+    for(var i=0;i<roadRects.length;i++){
+      var r=roadRects[i];if(r===self)continue;
+      if(x>r.x-r.w/2-0.4&&x<r.x+r.w/2+0.4&&
+         z>r.z-r.d/2-0.4&&z<r.z+r.d/2+0.4)return true;
+    }
+    for(var j=0;j<BUILDING_RECTS.length;j++){
+      var b=BUILDING_RECTS[j];
+      if(x>b.x-b.w/2-0.6&&x<b.x+b.w/2+0.6&&
+         z>b.z-b.d/2-0.6&&z<b.z+b.d/2+0.6)return true;
+    }
+    if(Math.abs(x-riverX(z))<17)return true;
+    if(nearTrack(x,z,3.2))return true;
+    return false;
+  }
+  roadRects.forEach(function(r){
+    var horiz=r.w>r.d;
+    var len=horiz?r.w:r.d,wid=horiz?r.d:r.w;
+    var start=(horiz?r.x:r.z)-len/2,end=(horiz?r.x:r.z)+len/2;
+    for(var t=start+2;t<end-1;t+=4){
+      [-1,1].forEach(function(sd){
+        var off=sd*(wid/2+0.15);
+        var x=horiz?t:r.x+off,z=horiz?r.z+off:t;
+        if(roadBlocked(x,z,r))return;
+        curbL.push([x,0.155,z,0,horiz?0:Math.PI/2,0,4.02,0.15,0.27]);
+        var go=sd*(wid/2-0.30);
+        var gx=horiz?t:r.x+go,gz=horiz?r.z+go:t;
+        gutterL.push([gx,0.193,gz,0,horiz?0:Math.PI/2,0,4.02,1,0.52]);
+        if(rnd()<0.20){
+          var wo=sd*(wid/2+0.75+rnd()*0.7);
+          var wx=horiz?t+rr2(-1.6,1.6):r.x+wo;
+          var wz=horiz?r.z+wo:t+rr2(-1.6,1.6);
+          if(!roadBlocked(wx,wz,r))
+            weedL.push([wx,0.20,wz,0,rnd()*3.14,0,
+              rr2(0.7,1.25),rr2(0.7,1.2),1]);
+        }
+        if(rnd()<0.11){
+          var lo=sd*(wid/2+1.15+rnd()*0.9);
+          var lx2=horiz?t+rr2(-1.8,1.8):r.x+lo;
+          var lz2=horiz?r.z+lo:t+rr2(-1.8,1.8);
+          if(!roadBlocked(lx2,lz2,r))
+            leafL.push([lx2,0.092,lz2,0,rnd()*3.14,0,
+              rr2(0.8,1.6),1,rr2(0.8,1.6)]);
+        }
+      });
+    }
+    for(var t2=start+8;t2<end-4;t2+=16){
+      var sd2=((t2/16)|0)%2?1:-1;
+      var doff=sd2*(wid/2-0.30);
+      var dx=horiz?t2:r.x+doff,dz=horiz?r.z+doff:t2;
+      if(!roadBlocked(dx,dz,r))
+        drainL.push([dx,0.196,dz,0,horiz?0:Math.PI/2,0,1,1,1]);
+    }
+    for(var t3=start+13;t3<end-6;t3+=27){
+      var moff=(rnd()<0.5?-1:1)*wid*0.24;
+      var mx=horiz?t3:r.x+moff,mz=horiz?r.z+moff:t3;
+      if(!roadBlocked(mx,mz,r))
+        manholeL.push([mx,0.196,mz,0,rnd()*3,0,1,1,1]);
+    }
+    /* 田舎側の道には視線誘導標（白ポール＋反射板） */
+    var ruralRoad=(Math.abs(r.x)>70||Math.abs(r.z)>88)&&wid<10;
+    if(ruralRoad){
+      for(var t4=start+10;t4<end-6;t4+=22){
+        [-1,1].forEach(function(sd){
+          var off=sd*(wid/2+0.85);
+          var x=horiz?t4:r.x+off,z=horiz?r.z+off:t4;
+          if(!roadBlocked(x,z,r))
+            delineatorL.push([x,0.42,z,0,horiz?0:Math.PI/2,0,1,1,1]);
+        });
+      }
+    }
+  });
+  inst(new THREE.BoxGeometry(1,1,1),curbM,curbL,true);
+  var gutterM=new THREE.MeshStandardMaterial({color:0x33383e,roughness:0.55,
+    metalness:0.08,envMapIntensity:0.45,polygonOffset:true,
+    polygonOffsetFactor:-5.8,polygonOffsetUnits:-5.8});
+  inst(flatGeo,gutterM,gutterL,false,6);
+  var drainTex=flatTex(function(x,w,h){
+    x.fillStyle="#2e3237";x.fillRect(0,0,w,h);
+    x.fillStyle="#14171a";
+    for(var i=0;i<6;i++)x.fillRect(10+i*19,12,10,h-24);
+    x.strokeStyle="#565c63";x.lineWidth=5;x.strokeRect(3,3,w-6,h-6);
+  },128,64);
+  inst(flatGeo,new THREE.MeshStandardMaterial({map:drainTex,roughness:0.6,
+    metalness:0.45,envMapIntensity:0.7,polygonOffset:true,
+    polygonOffsetFactor:-6.2,polygonOffsetUnits:-6.2}),
+    drainL.map(function(t){t[6]=0.95;t[8]=0.48;return t}),false,6);
+  var manholeTex=flatTex(function(x,w,h){
+    x.clearRect(0,0,w,h);
+    x.fillStyle="#3c4046";x.beginPath();x.arc(64,64,60,0,7);x.fill();
+    x.strokeStyle="#5c626a";x.lineWidth=5;
+    x.beginPath();x.arc(64,64,50,0,7);x.stroke();
+    x.beginPath();x.arc(64,64,32,0,7);x.stroke();
+    x.fillStyle="#4c525a";
+    for(var i=0;i<12;i++){
+      var a=i/12*Math.PI*2;
+      x.beginPath();x.arc(64+Math.cos(a)*41,64+Math.sin(a)*41,4.5,0,7);
+      x.fill();
+    }
+  });
+  var manholeGeo=new THREE.CircleGeometry(0.44,22);manholeGeo.rotateX(-Math.PI/2);
+  inst(manholeGeo,new THREE.MeshStandardMaterial({map:manholeTex,
+    transparent:true,roughness:0.62,metalness:0.5,envMapIntensity:0.8,
+    polygonOffset:true,polygonOffsetFactor:-6.2,polygonOffsetUnits:-6.2}),
+    manholeL,false,6);
+  var weedTex=flatTex(function(x,w,h){
+    x.clearRect(0,0,w,h);
+    for(var i=0;i<46;i++){
+      var bx=8+rnd()*(w-16),bh=26+rnd()*66;
+      x.strokeStyle=["#4c7038","#5d843f","#6d9450","#8a9a58"][i%4];
+      x.lineWidth=2.4;
+      x.beginPath();x.moveTo(bx,h);
+      x.quadraticCurveTo(bx+(rnd()-0.5)*10,h-bh*0.6,
+        bx+(rnd()-0.5)*26,h-bh);
+      x.stroke();
+    }
+  },96,96);
+  var weedGeo=new THREE.PlaneGeometry(0.62,0.46);weedGeo.translate(0,0.20,0);
+  inst(weedGeo,new THREE.MeshStandardMaterial({map:weedTex,alphaTest:0.32,
+    side:THREE.DoubleSide,roughness:1,envMapIntensity:0.28}),weedL,false);
+  var leafTex=flatTex(function(x,w,h){
+    x.clearRect(0,0,w,h);
+    for(var i=0;i<70;i++){
+      x.globalAlpha=0.5+rnd()*0.5;
+      x.fillStyle=["#8a6a3a","#a07a42","#6e7a3e","#96683a"][i%4];
+      x.beginPath();
+      x.ellipse(rnd()*w,rnd()*h,3+rnd()*5,2+rnd()*3,rnd()*3,0,7);
+      x.fill();
+    }
+    x.globalAlpha=1;
+  });
+  inst(flatGeo,new THREE.MeshStandardMaterial({map:leafTex,transparent:true,
+    roughness:1,envMapIntensity:0.25,depthWrite:false,polygonOffset:true,
+    polygonOffsetFactor:-6.2,polygonOffsetUnits:-6.2}),leafL,false,6);
+  inst(gfxMergeBoxes([[0.09,0.85,0.09,0,0,0],[0.13,0.16,0.05,0,0.30,0.05]]),
+    new THREE.MeshStandardMaterial({color:0xe8e6da,roughness:0.6,
+      envMapIntensity:0.45}),delineatorL,true);
+  /* ---- 田畑：木柵と干し草ロール（田舎の味） ---- */
+  var fencePostL=[],fenceRailL=[],baleL=[];
+  mapRects.forEach(function(r){
+    if(!r.field)return;
+    var horiz=r.w>=r.d,len=horiz?r.w:r.d;
+    var edge=(horiz?r.d:r.w)/2+0.4;
+    [-1,1].forEach(function(sd){
+      var cx=horiz?r.x:r.x+sd*edge,cz=horiz?r.z+sd*edge:r.z;
+      fenceRailL.push([cx,0.52,cz,0,horiz?0:Math.PI/2,0,len,0.07,0.05]);
+      fenceRailL.push([cx,0.30,cz,0,horiz?0:Math.PI/2,0,len,0.06,0.05]);
+      for(var t=-len/2;t<=len/2;t+=3.2){
+        fencePostL.push([horiz?r.x+t:cx,0.36,horiz?cz:r.z+t,
+          0,0,(rnd()-0.5)*0.05,1,1,1]);
+      }
+    });
+    for(var bi2=0;bi2<3;bi2++){
+      if(rnd()<0.45)continue;
+      baleL.push([r.x+rr2(-r.w/2+3,r.w/2-3),0.62,
+        r.z+rr2(-r.d/2+3,r.d/2-3),Math.PI/2,0,rnd()*3,1,1,1]);
+    }
+  });
+  inst(new THREE.BoxGeometry(0.11,0.78,0.11),woodM,fencePostL,true);
+  inst(new THREE.BoxGeometry(1,1,1),woodM,fenceRailL,false);
+  var baleGeo=new THREE.CylinderGeometry(0.62,0.62,0.95,14);
+  inst(baleGeo,new THREE.MeshStandardMaterial({color:0xc2a468,roughness:1,
+    envMapIntensity:0.28}),baleL,true);
+  /* ---- 田舎側の電柱（木柱＋腕金＋電線） ---- */
+  var ruralPoleL=[],wirePts=[];
+  [[-52,-60,-52,140],[ -124,-140,-124,140],[-140,102,60,102],
+   [-140,-156,60,-156],[182,-140,182,140]].forEach(function(line){
+    var x0=line[0],z0=line[1],x1=line[2],z1=line[3];
+    var len=Math.hypot(x1-x0,z1-z0),n=Math.floor(len/29);
+    var prev=null;
+    for(var i=0;i<=n;i++){
+      var t=i/n,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t;
+      if(roadBlocked(x,z,null)&&Math.abs(x-riverX(z))>=17){
+        prev=null;continue;
+      }
+      if(Math.abs(x-riverX(z))<17||nearTrack(x,z,3.5)){prev=null;continue}
+      var ry=Math.atan2(x1-x0,z1-z0);
+      ruralPoleL.push([x,4.1,z,0,ry,0,1,1,1]);
+      if(prev){
+        [-0.95,0.95].forEach(function(off){
+          var px=Math.cos(ry)*off,pz=-Math.sin(ry)*off;
+          for(var s2=0;s2<6;s2++){
+            var t1=s2/6,t2=(s2+1)/6;
+            wirePts.push(
+              prev[0]+px+(x-prev[0])*t1,7.9-Math.sin(t1*Math.PI)*0.8,
+              prev[1]+pz+(z-prev[1])*t1,
+              prev[0]+px+(x-prev[0])*t2,7.9-Math.sin(t2*Math.PI)*0.8,
+              prev[1]+pz+(z-prev[1])*t2);
+          }
+        });
+      }
+      prev=[x,z];
+    }
+  });
+  inst(gfxMergeBoxes([[0.20,8.2,0.20,0,0,0],[2.3,0.13,0.13,0,3.75,0],
+    [1.7,0.11,0.11,0,3.35,0]]),poleM,ruralPoleL,true);
+  if(wirePts.length){
+    var wireGeo=new THREE.BufferGeometry();
+    wireGeo.setAttribute("position",
+      new THREE.Float32BufferAttribute(wirePts,3));
+    var wires=new THREE.LineSegments(wireGeo,
+      new THREE.LineBasicMaterial({color:0x2c343a,transparent:true,
+        opacity:0.65}));
+    wires.frustumCulled=false;wires.userData.gfx2=true;g.add(wires);
+    GFX2.stats.drawCalls++;
+  }
+  /* ---- タクシー／バス帯：色付き路面を通常距離で読める質感に ----
+     従来は試作アスファルトのポリゴンオフセットが強く、遠くでは色帯が
+     覆われて色が出なかった。オフセットを直した上で、塗装の骨材・
+     タイヤ跡・路面文字のある面を重ねる。 */
+  function paintedBand(w,d,base,label,x,z){
+    var tex=flatTex(function(c2,cw,ch){
+      c2.fillStyle=base;c2.fillRect(0,0,cw,ch);
+      for(var i=0;i<5200;i++){
+        c2.globalAlpha=0.16+rnd()*0.4;
+        c2.fillStyle=["#20242a","#ffffff","#3a4046"][i%3];
+        c2.fillRect(rnd()*cw,rnd()*ch,2,2);
+      }
+      c2.globalAlpha=0.20;c2.fillStyle="#14181c";
+      c2.fillRect(0,ch*0.20,cw,ch*0.16);
+      c2.fillRect(0,ch*0.64,cw,ch*0.16);
+      c2.globalAlpha=0.92;c2.fillStyle="#e9e6da";
+      c2.fillRect(0,6,cw,9);c2.fillRect(0,ch-15,cw,9);
+      c2.globalAlpha=0.88;c2.font="800 74px sans-serif";
+      c2.textAlign="center";c2.textBaseline="middle";
+      c2.fillText(label,cw/2,ch/2+2);
+      for(var j=0;j<900;j++){
+        c2.globalAlpha=0.10+rnd()*0.3;c2.fillStyle="#2c3136";
+        c2.fillRect(rnd()*cw,rnd()*ch,3,2);
+      }
+      c2.globalAlpha=1;
+    },1024,256);
+    var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),
+      new THREE.MeshStandardMaterial({map:tex,roughness:0.88,
+        envMapIntensity:0.32,polygonOffset:true,
+        polygonOffsetFactor:-6.4,polygonOffsetUnits:-6.4}));
+    m.rotation.x=-Math.PI/2;m.position.set(x,0.232,z);
+    m.receiveShadow=true;m.renderOrder=7;m.userData.gfx2=true;
+    g.add(m);GFX2.stats.drawCalls++;
+  }
+  paintedBand(18,3.6,"#1e7a50","タクシー乗り場",-51,-68.8);
+  paintedBand(20,3.6,"#2456a6","バスのりば",-34,-75.1);
+  /* ---- 遠景：稜線の重なり（円錐山の代わり） ---- */
+  var ridgeTex=flatTex(function(x,w,h){
+    x.fillStyle="#d8d8d8";x.fillRect(0,0,w,h);
+    for(var i=0;i<2600;i++){
+      var v=188+Math.floor(rnd()*48);
+      x.globalAlpha=0.10+rnd()*0.22;
+      x.fillStyle="rgb("+v+","+v+","+v+")";
+      var px=rnd()*w,py=rnd()*h;
+      x.fillRect(px,py,2.2,3+rnd()*7);
+    }
+    x.globalAlpha=1;
+  },256,256);
+  ridgeTex.wrapS=ridgeTex.wrapT=THREE.RepeatWrapping;
+  function ridge(radius,hMin,hMax,colLow,colHigh,snowY,seed,seg){
+    var r2=mulberry(seed),ph=[];
+    for(var i=0;i<7;i++)ph.push(r2()*6.28);
+    function heightAt(a){
+      var t=0.5+0.20*Math.sin(a*3+ph[0])+0.15*Math.sin(a*7+ph[1])+
+        0.11*Math.sin(a*13+ph[2])+0.07*Math.sin(a*23+ph[3])+
+        0.045*Math.sin(a*41+ph[4]);
+      t=Math.max(0.04,Math.min(1,t));
+      return hMin+(hMax-hMin)*Math.pow(t,1.25);
+    }
+    var pos=[],col=[],uv=[],idx=[];
+    var cLow=new THREE.Color(colLow),cHigh=new THREE.Color(colHigh),
+      cSnow=new THREE.Color(0xe9f1f4),tmp=new THREE.Color();
+    for(var s=0;s<=seg;s++){
+      var a=s/seg*Math.PI*2;
+      var rad=radius+Math.sin(a*5+ph[5])*radius*0.035;
+      var x=Math.cos(a)*rad,z=Math.sin(a)*rad;
+      var h=heightAt(a);
+      pos.push(x,-6,z,x,h,z);
+      tmp.copy(cLow);col.push(tmp.r,tmp.g,tmp.b);
+      tmp.copy(cLow).lerp(cHigh,Math.min(1,h/hMax+0.25));
+      if(h>snowY)tmp.lerp(cSnow,Math.min(0.85,(h-snowY)/(hMax-snowY)*0.9));
+      col.push(tmp.r,tmp.g,tmp.b);
+      uv.push(s/seg*36,0,s/seg*36,1);
+      if(s<seg){
+        var b0=s*2;
+        idx.push(b0,b0+1,b0+2,b0+1,b0+3,b0+2);
+      }
+    }
+    var geo=new THREE.BufferGeometry();
+    geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+    geo.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+    geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+    geo.setIndex(idx);
+    var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({
+      map:ridgeTex,vertexColors:true,fog:true,toneMapped:true,
+      side:THREE.DoubleSide}));
+    m.frustumCulled=false;m.userData.gfx2=true;m.renderOrder=-5;
+    g.add(m);GFX2.stats.drawCalls++;GFX2.stats.instances+=seg;
+    return m;
+  }
+  ridge(468,52,122,0x8fb2c8,0xc9ddef,92,111,220);
+  ridge(388,38,88,0x6b93a8,0xa9c7d5,74,222,200);
+  ridge(308,24,62,0x4d7a5c,0x86ad86,999,333,180);
+  ridge(252,10,30,0x557a52,0x76a26f,999,444,160);
+  /* ---- 車の細部（下回りの汚れ・モール・ナンバー）と接触影 ---- */
+  var carCount=cars.filter(function(c){return c&&c.group}).length+18;
+  var trimGeo=gfxMergeBoxes([
+    [1.02,0.20,0.97,0,0.20,0],
+    [0.97,0.24,0.055,0,0.42,0.515],[0.97,0.24,0.055,0,0.42,-0.515],
+    [0.035,0.045,0.085,0.515,0.80,0.10],[0.035,0.045,0.085,-0.515,0.80,0.10],
+    [0.035,0.045,0.085,0.515,0.80,-0.20],[0.035,0.045,0.085,-0.515,0.80,-0.20],
+    [0.035,0.58,0.035,0.45,1.16,-0.03],[0.035,0.58,0.035,-0.45,1.16,-0.03],
+    [0.10,0.10,0.07,-0.32,0.17,-0.53],
+    [0.018,0.30,0.018,0.33,1.58,-0.42]]);
+  GFX2.carTrim=new THREE.InstancedMesh(trimGeo,
+    new THREE.MeshStandardMaterial({color:0x33302c,roughness:0.82,
+      envMapIntensity:0.35}),carCount);
+  GFX2.carPlate=new THREE.InstancedMesh(
+    gfxMergeBoxes([[0.20,0.13,0.012,0,0.46,0.545],
+      [0.20,0.13,0.012,0,0.46,-0.545]]),
+    new THREE.MeshStandardMaterial({color:0xeef0e8,roughness:0.5,
+      envMapIntensity:0.6}),carCount);
+  GFX2.carShadow=new THREE.InstancedMesh(flatGeo,
+    new THREE.MeshBasicMaterial({map:radialTex,transparent:true,
+      opacity:0.72,depthWrite:false,polygonOffset:true,
+      polygonOffsetFactor:-6.6,polygonOffsetUnits:-6.6}),carCount);
+  [GFX2.carTrim,GFX2.carPlate,GFX2.carShadow].forEach(function(m){
+    m.frustumCulled=false;m.userData.gfx2=true;
+    m.castShadow=false;m.receiveShadow=true;g.add(m);
+    GFX2.stats.drawCalls++;
+  });
+  GFX2.carShadow.renderOrder=7;
+  var peopleCount=npcs.length+24;
+  GFX2.peopleShadow=new THREE.InstancedMesh(flatGeo,
+    new THREE.MeshBasicMaterial({map:radialTex,transparent:true,
+      opacity:0.45,depthWrite:false,polygonOffset:true,
+      polygonOffsetFactor:-6.6,polygonOffsetUnits:-6.6}),peopleCount);
+  GFX2.peopleShadow.frustumCulled=false;
+  GFX2.peopleShadow.userData.gfx2=true;
+  GFX2.peopleShadow.renderOrder=7;
+  g.add(GFX2.peopleShadow);GFX2.stats.drawCalls++;
+  /* ---- 電車の細部（床下・屋上機器・ドア枠・パンタグラフ） ---- */
+  if(anim.trains){
+    var trainDetailM=new THREE.MeshStandardMaterial({color:0x3a3f45,
+      roughness:0.72,metalness:0.3,envMapIntensity:0.5});
+    anim.trains.forEach(function(train){
+      train.cars.forEach(function(cg,ci){
+        var parts=[
+          [17.7,0.55,2.55,0,0.52,0],
+          [17.85,0.34,0.05,0,0.92,1.49],[17.85,0.34,0.05,0,0.92,-1.49],
+          [3.2,0.30,1.7,-4.6,4.18,0],[3.2,0.30,1.7,0.4,4.18,0],
+          [2.4,0.26,1.5,4.8,4.16,0]];
+        [-6.2,0,6.2].forEach(function(dx){
+          [1.50,-1.50].forEach(function(dz){
+            parts.push([0.09,2.05,0.06,dx-0.68,1.95,dz]);
+            parts.push([0.09,2.05,0.06,dx+0.68,1.95,dz]);
+            parts.push([1.45,0.09,0.06,dx,3.0,dz]);
+          });
+        });
+        if(ci===1){
+          parts.push([1.7,0.09,0.09,0,4.42,0]);
+          parts.push([0.07,0.85,0.07,-0.55,4.62,0,0.6]);
+          parts.push([0.07,0.85,0.07,0.55,4.62,0,-0.6]);
+          parts.push([1.9,0.07,0.34,0,4.98,0]);
+        }
+        var mesh=new THREE.Mesh(gfxMergeBoxes(parts),trainDetailM);
+        mesh.castShadow=true;mesh.receiveShadow=true;
+        mesh.userData.gfx2=true;
+        cg.add(mesh);
+        GFX2.detailMeshes.push(mesh);
+        GFX2.stats.drawCalls++;
+      });
+    });
+  }
+  /* ---- インスタンス色（葉・草）の登録 ---- */
+  [anim.leafMesh,anim.grass].forEach(function(mesh){
+    if(mesh&&mesh.instanceColor){
+      GFX2.instColors.push({mesh:mesh,
+        orig:new Float32Array(mesh.instanceColor.array)});
+    }
+  });
+  gfxRegisterMaterials();
+  GFX2.built=true;
+  applyGfxTrial();
+  GFX2.stats.buildMs=Math.round(performance.now()-_t0);
+}
+/* ================= 駅前作り替え試作（形そのものの作り替え） =================
+   範囲は一関駅前だけ：駅舎・交番・病院・図書館・コンビニ駅前店の外見、
+   駅前ロータリー／タクシー乗り場／バスのりば、道路・歩道、街路樹、
+   車・バス・電車の細部。明るさは保ち、光の方向・影・反射・素材・細部で
+   自然に見せる（暗く濃くしない）。
+   既存のお店・機能・セーブ・操作・UI・当たり判定・線路・マップ配置は
+   変更しない。追加形状に判定は付けず、入口の開口は塞がない。
+   ON/OFFは従来のグラフィック改善と同じスイッチで切り替え、OFFでは
+   このグループと車両細部を隠して従来の見た目に戻る。
+   駅前以外への展開はユーザーの承認が出るまで行わない。 */
+function buildStationRebuild(){
+  var _t0=performance.now();
+  STATION_REBUILD={group:null,detailMeshes:[],stats:{}};
+  var g=new THREE.Group();g.userData.gfx2=true;worldGroup.add(g);
+  STATION_REBUILD.group=g;
+  var rnd=mulberry(20261227);
+  function rr2(a,b){return a+rnd()*(b-a)}
+  /* ---- 素材（明るい昼の色。反射はガラス・金属だけ強める） ---- */
+  function wallTex(base,line){
+    return canvasTex(256,256,function(x,w,h){
+      x.fillStyle=base;x.fillRect(0,0,w,h);
+      noiseOver(x,w,h,260,["rgba(255,255,255,.5)","rgba(120,110,90,.35)"],2,9,0.16);
+      x.strokeStyle=line;x.lineWidth=1.6;
+      for(var ty=0;ty<=h;ty+=32){x.beginPath();x.moveTo(0,ty);x.lineTo(w,ty);x.stroke()}
+      for(var r=0;r<8;r++)for(var tx=(r%2)*32;tx<=w;tx+=64){
+        x.beginPath();x.moveTo(tx,r*32);x.lineTo(tx,r*32+32);x.stroke()}
+      for(var i=0;i<1800;i++){x.globalAlpha=0.05+rnd()*0.1;
+        x.fillStyle=rnd()<0.5?"#ffffff":"#8a8272";
+        x.fillRect(rnd()*w,rnd()*h,1.4,1.4)}
+      x.globalAlpha=1;
+    },6,2);
+  }
+  var roofTex2=canvasTex(256,256,function(x,w,h){
+    x.fillStyle="#667684";x.fillRect(0,0,w,h);
+    for(var r=0;r<8;r++){
+      var y=r*32;
+      x.fillStyle=["#6d7f8c","#5f7180","#768894","#647684"][r%4];
+      x.fillRect(0,y,w,32);
+      for(var tx=0;tx<w;tx+=32){
+        x.strokeStyle="rgba(28,36,42,.55)";x.lineWidth=2;
+        x.beginPath();x.arc(tx+16,y+34,15,Math.PI,0);x.stroke();
+        x.strokeStyle="rgba(230,240,246,.20)";x.lineWidth=1.4;
+        x.beginPath();x.arc(tx+16,y+31,15,Math.PI*1.08,Math.PI*1.7);x.stroke();
+      }
+      x.fillStyle="rgba(20,28,34,.45)";x.fillRect(0,y+29,w,3);
+      x.fillStyle="rgba(235,244,248,.16)";x.fillRect(0,y,w,2);
+    }
+    noiseOver(x,w,h,120,["rgba(255,255,255,.35)","rgba(30,40,46,.4)"],2,8,0.14);
+  },8,3);
+  var pavingTex2=canvasTex(512,512,function(x,w,h){
+    x.fillStyle="#9b968a";x.fillRect(0,0,w,h);
+    for(var ty=0;ty<2;ty++)for(var tx=0;tx<2;tx++){
+      x.fillStyle=["#c9c2b2","#bfb8a8","#d0c9ba","#c3bca9"][(tx+ty*2)%4];
+      x.fillRect(tx*256+4,ty*256+4,248,248);
+      x.fillStyle="rgba(255,255,255,.28)";x.fillRect(tx*256+4,ty*256+4,248,5);
+      x.fillRect(tx*256+4,ty*256+4,5,248);
+      x.fillStyle="rgba(70,64,54,.30)";x.fillRect(tx*256+4,ty*256+247,248,5);
+      x.fillRect(tx*256+247,ty*256+4,5,248);
+    }
+    for(var i=0;i<9000;i++){x.globalAlpha=0.12+rnd()*0.3;
+      x.fillStyle=["#8f897c","#e2dccb","#a49d8d","#7d7769"][i%4];
+      x.fillRect(rnd()*w,rnd()*h,1.8,1.8)}
+    x.globalAlpha=1;
+  },1,1);
+  var asphaltTex2=canvasTex(512,512,function(x,w,h){
+    x.fillStyle="#5a6169";x.fillRect(0,0,w,h);
+    noiseOver(x,w,h,70,["#646b73","#50565e","#6b727a","#4b5158"],40,130,0.30);
+    noiseOver(x,w,h,800,["#52585f","#666d75","#484e55"],5,22,0.4);
+    for(var i=0;i<11000;i++){x.globalAlpha=0.25+rnd()*0.55;
+      x.fillStyle=["#7d848d","#3a4046","#9299a1","#5f666f"][i%4];
+      x.fillRect(rnd()*w,rnd()*h,1.7,1.7)}
+    x.globalAlpha=1;
+    x.strokeStyle="rgba(30,34,38,.4)";x.lineWidth=1.3;
+    for(var c=0;c<5;c++){x.beginPath();var px=rnd()*w,py=rnd()*h;
+      x.moveTo(px,py);
+      for(var k=0;k<5;k++){px+=(rnd()-0.5)*52;py+=16+rnd()*30;x.lineTo(px,py)}
+      x.stroke()}
+  },1,1);
+  var glassTex2=canvasTex(256,256,function(x,w,h){
+    var gr=x.createLinearGradient(0,0,0,h);
+    gr.addColorStop(0,"#eaf7fc");gr.addColorStop(0.45,"#bcdcec");
+    gr.addColorStop(1,"#86b2c8");
+    x.fillStyle=gr;x.fillRect(0,0,w,h);
+    x.globalAlpha=0.35;x.fillStyle="#ffffff";
+    x.beginPath();x.moveTo(30,h);x.lineTo(120,0);x.lineTo(168,0);
+    x.lineTo(78,h);x.closePath();x.fill();
+    x.globalAlpha=0.18;
+    x.beginPath();x.moveTo(150,h);x.lineTo(228,0);x.lineTo(252,0);
+    x.lineTo(176,h);x.closePath();x.fill();
+    x.globalAlpha=0.12;x.fillStyle="#3d5a6a";x.fillRect(0,h-26,w,26);
+    x.globalAlpha=1;
+  });
+  var woodTex2=canvasTex(256,128,function(x,w,h){
+    x.fillStyle="#a87f52";x.fillRect(0,0,w,h);
+    for(var i=0;i<8;i++){
+      x.fillStyle=["#b58a5a","#9c7448","#ad8154"][i%3];
+      x.fillRect(0,i*16,w,15);
+      x.fillStyle="rgba(70,48,26,.5)";x.fillRect(0,i*16+15,w,1.6);
+      for(var j=0;j<26;j++){x.globalAlpha=0.16+rnd()*0.2;
+        x.strokeStyle="#7a5a36";x.lineWidth=1;
+        var y=i*16+2+rnd()*12;x.beginPath();x.moveTo(0,y);
+        x.bezierCurveTo(w*0.3,y+rnd()*2-1,w*0.7,y+rnd()*2-1,w,y);x.stroke()}
+      x.globalAlpha=1;
+    }
+  },4,1);
+  var stoneTex2=canvasTex(256,128,function(x,w,h){
+    x.fillStyle="#6e6a60";x.fillRect(0,0,w,h);
+    for(var bx=0;bx<4;bx++){
+      x.fillStyle=["#7b766a","#655f54","#837d70","#6d685c"][bx];
+      x.fillRect(bx*64+2,2,60,h-4);
+      x.fillStyle="rgba(255,255,255,.20)";x.fillRect(bx*64+2,2,60,4);
+    }
+    for(var i=0;i<2600;i++){x.globalAlpha=0.15+rnd()*0.3;
+      x.fillStyle=["#8f897b","#4e4a42","#a39c8c"][i%3];
+      x.fillRect(rnd()*w,rnd()*h,1.6,1.6)}
+    x.globalAlpha=1;
+  },10,1);
+  function posterTex(kind){
+    return canvasTex(256,340,function(x,w,h){
+      x.fillStyle="#f6f2e6";x.fillRect(0,0,w,h);
+      x.fillStyle=kind==="map"?"#2e6a4a":"#1f5f7a";x.fillRect(0,0,w,44);
+      x.fillStyle="#ffffff";x.font="800 24px sans-serif";
+      x.textAlign="center";x.fillText(kind==="map"?"駅前案内":"時刻表",w/2,31);
+      if(kind==="map"){
+        x.strokeStyle="#b9c4ba";x.lineWidth=10;
+        x.beginPath();x.moveTo(0,150);x.lineTo(w,150);x.stroke();
+        x.beginPath();x.moveTo(128,44);x.lineTo(128,h);x.stroke();
+        x.strokeStyle="#7fb2d9";x.lineWidth=14;
+        x.beginPath();x.moveTo(210,44);x.bezierCurveTo(190,150,226,240,205,h);x.stroke();
+        [["#1f5f7a",128,120],["#274b73",180,120],["#2e8b57",70,205],
+         ["#c1272d",180,205],["#e07a1e",70,285]].forEach(function(p){
+          x.fillStyle=p[0];x.fillRect(p[1]-24,p[2]-15,48,30)});
+        x.fillStyle="#c1272d";x.beginPath();x.arc(128,150,9,0,7);x.fill();
+        x.fillStyle="#ffffff";x.beginPath();x.arc(128,150,4,0,7);x.fill();
+      }else{
+        for(var r=0;r<11;r++){
+          var y=66+r*24;
+          x.fillStyle=r%2?"#ece5d2":"#f6f2e6";x.fillRect(10,y-14,w-20,22);
+          x.fillStyle="#33404e";x.font="700 17px sans-serif";x.textAlign="left";
+          x.fillText((6+r)+":",22,y+2);
+          x.font="500 15px sans-serif";
+          x.fillText("05  18  32  47",78,y+2);
+          x.fillStyle=r%3?"#2e8b57":"#7b3fa0";x.fillRect(w-42,y-11,26,16);
+        }
+      }
+      x.strokeStyle="#8a8272";x.lineWidth=3;x.strokeRect(1.5,1.5,w-3,h-3);
+    });
+  }
+  var clockTex=canvasTex(256,256,function(x,w,h){
+    x.fillStyle="#f8f6ee";x.beginPath();x.arc(128,128,124,0,7);x.fill();
+    x.strokeStyle="#2c343c";x.lineWidth=7;
+    x.beginPath();x.arc(128,128,118,0,7);x.stroke();
+    for(var i=0;i<12;i++){
+      var a=i/12*Math.PI*2;
+      x.strokeStyle="#2c343c";x.lineWidth=i%3?4:8;
+      x.beginPath();
+      x.moveTo(128+Math.sin(a)*98,128-Math.cos(a)*98);
+      x.lineTo(128+Math.sin(a)*112,128-Math.cos(a)*112);x.stroke();
+    }
+    function hand(ang,len,wid){
+      x.strokeStyle="#1c242c";x.lineWidth=wid;x.lineCap="round";
+      x.beginPath();x.moveTo(128,128);
+      x.lineTo(128+Math.sin(ang)*len,128-Math.cos(ang)*len);x.stroke();
+    }
+    hand((10.17/12)*Math.PI*2,62,13);hand((10/60)*Math.PI*2,92,9);
+    x.fillStyle="#c1272d";x.beginPath();x.arc(128,128,9,0,7);x.fill();
+  });
+  var acFanTex=canvasTex(128,128,function(x,w,h){
+    x.fillStyle="#c9ced2";x.fillRect(0,0,w,h);
+    x.strokeStyle="#7d858d";x.lineWidth=3;
+    [52,40,28,16].forEach(function(r){
+      x.beginPath();x.arc(64,64,r,0,7);x.stroke()});
+    for(var i=0;i<8;i++){
+      var a=i/8*Math.PI*2;x.beginPath();
+      x.moveTo(64,64);x.lineTo(64+Math.cos(a)*54,64+Math.sin(a)*54);x.stroke();
+    }
+    x.fillStyle="#5c646c";x.beginPath();x.arc(64,64,9,0,7);x.fill();
+  });
+  var chevronTex=canvasTex(256,64,function(x,w,h){
+    x.fillStyle="#5a6169";x.fillRect(0,0,w,h);
+    x.fillStyle="rgba(240,238,228,.85)";
+    for(var i=-1;i<6;i++){
+      x.beginPath();
+      x.moveTo(i*56,h);x.lineTo(i*56+30,0);x.lineTo(i*56+48,0);
+      x.lineTo(i*56+18,h);x.closePath();x.fill();
+    }
+  },3,1);
+  var arrowTex=canvasTex(128,256,function(x,w,h){
+    x.clearRect(0,0,w,h);
+    x.fillStyle="rgba(242,240,232,.92)";
+    x.fillRect(52,86,24,150);
+    x.beginPath();x.moveTo(64,8);x.lineTo(112,92);x.lineTo(16,92);
+    x.closePath();x.fill();
+  });
+  function std(o){var m=new THREE.MeshStandardMaterial(o);
+    if(m.envMapIntensity==null)m.envMapIntensity=0.55;return m}
+  var M={
+    wallStation:std({map:wallTex("#f0e6d2","rgba(150,136,110,.55)"),roughness:0.86}),
+    wallWhite:std({map:wallTex("#f4f1e8","rgba(150,148,138,.5)"),roughness:0.86}),
+    wallWarm:std({map:wallTex("#efe3cc","rgba(150,130,100,.5)"),roughness:0.88}),
+    wallHosp:std({map:wallTex("#eef3ee","rgba(130,150,140,.5)"),roughness:0.86}),
+    roof:std({map:roofTex2,roughness:0.72,metalness:0.12,side:THREE.DoubleSide}),
+    roofNavy:std({color:0x5c7082,roughness:0.7,metalness:0.15,flatShading:true}),
+    glass:std({map:glassTex2,roughness:0.14,metalness:0.25,envMapIntensity:1.15}),
+    glassDark:std({color:0x74a6c0,roughness:0.14,metalness:0.3,envMapIntensity:1.15}),
+    alu:std({color:0xc3c9ce,roughness:0.32,metalness:0.85,envMapIntensity:1.0}),
+    chrome:std({color:0xdde3e8,roughness:0.18,metalness:0.95,envMapIntensity:1.2}),
+    dark:std({color:0x333a41,roughness:0.6,metalness:0.4}),
+    white:std({color:0xf6f3ea,roughness:0.8}),
+    teal:std({color:0x2a7f9e,roughness:0.5,metalness:0.25}),
+    green:std({color:0x2e8b57,roughness:0.55,metalness:0.2}),
+    navy:std({color:0x33597e,roughness:0.55,metalness:0.2}),
+    stone:std({map:stoneTex2,roughness:0.94}),
+    granite:std({color:0x8f8a7e,roughness:0.92}),
+    wood:std({map:woodTex2,roughness:0.85}),
+    soil:std({color:0x4a3a2a,roughness:1}),
+    bark:std({color:0x6a4e34,roughness:0.98}),
+    leaf:std({roughness:0.95,flatShading:true,envMapIntensity:0.35}),
+    mark:std({color:0xf0eee2,roughness:0.85,envMapIntensity:0.3}),
+    tactile:std({color:0xe0b93e,roughness:0.85}),
+    redLamp:std({color:0xd9261c,emissive:0xd9261c,emissiveIntensity:0.9,roughness:0.35}),
+    lampLens:std({color:0xfff3d0,emissive:0xffe9b0,emissiveIntensity:0.06,roughness:0.3}),
+    acBody:std({color:0xd4d9dc,roughness:0.55,metalness:0.35}),
+    acFan:std({map:acFanTex,roughness:0.6,metalness:0.3})
+  };
+  (anim.signMats=anim.signMats||[]).push(M.lampLens);
+  /* ---- 基本ヘルパー ---- */
+  var dummy=new THREE.Object3D();
+  function mesh(geo,material,x,y,z,ry,rx,rz,cast){
+    var m=new THREE.Mesh(geo,material);
+    m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);
+    m.castShadow=cast!==false;m.receiveShadow=true;
+    m.userData.gfx2=true;g.add(m);return m;
+  }
+  function B(w,h,d,material,x,y,z,ry,rx,rz,cast){
+    return mesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,ry,rx,rz,cast);
+  }
+  function CY(rt,rb,h,material,x,y,z,seg,rx,rz,cast){
+    return mesh(new THREE.CylinderGeometry(rt,rb,h,seg||12),material,
+      x,y,z,0,rx,rz,cast);
+  }
+  function inst(geo,material,list,cast,order){
+    if(!list.length)return null;
+    var m=new THREE.InstancedMesh(geo,material,list.length);
+    list.forEach(function(t,i){
+      dummy.position.set(t[0],t[1],t[2]);
+      dummy.rotation.set(t[3]||0,t[4]||0,t[5]||0);
+      dummy.scale.set(t[6]==null?1:t[6],t[7]==null?1:t[7],t[8]==null?1:t[8]);
+      dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
+      if(t[9])m.setColorAt(i,t[9]);
+    });
+    m.castShadow=cast!==false;m.receiveShadow=true;
+    m.frustumCulled=false;m.userData.gfx2=true;
+    if(order!=null)m.renderOrder=order;
+    g.add(m);return m;
+  }
+  /* インスタンス箱リスト（材質ごと） */
+  var L={alu:[],dark:[],white:[],glass:[],shelterGlass:[],teal:[],green:[],navy:[],
+    stone:[],wood:[],mark:[],chrome:[]};
+  function lb(list,x,y,z,sx,sy,sz,ry,rx,rz){
+    list.push([x,y,z,rx||0,ry||0,rz||0,sx,sy,sz]);
+  }
+  function gplane(w,d,material,x,y,z,order,ry){
+    var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),material);
+    m.rotation.x=-Math.PI/2;if(ry)m.rotation.z=ry;
+    m.position.set(x,y,z);m.receiveShadow=true;
+    if(order!=null)m.renderOrder=order;
+    m.userData.gfx2=true;g.add(m);return m;
+  }
+  function groundMat2(tex,w,d,scale,rough,off){
+    var t=tex.clone();t.needsUpdate=true;
+    t.wrapS=t.wrapT=THREE.RepeatWrapping;
+    t.repeat.set(Math.max(1,w/scale),Math.max(1,d/scale));
+    return std({map:t,roughness:rough,polygonOffset:true,
+      polygonOffsetFactor:off,polygonOffsetUnits:off,envMapIntensity:0.35});
+  }
+  /* 2点間チューブ（枝・レール・雨樋の継ぎ）→ 部品リストへ */
+  function tubePart(parts,p1,p2,r,color,seg){
+    var a=new THREE.Vector3(p1[0],p1[1],p1[2]);
+    var b=new THREE.Vector3(p2[0],p2[1],p2[2]);
+    var dir=b.clone().sub(a),len=dir.length();
+    var q=new THREE.Quaternion().setFromUnitVectors(
+      new THREE.Vector3(0,1,0),dir.normalize());
+    parts.push({geo:new THREE.CylinderGeometry(r,r*1.15,len,seg||7),
+      color:color,x:(a.x+b.x)/2,y:(a.y+b.y)/2,z:(a.z+b.z)/2,q:q});
+  }
+  function mergeParts(parts,material){
+    var pos=[],nor=[],col=[];
+    var c=new THREE.Color(),m4=new THREE.Matrix4(),
+      e=new THREE.Euler(),v=new THREE.Vector3(),sc=new THREE.Vector3();
+    parts.forEach(function(p){
+      var geo=p.geo.index?p.geo.toNonIndexed():p.geo;
+      e.set(p.rx||0,p.ry||0,p.rz||0);
+      var q=p.q||new THREE.Quaternion().setFromEuler(e);
+      m4.compose(v.set(p.x||0,p.y||0,p.z||0),q,
+        sc.set(p.sx==null?1:p.sx,p.sy==null?1:p.sy,p.sz==null?1:p.sz));
+      geo.applyMatrix4(m4);
+      var pa=geo.attributes.position,na=geo.attributes.normal;
+      c.set(p.color);
+      for(var i=0;i<pa.count;i++){
+        pos.push(pa.getX(i),pa.getY(i),pa.getZ(i));
+        nor.push(na.getX(i),na.getY(i),na.getZ(i));
+        col.push(c.r,c.g,c.b);
+      }
+      geo.dispose();
+    });
+    var geo2=new THREE.BufferGeometry();
+    geo2.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+    geo2.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));
+    geo2.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+    var m=new THREE.Mesh(geo2,material||
+      std({vertexColors:true,roughness:0.45,metalness:0.35,envMapIntensity:0.8}));
+    m.castShadow=true;m.receiveShadow=true;m.userData.gfx2=true;
+    return m;
+  }
+  function pb(parts,w,h,d,color,x,y,z,ry,rx,rz){
+    parts.push({geo:new THREE.BoxGeometry(w,h,d),color:color,
+      x:x,y:y,z:z,ry:ry||0,rx:rx||0,rz:rz||0});
+  }
+  /* 窓：法線(n)方向を向く、枠・まぐさ・水切り付き */
+  function win(cx,cy,cz,nx,nz,w,h){
+    var ry=Math.atan2(nx,nz),tx=-nz,tz=nx;
+    lb(L.glass,cx+nx*0.02,cy,cz+nz*0.02,w,h,0.07,ry);
+    lb(L.alu,cx+nx*0.05,cy+h/2+0.045,cz+nz*0.05,w+0.16,0.09,0.12,ry);
+    lb(L.white,cx+nx*0.07,cy-h/2-0.05,cz+nz*0.07,w+0.22,0.08,0.2,ry);
+    [-1,1].forEach(function(sd){
+      lb(L.alu,cx+tx*sd*(w/2+0.045)+nx*0.05,cy,
+        cz+tz*sd*(w/2+0.045)+nz*0.05,0.09,h+0.1,0.12,ry);
+    });
+    lb(L.alu,cx+nx*0.05,cy,cz+nz*0.05,0.055,h,0.1,ry);
+    lb(L.alu,cx+nx*0.05,cy,cz+nz*0.05,w,0.055,0.1,ry);
+  }
+  /* 店先ガラス（x方向の面）。入口の開口は呼び出し側で区間を分ける */
+  function storefrontX(x1,x2,y1,y2,z,nz){
+    var w=x2-x1,cx=(x1+x2)/2,cy=(y1+y2)/2,h=y2-y1;
+    lb(L.glass,cx,cy,z+nz*0.02,w,h,0.07,0);
+    var n=Math.max(1,Math.round(w/1.55));
+    for(var i=0;i<=n;i++)
+      lb(L.alu,x1+w*i/n,cy,z+nz*0.06,0.09,h+0.06,0.12,0);
+    [y1+0.05,(y1+y2)/2,y2-0.05].forEach(function(y){
+      lb(L.alu,cx,y,z+nz*0.06,w+0.08,0.09,0.12,0);
+    });
+  }
+  function poster(x,y,z,ry,kind,w,h){
+    w=w||1.05;h=h||1.4;
+    lb(L.dark,x-Math.sin(ry)*0.055,y,z-Math.cos(ry)*0.055,w+0.12,h+0.12,0.06,ry);
+    var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+      std({map:posterTex(kind),roughness:0.6,envMapIntensity:0.4}));
+    m.position.set(x,y,z);m.rotation.y=ry;m.receiveShadow=true;
+    m.userData.gfx2=true;g.add(m);return m;
+  }
+  function acUnit(x,z,ry,yBase){
+    var y=(yBase||0)+0.46;
+    var body=B(0.95,0.72,0.36,M.acBody,x,y,z,ry);
+    var fx=x+Math.sin(ry)*0.19,fz=z+Math.cos(ry)*0.19;
+    var fan=new THREE.Mesh(new THREE.CircleGeometry(0.27,20),M.acFan);
+    fan.position.set(fx,y+0.02,fz);fan.rotation.y=ry;
+    fan.userData.gfx2=true;g.add(fan);
+    lb(L.dark,x-Math.cos(ry)*0.32,(yBase||0)+0.05,z+Math.sin(ry)*0.32,
+      0.12,0.1,0.3,ry);
+    lb(L.dark,x+Math.cos(ry)*0.32,(yBase||0)+0.05,z-Math.sin(ry)*0.32,
+      0.12,0.1,0.3,ry);
+    return body;
+  }
+  function downpipe(x,z,h){
+    CY(0.055,0.055,h,M.alu,x,h/2+0.15,z,8,0,0,false);
+    lb(L.dark,x,0.32,z,0.16,0.22,0.16,0);
+    for(var y=1.2;y<h;y+=1.8)lb(L.dark,x,y,z,0.15,0.06,0.15,0);
+  }
+  function signBack(w,h,x,y,z,ry,material){
+    B(w,h,0.14,material,x,y,z,ry);
+  }
+  /* 切妻屋根（棟はx方向）。妻面は壁材。
+     軒先（eaveY・壁から over 張り出し）と棟（ridgeY）を結ぶ面に、
+     厚みのある板を正確に沿わせる。軒天・鼻隠し・軒樋・破風・棟包みまで
+     付け、壁天端との間に隙間や浮きが出ないようにする */
+  function gableRoof(cx,cz,w,d,eaveY,ridgeY,over,roofM,gableM){
+    var hw=w/2+over,hd=d/2+over,thick=0.22;
+    var rise=ridgeY-eaveY,slopeLen=Math.hypot(hd,rise);
+    var ang=Math.atan2(rise,hd);
+    [1,-1].forEach(function(sign){
+      /* 板の中心は軒先と棟の中点。上面がその線より厚み分だけ上に来るよう
+         法線方向へずらし、軒先の端面が鼻隠しとそろうようにする */
+      var slab=new THREE.Mesh(
+        new THREE.BoxGeometry(hw*2,thick,slopeLen+0.16),
+        [M.dark,M.dark,roofM,M.white,M.dark,M.dark]);
+      slab.position.set(cx,(eaveY+ridgeY)/2+Math.cos(ang)*thick/2,
+        cz+sign*(hd/2+Math.sin(ang)*thick/2));
+      slab.rotation.x=sign*ang;
+      slab.castShadow=true;slab.receiveShadow=true;
+      slab.userData.gfx2=true;g.add(slab);
+      /* 軒天：壁面から軒先まで水平に閉じる */
+      B(hw*2-0.04,0.07,over+0.22,M.white,cx,eaveY-0.16,
+        cz+sign*(d/2+over/2-0.02),0,0,0,false);
+      /* 鼻隠し（軒先の縦板）と軒樋 */
+      B(hw*2,0.34,0.09,M.white,cx,eaveY-0.05,cz+sign*(hd+0.03),0,0,0,false);
+      CY(0.09,0.09,hw*2,M.dark,cx,eaveY-0.3,cz+sign*(hd+0.15),
+        10,0,Math.PI/2,false);
+    });
+    [-1,1].forEach(function(sd){
+      /* 妻面：壁天端より少し下から棟下まで。屋根面の下に隙間を作らない */
+      var x=cx+sd*w/2;
+      var pos=[x,eaveY-0.34,cz-d/2, x,eaveY-0.34,cz+d/2, x,ridgeY-0.03,cz];
+      var geo=new THREE.BufferGeometry();
+      geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+      geo.setAttribute("uv",new THREE.Float32BufferAttribute(
+        [0,0,2,0,1,1.2],2));
+      geo.setIndex(sd>0?[1,0,2]:[0,1,2]);geo.computeVertexNormals();
+      var m=new THREE.Mesh(geo,
+        std({map:gableM.map,color:0xffffff,roughness:0.88,
+          side:THREE.DoubleSide}));
+      m.castShadow=true;m.receiveShadow=true;m.userData.gfx2=true;g.add(m);
+      /* 破風板：けらばの屋根端面に沿わせる */
+      [-1,1].forEach(function(sn){
+        var b=B(0.1,0.32,slopeLen+0.1,M.white,
+          cx+sd*(hw-0.03),(eaveY+ridgeY)/2-0.03,cz+sn*hd/2,0,sn*ang,0);
+        b.castShadow=false;
+      });
+    });
+    /* 棟包み：両面の板が交わる頂部を覆う */
+    CY(0.16,0.16,hw*2+0.08,M.dark,cx,ridgeY+0.13,cz,12,0,Math.PI/2);
+    B(hw*2+0.08,0.1,0.42,M.dark,cx,ridgeY+0.05,cz,0,0,0,false);
+  }
+  /* 寄棟屋根。長辺方向に棟の線を持ち、四隅から棟端へ隅棟が下る形にする
+     （四角錐の傘形にしない）。軒天・鼻隠し・軒樋・棟包み付き */
+  function hipRoof(cx,cz,w,d,eaveY,height,material){
+    var hw=w/2,hd=d/2,ridgeY=eaveY+height;
+    var ridgeHalf=Math.max(0,(w-d)/2);
+    var corners=[[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]];
+    var ridge=[[-ridgeHalf,0],[ridgeHalf,0]];
+    /* 面：前後＝台形、左右＝三角形。法線は面ごとに計算する */
+    var faces=[
+      [corners[3],corners[2],ridge[1],ridge[0]],
+      [corners[1],corners[0],ridge[0],ridge[1]],
+      [corners[2],corners[1],ridge[1]],
+      [corners[0],corners[3],ridge[0]]];
+    var pos=[],nor=[],uv=[],idx=[];
+    faces.forEach(function(f){
+      var base=pos.length/3;
+      /* corners は [x,z]、ridge は [x,0] なので高さを補う */
+      var pts=f.map(function(q,i){
+        var isRidge=(f.length===4&&i>=2)||(f.length===3&&i===2);
+        return [q[0],isRidge?ridgeY:eaveY,q[1]];
+      });
+      var a=new THREE.Vector3(pts[0][0],pts[0][1],pts[0][2]);
+      var b=new THREE.Vector3(pts[1][0],pts[1][1],pts[1][2]);
+      var c=new THREE.Vector3(pts[2][0],pts[2][1],pts[2][2]);
+      var n=new THREE.Vector3().subVectors(b,a)
+        .cross(new THREE.Vector3().subVectors(c,a)).normalize();
+      if(n.y<0)n.negate();
+      pts.forEach(function(q){
+        pos.push(cx+q[0],q[1],cz+q[2]);nor.push(n.x,n.y,n.z);
+        uv.push((q[0]+hw)/2.2,(q[2]+hd)/2.2);
+      });
+      if(pts.length===4)idx.push(base,base+1,base+2,base,base+2,base+3);
+      else idx.push(base,base+1,base+2);
+    });
+    var geo=new THREE.BufferGeometry();
+    geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+    geo.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));
+    geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+    geo.setIndex(idx);
+    var roofMesh=new THREE.Mesh(geo,material);
+    roofMesh.castShadow=true;roofMesh.receiveShadow=true;
+    roofMesh.userData.gfx2=true;g.add(roofMesh);
+    /* 軒天と鼻隠しで軒先に厚みを持たせる */
+    B(w-0.04,0.08,d-0.04,M.white,cx,eaveY-0.14,cz,0,0,0,false);
+    B(w+0.06,0.3,0.1,M.white,cx,eaveY-0.05,cz+hd+0.02,0,0,0,false);
+    B(w+0.06,0.3,0.1,M.white,cx,eaveY-0.05,cz-hd-0.02,0,0,0,false);
+    B(0.1,0.3,d+0.06,M.white,cx+hw+0.02,eaveY-0.05,cz,0,0,0,false);
+    B(0.1,0.3,d+0.06,M.white,cx-hw-0.02,eaveY-0.05,cz,0,0,0,false);
+    CY(0.08,0.08,w,M.dark,cx,eaveY-0.27,cz+hd+0.13,10,0,Math.PI/2,false);
+    CY(0.08,0.08,w,M.dark,cx,eaveY-0.27,cz-hd-0.13,10,0,Math.PI/2,false);
+    /* 隅棟と棟包み */
+    var parts=[];
+    corners.forEach(function(q){
+      var rx=q[0]>0?ridgeHalf:-ridgeHalf;
+      tubePart(parts,[cx+q[0],eaveY+0.03,cz+q[1]],
+        [cx+rx,ridgeY+0.03,cz],0.075,0x36434e,6);
+    });
+    g.add(mergeParts(parts));
+    if(ridgeHalf>0.05)
+      CY(0.13,0.13,ridgeHalf*2+0.3,M.dark,cx,ridgeY+0.08,cz,10,0,Math.PI/2);
+    else CY(0.1,0.16,0.3,M.dark,cx,ridgeY+0.1,cz,10);
+  }
+  /* 陸屋根の縁：パラペットと笠木。スラブが壁の上に浮いて見えないようにする */
+  function flatRoofRim(cx,cz,w,d,yBase,material){
+    var hgt=0.48,t=0.22;
+    B(w,hgt,t,material,cx,yBase+hgt/2,cz+d/2-t/2);
+    B(w,hgt,t,material,cx,yBase+hgt/2,cz-d/2+t/2);
+    B(t,hgt,d,material,cx+w/2-t/2,yBase+hgt/2,cz);
+    B(t,hgt,d,material,cx-w/2+t/2,yBase+hgt/2,cz);
+    B(w+0.14,0.1,t+0.14,M.granite,cx,yBase+hgt+0.05,cz+d/2-t/2,0,0,0,false);
+    B(w+0.14,0.1,t+0.14,M.granite,cx,yBase+hgt+0.05,cz-d/2+t/2,0,0,0,false);
+    B(t+0.14,0.1,d+0.14,M.granite,cx+w/2-t/2,yBase+hgt+0.05,cz,0,0,0,false);
+    B(t+0.14,0.1,d+0.14,M.granite,cx-w/2+t/2,yBase+hgt+0.05,cz,0,0,0,false);
+  }
+  /* 街路樹：幹・枝・葉の重なり（葉はインスタンス＋色むら） */
+  var leafPuffs=[],shrubPuffs=[],flowerPts=[],woodParts=[];
+  function streetTree(x,z,s,planter){
+    s=s||1;
+    if(planter){
+      B(1.7*s,0.55,1.7*s,M.stone,x,0.28,z);
+      B(1.5*s,0.1,1.5*s,M.soil,x,0.58,z,0,0,0,false);
+      for(var i=0;i<7;i++){
+        var a=rnd()*6.28,r=0.55*s+rnd()*0.25*s;
+        shrubPuffs.push([x+Math.cos(a)*r,0.72,z+Math.sin(a)*r,
+          rnd()*3,rnd()*3,0,0.34*s,0.3*s,0.34*s,
+          new THREE.Color().setHSL(0.29+rnd()*0.05,0.5,0.25+rnd()*0.08)]);
+        if(rnd()<0.8)flowerPts.push([x+Math.cos(a)*r,0.92,
+          z+Math.sin(a)*r,0,0,0,1,1,1,
+          new THREE.Color([0xe86a8a,0xf2d13c,0xffffff,0xe07a1e][i%4])]);
+      }
+    }
+    var baseY=planter?0.55:0;
+    var topY=baseY+2.7*s;
+    woodParts.push({geo:new THREE.CylinderGeometry(0.13*s,0.24*s,2.7*s,9),
+      color:0x6a4e34,x:x,y:baseY+1.35*s,z:z});
+    woodParts.push({geo:new THREE.CylinderGeometry(0.3*s,0.42*s,0.35,9),
+      color:0x5d4630,x:x,y:baseY+0.16,z:z});
+    var centers=[];
+    var nP=13;
+    for(var p=0;p<nP;p++){
+      var th=rnd()*6.28,ph=rr2(-0.25,1.05),rad=(1.05+rnd()*0.75)*s;
+      var px=x+Math.cos(th)*Math.cos(ph)*rad;
+      var py=topY+0.75*s+Math.sin(ph)*rad*0.82;
+      var pz=z+Math.sin(th)*Math.cos(ph)*rad;
+      centers.push([px,py,pz]);
+      var ps=(0.62+rnd()*0.5)*s;
+      leafPuffs.push([px,py,pz,rnd()*3,rnd()*3,rnd()*3,ps,ps*0.82,ps,
+        new THREE.Color().setHSL(0.26+rnd()*0.07,0.48,0.32+rnd()*0.13)]);
+    }
+    /* 枝：幹の上部から葉の塊へ */
+    for(var b=0;b<6;b++){
+      var c=centers[Math.floor(rnd()*centers.length)];
+      var fromY=baseY+(1.9+rnd()*0.8)*s;
+      var mid=[x+(c[0]-x)*0.45,fromY+(c[1]-fromY)*0.5,
+        z+(c[2]-z)*0.45];
+      tubePart(woodParts,[x,fromY,z],mid,0.075*s,0x5d4630,7);
+      tubePart(woodParts,mid,c,0.04*s,0x6a5138,6);
+    }
+  }
+  function planterShrub(x,z,w,ry){
+    B(w,0.5,0.8,M.stone,x,0.25,z,ry);
+    var n=Math.max(2,Math.round(w/0.65));
+    for(var i=0;i<n;i++){
+      var t=(i+0.5)/n-0.5;
+      var px=x+Math.cos(ry||0)*t*w,pz=z-Math.sin(ry||0)*t*w;
+      shrubPuffs.push([px,0.68,pz,rnd()*3,rnd()*3,0,0.42,0.36,0.42,
+        new THREE.Color().setHSL(0.29+rnd()*0.05,0.52,0.25+rnd()*0.08)]);
+      for(var f=0;f<3;f++)flowerPts.push([px+rr2(-0.3,0.3),0.9,
+        pz+rr2(-0.25,0.25),0,0,0,1,1,1,
+        new THREE.Color([0xe86a8a,0xf2d13c,0xffffff][f%3])]);
+    }
+  }
+  function bench2(x,z,ry){
+    var c=Math.cos(ry||0),s=Math.sin(ry||0);
+    function at(lx,lz){return [x+lx*c+lz*s,z-lx*s+lz*c]}
+    for(var i=0;i<3;i++){
+      var p=at(0,-0.16+i*0.17);
+      lb(L.wood,p[0],0.46,p[1],1.9,0.06,0.14,ry||0);
+    }
+    for(var j=0;j<2;j++){
+      var q=at(0,-0.3);
+      lb(L.wood,q[0],0.72+j*0.24,q[1],1.9,0.15,0.05,ry||0,-0.16,0);
+    }
+    [-0.8,0.8].forEach(function(lx){
+      var p=at(lx,0);
+      lb(L.dark,p[0],0.23,p[1],0.08,0.46,0.52,ry||0);
+      var q=at(lx,-0.3);
+      lb(L.dark,q[0],0.62,q[1],0.08,0.85,0.08,ry||0,-0.16,0);
+    });
+  }
+  function lamp2(x,z,armNx,armNz){
+    CY(0.07,0.1,4.6,M.dark,x,2.3,z,10);
+    CY(0.2,0.26,0.35,M.dark,x,0.18,z,10);
+    var parts=[];
+    tubePart(parts,[x,4.55,z],[x+armNx*0.9,4.95,z+armNz*0.9],0.05,0x333a41,8);
+    tubePart(parts,[x+armNx*0.9,4.95,z+armNz*0.9],
+      [x+armNx*1.7,5.02,z+armNz*1.7],0.045,0x333a41,8);
+    g.add(mergeParts(parts));
+    var hx=x+armNx*1.85,hz=z+armNz*1.85;
+    var ry=Math.atan2(armNx,armNz);
+    B(0.34,0.13,0.95,M.dark,hx,5.0,hz,ry);
+    B(0.26,0.05,0.8,M.lampLens,hx,4.92,hz,ry,0,0,false);
+  }
+  function bikeHoops(x,z,n,ry){
+    var parts=[];
+    for(var i=0;i<n;i++){
+      var t=(i-(n-1)/2)*0.85;
+      var cx=x+Math.cos(ry||0)*t,cz=z-Math.sin(ry||0)*t;
+      var dx=Math.sin(ry||0),dz=Math.cos(ry||0);
+      tubePart(parts,[cx-dx*0.32,0.05,cz-dz*0.32],
+        [cx-dx*0.32,0.78,cz-dz*0.32],0.032,0xb8bfc6,7);
+      tubePart(parts,[cx+dx*0.32,0.05,cz+dz*0.32],
+        [cx+dx*0.32,0.78,cz+dz*0.32],0.032,0xb8bfc6,7);
+      tubePart(parts,[cx-dx*0.32,0.78,cz-dz*0.32],
+        [cx+dx*0.32,0.78,cz+dz*0.32],0.032,0xb8bfc6,7);
+    }
+    g.add(mergeParts(parts));
+  }
+  /* ================= 地面：広場・道路・歩道 ================= */
+  gplane(76,5.8,groundMat2(pavingTex2,76,5.8,3.2,0.94,-4.5),-44,0.118,-85.4,4);
+  gplane(28,5.8,groundMat2(pavingTex2,28,5.8,3.2,0.94,-4.5),20,0.118,-85.4,4);
+  gplane(56,16.8,groundMat2(asphaltTex2,56,16.8,7,0.93,-5.6),-34,0.194,-74.2,5);
+  gplane(56,4.6,groundMat2(pavingTex2,56,4.6,3.2,0.94,-4.2),-34,0.082,-63.55,3); /* 南側歩道：待合所を車道から下げて置く幅を確保 */
+  gplane(18,4.2,groundMat2(asphaltTex2,18,4.2,7,0.93,-5),16,0.112,-72.6,4);
+  /* 広場の縁取り（御影石の帯） */
+  lb(L.stone,-44,0.125,-82.62,76,0.03,0.34,0);
+  lb(L.stone,20,0.125,-82.62,28,0.03,0.34,0);
+  lb(L.stone,-34,0.09,-61.42,56,0.03,0.3,0);
+  /* 縁石（横断歩道の所だけ切ってスロープ） */
+  [[-62,-43.4],[-39.6,-6]].forEach(function(seg){
+    var len=seg[1]-seg[0],cx=(seg[0]+seg[1])/2;
+    B(len,0.16,0.3,M.granite,cx,0.12,-82.55);
+    B(len,0.16,0.3,M.granite,cx,0.12,-65.82);
+  });
+  B(3.8,0.05,0.7,M.granite,-41.5,0.1,-82.5,0,0.22,0,false);
+  B(3.8,0.05,0.7,M.granite,-41.5,0.1,-65.85,0,-0.22,0,false);
+  /* 路面表示 */
+  lb(L.mark,-34,0.202,-82.12,56,0.014,0.18,0);
+  lb(L.mark,-34,0.202,-66.18,56,0.014,0.18,0);
+  for(var dx=-59;dx<=-9;dx+=6){
+    if(Math.abs(dx+41.5)<4)continue;
+    lb(L.mark,dx,0.202,-78,2.7,0.014,0.2,0);
+  }
+  for(var cz=-81.2;cz>=-73.6;cz-=1.75)
+    lb(L.mark,-41.5,0.204,cz,3.4,0.016,0.95,0);   /* 横断歩道 */
+  lb(L.mark,-43.9,0.202,-80.9,0.45,0.014,3.2,0);  /* 停止線（東向き） */
+  lb(L.mark,-39.1,0.202,-75.1,0.45,0.014,3.2,0);  /* 停止線（西向き） */
+  var arrowM=std({map:arrowTex,transparent:true,roughness:0.85,
+    polygonOffset:true,polygonOffsetFactor:-6.2,polygonOffsetUnits:-6.2,
+    envMapIntensity:0.3,depthWrite:false});
+  gplane(1.5,3.2,arrowM,-52,0.2,-80.9,6,-Math.PI/2);
+  gplane(1.5,3.2,arrowM,-16,0.2,-75.1,6,Math.PI/2);
+  gplane(13,1.7,std({map:chevronTex,roughness:0.9,polygonOffset:true,
+    polygonOffsetFactor:-5.9,polygonOffsetUnits:-5.9,envMapIntensity:0.3}),
+    -51.5,0.198,-72.15,6);
+  /* 一般車スペースの駐車枠と車止め */
+  [-20.5,-15.5,-10.5].forEach(function(x){
+    lb(L.mark,x,0.202,-72,0.16,0.014,5.6,0);
+  });
+  lb(L.mark,-14.25,0.202,-74.8,12.5,0.014,0.16,0);
+  [-18,-13].forEach(function(x){lb(L.stone,x,0.26,-74.2,1.7,0.16,0.28,0)});
+  [10.6,14.2,17.8,21.4].forEach(function(x){
+    lb(L.mark,x,0.122,-72.6,0.16,0.014,4.6,0);
+  });
+  /* 排水桝・マンホール・点字ブロックの突起 */
+  var grateL=[],tactileL=[];
+  for(var gx=-58;gx<=-10;gx+=8){
+    grateL.push([gx,0.2,-82.32,0,0,0,1,1,1]);
+    grateL.push([gx+4,0.2,-66.05,0,0,0,1,1,1]);
+  }
+  inst(new THREE.BoxGeometry(0.85,0.03,0.42),M.dark,grateL,false,6);
+  [[-46,-79.6],[-26,-77.4],[-36,-67.6],[-14,-70.5]].forEach(function(p){
+    var mh=CY(0.45,0.45,0.03,M.dark,p[0],0.2,p[1],24,0,0,false);
+    mh.renderOrder=6;
+    CY(0.34,0.34,0.035,M.granite,p[0],0.2,p[1],24,0,0,false).renderOrder=6;
+  });
+  function tactileRow(x1,x2,z,y){
+    for(var x=x1;x<=x2;x+=0.43)
+      for(var dz=-0.13;dz<=0.14;dz+=0.27)
+        tactileL.push([x,y,z+dz,0,0,0,1,1,1]);
+  }
+  tactileRow(-42.9,-40.1,-82.95,0.135);
+  tactileRow(-42.9,-40.1,-65.35,0.1);
+  tactileRow(-35.2,-32.8,-86.75,0.135);
+  inst(new THREE.CylinderGeometry(0.038,0.045,0.028,8),M.tactile,
+    tactileL,false,6);
+  /* 車止めポール（反射帯付き） */
+  var bollardL=[],bollardBandL=[];
+  /* ポールは北側（駅前広場側）だけ。南側は待合所・一般車の出入りと
+     歩行者の横断を塞ぐので置かない。横断歩道と駅入口の正面も空ける */
+  for(var bx=-60;bx<=-8;bx+=4){
+    if(Math.abs(bx+41.5)>3.4&&Math.abs(bx+34)>2.2){
+      bollardL.push([bx,0.42,-82.78,0,0,0,1,1,1]);
+      bollardBandL.push([bx,0.66,-82.78,0,0,0,1,1,1]);
+    }
+  }
+  inst(new THREE.CylinderGeometry(0.075,0.085,0.84,10),M.dark,bollardL,false);
+  inst(new THREE.CylinderGeometry(0.082,0.082,0.14,10),M.white,
+    bollardBandL,false);
+  /* ================= 駅舎（-34,-94, 30x12, h6.4） ================= */
+  (function(){
+    var cx=-34,cz=-94;
+    /* 南面：上階の壁パネル＋窓、1階ガラス張り、帯 */
+    B(30.3,2.95,0.18,M.wallStation,cx,4.72,-87.9,0,0,0,false);
+    for(var i=0;i<8;i++)win(-45.9+i*3.4,4.82,-87.8,0,1,1.6,1.5);
+    storefrontX(-48.9,-36.3,0.28,3.08,-87.94,1);
+    storefrontX(-31.7,-19.1,0.28,3.08,-87.94,1);
+    lb(L.teal,cx,3.36,-87.86,30.3,0.56,0.24,0);
+    lb(L.white,cx,3.06,-87.84,30.3,0.07,0.26,0);
+    /* 入口（駅前側）：出入口として開ける。窓と混ざらないよう
+       欄間ガラスは付けず、無地のまぐさ板＋「入口」看板にする。
+       両脇は無地の袖壁で閉じ、奥の旧外壁のガラス絵が
+       入口の中に見えないようにする。開口（幅3.8m）は塞がない */
+    lb(L.dark,-36.02,1.54,-87.9,0.24,3.08,0.26,0);
+    lb(L.dark,-31.98,1.54,-87.9,0.24,3.08,0.26,0);
+    lb(L.white,-36.22,1.54,-87.9,0.16,3.08,0.18,0);
+    lb(L.white,-31.78,1.54,-87.9,0.16,3.08,0.18,0);
+    lb(L.teal,cx,2.78,-87.9,4.6,0.62,0.2,0);
+    lb(L.alu,cx,2.45,-87.86,4.6,0.08,0.16,0);
+    signPlane("入口",1.6,0.44,"#173f57","#ffffff",cx,2.78,-87.76,0,g);
+    /* 入口ポーチ */
+    B(9.2,0.2,3.1,M.white,cx,3.62,-86.55,0,0.05,0);
+    lb(L.teal,cx,3.56,-85.06,9.2,0.42,0.14,0);
+    [-38,-30].forEach(function(x){
+      CY(0.14,0.16,3.55,M.alu,x,1.78,-85.35,12);
+      CY(0.24,0.28,0.3,M.stone,x,0.15,-85.35,12);
+    });
+    poster(-37.9,1.75,-87.78,0,"time");
+    poster(-30.1,1.75,-87.78,0,"map");
+    /* 時計（南面） */
+    var clock=CY(0.56,0.56,0.14,M.dark,cx,6.02,-87.78,24,Math.PI/2,0,false);
+    var face=new THREE.Mesh(new THREE.CircleGeometry(0.5,24),
+      std({map:clockTex,roughness:0.4,envMapIntensity:0.5}));
+    face.position.set(cx,6.02,-87.7);face.userData.gfx2=true;g.add(face);
+    /* 駅名看板の裏板と支持材（既存の文字板はそのまま） */
+    signBack(10.7,1.95,cx,7.02,-87.32,0,M.teal);
+    /* 看板は軒先の前に浮かせず、壁天端と屋根面へ斜材で留める */
+    var signStruts=[];
+    [-37.5,-30.5].forEach(function(sx){
+      tubePart(signStruts,[sx,7.55,-87.42],[sx,6.95,-88.35],0.055,0x333a41,7);
+      tubePart(signStruts,[sx,6.35,-87.42],[sx,6.3,-87.95],0.055,0x333a41,7);
+    });
+    g.add(mergeParts(signStruts));
+    /* 既存ひさしの作り替え：勾配のある屋根板・幕板・木目天井・柱の化粧。
+       屋根板は駅舎側が高く、駅前側へ緩く下って軒樋へ流れる */
+    var canopy=new THREE.Mesh(new THREE.BoxGeometry(34.3,0.16,5.9),
+      [M.dark,M.dark,M.roofNavy,M.white,M.dark,M.dark]);
+    canopy.position.set(cx,4.52,-84.45);canopy.rotation.x=0.065;
+    canopy.castShadow=true;canopy.receiveShadow=true;
+    canopy.userData.gfx2=true;g.add(canopy);
+    lb(L.teal,cx,4.08,-81.62,34.3,0.52,0.18,0);
+    lb(L.white,cx,3.8,-81.64,34.3,0.08,0.2,0);
+    var ceil=gplane(34,5.5,std({map:woodTex2,roughness:0.85,
+      side:THREE.DoubleSide}),cx,3.99,-84.5,2);
+    ceil.rotation.x=Math.PI/2;
+    [-48,-40,-28,-20].forEach(function(x){
+      CY(0.17,0.19,4.05,M.alu,x,2.02,-82.4,14);
+      CY(0.24,0.28,0.42,M.stone,x,0.21,-82.4,14);
+      lb(L.teal,x,3.78,-82.4,0.5,0.22,0.5,0);
+    });
+    CY(0.08,0.08,34.2,M.dark,cx,4.24,-81.5,8,0,Math.PI/2,false);
+    /* 屋根：切妻＋妻面の丸窓＋屋根換気 */
+    gableRoof(cx,cz,30,12,6.55,9.35,0.78,M.roof,M.wallStation);  /* 勾配は約23度（4.2寸）。軒は壁天端6.4の少し上で鼻隠し・軒天が閉じる */
+    [-49.06,-18.94].forEach(function(x,idx){
+      var ry=idx?Math.PI/2:-Math.PI/2;
+      var ring=mesh(new THREE.TorusGeometry(0.48,0.07,8,24),M.white,
+        x,7.55,cz,ry,0,0,false);
+      var gl=new THREE.Mesh(new THREE.CircleGeometry(0.46,24),M.glassDark);
+      gl.position.set(x+(idx?0.02:-0.02),7.55,cz);gl.rotation.y=ry;
+      gl.userData.gfx2=true;g.add(gl);
+    });
+    [-42,-34,-26].forEach(function(x){
+      /* 屋根勾配（南面・約23度）に沿わせて置く。傾きは南面と同じ向き */
+      B(0.85,0.5,0.85,M.acBody,x,8.02,-90.4,0,0.4,0);
+      CY(0.15,0.19,0.46,M.alu,x+1.4,8.55,-91.6,10,0,0,false);
+      CY(0.3,0.38,0.14,M.dark,x+1.4,8.36,-91.6,12,0,0,false);
+    });
+    /* 東西側面 */
+    B(0.18,2.95,12.3,M.wallStation,-18.9,4.72,cz,0,0,0,false);
+    B(0.18,2.95,12.3,M.wallStation,-49.1,4.72,cz,0,0,0,false);
+    [-97,-91].forEach(function(z){
+      win(-18.8,4.82,z,1,0,1.5,1.5);
+      win(-49.2,4.82,z,-1,0,1.5,1.5);
+    });
+    win(-18.86,1.7,cz,1,0,3.2,2.3);
+    win(-49.14,1.7,cz,-1,0,3.2,2.3);
+    lb(L.teal,-18.86,3.36,cz,0.24,0.56,12.3,0);
+    lb(L.teal,-49.14,3.36,cz,0.24,0.56,12.3,0);
+    /* 北面（ホーム側） */
+    B(30.3,2.95,0.18,M.wallStation,cx,4.72,-100.1,0,0,0,false);
+    for(var j=0;j<8;j++)win(-45.9+j*3.4,4.82,-100.2,0,-1,1.6,1.5);
+    storefrontX(-48.9,-36.6,1.08,3.08,-100.06,-1);
+    storefrontX(-31.4,-19.1,1.08,3.08,-100.06,-1);
+    /* 入口（ホーム側）：帯は入口の上を横切らせず両脇だけにし、
+       枠柱と無地のまぐさで出入口として開ける（窓は付けない） */
+    lb(L.teal,-42.88,3.36,-100.14,12.55,0.56,0.24,0);
+    lb(L.teal,-25.12,3.36,-100.14,12.55,0.56,0.24,0);
+    lb(L.dark,-36.52,2.3,-100.1,0.24,2.6,0.26,0);
+    lb(L.dark,-31.48,2.3,-100.1,0.24,2.6,0.26,0);
+    lb(L.alu,cx,3.6,-100.12,5.2,0.12,0.18,0);
+    /* 巾木・雨樋・室外機・配管 */
+    lb(L.stone,-42.6,0.26,-87.86,13.4,0.52,0.14,0);
+    lb(L.stone,-25.4,0.26,-87.86,13.4,0.52,0.14,0);
+    lb(L.stone,-18.84,0.26,cz,0.14,0.52,12.3,0);
+    lb(L.stone,-49.16,0.26,cz,0.14,0.52,12.3,0);
+    downpipe(-48.55,-87.68,6.4);downpipe(-19.45,-87.68,6.4);
+    downpipe(-48.55,-100.32,6.4);downpipe(-19.45,-100.32,6.4);
+    acUnit(-50.35,-97,-Math.PI/2);acUnit(-50.35,-91,-Math.PI/2);
+    var parts=[];
+    tubePart(parts,[-50.1,0.9,-97],[-49.2,2.6,-97],0.045,0x9aa2a8,7);
+    tubePart(parts,[-50.1,0.9,-91],[-49.2,2.6,-91],0.045,0x9aa2a8,7);
+    g.add(mergeParts(parts));
+    planterShrub(-38.6,-87.15,2.2,0);
+    planterShrub(-29.4,-87.15,2.2,0);
+  })();
+  /* ================= 交番（-13,-92, 9x8, h4.2） ================= */
+  (function(){
+    var cx=-13,cz=-92;
+    B(9.3,3.65,0.18,M.wallWhite,cx,2.08,-87.9,0,0,0,false);
+    lb(L.navy,cx,3.68,-87.86,9.3,0.5,0.24,0);
+    lb(L.white,cx,3.4,-87.84,9.3,0.07,0.26,0);
+    [-16.2,-9.8].forEach(function(x){
+      win(x,2.05,-87.8,0,1,1.7,1.55);
+      for(var i=0;i<3;i++)
+        lb(L.dark,x,1.55+i*0.5,-87.68,1.66,0.045,0.05,0);
+    });
+    /* 入口：枠・脇ガラス・欄間・ポーチ */
+    lb(L.dark,-14.08,1.45,-87.9,0.2,2.9,0.24,0);
+    lb(L.dark,-11.92,1.45,-87.9,0.2,2.9,0.24,0);
+    lb(L.glass,-11.35,1.45,-87.92,0.85,2.5,0.08,0);
+    lb(L.alu,-11.35,1.45,-87.86,0.07,2.5,0.12,0);
+    lb(L.glass,cx,2.72,-87.92,2.7,0.5,0.08,0);
+    B(4.6,0.16,1.9,M.roofNavy,cx,3.28,-87.05,0,0.1,0);
+    lb(L.navy,cx,3.18,-86.14,4.6,0.34,0.12,0);
+    [-14.7,-11.3].forEach(function(x){
+      CY(0.1,0.12,3.15,M.alu,x,1.58,-86.35,10);
+      CY(0.18,0.22,0.3,M.stone,x,0.15,-86.35,10);
+    });
+    poster(-15.9,1.6,-87.78,0,"map",0.85,1.15);
+    /* 赤色灯 */
+    CY(0.05,0.06,3.3,M.dark,-17.9,1.65,-87.35,8);
+    var lamp=mesh(new THREE.SphereGeometry(0.21,16,12),M.redLamp,
+      -17.9,3.5,-87.35,0,0,0,false);
+    CY(0.24,0.28,0.12,M.dark,-17.9,3.72,-87.35,12,0,0,false);
+    /* 看板の裏板 */
+    signBack(3.95,1.28,cx,4.7,-87.34,0,M.navy);
+    /* 屋根：寄棟 */
+    hipRoof(cx,cz,10.3,9.3,4.3,2.05,M.roofNavy);  /* 軒の出は約0.65m、棟の線を持つ寄棟 */
+    /* 側面・北面 */
+    B(0.18,3.65,8.3,M.wallWhite,-8.4,2.08,cz,0,0,0,false);
+    B(0.18,3.65,8.3,M.wallWhite,-17.6,2.08,cz,0,0,0,false);
+    win(-8.3,2.05,cz,1,0,1.6,1.5);
+    win(-17.7,2.05,cz,-1,0,1.6,1.5);
+    B(9.3,3.65,0.18,M.wallWhite,cx,2.08,-96.1,0,0,0,false);
+    win(-15,2.05,-96.2,0,-1,1.5,1.4);
+    win(-11,2.05,-96.2,0,-1,1.5,1.4);
+    lb(L.stone,-15.6,0.26,-87.86,3.6,0.52,0.14,0);
+    lb(L.stone,-10.2,0.26,-87.86,2.6,0.52,0.14,0);
+    downpipe(-17.35,-87.68,4.2);downpipe(-8.65,-87.68,4.2);
+    acUnit(-7.95,-94.5,Math.PI/2);
+    planterShrub(-16.6,-87.2,1.8,0);
+    planterShrub(-9.6,-87.2,1.6,0);
+  })();
+  /* ================= 病院（-68,-94, 24x12, h8.5） ================= */
+  (function(){
+    var cx=-68,cz=-94;
+    B(24.3,4.95,0.18,M.wallHosp,cx,5.85,-87.9,0,0,0,false);
+    [-78,-74,-62,-58].forEach(function(x){
+      win(x,5.0,-87.8,0,1,2.0,1.6);
+      win(x,7.05,-87.8,0,1,2.0,1.6);
+    });
+    win(cx,5.0,-87.8,0,1,2.4,1.6);
+    lb(L.green,cx,3.28,-87.86,24.3,0.52,0.24,0);
+    storefrontX(-79.6,-70.2,0.28,2.98,-87.94,1);
+    storefrontX(-65.8,-56.4,0.28,2.98,-87.94,1);
+    lb(L.glass,cx,2.72,-87.92,3.6,0.5,0.08,0);
+    B(8.4,0.2,2.7,M.white,cx,3.52,-86.75,0,0.05,0);
+    lb(L.green,cx,3.46,-85.46,8.4,0.4,0.14,0);
+    [-71,-65].forEach(function(x){
+      CY(0.13,0.15,3.45,M.alu,x,1.72,-85.75,12);
+      CY(0.22,0.26,0.3,M.stone,x,0.15,-85.75,12);
+    });
+    signBack(7.6,1.85,cx,7.4,-87.86,0,M.white);
+    B(24.6,0.38,12.6,M.granite,cx,8.68,cz);
+    flatRoofRim(cx,cz,24.6,12.6,8.5,M.wallHosp);
+    [-74,-68,-62].forEach(function(x){
+      B(2.4,0.85,1.6,M.acBody,x,9.28,cz-1.5);
+      CY(0.32,0.32,0.5,M.alu,x+1.8,9.1,cz+2,12,0,0,false);
+    });
+    B(0.18,4.95,12.3,M.wallHosp,-55.9,5.85,cz,0,0,0,false);
+    win(-55.8,5.6,cz,1,0,2.2,1.8);
+    downpipe(-79.45,-87.68,8.4);downpipe(-56.55,-87.68,8.4);
+    lb(L.stone,-74.9,0.26,-87.86,9.6,0.52,0.14,0);
+    lb(L.stone,-61.1,0.26,-87.86,9.6,0.52,0.14,0);
+    planterShrub(-72.5,-87.15,2.4,0);
+    planterShrub(-63.5,-87.15,2.4,0);
+  })();
+  /* ================= 図書館（20,-94, 24x14, h7） ================= */
+  (function(){
+    var cx=20,cz=-94;
+    B(24.3,3.55,0.18,M.wallWarm,cx,5.05,-86.9,0,0,0,false);
+    [11,15.5,24.5,29].forEach(function(x){
+      win(x,5.15,-86.8,0,1,2.2,1.9);
+    });
+    lb(L.green,cx,3.22,-86.86,24.3,0.5,0.24,0);
+    /* 木格子スクリーン（両翼） */
+    [[8.6,13.8],[26.2,31.4]].forEach(function(seg){
+      for(var x=seg[0];x<=seg[1];x+=0.3)
+        lb(L.wood,x,1.7,-86.82,0.11,2.85,0.09,0);
+      lb(L.dark,(seg[0]+seg[1])/2,3.16,-86.84,seg[1]-seg[0]+0.2,0.1,0.12,0);
+      lb(L.dark,(seg[0]+seg[1])/2,0.26,-86.84,seg[1]-seg[0]+0.2,0.1,0.12,0);
+    });
+    storefrontX(14.2,18.1,0.28,2.95,-86.94,1);
+    storefrontX(21.9,25.8,0.28,2.95,-86.94,1);
+    lb(L.glass,cx,2.68,-86.92,3.6,0.5,0.08,0);
+    B(9.4,0.2,2.5,M.wood,cx,3.46,-85.85,0,0.05,0);
+    lb(L.green,cx,3.4,-84.66,9.4,0.4,0.14,0);
+    [16.4,23.6].forEach(function(x){
+      CY(0.13,0.15,3.35,M.dark,x,1.68,-85.0,12);
+      CY(0.22,0.26,0.3,M.stone,x,0.15,-85.0,12);
+    });
+    signBack(8.6,1.75,cx,5.7,-86.86,0,M.green);
+    B(24.6,0.36,14.6,M.granite,cx,7.18,cz);
+    flatRoofRim(cx,cz,24.6,14.6,7.0,M.wallWarm);
+    [-6,0,6].forEach(function(dx){
+      B(2.2,0.8,1.5,M.acBody,cx+dx,7.75,cz-2);
+    });
+    downpipe(8.55,-86.68,6.9);downpipe(31.45,-86.68,6.9);
+    planterShrub(15.2,-86.15,2.2,0);
+    planterShrub(24.8,-86.15,2.2,0);
+    bikeHoops(29.5,-84.6,4,0);
+  })();
+  /* ================= コンビニ駅前店（16,-64, 16x12, h5.4、北向き） ================= */
+  (function(){
+    var cx=16,cz=-64;
+    B(16.3,2.15,0.18,M.wallWhite,cx,4.28,-70.1,0,0,0,false);
+    lb(L.green,cx,4.58,-70.16,16.3,0.92,0.22,0);
+    lb(L.white,cx,4.06,-70.18,16.3,0.14,0.24,0);
+    lb(L.white,10.2,4.58,-70.29,3.4,0.5,0.06,0);
+    lb(L.white,21.8,4.58,-70.29,3.4,0.5,0.06,0);
+    storefrontX(8.5,14.2,0.28,3.02,-70.06,-1);
+    storefrontX(17.8,23.5,0.28,3.02,-70.06,-1);
+    lb(L.glass,cx,2.74,-70.08,3.4,0.52,0.08,0);
+    lb(L.dark,14.28,1.5,-70.1,0.2,3.0,0.24,0);
+    lb(L.dark,17.72,1.5,-70.1,0.2,3.0,0.24,0);
+    poster(11,1.7,-70.2,Math.PI,"time",0.9,1.2);
+    poster(21,1.7,-70.2,Math.PI,"map",0.9,1.2);
+    B(16.6,0.34,12.6,M.granite,cx,5.57,cz);
+    flatRoofRim(cx,cz,16.6,12.6,5.4,M.wallWhite);
+    B(2.6,0.9,1.8,M.acBody,12,6.18,cz-2);
+    B(2.6,0.9,1.8,M.acBody,20,6.18,cz-2);
+    CY(0.3,0.3,3.2,M.alu,16,6.0,cz+2.5,12,Math.PI/2,0,false);
+    win(24.12,2.7,cz,1,0,3.4,1.7);
+    win(7.88,2.7,cz,-1,0,3.4,1.7);
+    downpipe(8.45,-70.32,5.3);downpipe(23.55,-70.32,5.3);
+    acUnit(24.75,-59.5,Math.PI/2);
+    bikeHoops(22.8,-68.7,4,0);
+    planterShrub(10,-69.25,2.0,0);
+  })();
+  /* ================= ロータリー：待合所・案内・時計・ベンチ・街灯 ================= */
+  function shelter(cx,len,accentList,accentM,label){
+    /* 車道（南端 z=-65.85）から下げて歩道の南寄りに置く。
+       屋根の前縁は z=-64.25 で、縁石との間に歩行路を残す。
+       両端はガラスで閉じず、横からも出入りできる */
+    var cz=-63.25;
+    /* 屋根は厚みのある板で、雨水は背面（南）へ流れる勾配にする。
+       前縁は歩道の中（z-64.25）で車道へは出ない。
+       柱は前後とも屋根下面まで届かせ、浮かせない */
+    [-len/2+0.4,-len/6,len/6,len/2-0.4].forEach(function(dx){
+      CY(0.07,0.08,2.98,M.dark,cx+dx,1.49,cz-0.68,10);
+      CY(0.07,0.08,2.88,M.dark,cx+dx,1.44,cz+0.68,10);
+    });
+    var shelterRoof=new THREE.Mesh(
+      new THREE.BoxGeometry(len+0.6,0.18,2.05),
+      [M.dark,M.dark,M.roofNavy,M.white,M.dark,M.dark]);
+    shelterRoof.position.set(cx,3.02,cz);shelterRoof.rotation.x=0.08;
+    shelterRoof.castShadow=true;shelterRoof.receiveShadow=true;
+    shelterRoof.userData.gfx2=true;g.add(shelterRoof);
+    lb(L.alu,cx,2.82,cz+1.04,len+0.6,0.18,0.1,0);
+    CY(0.06,0.06,len+0.6,M.dark,cx,2.72,cz+1.12,8,0,Math.PI/2,false);
+    lb(accentList,cx,2.94,cz-1.04,len+0.6,0.44,0.12,0);
+    lb(L.alu,cx,3.18,cz-1.04,len+0.6,0.07,0.14,0);
+    /* 背面ガラス（南側）だけ。側面は開ける */
+    var n=Math.round(len/1.6);
+    for(var i=0;i<n;i++){
+      var x=cx-len/2+(i+0.5)*len/n;
+      lb(L.shelterGlass,x,1.55,cz+0.72,len/n-0.12,2.1,0.05,0);
+      lb(L.alu,cx-len/2+i*len/n,1.55,cz+0.74,0.07,2.2,0.09,0);
+    }
+    lb(L.alu,cx,2.62,cz+0.74,len,0.08,0.1,0);
+    lb(L.alu,cx,0.48,cz+0.74,len,0.08,0.1,0);
+    bench2(cx-len*0.24,cz+0.28,Math.PI);
+    bench2(cx+len*0.24,cz+0.28,Math.PI);
+    poster(cx+len/2-1.1,1.65,cz+0.64,Math.PI,"time",0.85,1.15);
+    signPlane(label,3.4,0.62,accentM==="#2456a6"?"#2456a6":"#1d5c43",
+      "#ffffff",cx,2.9,cz-1.1,Math.PI,g);
+  }
+  shelter(-34,8.4,L.navy,"#2456a6","バスのりば");
+  shelter(-51,6.4,L.green,"#1d5c43","タクシー乗り場");
+  /* 待ち列レールは車両エプロン内（z=-66.35）に立って通行を塞いでいたため撤去 */
+  /* 駅前案内板と時計塔 */
+  (function(){
+    /* 案内板は駅舎の壁際（入口の西）へ。入口と横断歩道の動線には置かない */
+    CY(0.06,0.07,2.5,M.dark,-45.5,1.25,-87.2,8);
+    CY(0.06,0.07,2.5,M.dark,-44.1,1.25,-87.2,8);
+    poster(-44.8,1.72,-87.15,0,"map",1.5,1.95);
+    /* 時計塔は駅入口の正面軸（x=-34）から東へ外す */
+    CY(0.09,0.13,4.3,M.dark,-28.2,2.15,-84.0,12);
+    CY(0.24,0.3,0.4,M.stone,-28.2,0.2,-84.0,12);
+    CY(0.62,0.62,0.2,M.teal,-28.2,4.55,-84.0,24,Math.PI/2,0);
+    [1,-1].forEach(function(sd){
+      var f=new THREE.Mesh(new THREE.CircleGeometry(0.55,24),
+        std({map:clockTex,roughness:0.4,envMapIntensity:0.5}));
+      f.position.set(-28.2,4.55,-84.0+sd*0.11);
+      if(sd<0)f.rotation.y=Math.PI;
+      f.userData.gfx2=true;g.add(f);
+    });
+    CY(0.05,0.16,0.4,M.dark,-28.2,5.35,-84.0,10);
+  })();
+  bench2(-52,-85.7,0);bench2(-27,-85.7,0);bench2(-16,-85.7,0);
+  bench2(-74,-85.7,0);bench2(12,-85.7,0);
+  /* 街灯 */
+  [-58,-45,-23,-10,-74,-62,12,28].forEach(function(x){
+    lamp2(x,-83.35,0,1);
+  });
+  /* 南側の街灯は待合所の背後（歩道の南寄り）に立て、横断歩道の着地を空ける */
+  [-58,-45,-26,-13.5].forEach(function(x){lamp2(x,-62.75,0,-1)});
+  /* 街路樹（広場と南側歩道） */
+  /* 駅舎正面（x-49〜-19）のひさし下には木を立てない。駅の両脇へ寄せる */
+  [-58,-52.5,-15.5,-76.5,-62,9.5,28].forEach(function(x){
+    streetTree(x,-84.35,0.92,true)});
+  /* 南側は歩行路の南寄り。横断歩道の着地（x=-41.5）と
+     一般車スペースの出入り（x=-18〜-13）には置かない */
+  [-59.5,-45.8,-24.8,-11.5].forEach(function(x){
+    streetTree(x,-62.8,0.85,true)});
+  streetTree(6.8,-69.2,0.85,true);
+  streetTree(25.2,-69.2,0.85,true);
+  /* 葉・低木・花・幹枝のインスタンス化 */
+  var leafGeo=new THREE.IcosahedronGeometry(1,1);
+  (function(){
+    var pa=leafGeo.attributes.position;
+    for(var i=0;i<pa.count;i++){
+      var vx=pa.getX(i),vy=pa.getY(i),vz=pa.getZ(i);
+      var n=1+Math.sin(vx*5.1+vy*3.7)*0.13+Math.cos(vz*4.3+vx*2.9)*0.1;
+      pa.setXYZ(i,vx*n,vy*n*0.88,vz*n);
+    }
+    leafGeo.computeVertexNormals();
+  })();
+  inst(leafGeo,M.leaf,leafPuffs,true);
+  inst(leafGeo,M.leaf,shrubPuffs,false);
+  inst(new THREE.SphereGeometry(0.075,8,6),
+    std({roughness:0.7,envMapIntensity:0.4}),flowerPts,false);
+  g.add(mergeParts(woodParts,
+    std({vertexColors:true,roughness:0.98,envMapIntensity:0.3})));
+  /* インスタンス箱リストをまとめて描画 */
+  inst(new THREE.BoxGeometry(1,1,1),M.glass,L.glass,false);
+  var shelterGlassMesh=inst(new THREE.BoxGeometry(1,1,1),
+    std({color:0xc4e2ee,roughness:0.1,metalness:0.25,transparent:true,
+      opacity:0.38,envMapIntensity:1.2,depthWrite:false}),
+    L.shelterGlass,false);
+  if(shelterGlassMesh)shelterGlassMesh.renderOrder=4;
+  inst(new THREE.BoxGeometry(1,1,1),M.alu,L.alu,false);
+  inst(new THREE.BoxGeometry(1,1,1),M.dark,L.dark,false);
+  inst(new THREE.BoxGeometry(1,1,1),M.white,L.white,false);
+  inst(new THREE.BoxGeometry(1,1,1),M.teal,L.teal,false);
+  inst(new THREE.BoxGeometry(1,1,1),M.green,L.green,false);
+  inst(new THREE.BoxGeometry(1,1,1),M.navy,L.navy,false);
+  inst(new THREE.BoxGeometry(1,1,1),M.stone,L.stone,false);
+  inst(new THREE.BoxGeometry(1,1,1),M.wood,L.wood,false);
+  inst(new THREE.BoxGeometry(1,1,1),M.chrome,L.chrome,false);
+  var markMesh=inst(new THREE.BoxGeometry(1,1,1),M.mark,L.mark,false,6);
+  /* ================= 車・バス・電車の細部 ================= */
+  var DARKC=0x2c3136,CHROMEC=0xd7dde2,WHITEC=0xf2f2ea;
+  cars.forEach(function(car){
+    if(!car.inner)return;
+    var m=CAR_MODELS[car.model]||CAR_MODELS.compact;
+    var bodyY=m.wheelR+0.27;
+    var cabinY=bodyY+m.bodyH/2+m.cabinH/2-0.07;
+    var parts=[];
+    [-1,1].forEach(function(sd){
+      var cx2=sd*((m.bodyW-0.24)/2+0.015);
+      pb(parts,0.04,0.055,m.cabinL,CHROMEC,cx2,cabinY+m.cabinH/2,-0.18);
+      pb(parts,0.04,0.055,m.cabinL,DARKC,cx2,cabinY-m.cabinH/2,-0.18);
+      pb(parts,0.04,m.cabinH,0.07,DARKC,cx2,cabinY,-0.18);
+      pb(parts,0.04,m.cabinH*1.05,0.07,DARKC,cx2,cabinY,0.52,0,0.48,0);
+      pb(parts,0.04,m.cabinH*1.05,0.07,DARKC,cx2,cabinY,-0.88,0,-0.48,0);
+      pb(parts,0.035,0.045,0.24,CHROMEC,sd*(m.bodyW/2+0.012),bodyY+0.16,0.28);
+      pb(parts,0.035,0.045,0.24,CHROMEC,sd*(m.bodyW/2+0.012),bodyY+0.16,-0.72);
+      pb(parts,0.07,0.17,m.bodyL*0.8,DARKC,sd*(m.bodyW/2-0.02),0.23,0);
+      pb(parts,0.34,0.05,0.12,CHROMEC,sd*(m.bodyW/2+0.1),cabinY+0.1,0.72);
+      [m.bodyL/2-0.82,-(m.bodyL/2-0.82)].forEach(function(wz){
+        parts.push({geo:new THREE.TorusGeometry(m.wheelR+0.075,0.045,7,14,Math.PI),
+          color:DARKC,x:sd*(m.bodyW/2-0.01),y:m.wheelR,z:wz,ry:Math.PI/2});
+      });
+      parts.push({geo:new THREE.CylinderGeometry(0.07,0.07,0.06,12),
+        color:0xfff0bc,x:sd*m.bodyW*0.36,y:0.37,z:m.bodyL/2+0.63,rx:Math.PI/2});
+    });
+    pb(parts,m.bodyW*0.88,0.15,0.09,DARKC,0,0.34,m.bodyL/2+0.6);
+    pb(parts,m.bodyW*0.88,0.15,0.09,DARKC,0,0.36,-m.bodyL/2-0.03);
+    for(var gi=0;gi<3;gi++)
+      pb(parts,m.bodyW*0.6,0.028,0.03,CHROMEC,0,bodyY-0.24+gi*0.07,
+        m.bodyL/2+0.66);
+    parts.push({geo:new THREE.CylinderGeometry(0.045,0.05,0.2,10),
+      color:0x8a9298,x:-m.bodyW*0.28,y:0.2,z:-m.bodyL/2-0.1,rx:Math.PI/2});
+    pb(parts,0.05,0.13,0.32,DARKC,0,cabinY+m.cabinH/2+0.1,-0.82);
+    var mesh2=mergeParts(parts);
+    car.inner.add(mesh2);
+    STATION_REBUILD.detailMeshes.push(mesh2);
+  });
+  if(typeof BUS!=="undefined"&&BUS.buses)BUS.buses.forEach(function(bus){
+    var parts=[];
+    [-1,1].forEach(function(sd){
+      pb(parts,0.05,0.08,8.9,CHROMEC,sd*1.33,2.98,0);
+      pb(parts,0.05,0.08,8.9,DARKC,sd*1.33,1.92,0);
+      pb(parts,0.07,0.34,9.0,DARKC,sd*1.3,0.34,0);
+      [3.2,-3.2].forEach(function(wz){
+        parts.push({geo:new THREE.TorusGeometry(0.57,0.06,7,14,Math.PI),
+          color:DARKC,x:sd*1.3,y:0.48,z:wz,ry:Math.PI/2});
+      });
+      tubePart(parts,[sd*1.25,2.85,4.55],[sd*1.55,2.95,4.8],0.03,DARKC,6);
+      pb(parts,0.09,0.42,0.2,DARKC,sd*1.57,2.72,4.82);
+    });
+    /* 乗降ドアの枠（右側前方） */
+    pb(parts,0.05,2.05,0.08,DARKC,1.33,1.55,3.05);
+    pb(parts,0.05,2.05,0.08,DARKC,1.33,1.55,4.15);
+    pb(parts,0.05,0.08,1.18,DARKC,1.33,2.58,3.6);
+    pb(parts,0.05,2.05,0.05,CHROMEC,1.33,1.55,3.6);
+    pb(parts,1.7,0.24,4.6,WHITEC,0,3.4,-0.4);
+    for(var vi=0;vi<4;vi++)
+      pb(parts,1.4,0.05,0.5,0x9aa2a8,0,3.54,-2.1+vi*1.15);
+    pb(parts,2.3,0.22,0.1,DARKC,0,0.42,4.82);
+    pb(parts,2.3,0.22,0.1,DARKC,0,0.42,-4.82);
+    pb(parts,1.2,0.3,0.06,DARKC,0,0.78,4.84);
+    [-0.85,0.85].forEach(function(dx){
+      parts.push({geo:new THREE.CylinderGeometry(0.21,0.21,0.07,14),
+        color:CHROMEC,x:dx,y:1.05,z:4.8,rx:Math.PI/2});
+      pb(parts,0.04,0.62,0.03,DARKC,dx*0.7,2.2,4.84,0,0,dx>0?0.5:-0.5);
+    });
+    var mesh2=mergeParts(parts);
+    bus.group.add(mesh2);
+    STATION_REBUILD.detailMeshes.push(mesh2);
+  });
+  if(anim.trains)anim.trains.forEach(function(train){
+    train.cars.forEach(function(cg){
+      var parts=[];
+      [-1,1].forEach(function(sd){
+        pb(parts,17.6,0.07,0.06,CHROMEC,0,3.16,sd*1.5);
+        pb(parts,17.6,0.07,0.06,DARKC,0,2.28,sd*1.5);
+        pb(parts,17.9,0.06,0.04,CHROMEC,0,1.92,sd*1.5);
+        [-5.9,0,5.9].forEach(function(dx){
+          pb(parts,5.5,0.52,0.05,0x4a5258,dx,0.78,sd*1.49);
+        });
+        [-6.5,6.5].forEach(function(dx){
+          pb(parts,3.3,0.52,0.12,DARKC,dx,0.45,sd*1.16);
+          pb(parts,0.5,0.34,0.14,0x3a4046,dx-1.1,0.42,sd*1.18);
+          pb(parts,0.5,0.34,0.14,0x3a4046,dx+1.1,0.42,sd*1.18);
+        });
+        pb(parts,17.8,0.09,0.1,0x8a949c,0,3.78,sd*1.42);
+      });
+      [-1,1].forEach(function(sd){
+        for(var rib=0;rib<3;rib++)
+          pb(parts,0.13,2.3,2.5-rib*0.14,rib%2?0x3a4046:0x2c3136,
+            sd*(8.98+rib*0.13),1.95,0);
+      });
+      pb(parts,16,0.05,1.15,0x9aa4a8,0,4.05,0);
+      var mesh2=mergeParts(parts);
+      cg.add(mesh2);
+      STATION_REBUILD.detailMeshes.push(mesh2);
+    });
+  });
+  /* ---- 統計（負荷見込みの報告用）とON/OFF初期状態 ---- */
+  var stats={meshes:0,instances:0,triangles:0,detailMeshes:0,buildMs:0};
+  function countObj(o){
+    if(o.isInstancedMesh){
+      stats.meshes++;stats.instances+=o.count;
+      var gi=o.geometry.index?o.geometry.index.count:
+        o.geometry.attributes.position.count;
+      stats.triangles+=Math.round(gi/3)*o.count;
+    }else if(o.isMesh){
+      stats.meshes++;
+      var gj=o.geometry.index?o.geometry.index.count:
+        o.geometry.attributes.position.count;
+      stats.triangles+=Math.round(gj/3);
+    }
+  }
+  g.traverse(countObj);
+  STATION_REBUILD.detailMeshes.forEach(function(m){
+    stats.detailMeshes++;countObj(m);
+  });
+  stats.buildMs=Math.round(performance.now()-_t0);
+  STATION_REBUILD.stats=stats;
+  var on=gfxTrialPref();
+  g.visible=on;
+  STATION_REBUILD.detailMeshes.forEach(function(m){m.visible=on});
+  OLD_STATION_ROOFS.forEach(function(m){m.visible=!on});
+}
+/* ================= 街全体作り替え（形・素材・光の作り替え） =================
+   追加プロンプトをベースに、街全体の見た目を作り替える。
+   - PBR材質（塗装・革・ゴム・コンクリート・木・布）と法線マップ
+     （粗いアスファルト・歩道・外壁・屋根瓦・樹皮）
+   - アルファマップの葉（木・生垣・草むらを葉の切り抜きで作る）
+   - シャドウマップ＋接触影（車・人・木に重さ）
+   - 画像ベース照明（朝・昼・夕・夜の環境マップを切り替え）
+   - 発光材質（ブレーキランプ・ヘッドライト・街灯・窓明かり）
+   - 平面反射の軽量代替（濡れた路面の環境反射＋水たまり＋反射の筋）
+   - GPUパーティクルの軽量代替（雨の跳ね・車の水しぶき）
+   - クリアコート（車・バス・電車の塗装の艶）
+   - ボリューメトリックの軽量代替（朝の光の筋＋霧）
+   - HDRブルームの軽量代替（太陽・灯りのグロー）
+   - モーションブラーの軽量代替（高速走行時の風の筋）
+   仕組み・店・機能・セーブ・操作・UI・当たり判定・線路・マップ配置は
+   変更しない。作り替えは既存形状の上に重ね、ON/OFF（スマホ設定の
+   グラフィック改善）で従来の見た目と切り替えて比較できる。
+   明るさは保ち、暗く濃くはしない。朝（7:32頃）は雨上がりの濡れた
+   路面と朝の光で、添付画像のような自然さに近づける。 */
+var TOWN_REBUILD={group:null,detailMeshes:[],oldHidden:[],built:false,on:true,
+  stats:{},mats:{},wet:0,envOff:null,envs:{},envKey:"",dyn:{},buildMs:0};
+var PASSENGER_FIGURES=[];
+var CAT_FIGURES=[];
+function trRnd(seed){return mulberry(seed)}
+function trCanvas(s){var c=document.createElement("canvas");c.width=c.height=s;return c}
+function trTex(canvas,srgb){
+  var t=new THREE.CanvasTexture(canvas);
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=ANISO_CAP;
+  if(srgb)t.colorSpace=THREE.SRGBColorSpace;
+  return t;
+}
+function trCloneTex(t,rx,ry){
+  var c=t.clone();c.needsUpdate=true;
+  c.wrapS=c.wrapT=THREE.RepeatWrapping;
+  if(rx!=null)c.repeat.set(rx,ry==null?rx:ry);
+  return c;
+}
+/* タイル可能に点を打つ（端で巻き描きして継ぎ目を出さない） */
+function trSpeckle(x,s,n,cols,rMin,rMax,alpha,rnd){
+  for(var i=0;i<n;i++){
+    var px=rnd()*s,py=rnd()*s,r=rMin+rnd()*(rMax-rMin);
+    x.globalAlpha=alpha*(0.4+rnd()*0.6);
+    x.fillStyle=cols[Math.floor(rnd()*cols.length)];
+    x.fillRect(px,py,r,r);
+    if(px<r)x.fillRect(px+s,py,r,r);
+    if(px>s-r)x.fillRect(px-s,py,r,r);
+    if(py<r)x.fillRect(px,py+s,r,r);
+    if(py>s-r)x.fillRect(px,py-s,r,r);
+  }
+  x.globalAlpha=1;
+}
+function trBlotch(x,s,n,cols,rMin,rMax,alpha,rnd){
+  for(var i=0;i<n;i++){
+    var px=rnd()*s,py=rnd()*s,r=rMin+rnd()*(rMax-rMin);
+    x.globalAlpha=alpha*(0.4+rnd()*0.6);
+    x.fillStyle=cols[Math.floor(rnd()*cols.length)];
+    var ry2=r*(0.45+rnd()*0.5),rot=rnd()*3;
+    x.beginPath();x.ellipse(px,py,r,ry2,rot,0,7);x.fill();
+    if(px<r){x.beginPath();x.ellipse(px+s,py,r,ry2,rot,0,7);x.fill()}
+    if(px>s-r){x.beginPath();x.ellipse(px-s,py,r,ry2,rot,0,7);x.fill()}
+    if(py<r){x.beginPath();x.ellipse(px,py+s,r,ry2,rot,0,7);x.fill()}
+    if(py>s-r){x.beginPath();x.ellipse(px,py-s,r,ry2,rot,0,7);x.fill()}
+  }
+  x.globalAlpha=1;
+}
+/* 高さマップから法線マップを作る（Sobel、端は巻き込み） */
+function trNormalFromHeight(hCanvas,strength){
+  var s=hCanvas.width,hx=hCanvas.getContext("2d");
+  var src=hx.getImageData(0,0,s,s).data;
+  var out=trCanvas(s),ox=out.getContext("2d");
+  var img=ox.createImageData(s,s);
+  for(var y=0;y<s;y++){
+    var ym=((y-1+s)%s)*s,y0=y*s,yp=((y+1)%s)*s;
+    for(var xx=0;xx<s;xx++){
+    var xm=(xx-1+s)%s,xp=(xx+1)%s;
+    var dx=(src[(ym+xp)*4]+2*src[(y0+xp)*4]+src[(yp+xp)*4]-
+      src[(ym+xm)*4]-2*src[(y0+xm)*4]-src[(yp+xm)*4])/255;
+    var dy=(src[(yp+xm)*4]+2*src[(yp+xx)*4]+src[(yp+xp)*4]-
+      src[(ym+xm)*4]-2*src[(ym+xx)*4]-src[(ym+xp)*4])/255;
+    var nx=-dx*strength,ny=dy*strength,nz=1;
+    var len=Math.sqrt(nx*nx+ny*ny+nz*nz);
+    var i=(y*s+xx)*4;
+    img.data[i]=Math.round((nx/len*0.5+0.5)*255);
+    img.data[i+1]=Math.round((ny/len*0.5+0.5)*255);
+    img.data[i+2]=Math.round((nz/len*0.5+0.5)*255);
+    img.data[i+3]=255;
+    }
+  }
+  ox.putImageData(img,0,0);
+  return out;
+}
+/* 色・高さ・粗さの3枚からPBRテクスチャ一式を作る */
+function trPbrSet(size,seed,drawColor,drawHeight,roughBase,roughVar,normalStrength){
+  var rnd=trRnd(seed);
+  var cc=trCanvas(size),cx=cc.getContext("2d");drawColor(cx,size,rnd);
+  var hc=trCanvas(size),hx=hc.getContext("2d");
+  hx.fillStyle="#808080";hx.fillRect(0,0,size,size);drawHeight(hx,size,trRnd(seed+7));
+  var rc=trCanvas(size),rx=rc.getContext("2d");
+  var base=Math.round(roughBase*255);
+  rx.fillStyle="rgb("+base+","+base+","+base+")";rx.fillRect(0,0,size,size);
+  var rr2=trRnd(seed+13);
+  trBlotch(rx,size,26,["#5a5a5a","#c8c8c8","#8a8a8a"],size*0.05,size*0.22,roughVar,rr2);
+  trSpeckle(rx,size,Math.floor(size*size/280),["#6a6a6a","#d8d8d8"],1.6,3.2,roughVar*0.45,rr2);
+  return {map:trTex(cc,true),
+    normalMap:trTex(trNormalFromHeight(hc,normalStrength||1.6),false),
+    roughnessMap:trTex(rc,false)};
+}
+function trStdFromSet(set,opts){
+  opts=opts||{};
+  var soft=typeof IS_SOFTWARE_GL!=="undefined"&&IS_SOFTWARE_GL;
+  var m=new THREE.MeshStandardMaterial({
+    map:set?trCloneTex(set.map,opts.rx,opts.ry):null,
+    normalMap:set&&!soft?trCloneTex(set.normalMap,opts.rx,opts.ry):null,
+    roughnessMap:set&&!soft?trCloneTex(set.roughnessMap,opts.rx,opts.ry):null,
+    color:opts.color==null?0xffffff:opts.color,
+    roughness:opts.roughness==null?1:opts.roughness,
+    metalness:opts.metalness||0,
+    envMapIntensity:opts.env==null?0.55:opts.env,
+    vertexColors:!!opts.vertexColors,
+    transparent:!!opts.transparent,opacity:opts.opacity==null?1:opts.opacity,
+    alphaTest:opts.alphaTest||0,
+    side:opts.side||THREE.FrontSide,
+    depthWrite:opts.depthWrite==null?true:opts.depthWrite,
+    emissive:opts.emissive||0x000000,
+    emissiveIntensity:opts.emissiveIntensity||1,
+    emissiveMap:opts.emissiveMap||null,
+    flatShading:!!opts.flatShading});
+  if(opts.normalScale!=null&&m.normalScale)m.normalScale.set(opts.normalScale,opts.normalScale);
+  if(opts.polygonOffset){m.polygonOffset=true;
+    m.polygonOffsetFactor=opts.polygonOffset;m.polygonOffsetUnits=opts.polygonOffset}
+  return m;
+}
+/* ---- 形状マージ（頂点色つき。ドローコールを抑える） ---- */
+var _trGeoCache={},_trNonIndexed=new WeakMap();
+function trBoxGeo(w,h,d){
+  var k="b"+w.toFixed(2)+","+h.toFixed(2)+","+d.toFixed(2);
+  if(!_trGeoCache[k])_trGeoCache[k]=new THREE.BoxGeometry(w,h,d);
+  return _trGeoCache[k];
+}
+function trSphereGeo(r,ws,hs){
+  var k="s"+r+","+ws+","+hs;
+  if(!_trGeoCache[k])_trGeoCache[k]=new THREE.SphereGeometry(r,ws,hs);
+  return _trGeoCache[k];
+}
+function trCapsuleGeo(r,len,cs,rs){
+  var k="c"+r.toFixed(3)+","+len.toFixed(3)+","+cs+","+rs;
+  if(!_trGeoCache[k])_trGeoCache[k]=new THREE.CapsuleGeometry(r,len,cs,rs);
+  return _trGeoCache[k];
+}
+function trCylGeo(rt,rb,h,seg){
+  var k="y"+rt.toFixed(3)+","+rb.toFixed(3)+","+h.toFixed(2)+","+seg;
+  if(!_trGeoCache[k])_trGeoCache[k]=new THREE.CylinderGeometry(rt,rb,h,seg);
+  return _trGeoCache[k];
+}
+function trPart(geo,x,y,z,rx,ry,rz,sx,sy,sz,color,uvScale){
+  return {geo:geo,x:x||0,y:y||0,z:z||0,rx:rx||0,ry:ry||0,rz:rz||0,
+    sx:sx==null?1:sx,sy:sy==null?1:sy,sz:sz==null?1:sz,
+    color:color==null?0xffffff:color,uv:uvScale||1};
+}
+function trMerge(parts,material,cast,receive){
+  var pos=[],nor=[],uv=[],col=[],idx=[],base=0;
+  var m4=new THREE.Matrix4(),e=new THREE.Euler(),q=new THREE.Quaternion(),
+    v=new THREE.Vector3(),sv=new THREE.Vector3(),nm=new THREE.Matrix3();
+  var cObj=new THREE.Color();
+  parts.forEach(function(p){
+    var g=p.geo;
+    if(g.index){
+      if(!_trNonIndexed.has(g))_trNonIndexed.set(g,g.toNonIndexed());
+      g=_trNonIndexed.get(g);
+    }
+    e.set(p.rx,p.ry,p.rz);q.setFromEuler(e);
+    v.set(p.x,p.y,p.z);sv.set(p.sx,p.sy,p.sz);
+    m4.compose(v,q,sv);nm.getNormalMatrix(m4);
+    var pa=g.attributes.position,na=g.attributes.normal,ua=g.attributes.uv;
+    cObj.set(p.color);
+    var tmp=new THREE.Vector3(),tn=new THREE.Vector3();
+    for(var i=0;i<pa.count;i++){
+      tmp.set(pa.getX(i),pa.getY(i),pa.getZ(i)).applyMatrix4(m4);
+      pos.push(tmp.x,tmp.y,tmp.z);
+      tn.set(na.getX(i),na.getY(i),na.getZ(i)).applyMatrix3(nm).normalize();
+      nor.push(tn.x,tn.y,tn.z);
+      if(ua)uv.push(ua.getX(i)*p.uv,ua.getY(i)*p.uv);else uv.push(0,0);
+      col.push(cObj.r,cObj.g,cObj.b);
+    }
+    for(var j=0;j<pa.count;j++)idx.push(base+j);
+    base+=pa.count;
+  });
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  geo.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));
+  geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+  geo.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+  geo.setIndex(idx);
+  var mesh=new THREE.Mesh(geo,material);
+  mesh.castShadow=!!cast;mesh.receiveShadow=receive!==false;
+  mesh.userData.visManaged=true;
+  return mesh;
+}
+/* 街全体のマージ形状をグリッド分割し、視錐台カリングを効かせる */
+function trMergeGrid(parts,material,cast,cell){
+  cell=cell||85;
+  var buckets={};
+  parts.forEach(function(p){
+    var cx=p.x,cz=p.z;
+    if(!cx&&!cz&&p.geo){
+      if(!p.geo.boundingBox)p.geo.computeBoundingBox();
+      var bb=p.geo.boundingBox;
+      if(bb){cx=(bb.min.x+bb.max.x)/2;cz=(bb.min.z+bb.max.z)/2}
+    }
+    var key=Math.floor(cx/cell)+","+Math.floor(cz/cell);
+    if(!buckets[key])buckets[key]=[];
+    buckets[key].push(p);
+  });
+  Object.keys(buckets).forEach(function(key){
+    var mesh=trMerge(buckets[key],material,cast,true);
+    mesh.frustumCulled=true;
+    TOWN_REBUILD.group.add(mesh);
+  });
+}
+/* 箱を実寸UVでバッチへ入れる（外壁・屋根の模様が伸びないように） */
+function trBoxUV(w,h,d,scale){
+  var g=new THREE.BoxGeometry(w,h,d);
+  var ua=g.attributes.uv,s=scale||3;
+  var faceDims=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];
+  for(var f=0;f<6;f++)for(var i=0;i<4;i++){
+    var k=f*4+i;
+    ua.setXY(k,ua.getX(k)*faceDims[f][0]/s,ua.getY(k)*faceDims[f][1]/s);
+  }
+  return g;
+}
+function trPushBox(parts,x,y,z,w,h,d,ry,color,rx,rz,uvScale){
+  parts.push(trPart(trBoxUV(w,h,d,uvScale||3),x,y,z,rx||0,ry||0,rz||0,1,1,1,color,1));
+}
+/* 遠方・画面外だけを簡略化するための地域チャンク。
+   近くにある細部は必ず描く：チャンク中心までの距離が
+   「遠方上限＋チャンク半径」を超えたときだけ隠すので、
+   上限以内にある要素が消えることはない。山並みは対象外。 */
+function trFarChunk(mesh,cx,cz,r){
+  if(!TOWN_REBUILD.dyn)TOWN_REBUILD.dyn={};
+  if(!TOWN_REBUILD.dyn.farChunks)TOWN_REBUILD.dyn.farChunks=[];
+  TOWN_REBUILD.dyn.farChunks.push({mesh:mesh,cx:cx,cz:cz,r:r});
+}
+function trInstOne(geo,material,list,cast,order,parent){
+  var m=new THREE.InstancedMesh(geo,material,list.length);
+  /* チャンクの中心と半径（近くのチャンクは間引かない判定に使う） */
+  var _cx=0,_cz=0;
+  list.forEach(function(it){_cx+=it[0];_cz+=it[2]});
+  if(list.length){_cx/=list.length;_cz/=list.length}
+  var _cr=0;
+  list.forEach(function(it){
+    var _d=Math.hypot(it[0]-_cx,it[2]-_cz)+
+      Math.max(Math.abs(it[6]==null?1:it[6]),Math.abs(it[7]==null?1:it[7]));
+    if(_d>_cr)_cr=_d;
+  });
+  m.userData.chunkCx=_cx;m.userData.chunkCz=_cz;m.userData.chunkR=_cr;
+  var dummy=new THREE.Object3D(),col=new THREE.Color(),hasCol=false;
+  list.forEach(function(it,i){
+    dummy.position.set(it[0],it[1],it[2]);
+    dummy.rotation.set(it[3]||0,it[4]||0,it[5]||0);
+    dummy.scale.set(it[6]==null?1:it[6],it[7]==null?1:it[7],it[8]==null?1:it[8]);
+    dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
+    if(it[9]!=null){hasCol=true;m.setColorAt(i,col.set(it[9]))}
+  });
+  if(hasCol&&m.instanceColor)m.instanceColor.needsUpdate=true;
+  m.castShadow=!!cast;m.receiveShadow=true;
+  m.frustumCulled=false;m.userData.visManaged=true;
+  if(order!=null)m.renderOrder=order;
+  (parent||TOWN_REBUILD.group).add(m);
+  return m;
+}
+function trInst(geo,material,list,cast,order,parent){
+  if(!list.length)return null;
+  /* 町中に散らばる大量の細部（葉・草・枝・窓まわり等）は85m四方の
+     チャンクに分け、遠いチャンクだけ描かない。要素が少ない／
+     狭い範囲のものは従来どおり1つで描く。 */
+  if(list.length<140||parent)return trInstOne(geo,material,list,cast,order,parent);
+  var minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
+  list.forEach(function(it){
+    if(it[0]<minX)minX=it[0];if(it[0]>maxX)maxX=it[0];
+    if(it[2]<minZ)minZ=it[2];if(it[2]>maxZ)maxZ=it[2];
+  });
+  if(maxX-minX<110&&maxZ-minZ<110)
+    return trInstOne(geo,material,list,cast,order,parent);
+  var cell=85,buckets={};
+  list.forEach(function(it){
+    var key=Math.floor(it[0]/cell)+","+Math.floor(it[2]/cell);
+    if(!buckets[key])buckets[key]=[];
+    buckets[key].push(it);
+  });
+  var meshes=[];
+  Object.keys(buckets).forEach(function(key){
+    var items=buckets[key];
+    var mesh=trInstOne(geo,material,items,cast,order,parent);
+    var cx=0,cz=0;
+    items.forEach(function(it){cx+=it[0];cz+=it[2]});
+    cx/=items.length;cz/=items.length;
+    var r=0;
+    items.forEach(function(it){
+      var d=Math.hypot(it[0]-cx,it[2]-cz)+
+        Math.max(Math.abs(it[6]==null?1:it[6]),Math.abs(it[7]==null?1:it[7]));
+      if(d>r)r=d;
+    });
+    trFarChunk(mesh,cx,cz,r);
+    meshes.push(mesh);
+  });
+  return meshes;
+}
+function trInstList(result){
+  if(!result)return[];
+  return Array.isArray(result)?result:[result];
+}
+function trHideOld(mesh){
+  if(!mesh||mesh.userData.trHidden||mesh.userData.trNew||mesh.userData.trKeep)return;
+  mesh.userData.trHidden=true;
+  TOWN_REBUILD.oldHidden.push({mesh:mesh,orig:mesh.visible});
+  mesh.visible=!TOWN_REBUILD.on;
+}
+function trDetail(mesh,parent){
+  mesh.userData.visManaged=true;mesh.userData.trNew=true;
+  mesh.visible=TOWN_REBUILD.on;
+  (parent||TOWN_REBUILD.group).add(mesh);
+  if(parent)TOWN_REBUILD.detailMeshes.push(mesh);
+  return mesh;
+}
+/* 葉・草の風の揺れ：カードの上部ほど大きく、場所ごとに位相をずらす。
+   インスタンスのワールド位置で位相を決めるので、木ごとに違う揺れになる。 */
+function trWindify(material,amp){
+  if(!TOWN_REBUILD.windTime)TOWN_REBUILD.windTime={value:0};
+  if(!TOWN_REBUILD.windAmp)TOWN_REBUILD.windAmp={value:1};
+  material.onBeforeCompile=function(shader){
+    shader.uniforms.uWindTime=TOWN_REBUILD.windTime;
+    shader.uniforms.uWindAmp=TOWN_REBUILD.windAmp;
+    shader.vertexShader="uniform float uWindTime;uniform float uWindAmp;\n"+
+      shader.vertexShader.replace("#include <begin_vertex>",
+      "#include <begin_vertex>\n"+
+      "{\n"+
+      " vec3 wp=vec3(0.0);\n"+
+      " #ifdef USE_INSTANCING\n"+
+      "  wp=vec3(instanceMatrix[3][0],instanceMatrix[3][1],instanceMatrix[3][2]);\n"+
+      " #endif\n"+
+      " float swayW=clamp(uv.y,0.0,1.0);swayW*=swayW;\n"+
+      " float ph=wp.x*0.35+wp.z*0.27+wp.y*0.4;\n"+
+      " float gust=0.65+0.35*sin(uWindTime*0.45+wp.x*0.02+wp.z*0.015);\n"+
+      " float sw=sin(uWindTime*1.9+ph)*"+amp.toFixed(3)+"*uWindAmp*gust*swayW;\n"+
+      " float sw2=cos(uWindTime*1.37+ph*1.3)*"+(amp*0.55).toFixed(3)+"*uWindAmp*gust*swayW;\n"+
+      " transformed.x+=sw;transformed.z+=sw2;\n"+
+      " transformed.y+=sin(uWindTime*2.6+ph)*"+(amp*0.22).toFixed(3)+"*uWindAmp*swayW;\n"+
+      "}");
+  };
+  material.customProgramCacheKey=function(){return "trWind"+amp};
+  return material;
+}
+/* ---- 素材一式（プロシージャルPBR） ---- */
+function trMakeMaterials(){
+  var M={};
+  /* アスファルト：骨材の粒・ひび・補修跡。濡れると粗さが下がって映り込む */
+  M.asphaltSet=trPbrSet(384,101,function(x,s,rnd){
+    x.fillStyle="#686e75";x.fillRect(0,0,s,s);
+    trBlotch(x,s,30,["#5c6269","#767c84","#646a71"],40,150,0.20,rnd);
+    trSpeckle(x,s,6500,["#6d737a","#52585f","#7d838a","#4c5258","#848b92"],1.1,2.8,0.32,rnd);
+    x.strokeStyle="rgba(38,41,46,.55)";x.lineWidth=1.4;
+    for(var i=0;i<7;i++){
+      var px=rnd()*s,py=rnd()*s;x.beginPath();x.moveTo(px,py);
+      for(var j=0;j<6;j++){px+=(rnd()-0.5)*90;py+=(rnd()-0.5)*90;x.lineTo(px,py)}
+      x.stroke();
+    }
+    x.fillStyle="rgba(40,43,48,.28)";
+    x.fillRect(rnd()*s*0.7,rnd()*s*0.7,s*0.24,s*0.16);
+  },function(x,s,rnd){
+    trSpeckle(x,s,3800,["#9a9a9a","#747474","#a8a8a8","#686868"],1.1,3.0,0.42,rnd);
+    trBlotch(x,s,18,["#6e6e6e","#909090"],30,120,0.35,rnd);
+  },0.92,0.16,1.15);
+  /* 歩道コンクリート：平板の目地・骨材・汚れ */
+  M.sidewalkSet=trPbrSet(384,202,function(x,s,rnd){
+    x.fillStyle="#b9b4a8";x.fillRect(0,0,s,s);
+    trBlotch(x,s,26,["#aca69a","#c4bfb2","#a39d90"],40,140,0.20,rnd);
+    trSpeckle(x,s,7500,["#c9c4b8","#aaa294","#d2cdc0","#9d9688"],1.1,2.8,0.28,rnd);
+    x.fillStyle="rgba(70,66,58,.75)";
+    for(var i=0;i<=4;i++){x.fillRect(i*s/4-2,0,4,s);x.fillRect(0,i*s/4-2,s,4)}
+    x.fillStyle="rgba(255,255,255,.16)";
+    for(var j=0;j<4;j++){x.fillRect(j*s/4+2,0,2,s);x.fillRect(0,j*s/4+2,s,2)}
+  },function(x,s,rnd){
+    trSpeckle(x,s,3800,["#969696","#7c7c7c","#a2a2a2"],1.1,2.8,0.38,rnd);
+    x.fillStyle="#3a3a3a";
+    for(var i=0;i<=4;i++){x.fillRect(i*s/4-2,0,4,s);x.fillRect(0,i*s/4-2,s,4)}
+  },0.9,0.14,0.85);
+  /* 外壁：サイディング（住宅） */
+  M.sidingSet=trPbrSet(384,303,function(x,s,rnd){
+    x.fillStyle="#e9e3d6";x.fillRect(0,0,s,s);
+    trBlotch(x,s,18,["#ded5c4","#f2ecdf"],50,150,0.18,rnd);
+    trSpeckle(x,s,3200,["#d8d0bf","#f6f1e6"],1.1,2.6,0.22,rnd);
+    for(var y=0;y<s;y+=32){
+      x.fillStyle="rgba(90,80,64,.5)";x.fillRect(0,y+28,s,4);
+      x.fillStyle="rgba(255,255,255,.55)";x.fillRect(0,y,s,3);
+      x.fillStyle="rgba(120,108,88,.20)";x.fillRect(0,y+20,s,8);
+    }
+    x.fillStyle="rgba(90,80,64,.35)";
+    for(var vx=0;vx<s;vx+=170)x.fillRect(vx,0,3,s);
+  },function(x,s,rnd){
+    for(var y=0;y<s;y+=32){
+      var gr=x.createLinearGradient(0,y,0,y+32);
+      gr.addColorStop(0,"#c8c8c8");gr.addColorStop(0.8,"#8a8a8a");gr.addColorStop(1,"#404040");
+      x.fillStyle=gr;x.fillRect(0,y,s,32);
+    }
+    trSpeckle(x,s,2600,["#9a9a9a","#7e7e7e"],1.1,2.4,0.28,rnd);
+  },0.82,0.12,0.8);
+  /* 外壁：タイル（市街地の店・ビル） */
+  M.tileSet=trPbrSet(384,404,function(x,s,rnd){
+    x.fillStyle="#ddd8ce";x.fillRect(0,0,s,s);
+    var tw=64,th=32;
+    for(var row=0;row<s/th;row++)for(var colI=-1;colI<s/tw+1;colI++){
+      var ox=(row%2)*tw/2,v=225+Math.floor(rnd()*22-11);
+      x.fillStyle="rgb("+v+","+Math.round(v*0.985)+","+Math.round(v*0.94)+")";
+      x.fillRect(colI*tw+ox+2,row*th+2,tw-4,th-4);
+      x.fillStyle="rgba(255,255,255,.35)";
+      x.fillRect(colI*tw+ox+2,row*th+2,tw-4,3);
+    }
+    trSpeckle(x,s,2800,["#c9c3b6","#efe9dc"],1.1,2.6,0.2,rnd);
+    trBlotch(x,s,10,["#b8b0a0"],40,110,0.12,rnd);
+  },function(x,s,rnd){
+    x.fillStyle="#a8a8a8";x.fillRect(0,0,s,s);
+    x.fillStyle="#484848";
+    for(var y=0;y<=s;y+=32)x.fillRect(0,y-2,s,4);
+    for(var row=0;row<s/32;row++){
+      var ox=(row%2)*32;
+      for(var vx=ox;vx<=s;vx+=64)x.fillRect(vx-2,row*32,4,32);
+    }
+    trSpeckle(x,s,2200,["#b8b8b8","#9c9c9c"],1.1,2.4,0.28,rnd);
+  },0.62,0.14,0.75);
+  /* 外壁：塗り壁（田舎・蔵・公共） */
+  M.plasterSet=trPbrSet(384,505,function(x,s,rnd){
+    x.fillStyle="#ece5d8";x.fillRect(0,0,s,s);
+    trBlotch(x,s,34,["#e0d7c6","#f4eee1","#d5cab6"],36,150,0.22,rnd);
+    trSpeckle(x,s,3600,["#ddd3c0","#f8f3e8","#cfc3ac"],1.1,2.8,0.24,rnd);
+    x.strokeStyle="rgba(110,98,78,.35)";x.lineWidth=1.2;
+    for(var i=0;i<5;i++){
+      var px=rnd()*s,py=rnd()*s;x.beginPath();x.moveTo(px,py);
+      for(var j=0;j<5;j++){px+=(rnd()-0.5)*70;py+=rnd()*60;x.lineTo(px,py)}
+      x.stroke();
+    }
+  },function(x,s,rnd){
+    trBlotch(x,s,30,["#969696","#6e6e6e","#b2b2b2"],30,130,0.5,rnd);
+    trSpeckle(x,s,3400,["#a6a6a6","#767676"],1.1,2.8,0.36,rnd);
+  },0.94,0.12,0.7);
+  /* 外壁：板張り（田舎の家・小屋） */
+  M.woodSet=trPbrSet(384,606,function(x,s,rnd){
+    x.fillStyle="#c9b294";x.fillRect(0,0,s,s);
+    for(var px=0;px<s;px+=64){
+      var v=0.9+rnd()*0.2;
+      x.fillStyle="rgb("+Math.round(201*v)+","+Math.round(178*v)+","+Math.round(148*v)+")";
+      x.fillRect(px,0,64,s);
+      x.fillStyle="rgba(80,60,38,.65)";x.fillRect(px,0,3,s);
+      x.strokeStyle="rgba(120,90,55,.4)";x.lineWidth=1.3;
+      for(var gLine=0;gLine<7;gLine++){
+        var gx=px+6+rnd()*52;x.beginPath();x.moveTo(gx,0);
+        x.bezierCurveTo(gx+rnd()*6-3,s*0.33,gx+rnd()*6-3,s*0.66,gx,s);x.stroke();
+      }
+    }
+    trBlotch(x,s,12,["#a8895e","#e0c8a4"],40,120,0.16,rnd);
+  },function(x,s,rnd){
+    for(var px=0;px<s;px+=64){
+      var gr=x.createLinearGradient(px,0,px+64,0);
+      gr.addColorStop(0,"#3c3c3c");gr.addColorStop(0.12,"#a8a8a8");
+      gr.addColorStop(0.9,"#8c8c8c");gr.addColorStop(1,"#3c3c3c");
+      x.fillStyle=gr;x.fillRect(px,0,64,s);
+    }
+    trSpeckle(x,s,3000,["#9a9a9a","#787878"],1.1,2.6,0.28,rnd);
+  },0.9,0.14,0.8);
+  /* 屋根瓦 */
+  M.roofSet=trPbrSet(384,707,function(x,s,rnd){
+    x.fillStyle="#c3c9ce";x.fillRect(0,0,s,s);
+    var tw=64,th=64;
+    for(var row=0;row<s/th;row++)for(var colI=0;colI<s/tw;colI++){
+      var v=188+Math.floor(rnd()*26-13);
+      var gr=x.createLinearGradient(colI*tw,row*th,colI*tw+tw,row*th);
+      gr.addColorStop(0,"rgb("+Math.round(v*0.72)+","+Math.round(v*0.76)+","+Math.round(v*0.82)+")");
+      gr.addColorStop(0.5,"rgb("+v+","+Math.round(v*1.02)+","+Math.round(v*1.06)+")");
+      gr.addColorStop(1,"rgb("+Math.round(v*0.66)+","+Math.round(v*0.7)+","+Math.round(v*0.76)+")");
+      x.fillStyle=gr;x.fillRect(colI*tw,row*th,tw,th);
+      x.fillStyle="rgba(30,34,40,.55)";x.fillRect(colI*tw,row*th+th-7,tw,7);
+      x.fillStyle="rgba(255,255,255,.28)";x.fillRect(colI*tw,row*th,tw,4);
+    }
+    trSpeckle(x,s,3200,["#9aa2a8","#dde3e8"],1.1,2.6,0.2,rnd);
+    trBlotch(x,s,8,["#7d8a72"],30,90,0.10,rnd);
+  },function(x,s,rnd){
+    for(var row=0;row<s/64;row++)for(var colI=0;colI<s/64;colI++){
+      var gr=x.createLinearGradient(colI*64,row*64,colI*64+64,row*64);
+      gr.addColorStop(0,"#404040");gr.addColorStop(0.5,"#d0d0d0");gr.addColorStop(1,"#383838");
+      x.fillStyle=gr;x.fillRect(colI*64,row*64,64,64);
+      x.fillStyle="#2c2c2c";x.fillRect(colI*64,row*64+57,64,7);
+    }
+  },0.78,0.14,1.0);
+  /* 草地 */
+  M.grassSet=trPbrSet(384,808,function(x,s,rnd){
+    x.fillStyle="#6f9a52";x.fillRect(0,0,s,s);
+    trBlotch(x,s,36,["#5d8a44","#82ac60","#719c50","#93b96e"],36,140,0.28,rnd);
+    for(var i=0;i<6200;i++){
+      var px=rnd()*s,py=rnd()*s;
+      x.strokeStyle=["#7fae5c","#5c8a42","#9cc478","#4f7a38"][Math.floor(rnd()*4)];
+      x.globalAlpha=0.32+rnd()*0.4;x.lineWidth=1.9;
+      x.beginPath();x.moveTo(px,py);x.lineTo(px+(rnd()-0.5)*5,py-4-rnd()*7);x.stroke();
+    }
+    x.globalAlpha=1;
+  },function(x,s,rnd){
+    trSpeckle(x,s,4200,["#a8a8a8","#747474","#b8b8b8"],1.2,3.0,0.4,rnd);
+    trBlotch(x,s,20,["#787878","#9c9c9c"],30,110,0.4,rnd);
+  },0.96,0.1,0.65);
+  /* 樹皮 */
+  M.barkSet=trPbrSet(256,909,function(x,s,rnd){
+    x.fillStyle="#6b5138";x.fillRect(0,0,s,s);
+    for(var i=0;i<130;i++){
+      var px=rnd()*s;
+      x.strokeStyle=["#543e2a","#7d6244","#8a7050","#463322"][Math.floor(rnd()*4)];
+      x.globalAlpha=0.55+rnd()*0.45;x.lineWidth=2+rnd()*5;
+      x.beginPath();x.moveTo(px,-8);
+      x.bezierCurveTo(px+rnd()*16-8,s*0.33,px+rnd()*16-8,s*0.66,px+rnd()*10-5,s+8);
+      x.stroke();
+    }
+    x.globalAlpha=1;
+    trSpeckle(x,s,3000,["#7d6244","#463322"],0.8,2.4,0.5,rnd);
+  },function(x,s,rnd){
+    for(var i=0;i<130;i++){
+      var px=rnd()*s;
+      x.strokeStyle=rnd()<0.5?"#b4b4b4":"#3e3e3e";
+      x.globalAlpha=0.6+rnd()*0.4;x.lineWidth=2+rnd()*5;
+      x.beginPath();x.moveTo(px,-8);x.lineTo(px+rnd()*12-6,s+8);x.stroke();
+    }
+    x.globalAlpha=1;
+  },0.98,0.1,1.1);
+  /* 葉の切り抜き（アルファ） */
+  function leafCanvas(seed,cols){
+    var s=256,c=trCanvas(s),x=c.getContext("2d"),rnd=trRnd(seed);
+    x.clearRect(0,0,s,s);
+    for(var i=0;i<340;i++){
+      var a=rnd()*Math.PI*2,rad=Math.pow(rnd(),0.6)*s*0.46;
+      var px=s/2+Math.cos(a)*rad,py=s/2+Math.sin(a)*rad*0.92;
+      var len=13+rnd()*22,wid=len*0.42,rot=rnd()*Math.PI*2;
+      x.save();x.translate(px,py);x.rotate(rot);
+      x.globalAlpha=0.92;
+      x.fillStyle=cols[Math.floor(rnd()*cols.length)];
+      x.beginPath();
+      x.moveTo(-len/2,0);
+      x.quadraticCurveTo(0,-wid,len/2,0);
+      x.quadraticCurveTo(0,wid,-len/2,0);
+      x.fill();
+      x.strokeStyle="rgba(30,60,26,.45)";x.lineWidth=1.1;
+      x.beginPath();x.moveTo(-len/2,0);x.lineTo(len/2,0);x.stroke();
+      x.restore();
+    }
+    x.globalAlpha=1;
+    return c;
+  }
+  M.leafTex=trTex(leafCanvas(1111,["#4e7d3a","#5f9145","#6fa653","#3f6c30","#86b964","#557f3c"]),true);
+  M.leafTex.wrapS=M.leafTex.wrapT=THREE.ClampToEdgeWrapping;
+  M.sakuraTex=trTex(leafCanvas(1212,["#f2b8cc","#f7cdd9","#efa9c0","#fbe3ea","#e894b2"]),true);
+  M.sakuraTex.wrapS=M.sakuraTex.wrapT=THREE.ClampToEdgeWrapping;
+  /* 草むら（アルファ） */
+  (function(){
+    var s=256,c=trCanvas(s),x=c.getContext("2d"),rnd=trRnd(1313);
+    x.clearRect(0,0,s,s);
+    for(var i=0;i<240;i++){
+      var px=s*0.08+rnd()*s*0.84,top=s*0.06+rnd()*s*0.5;
+      x.strokeStyle=["#5c8a42","#74a654","#8fbc68","#4a7434"][Math.floor(rnd()*4)];
+      x.globalAlpha=0.95;x.lineWidth=2.4+rnd()*2.4;
+      x.beginPath();x.moveTo(px,s);
+      x.quadraticCurveTo(px+(rnd()-0.5)*22,(s+top)/2,px+(rnd()-0.5)*46,top);
+      x.stroke();
+    }
+    x.globalAlpha=1;
+    M.tuftTex=trTex(c,true);
+    M.tuftTex.wrapS=M.tuftTex.wrapT=THREE.ClampToEdgeWrapping;
+  })();
+  /* ガラス（空の映り込み＋斜めの光） */
+  function glassCanvas(seed,curtain){
+    var s=256,c=trCanvas(s),x=c.getContext("2d"),rnd=trRnd(seed);
+    var gr=x.createLinearGradient(0,0,s*0.3,s);
+    gr.addColorStop(0,"#cfe8f4");gr.addColorStop(0.45,"#8fb8cc");
+    gr.addColorStop(0.75,"#5f87a0");gr.addColorStop(1,"#7fa6ba");
+    x.fillStyle=gr;x.fillRect(0,0,s,s);
+    x.save();x.translate(s/2,s/2);x.rotate(-0.6);
+    x.fillStyle="rgba(255,255,255,.5)";x.fillRect(-s*0.42,-s,34,s*2);
+    x.fillStyle="rgba(255,255,255,.28)";x.fillRect(-s*0.2,-s,16,s*2);
+    x.fillStyle="rgba(255,255,255,.16)";x.fillRect(s*0.18,-s,52,s*2);
+    x.restore();
+    if(curtain){
+      x.fillStyle="rgba(246,240,226,.92)";
+      x.fillRect(0,0,s*0.2,s);x.fillRect(s*0.8,0,s*0.2,s);
+      x.fillStyle="rgba(210,198,175,.8)";
+      for(var i=0;i<6;i++){x.fillRect(i*9,0,3,s);x.fillRect(s-8-i*9,0,3,s)}
+      x.fillStyle="rgba(120,90,60,.35)";x.fillRect(0,s*0.86,s,s*0.14);
+    }
+    trSpeckle(x,s,500,["#ffffff","#4a6a7c"],0.7,1.6,0.16,rnd);
+    return c;
+  }
+  M.glassTex=trTex(glassCanvas(1414,false),true);
+  M.glassTex.wrapS=M.glassTex.wrapT=THREE.ClampToEdgeWrapping;
+  M.curtainTex=trTex(glassCanvas(1515,true),true);
+  M.curtainTex.wrapS=M.curtainTex.wrapT=THREE.ClampToEdgeWrapping;
+  /* 布・革・ゴムの法線 */
+  M.fabricSet=trPbrSet(256,1616,function(x,s,rnd){
+    x.fillStyle="#f2f2f2";x.fillRect(0,0,s,s);
+    trSpeckle(x,s,5000,["#e2e2e2","#ffffff","#d4d4d4"],0.7,1.6,0.5,rnd);
+  },function(x,s,rnd){
+    for(var y=0;y<s;y+=3){x.fillStyle=y%6?"#9a9a9a":"#6a6a6a";x.fillRect(0,y,s,2)}
+    for(var vx=0;vx<s;vx+=3){x.globalAlpha=0.4;x.fillStyle="#7c7c7c";x.fillRect(vx,0,1,s)}
+    x.globalAlpha=1;
+  },0.92,0.08,0.5);
+  M.leatherSet=trPbrSet(256,1717,function(x,s,rnd){
+    x.fillStyle="#e8e4de";x.fillRect(0,0,s,s);
+    trBlotch(x,s,26,["#d8d2c8","#f4f0e8"],24,90,0.3,rnd);
+    trSpeckle(x,s,12000,["#d0c8bc","#ffffff"],0.6,1.5,0.45,rnd);
+  },function(x,s,rnd){
+    trSpeckle(x,s,7000,["#a8a8a8","#747474"],0.9,2.4,0.42,rnd);
+    trBlotch(x,s,18,["#8a8a8a","#6a6a6a"],20,80,0.4,rnd);
+  },0.58,0.16,0.65);
+  M.tireSet=trPbrSet(256,1818,function(x,s,rnd){
+    x.fillStyle="#232629";x.fillRect(0,0,s,s);
+    trSpeckle(x,s,7000,["#31363b","#17191c","#3d4349"],0.7,2.0,0.55,rnd);
+    x.fillStyle="rgba(10,11,13,.9)";
+    for(var i=0;i<8;i++){
+      var px=i*s/8;
+      x.save();x.translate(px+s/16,s/2);x.rotate(0.5);x.fillRect(-5,-s*0.42,10,s*0.84);x.restore();
+      x.save();x.translate(px+s/16,s/2);x.rotate(-0.5);x.fillRect(-5,-s*0.42,10,s*0.84);x.restore();
+    }
+  },function(x,s,rnd){
+    x.fillStyle="#909090";x.fillRect(0,0,s,s);
+    x.fillStyle="#303030";
+    for(var i=0;i<8;i++){
+      var px=i*s/8;
+      x.save();x.translate(px+s/16,s/2);x.rotate(0.5);x.fillRect(-5,-s*0.42,10,s*0.84);x.restore();
+      x.save();x.translate(px+s/16,s/2);x.rotate(-0.5);x.fillRect(-5,-s*0.42,10,s*0.84);x.restore();
+    }
+    trSpeckle(x,s,6000,["#a8a8a8","#5c5c5c"],0.7,1.8,0.6,rnd);
+  },0.94,0.08,1.0);
+  /* 点字ブロック */
+  M.tactileSet=trPbrSet(256,1919,function(x,s,rnd){
+    x.fillStyle="#d9b93a";x.fillRect(0,0,s,s);
+    trSpeckle(x,s,5000,["#c9a92e","#ecd154"],0.7,1.8,0.45,rnd);
+    for(var gy=0;gy<5;gy++)for(var gx=0;gx<5;gx++){
+      var px=(gx+0.5)*s/5,py=(gy+0.5)*s/5;
+      var gr=x.createRadialGradient(px-4,py-4,2,px,py,17);
+      gr.addColorStop(0,"#f6e27a");gr.addColorStop(1,"#b89426");
+      x.fillStyle=gr;x.beginPath();x.arc(px,py,16,0,7);x.fill();
+    }
+  },function(x,s){
+    x.fillStyle="#707070";x.fillRect(0,0,s,s);
+    for(var gy=0;gy<5;gy++)for(var gx=0;gx<5;gx++){
+      var px=(gx+0.5)*s/5,py=(gy+0.5)*s/5;
+      var gr=x.createRadialGradient(px,py,2,px,py,17);
+      gr.addColorStop(0,"#e8e8e8");gr.addColorStop(1,"#707070");
+      x.fillStyle=gr;x.beginPath();x.arc(px,py,16,0,7);x.fill();
+    }
+  },0.85,0.1,0.9);
+  /* 反射の筋・光の筋・雲のグラデーション */
+  function gradTex(draw){
+    var c=trCanvas(256),x=c.getContext("2d");draw(x,256);
+    var t=trTex(c,true);t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;return t;
+  }
+  M.streakTex=gradTex(function(x,s){
+    var gr=x.createLinearGradient(0,0,0,s);
+    gr.addColorStop(0,"rgba(255,255,255,.95)");
+    gr.addColorStop(0.35,"rgba(255,255,255,.45)");
+    gr.addColorStop(1,"rgba(255,255,255,0)");
+    x.fillStyle=gr;x.fillRect(0,0,s,s);
+    var side=x.createLinearGradient(0,0,s,0);
+    side.addColorStop(0,"rgba(0,0,0,1)");side.addColorStop(0.25,"rgba(0,0,0,0)");
+    side.addColorStop(0.75,"rgba(0,0,0,0)");side.addColorStop(1,"rgba(0,0,0,1)");
+    x.globalCompositeOperation="destination-out";
+    x.fillStyle=side;x.fillRect(0,0,s,s);
+    x.globalCompositeOperation="source-over";
+  });
+  M.shaftTex=gradTex(function(x,s){
+    var gr=x.createLinearGradient(0,0,s,0);
+    gr.addColorStop(0,"rgba(255,244,214,0)");
+    gr.addColorStop(0.5,"rgba(255,244,214,.85)");
+    gr.addColorStop(1,"rgba(255,244,214,0)");
+    x.fillStyle=gr;x.fillRect(0,0,s,s);
+    var vert=x.createLinearGradient(0,0,0,s);
+    vert.addColorStop(0,"rgba(0,0,0,.25)");vert.addColorStop(0.5,"rgba(0,0,0,0)");
+    vert.addColorStop(1,"rgba(0,0,0,1)");
+    x.globalCompositeOperation="destination-out";
+    x.fillStyle=vert;x.fillRect(0,0,s,s);
+    x.globalCompositeOperation="source-over";
+  });
+  M.cloudTex=gradTex(function(x,s){
+    var rnd=trRnd(2020);
+    x.clearRect(0,0,s,s);
+    for(var i=0;i<46;i++){
+      var px=s*0.16+rnd()*s*0.68,py=s*0.42+(rnd()-0.5)*s*0.3;
+      var r=16+rnd()*44;
+      var gr=x.createRadialGradient(px,py-r*0.25,2,px,py,r);
+      gr.addColorStop(0,"rgba(255,255,255,.95)");
+      gr.addColorStop(0.65,"rgba(244,248,252,.55)");
+      gr.addColorStop(1,"rgba(240,246,252,0)");
+      x.fillStyle=gr;x.beginPath();x.arc(px,py,r,0,7);x.fill();
+    }
+    for(var j=0;j<20;j++){
+      var qx=s*0.2+rnd()*s*0.6,qy=s*0.58+rnd()*s*0.16,qr=14+rnd()*34;
+      var g2=x.createRadialGradient(qx,qy,2,qx,qy,qr);
+      g2.addColorStop(0,"rgba(196,210,224,.4)");
+      g2.addColorStop(1,"rgba(196,210,224,0)");
+      x.fillStyle=g2;x.beginPath();x.arc(qx,qy,qr,0,7);x.fill();
+    }
+  });
+  M.ridgeTex=trTex((function(){
+    var s=256,c=trCanvas(s),x=c.getContext("2d"),rnd=trRnd(2121);
+    x.fillStyle="#e8ecec";x.fillRect(0,0,s,s);
+    for(var i=0;i<2600;i++){
+      var px=rnd()*s,py=rnd()*s,h=5+rnd()*11;
+      x.fillStyle=["#c4ccc8","#d4dad6","#b2beb8","#eef2f0"][Math.floor(rnd()*4)];
+      x.globalAlpha=0.5+rnd()*0.5;
+      x.beginPath();x.moveTo(px,py-h);x.lineTo(px-h*0.36,py);x.lineTo(px+h*0.36,py);
+      x.closePath();x.fill();
+    }
+    x.globalAlpha=1;return c;
+  })(),true);
+  /* 共通材質 */
+  M.trim=trStdFromSet(M.plasterSet,{vertexColors:true,env:0.4,normalScale:0.5});
+  M.trimPlain=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.72,
+    metalness:0.08,envMapIntensity:0.5});
+  M.instTrim=new THREE.MeshStandardMaterial({roughness:0.72,
+    metalness:0.08,envMapIntensity:0.5});
+  M.metal=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.27,
+    metalness:0.85,envMapIntensity:1.3});
+  M.darkMetal=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.48,
+    metalness:0.65,envMapIntensity:0.8});
+  M.concrete=trStdFromSet(M.sidewalkSet,{vertexColors:true,env:0.38,normalScale:0.7});
+  M.wood=trStdFromSet(M.woodSet,{vertexColors:true,env:0.35,normalScale:0.7});
+  M.wallSiding=trStdFromSet(M.sidingSet,{vertexColors:true,env:0.42,normalScale:0.8});
+  M.wallTile=trStdFromSet(M.tileSet,{vertexColors:true,env:0.55,normalScale:0.7});
+  M.wallPlaster=trStdFromSet(M.plasterSet,{vertexColors:true,env:0.4,normalScale:0.7});
+  /* 妻面専用：法線マップで黒く沈まないよう外し、両面描画にする */
+  M.gable=new THREE.MeshStandardMaterial({map:M.plasterSet?M.plasterSet.map:null,
+    vertexColors:true,roughness:0.92,envMapIntensity:0.55,
+    side:THREE.DoubleSide});
+  M.wallWood=trStdFromSet(M.woodSet,{vertexColors:true,env:0.35,normalScale:0.8});
+  M.roof=trStdFromSet(M.roofSet,{vertexColors:true,env:0.85,normalScale:0.9,
+    side:THREE.DoubleSide}); /* 軒裏から見ても穴にならない */
+  M.glass=new THREE.MeshStandardMaterial({map:M.glassTex,roughness:0.06,
+    metalness:0.25,envMapIntensity:1.85,transparent:true,opacity:0.94});
+  M.glassCurtain=new THREE.MeshStandardMaterial({map:M.curtainTex,roughness:0.16,
+    metalness:0.12,envMapIntensity:1.2});
+  M.glassLit=new THREE.MeshStandardMaterial({map:M.curtainTex,roughness:0.18,
+    metalness:0.1,envMapIntensity:1.05,
+    emissive:0xffc98a,emissiveMap:M.curtainTex,emissiveIntensity:0});
+  M.leaf=trWindify(new THREE.MeshStandardMaterial({map:M.leafTex,alphaTest:0.42,alphaToCoverage:true,
+    side:THREE.DoubleSide,roughness:0.92,envMapIntensity:0.32}),0.085);
+  M.sakura=trWindify(new THREE.MeshStandardMaterial({map:M.sakuraTex,alphaTest:0.42,alphaToCoverage:true,
+    side:THREE.DoubleSide,roughness:0.92,envMapIntensity:0.32}),0.075);
+  M.tuft=trWindify(new THREE.MeshStandardMaterial({map:M.tuftTex,alphaTest:0.36,alphaToCoverage:true,
+    side:THREE.DoubleSide,roughness:0.96,envMapIntensity:0.28}),0.06);
+  M.bark=trStdFromSet(M.barkSet,{env:0.3,normalScale:1.0});
+  M.fabric=trStdFromSet(M.fabricSet,{vertexColors:true,env:0.32,normalScale:0.45,side:THREE.DoubleSide});
+  M.leather=trStdFromSet(M.leatherSet,{vertexColors:true,env:0.6,normalScale:0.6});
+  M.tire=trStdFromSet(M.tireSet,{rx:6,ry:1,env:0.35,normalScale:0.9});
+  M.vehicleTrim=trStdFromSet(M.leatherSet,{vertexColors:true,env:1.05,
+    normalScale:0.35,roughness:0.48,metalness:0.55});
+  TOWN_REBUILD.mats=M;
+  return M;
+}
+/* ---- 建物・家・店の作り替え ---- */
+function trGableGeo(w,d,eaveY,ridgeY,over){
+  var hw=w/2+over,hd=d/2+over;
+  var pos=[],nor=[],uv=[],idx=[];
+  function quad(a,b,c,dd,n){
+    var base=pos.length/3;
+    [a,b,c,dd].forEach(function(p){pos.push(p[0],p[1],p[2]);nor.push(n[0],n[1],n[2])});
+    uv.push(0,0,w/2.6,0,w/2.6,1.6,0,1.6);
+    idx.push(base,base+1,base+2,base,base+2,base+3);
+  }
+  var rise=ridgeY-eaveY,slopeLen=Math.hypot(hd,rise);
+  var nz=rise/slopeLen,ny=hd/slopeLen;
+  quad([-hw,eaveY,hd],[hw,eaveY,hd],[hw,ridgeY,0],[-hw,ridgeY,0],[0,ny,nz]);
+  quad([hw,eaveY,-hd],[-hw,eaveY,-hd],[-hw,ridgeY,0],[hw,ridgeY,0],[0,ny,-nz]);
+  var g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));
+  g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(idx);
+  return g;
+}
+function trHipGeo(w,d,eaveY,ridgeY,over){
+  var hw=w/2+over,hd=d/2+over,rw=Math.max(0.6,hw-hd*0.82);
+  var pos=[],nor=[],uv=[],idx=[];
+  function tri(a,b,c){
+    var base=pos.length/3;
+    var ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2];
+    var vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
+    var nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+    var len=Math.hypot(nx,ny,nz)||1;
+    [a,b,c].forEach(function(p){
+      pos.push(p[0],p[1],p[2]);nor.push(nx/len,ny/len,nz/len);
+    });
+    uv.push(0,0,w/2.6,0,w/5.2,1.6);
+    idx.push(base,base+1,base+2);
+  }
+  function quad(a,b,c,dd){tri(a,b,c);tri(a,c,dd)}
+  quad([-hw,eaveY,hd],[hw,eaveY,hd],[rw,ridgeY,0],[-rw,ridgeY,0]);
+  quad([hw,eaveY,-hd],[-hw,eaveY,-hd],[-rw,ridgeY,0],[rw,ridgeY,0]);
+  tri([hw,eaveY,hd],[hw,eaveY,-hd],[rw,ridgeY,0]);
+  tri([-hw,eaveY,-hd],[-hw,eaveY,hd],[-rw,ridgeY,0]);
+  var g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));
+  g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(idx);
+  return g;
+}
+function trGableEndsGeo(w,d,eaveY,ridgeY){
+  var hw=w/2,hd=d/2;
+  var pos=[],nor=[],uv=[],idx=[];
+  [[hw,1],[-hw,-1]].forEach(function(side){
+    var base=pos.length/3,x=side[0],sgn=side[1];
+    [[x,eaveY,-hd],[x,eaveY,hd],[x,ridgeY,0]].forEach(function(p){
+      pos.push(p[0],p[1],p[2]);nor.push(sgn,0,0);
+    });
+    uv.push(0,0,d/3,0,d/6,(ridgeY-eaveY)/3);
+    if(sgn>0)idx.push(base+1,base,base+2);else idx.push(base,base+1,base+2);
+  });
+  var g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));
+  g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(idx);
+  return g;
+}
+function trBuildBuildings(M){
+  var rnd=trRnd(31337);
+  var wallParts={siding:[],tile:[],plaster:[],wood:[]};
+  var roofParts=[],gableParts=[],trimParts=[],metalParts=[],darkParts=[],
+    concreteParts=[],woodParts=[],awningParts=[];
+  var glassL=[],curtainL=[],litL=[],bladeL=[],hedgeLeafL=[],fanL=[],pipeL=[];
+  var frameL=[],mullionL=[],sillL=[];
+  var glowPts=[];
+  var flatKinds=["konbini","supermarket","arcade","gunshop","dealer","gym",
+    "station","gas","electronics","produce","hospital"];
+  /* 場所の種類ごとに正面の作りを分ける。
+     お店だけに縞の庇・袖看板を付け、駅はホーム屋根のような
+     平らなキャノピー、公共施設・ホテルは無地の入口庇にする */
+  var shopKinds=["konbini","supermarket","restaurant","ramen","bakery","cafe",
+    "bookstore","clothing","produce","electronics","arcade","gunshop",
+    "dealer"];
+  var publicKinds=["station","hospital","library","school","schoolgym",
+    "police","gym","hotel"];
+  function tintOf(hex,lighten){
+    var c=new THREE.Color(hex==null?0xe8e0d0:hex);
+    c.lerp(new THREE.Color(0xffffff),lighten==null?0.32:lighten);
+    return c.getHex();
+  }
+  BUILDING_RECTS.forEach(function(b,bi){
+    /* 駅前作り替え済みの建物はそのまま残す */
+    if(b.trial)return;
+    if(b.x>-82&&b.x<34&&b.z>-104&&b.z<-54&&
+      ["station","police","hospital","library","konbini"].indexOf(b.kind)>=0)return;
+    var district=gfxDistrict(b.x,b.z,b.kind);
+    var isShop=shopKinds.indexOf(b.kind)>=0;
+    var isPublic=publicKinds.indexOf(b.kind)>=0;
+    var isHouse=b.kind==="house"||b.kind==="home";
+    var hash=((bi*2654435761)>>>0)/4294967296;
+    var wallKey=isHouse?(district==="rural"&&hash<0.4?"wood":"siding"):
+      district==="urban"?(hash<0.62?"tile":"plaster"):
+      district==="rural"?(hash<0.45?"wood":"plaster"):"siding";
+    var wallTint=tintOf(b.base,isHouse?0.4:0.46);
+    var cos=Math.cos(b.rotY),sin=Math.sin(b.rotY);
+    function W(lx,lz){return [b.x+lx*cos+lz*sin,b.z-lx*sin+lz*cos]}
+    function pushWall(lx,ly,lz,w,h,d,ry){
+      var p=W(lx,lz);
+      trPushBox(wallParts[wallKey],p[0],ly,p[1],w,h,d,b.rotY+(ry||0),wallTint);
+    }
+    function pushTrim(lx,ly,lz,w,h,d,color,ry,rx,rz){
+      var p=W(lx,lz);
+      trPushBox(trimParts,p[0],ly,p[1],w,h,d,b.rotY+(ry||0),color,rx||0,rz||0);
+    }
+    function pushBatch(parts,lx,ly,lz,w,h,d,color,ry,rx,rz){
+      var p=W(lx,lz);
+      trPushBox(parts,p[0],ly,p[1],w,h,d,b.rotY+(ry||0),color,rx||0,rz||0);
+    }
+    var doorSide=b.doorSide||"south",doorW=b.doorW||2.0,doorOff=b.doorOff||0;
+    var doors=[{side:doorSide,w:doorW,off:doorOff}].concat(b.extraDoors||[]);
+    /* 壁パネル（入口の開口を空ける） */
+    var t=0.17,out=0.045;
+    ["south","north","east","west"].forEach(function(side){
+      var horiz=side==="south"||side==="north";
+      var len=horiz?b.w:b.d;
+      var openings=b.hollow?doors.filter(function(dr){return dr.side===side})
+        .map(function(dr){return{a:(dr.off||0)-(dr.w||2)/2-0.06,
+          b:(dr.off||0)+(dr.w||2)/2+0.06,h:(dr.h||b.doorH||2.45)+0.06}})
+        .sort(function(p,q){return p.a-q.a}):[];
+      var edges=[-len/2-0.05];
+      openings.forEach(function(o){edges.push(o.a,o.b)});
+      edges.push(len/2+0.05);
+      function panel(seg,center,bh,ly){
+        if(seg<=0.03||bh<=0.03)return;
+        if(side==="south")pushWall(center,ly,b.d/2+out,seg,bh,t,0);
+        else if(side==="north")pushWall(center,ly,-b.d/2-out,seg,bh,t,0);
+        else if(side==="east")pushWall(b.w/2+out,ly,center,t,bh,seg,0);
+        else pushWall(-b.w/2-out,ly,center,t,bh,seg,0);
+      }
+      for(var ei=0;ei+1<edges.length;ei+=2)
+        panel(edges[ei+1]-edges[ei],(edges[ei]+edges[ei+1])/2,b.h,b.h/2);
+      openings.forEach(function(o){
+        panel(o.b-o.a,(o.a+o.b)/2,b.h-o.h,o.h+(b.h-o.h)/2);
+      });
+    });
+    /* 巾木・角の柱型・階の帯 */
+    var plinthCol=district==="rural"?0x8a7a66:0x9aa0a2;
+    pushBatch(concreteParts,0,0.24,b.d/2+0.10,b.w+0.24,0.48,0.14,plinthCol,0);
+    pushBatch(concreteParts,0,0.24,-b.d/2-0.10,b.w+0.24,0.48,0.14,plinthCol,0);
+    pushBatch(concreteParts,b.w/2+0.10,0.24,0,0.14,0.48,b.d+0.24,plinthCol,0);
+    pushBatch(concreteParts,-b.w/2-0.10,0.24,0,0.14,0.48,b.d+0.24,plinthCol,0);
+    var cornerCol=tintOf(b.base,0.55);
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(c){
+      pushTrim(c[0]*(b.w/2+0.09),b.h/2,c[1]*(b.d/2+0.09),0.2,b.h,0.2,cornerCol,0);
+    });
+    var rows=Math.max(1,b.rows||1),floorH=b.h/rows;
+    for(var fl=1;fl<rows;fl++){
+      var fy=fl*floorH;
+      pushTrim(0,fy,b.d/2+0.11,b.w+0.2,0.14,0.1,cornerCol,0);
+      pushTrim(0,fy,-b.d/2-0.11,b.w+0.2,0.14,0.1,cornerCol,0);
+      pushTrim(b.w/2+0.11,fy,0,0.1,0.14,b.d+0.2,cornerCol,0);
+      pushTrim(-b.w/2-0.11,fy,0,0.1,0.14,b.d+0.2,cornerCol,0);
+    }
+    /* 屋根 */
+    var roofTint=tintOf(b.roofColor==null?0x5a4a42:b.roofColor,0.52);
+    var isFlat=flatKinds.indexOf(b.kind)>=0||(!isHouse&&b.h>11);
+    if(isFlat){
+      pushBatch(concreteParts,0,b.h+0.42,0,b.w+0.55,0.2,b.d+0.55,
+        tintOf(b.roofColor==null?0x8a8d90:b.roofColor,0.3),0);
+      var parCol=tintOf(b.base,0.42);
+      pushTrim(0,b.h+0.62,b.d/2+0.24,b.w+0.55,0.62,0.16,parCol,0);
+      pushTrim(0,b.h+0.62,-b.d/2-0.24,b.w+0.55,0.62,0.16,parCol,0);
+      pushTrim(b.w/2+0.24,b.h+0.62,0,0.16,0.62,b.d+0.55,parCol,0);
+      pushTrim(-b.w/2-0.24,b.h+0.62,0,0.16,0.62,b.d+0.55,parCol,0);
+      pushTrim(0,b.h+0.96,b.d/2+0.24,b.w+0.66,0.09,0.26,0xb9c0c4,0);
+      pushTrim(0,b.h+0.96,-b.d/2-0.24,b.w+0.66,0.09,0.26,0xb9c0c4,0);
+      /* 屋上設備 */
+      var nUnit=b.w>18?3:2;
+      for(var ui=0;ui<nUnit;ui++){
+        var ux=(ui-(nUnit-1)/2)*b.w*0.3+((bi+ui*7)%5-2)*0.5;
+        var uz=((bi*3+ui*11)%7-3)*b.d*0.09;
+        pushBatch(metalParts,ux,b.h+0.95,uz,2.0,0.85,1.5,0xaab2b6,0);
+        var fp=W(ux,uz+b.d*0+0.78);
+        fanL.push([fp[0],b.h+0.95,fp[1],0,b.rotY,0,1,1,1]);
+      }
+      var ventP=W(b.w*0.32,-b.d*0.3);
+      metalParts.push(trPart(trCylGeo(0.34,0.4,1.0,12),
+        ventP[0],b.h+1.0,ventP[1],0,0,0,1,1,1,0xb9c4ca));
+      if(hash<0.5){ /* 屋上の太陽光パネル */
+        for(var sp=0;sp<3;sp++)
+          pushBatch(darkParts,-b.w*0.28+sp*2.3,b.h+0.85,b.d*0.24,2.1,0.09,1.5,
+            0x24466e,0,-0.42,0);
+      }
+    }else{
+      var roofH=Math.min(3.5,Math.min(b.w,b.d)*0.36+0.75)+0.16;
+      var ridgeAlongX=b.w>=b.d;
+      var rw=ridgeAlongX?b.w:b.d,rd=ridgeAlongX?b.d:b.w;
+      var roofGeo=(isHouse&&hash<0.42)?trHipGeo(rw,rd,b.h-0.04,b.h+roofH,0.78):
+        trGableGeo(rw,rd,b.h-0.04,b.h+roofH,0.78);
+      roofParts.push(trPart(roofGeo,b.x,0,b.z,0,
+        b.rotY+(ridgeAlongX?0:Math.PI/2),0,1,1,1,roofTint));
+      if(!(isHouse&&hash<0.42)){
+        gableParts.push(trPart(trGableEndsGeo(rw,rd,b.h-0.02,b.h+roofH-0.03),
+          b.x,0,b.z,0,b.rotY+(ridgeAlongX?0:Math.PI/2),0,1,1,1,wallTint));
+      }
+      /* 棟・軒先・雨樋 */
+      var ridgeLen=rw+1.0;
+      if(ridgeAlongX){
+        pushTrim(0,b.h+roofH+0.05,0,ridgeLen,0.16,0.34,tintOf(roofTint,0.25),0);
+        pushTrim(0,b.h-0.10,b.d/2+0.78,b.w+1.6,0.14,0.1,0xf0eadc,0);
+        pushTrim(0,b.h-0.10,-b.d/2-0.78,b.w+1.6,0.14,0.1,0xf0eadc,0);
+        pushBatch(metalParts,0,b.h-0.22,b.d/2+0.8,b.w+1.5,0.13,0.16,0x8a949c,0);
+        pushBatch(metalParts,0,b.h-0.22,-b.d/2-0.8,b.w+1.5,0.13,0.16,0x8a949c,0);
+      }else{
+        pushTrim(0,b.h+roofH+0.05,0,0.34,0.16,ridgeLen,tintOf(roofTint,0.25),0);
+        pushTrim(b.w/2+0.78,b.h-0.10,0,0.1,0.14,b.d+1.6,0xf0eadc,0);
+        pushTrim(-b.w/2-0.78,b.h-0.10,0,0.1,0.14,b.d+1.6,0xf0eadc,0);
+        pushBatch(metalParts,b.w/2+0.8,b.h-0.22,0,0.16,0.13,b.d+1.5,0x8a949c,0);
+        pushBatch(metalParts,-b.w/2-0.8,b.h-0.22,0,0.16,0.13,b.d+1.5,0x8a949c,0);
+      }
+      if(isHouse&&hash>0.55){ /* 煙突・アンテナ・太陽光 */
+        pushBatch(concreteParts,-b.w*0.3,b.h+roofH*0.72,-b.d*0.12,0.55,1.5,0.55,0xa8765e,0);
+        pushTrim(-b.w*0.3,b.h+roofH*0.72+0.8,-b.d*0.12,0.72,0.14,0.72,0x8a949c,0);
+      }
+      if(isHouse&&hash<0.5){
+        var ap=W(b.w*0.34,0);
+        metalParts.push(trPart(trCylGeo(0.035,0.035,2.2,6),
+          ap[0],b.h+roofH+0.9,ap[1],0,0,0,1,1,1,0x9aa4a8));
+        pushBatch(metalParts,b.w*0.34,b.h+roofH+1.75,0,1.15,0.05,0.05,0x9aa4a8,0);
+        pushBatch(metalParts,b.w*0.34,b.h+roofH+1.45,0,0.85,0.05,0.05,0x9aa4a8,0);
+      }
+      if(isHouse&&hash>=0.5&&hash<0.82){
+        var slopeAng=Math.atan2(roofH,b.d/2+0.78);
+        for(var sp2=0;sp2<2;sp2++)
+          pushBatch(darkParts,-1.25+sp2*2.5,b.h+roofH*0.52,b.d*0.24,2.3,0.09,1.6,
+            0x24466e,0,slopeAng,0);
+      }
+    }
+    /* 窓 */
+    var faces=[
+      {side:"south",len:b.w,ry:0,nx:0,nz:1},
+      {side:"north",len:b.w,ry:Math.PI,nx:0,nz:-1},
+      {side:"east",len:b.d,ry:Math.PI/2,nx:1,nz:0},
+      {side:"west",len:b.d,ry:-Math.PI/2,nx:-1,nz:0}];
+    var frameCol=isHouse?0xf4efe4:(district==="urban"?0xd8dde0:0xece4d2);
+    faces.forEach(function(f){
+      var isFront=f.side===doorSide;
+      var cols=Math.max(1,Math.min(11,Math.round(f.len/2.7)));
+      for(var r=0;r<rows;r++){
+        var wy=(r+0.56)*floorH;
+        if(wy>b.h-0.55)continue;
+        for(var c=0;c<cols;c++){
+          var s=-f.len/2+(c+0.5)*(f.len/cols);
+          var whash=((bi*131+r*17+c*7+(f.side.length*3))%100)/100;
+          if(r===0&&isFront&&(isShop||isPublic)&&b.hollow)continue; /* 正面ガラス */
+          /* 主出入口だけでなく追加出入口（駅の裏口・連絡口など）の
+             上にも窓を置かない。入口は出入口として開ける */
+          if(r===0&&doors.some(function(dr){return dr.side===f.side&&
+            Math.abs(s-(dr.off||0))<(dr.w||2)/2+0.9}))continue;
+          if(!isFront&&whash<0.24)continue;
+          if(isHouse&&r===0&&f.side==="north"&&whash<0.4)continue;
+          var winW=isHouse?1.28:(b.kind==="school"||b.kind==="hospital"?1.9:1.55);
+          var winH=isHouse?1.32:Math.min(1.85,floorH*0.58);
+          if(f.len/cols<winW+0.5)winW=Math.max(0.7,f.len/cols-0.55);
+          var lx,lz;
+          if(f.side==="south"){lx=s;lz=b.d/2+0.145}
+          else if(f.side==="north"){lx=s;lz=-b.d/2-0.145}
+          else if(f.side==="east"){lx=b.w/2+0.145;lz=s}
+          else{lx=-b.w/2-0.145;lz=s}
+          var p=W(lx,lz),ry=b.rotY+f.ry;
+          var list=whash<0.34?litL:(isHouse&&whash<0.72?curtainL:glassL);
+          list.push([p[0],wy,p[1],0,ry,0,winW,winH,1]);
+          /* 枠・桟・水切り */
+          var fx=lx-f.nx*0.035,fz=lz-f.nz*0.035;
+          if(f.side==="south"||f.side==="north"){
+            var fp2=W(fx,fz);
+            frameL.push([fp2[0],wy,fp2[1],0,ry,0,winW+0.16,winH+0.16,0.07,frameCol]);
+            if(isFront){
+              var mp2=W(lx+f.nx*0.02,lz+f.nz*0.02);
+              mullionL.push([mp2[0],wy,mp2[1],0,ry,0,0.055,winH,0.05,frameCol]);
+              var sp2=W(lx+f.nx*0.05,lz+f.nz*0.05);
+              sillL.push([sp2[0],wy-winH/2-0.07,sp2[1],0,ry,0,winW+0.26,0.09,0.16,0xc9ced2]);
+            }
+            if(isHouse&&whash>0.62&&whash<0.8){
+              pushBatch(woodParts,lx-winW/2-0.34,wy,lz,0.5,winH+0.1,0.06,
+                tintOf(b.roofColor,0.35),0);
+              pushBatch(woodParts,lx+winW/2+0.34,wy,lz,0.5,winH+0.1,0.06,
+                tintOf(b.roofColor,0.35),0);
+            }
+          }else{
+            var fp3=W(fx,fz);
+            frameL.push([fp3[0],wy,fp3[1],0,ry,0,winW+0.16,winH+0.16,0.07,frameCol]);
+            if(isFront){
+              var mp3=W(lx+f.nx*0.02,lz+f.nz*0.02);
+              mullionL.push([mp3[0],wy,mp3[1],0,ry,0,0.055,winH,0.05,frameCol]);
+              var sp3=W(lx+f.nx*0.05,lz+f.nz*0.05);
+              sillL.push([sp3[0],wy-winH/2-0.07,sp3[1],0,ry,0,winW+0.26,0.09,0.16,0xc9ced2]);
+            }
+          }
+          if(isHouse&&r===0&&isFront&&whash>0.45&&whash<0.75){
+            /* 花箱 */
+            var bx2=lx+f.nx*0.22,bz2=lz+f.nz*0.22;
+            if(f.side==="south"||f.side==="north")
+              pushBatch(woodParts,bx2,wy-winH/2-0.22,bz2,winW*0.9,0.24,0.3,0x8a6a52,0);
+            else
+              pushBatch(woodParts,bx2,wy-winH/2-0.22,bz2,0.3,0.24,winW*0.9,0x8a6a52,0);
+            var hp=W(bx2+f.nx*0.05,bz2+f.nz*0.05);
+            hedgeLeafL.push([hp[0],wy-winH/2+0.02,hp[1],0.4,ry,0,winW*0.85,0.55,1,
+              whash<0.6?0xffffff:0xffd7e4]);
+          }
+        }
+      }
+    });
+    /* 正面ガラス。庇と看板は場所の種類で分ける */
+    var dn={south:[0,1],north:[0,-1],east:[1,0],west:[-1,0]}[doorSide];
+    var horizDoor=dn[1]!==0,half=horizDoor?b.d/2:b.w/2,faceLen=horizDoor?b.w:b.d;
+    function doorPt(u,out,y){
+      return horizDoor?[doorOff+u,y,dn[1]*(half+out)]:
+        [dn[0]*(half+out),y,doorOff+u];
+    }
+    if((isShop||isPublic)&&b.hollow){
+      var sfW=Math.min(faceLen-1.2,Math.max(doorW+3.4,faceLen*0.78));
+      var sfH=Math.min(2.75,b.h-0.7);
+      var nPane=Math.max(2,Math.round(sfW/1.7));
+      for(var pi=0;pi<nPane;pi++){
+        var pu=-sfW/2+(pi+0.5)*(sfW/nPane);
+        if(Math.abs(pu)<doorW/2+0.35)continue;
+        var pp=doorPt(pu,0.16,sfH/2+0.12);
+        var pw=W(pp[0],pp[2]);
+        (pi%3===1?litL:glassL).push([pw[0],pp[1],pw[1],
+          0,b.rotY+(horizDoor?(dn[1]>0?0:Math.PI):(dn[0]>0?Math.PI/2:-Math.PI/2)),
+          0,sfW/nPane-0.14,sfH,1]);
+      }
+      for(var mi=0;mi<=nPane;mi++){
+        var mu=-sfW/2+mi*(sfW/nPane);
+        if(Math.abs(mu)<doorW/2+0.05)continue; /* 入口開口に桟を立てない */
+        var mp=doorPt(mu,0.19,sfH/2+0.12);
+        if(horizDoor)pushBatch(darkParts,mp[0],mp[1],mp[2],0.09,sfH+0.12,0.1,0x3a4248,0);
+        else pushBatch(darkParts,mp[0],mp[1],mp[2],0.1,sfH+0.12,0.09,0x3a4248,0);
+      }
+      var headP=doorPt(0,0.19,sfH+0.24);
+      if(horizDoor)pushBatch(darkParts,headP[0],headP[1],headP[2],sfW+0.2,0.16,0.12,0x3a4248,0);
+      else pushBatch(darkParts,headP[0],headP[1],headP[2],0.12,0.16,sfW+0.2,0x3a4248,0);
+      /* 腰壁は入口の足元を横切らせず、両脇だけに置く */
+      [-1,1].forEach(function(ssd){
+        var segA=doorW/2+0.12,segB=sfW/2+0.1;
+        if(segB-segA<0.2)return;
+        var sillP=doorPt(ssd*(segA+segB)/2,0.2,0.1);
+        if(horizDoor)pushBatch(concreteParts,sillP[0],sillP[1],sillP[2],segB-segA,0.2,0.24,0x9aa0a2,0);
+        else pushBatch(concreteParts,sillP[0],sillP[1],sillP[2],0.24,0.2,segB-segA,0x9aa0a2,0);
+      });
+      var awCol=b.band?new THREE.Color(b.band).getHex():
+        [0x7a3b34,0x2e5f4a,0x33506e,0x8a6a3a][bi%4];
+      if(isShop){
+        /* お店の庇（縞）と袖看板 */
+        var awW=sfW+0.7,nStripe=Math.max(5,Math.round(awW/0.85));
+        for(var ai=0;ai<nStripe;ai++){
+          var au=-awW/2+(ai+0.5)*(awW/nStripe);
+          var ap=doorPt(au,0.82,sfH+0.62);
+          var awp=W(ap[0],ap[2]);
+          trPushBox(awningParts,awp[0],ap[1],awp[1],
+            horizDoor?awW/nStripe:1.75,0.09,horizDoor?1.75:awW/nStripe,
+            b.rotY,ai%2?0xf6f0e4:awCol,horizDoor?dn[1]*0.4:0,horizDoor?0:-dn[0]*0.4);
+        }
+        var bp=doorPt(faceLen/2-0.85,0.72,3.9);
+        var bwp=W(bp[0],bp[2]);
+        bladeL.push([bwp[0],bp[1],bwp[1],0,
+          b.rotY+(horizDoor?0:Math.PI/2),0,1,1,1,
+          new THREE.Color(awCol).lerp(new THREE.Color(0xffffff),0.22).getHex()]);
+      }else{
+        /* 駅・公共施設・ホテル：無地の平らな入口キャノピー。
+           駅はホーム屋根と同じ系統の色と幕板にする */
+        var canCol=b.kind==="station"?0x51606e:
+          b.kind==="hospital"?0xdfe8e2:b.kind==="hotel"?0x8a6a42:0x9aa4a8;
+        var canW=Math.min(faceLen-0.6,Math.max(doorW+3.2,sfW*0.72));
+        var cp2=doorPt(0,1.05,sfH+0.78);
+        if(horizDoor){
+          pushBatch(metalParts,cp2[0],cp2[1],cp2[2],canW,0.16,2.3,canCol,0,dn[1]*0.06,0);
+          pushBatch(trimParts,cp2[0],cp2[1]-0.22,cp2[2]+dn[1]*1.12,
+            canW,0.34,0.1,b.kind==="station"?0x2e5f7a:awCol,0);
+        }else{
+          pushBatch(metalParts,cp2[0],cp2[1],cp2[2],2.3,0.16,canW,canCol,0,0,-dn[0]*0.06);
+          pushBatch(trimParts,cp2[0]+dn[0]*1.12,cp2[1]-0.22,cp2[2],
+            0.1,0.34,canW,b.kind==="station"?0x2e5f7a:awCol,0);
+        }
+        [-1,1].forEach(function(sd2){
+          var pp3=doorPt(sd2*(canW/2-0.5),1.95,(sfH+0.7)/2);
+          var pwp3=W(pp3[0],pp3[2]);
+          metalParts.push(trPart(trCylGeo(0.08,0.09,sfH+0.7,10),
+            pwp3[0],(sfH+0.7)/2,pwp3[1],0,0,0,1,1,1,0x6a747c));
+        });
+      }
+      if(isShop){
+        /* お店の入口キャノピー柱と小庇（公共施設は上の無地キャノピーだけ） */
+        [-1,1].forEach(function(sd){
+          var cp=doorPt(sd*(doorW/2+0.55),1.45,1.55);
+          var cwp=W(cp[0],cp[2]);
+          metalParts.push(trPart(trCylGeo(0.07,0.07,3.1,10),
+            cwp[0],1.55,cwp[1],0,0,0,1,1,1,0x6a747c));
+        });
+        var canP=doorPt(0,0.85,3.18);
+        if(horizDoor)pushBatch(metalParts,canP[0],canP[1],canP[2],doorW+2.0,0.12,1.9,0x9fb4c0,0);
+        else pushBatch(metalParts,canP[0],canP[1],canP[2],1.9,0.12,doorW+2.0,0x9fb4c0,0);
+      }
+    }
+    /* 玄関（家・非店） */
+    if(isHouse||!b.hollow){
+      var dp=doorPt(0,0.17,1.22);
+      var doorCol=[0x6b4a34,0x33506e,0x5c3a3a,0x3f5a4a][bi%4];
+      if(horizDoor){
+        pushTrim(dp[0],1.28,dp[2]-dn[1]*0.04,1.34,2.62,0.1,0xf0eadc,0);
+        pushBatch(woodParts,dp[0],1.22,dp[2],1.14,2.44,0.1,doorCol,0);
+        var gp=doorPt(0,0.24,1.78),gwp=W(gp[0],gp[2]);
+        curtainL.push([gwp[0],1.78,gwp[1],0,b.rotY+(dn[1]>0?0:Math.PI),0,0.62,0.78,1]);
+        pushBatch(metalParts,doorOff+0.42,1.08,dn[1]*(half+0.26),0.2,0.05,0.06,0xd9c27a,0);
+      }else{
+        pushTrim(dp[0]-dn[0]*0.04,1.28,dp[2],0.1,2.62,1.34,0xf0eadc,0);
+        pushBatch(woodParts,dp[0],1.22,dp[2],0.1,2.44,1.14,doorCol,0);
+        var gp2=doorPt(0,0.24,1.78),gwp2=W(gp2[0],gp2[2]);
+        curtainL.push([gwp2[0],1.78,gwp2[1],0,
+          b.rotY+(dn[0]>0?Math.PI/2:-Math.PI/2),0,0.62,0.78,1]);
+        pushBatch(metalParts,dn[0]*(half+0.26),1.08,doorOff+0.42,0.06,0.05,0.2,0xd9c27a,0);
+      }
+      /* 玄関ポーチ */
+      var porchP=doorPt(0,0.78,2.78);
+      if(horizDoor){
+        pushBatch(woodParts,porchP[0],porchP[1],porchP[2],2.5,0.12,1.7,
+          tintOf(b.roofColor,0.3),0,dn[1]*0.34,0);
+        [-1.05,1.05].forEach(function(sd){
+          var pp2=doorPt(sd,1.42,1.32),pwp=W(pp2[0],pp2[2]);
+          woodParts.push(trPart(trCylGeo(0.075,0.085,2.64,10),
+            pwp[0],1.32,pwp[1],0,0,0,1,1,1,0x8a6a52));
+        });
+        pushBatch(concreteParts,doorOff,0.09,dn[1]*(half+0.62),2.3,0.18,1.35,0xb0aca0,0);
+      }else{
+        pushBatch(woodParts,porchP[0],porchP[1],porchP[2],1.7,0.12,2.5,
+          tintOf(b.roofColor,0.3),0,0,-dn[0]*0.34);
+        [-1.05,1.05].forEach(function(sd){
+          var pp3=doorPt(sd,1.42,1.32),pwp3=W(pp3[0],pp3[2]);
+          woodParts.push(trPart(trCylGeo(0.075,0.085,2.64,10),
+            pwp3[0],1.32,pwp3[1],0,0,0,1,1,1,0x8a6a52));
+        });
+        pushBatch(concreteParts,dn[0]*(half+0.62),0.09,doorOff,1.35,0.18,2.3,0xb0aca0,0);
+      }
+      /* 玄関灯・郵便受け・表札 */
+      var lampP=doorPt(0.95,0.3,2.25),lwp=W(lampP[0],lampP[2]);
+      glowPts.push([lwp[0],2.25,lwp[1]]);
+      pushBatch(darkParts,lampP[0],2.25,lampP[2],0.16,0.3,0.16,0x3a3f45,0);
+      var mailP=doorPt(-1.25,0.42,0.95);
+      pushBatch(metalParts,mailP[0],0.95,mailP[2],
+        horizDoor?0.52:0.3,0.42,horizDoor?0.3:0.52,0x8a4a3a,0);
+    }
+    /* ベランダ（高い建物） */
+    if(b.h>8.2&&!isShop&&rows>=3){
+      for(var br=1;br<rows;br++){
+        var by=br*floorH+0.12;
+        var balW=Math.min(b.w-1.4,9);
+        pushBatch(concreteParts,0,by,b.d/2+0.72,balW,0.16,1.35,0xcac4b6,0);
+        pushBatch(metalParts,0,by+1.02,b.d/2+1.36,balW,0.07,0.07,0x7c868e,0);
+        pushBatch(metalParts,0,by+0.55,b.d/2+1.36,balW,0.05,0.05,0x9aa4a8,0);
+        for(var post=0;post<=8;post++)
+          pushBatch(metalParts,-balW/2+post*(balW/8),by+0.55,b.d/2+1.36,
+            0.055,1.05,0.055,0x7c868e,0);
+        if((bi+br)%3===0)
+          pushTrim(-balW*0.24,by+0.72,b.d/2+1.3,1.15,0.78,0.06,
+            [0xf2f4f6,0xbcd4e8,0xf2d8c9][(bi+br)%3],0);
+        pushBatch(metalParts,balW*0.34,by+0.42,b.d/2+0.62,0.86,0.6,0.34,0xd8d8d2,0);
+      }
+    }
+    /* 室外機・雨樋 */
+    if(isHouse){
+      var acP=doorPt(b.w*0.32,0.42,0.45);
+      pushBatch(metalParts,acP[0],0.45,acP[2],
+        horizDoor?0.92:0.36,0.68,horizDoor?0.36:0.92,0xdcdcd4,0);
+      var acF=doorPt(b.w*0.32,0.62,0.45),afw=W(acF[0],acF[2]);
+      fanL.push([afw[0],0.45,afw[1],0,
+        b.rotY+(horizDoor?(dn[1]>0?0:Math.PI):(dn[0]>0?Math.PI/2:-Math.PI/2)),0,1,1,1]);
+      /* 生垣（葉の切り抜き＋プランター） */
+      var hedgeLen=b.w*0.84,nH=Math.max(3,Math.round(hedgeLen/1.15));
+      for(var hi=0;hi<nH;hi++){
+        var hu=-hedgeLen/2+(hi+0.5)*(hedgeLen/nH);
+        if(Math.abs(hu-doorOff)<1.05)continue;
+        var hp2=doorPt(hu,1.28,0.62),hwp=W(hp2[0],hp2[2]);
+        hedgeLeafL.push([hwp[0],0.66,hwp[1],0,b.rotY+rnd()*0.7,0,1.35,1.05,1,0xffffff]);
+        hedgeLeafL.push([hwp[0],0.66,hwp[1],0,b.rotY+Math.PI/2+rnd()*0.7,0,1.2,1.0,1,0xe8f2e2]);
+      }
+      var plP=doorPt(0,1.28,0.2);
+      if(horizDoor)pushBatch(concreteParts,plP[0],0.2,plP[2],hedgeLen,0.4,0.55,0xa89c88,0);
+      else pushBatch(concreteParts,plP[0],0.2,plP[2],0.55,0.4,hedgeLen,0xa89c88,0);
+    }
+    [[-b.w/2+0.3,-b.d/2-0.16],[b.w/2-0.3,-b.d/2-0.16],
+     [b.w/2-0.3,b.d/2+0.16]].forEach(function(c){
+      var p=W(c[0],c[1]);
+      pipeL.push([p[0],b.h*0.47,p[1],0,0,0,1,b.h*0.94,1]);
+    });
+  });
+  var g=TOWN_REBUILD.group;
+  function addBatch(parts,mat,cast){
+    if(!parts.length)return;
+    trMergeGrid(parts,mat,cast,110);
+  }
+  addBatch(wallParts.siding,M.wallSiding,true);
+  addBatch(wallParts.tile,M.wallTile,true);
+  addBatch(wallParts.plaster,M.wallPlaster,true);
+  addBatch(wallParts.wood,M.wallWood,true);
+  addBatch(roofParts,M.roof,true);
+  addBatch(gableParts,M.gable,false);
+  addBatch(trimParts,M.trim,false);
+  addBatch(metalParts,M.metal,false);
+  addBatch(darkParts,M.darkMetal,false);
+  addBatch(concreteParts,M.concrete,false);
+  addBatch(woodParts,M.wood,false);
+  addBatch(awningParts,M.fabric,false);
+  var unitBox=trBoxGeo(1,1,1);
+  trInst(unitBox,M.instTrim,frameL,false,2);
+  trInst(unitBox,M.instTrim,mullionL,false,2);
+  trInst(unitBox,M.instTrim,sillL,false,2);
+  var winGeo=new THREE.PlaneGeometry(1,1);
+  trInst(winGeo,M.glass,glassL,false,3);
+  trInst(winGeo,M.glassCurtain,curtainL,false,3);
+  trInst(winGeo,M.glassLit,litL,false,3);
+  M.bladeSign=new THREE.MeshBasicMaterial({color:0xffffff});
+  trInst(trBoxGeo(0.24,2.7,1.15),M.bladeSign,bladeL,false,3);
+  trInst(new THREE.PlaneGeometry(1,1),M.leaf,hedgeLeafL,false,3);
+  trInst(new THREE.CircleGeometry(0.24,20),
+    new THREE.MeshStandardMaterial({color:0x3c4248,roughness:0.7,metalness:0.4}),
+    fanL,false,3);
+  trInst(trCylGeo(0.05,0.05,1,8),
+    new THREE.MeshStandardMaterial({color:0x9aa4a8,roughness:0.45,metalness:0.7}),
+    pipeL,false);
+  TOWN_REBUILD.dyn.glowPts=(TOWN_REBUILD.dyn.glowPts||[]).concat(glowPts);
+  TOWN_REBUILD.dyn.windowCount=glassL.length+curtainL.length+litL.length;
+}
+/* ---- 道路・歩道・地面・川・橋 ---- */
+function trGroundPlane(w,d,mat,x,y,z,order,offset){
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat);
+  m.rotation.x=-Math.PI/2;m.position.set(x,y,z);
+  m.receiveShadow=true;m.renderOrder=order;
+  m.userData.visManaged=true;
+  TOWN_REBUILD.group.add(m);
+  return m;
+}
+function trBuildGround(M){
+  var rnd=trRnd(42424);
+  /* 草地の地肌（ホテル地下の吹き抜けを空ける） */
+  (function(){
+    var shape=new THREE.Shape();
+    shape.moveTo(-196,196);shape.lineTo(196,196);shape.lineTo(196,-196);
+    shape.lineTo(-196,-196);shape.closePath();
+    var hole=new THREE.Path();
+    var hx=HOTEL_POS.x,hz=HOTEL_POS.z;
+    hole.moveTo(hx+2.3,-(hz+7.2));hole.lineTo(hx+11.7,-(hz+7.2));
+    hole.lineTo(hx+11.7,-(hz-7.2));hole.lineTo(hx+2.3,-(hz-7.2));
+    hole.closePath();shape.holes.push(hole);
+    var geo=new THREE.ShapeGeometry(shape);
+    var uv=geo.attributes.uv;
+    for(var i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/7,uv.getY(i)/7);
+    var mat=trStdFromSet(M.grassSet,{env:0.3,normalScale:0.45,polygonOffset:-1});
+    var mesh=new THREE.Mesh(geo,mat);
+    mesh.rotation.x=-Math.PI/2;mesh.position.y=0.02;
+    mesh.receiveShadow=true;mesh.renderOrder=0;
+    mesh.userData.visManaged=true;mesh.frustumCulled=false;
+    TOWN_REBUILD.group.add(mesh);
+  })();
+  /* 道路・歩道の上張り（法線つきアスファルト／平板コンクリート） */
+  M.asphalt=trStdFromSet(M.asphaltSet,{env:0.55,normalScale:0.55,
+    polygonOffset:-5.5});
+  M.asphaltWet=M.asphalt;
+  M.sidewalk=trStdFromSet(M.sidewalkSet,{env:0.42,normalScale:0.45,color:0xe2dccf,
+    polygonOffset:-4});
+  M.plaza=trStdFromSet(M.sidewalkSet,{env:0.45,normalScale:0.4,
+    polygonOffset:-5.5,color:0xe8e2d4});
+  function roadSeg(cx,cz,w,d,ri){
+    var swMesh=trGroundPlane(w+3.4,d+3.4,M.sidewalk,cx,0.072+ri*0.0006,cz,2);
+    var suv=swMesh.geometry.attributes.uv;
+    for(var si=0;si<suv.count;si++)
+      suv.setXY(si,suv.getX(si)*(w+3.4)/6,suv.getY(si)*(d+3.4)/6);
+    suv.needsUpdate=true;
+    var asMat=M.asphalt;
+    var mesh=trGroundPlane(w,d,asMat,cx,0.192+ri*0.0006,cz,5);
+    /* アスファルトの繰り返しは形状UVで実寸に合わせる */
+    var uv=mesh.geometry.attributes.uv;
+    for(var i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/6,uv.getY(i)*d/6);
+    mesh.geometry.attributes.uv.needsUpdate=true;
+  }
+  roadRects.forEach(function(r,ri){
+    if(r.w>r.d&&BRIDGE_ZS.indexOf(r.z)>=0){
+      var bx=riverX(r.z);
+      var x0=r.x-r.w/2,x1=bx-16,x2=bx+16,x3=r.x+r.w/2;
+      if(x1>x0)roadSeg((x0+x1)/2,r.z,x1-x0,r.d,ri);
+      if(x3>x2)roadSeg((x2+x3)/2,r.z,x3-x2,r.d,ri);
+    }else roadSeg(r.x,r.z,r.w,r.d,ri);
+  });
+  /* 住宅地の敷地：旧地面と同じ120×105・中心(-52,-28)のコンクリート
+     タイルを作り替え側にも常時用意する（草地に置き換えない）。
+     旧タイルは作り替えONで隠すので二重描画にならず、新タイルは
+     草地の地肌(y0.02/offset-1)より上(y0.05/offset-2.5)・歩道
+     (y0.072/offset-4)より下に置いて深度競合を避ける。目地の大きさと
+     色味は旧タイル（7mで4枚・0xd6d0c0）に合わせる */
+  var lotMat=trStdFromSet(M.sidewalkSet,{env:0.42,normalScale:0.45,
+    color:0xd6d0c0,polygonOffset:-2.5});
+  var lot=trGroundPlane(120,105,lotMat,-52,0.05,-28,1);
+  var luv=lot.geometry.attributes.uv;
+  for(var li2=0;li2<luv.count;li2++)
+    luv.setXY(li2,luv.getX(li2)*120/7,luv.getY(li2)*105/7);
+  luv.needsUpdate=true;
+  /* 旧タイルの東側（x8〜34）は従来どおり草地のまま残す */
+  var lotGrassMat=trStdFromSet(M.grassSet,{env:0.3,normalScale:0.4,
+    color:0xc2cbb2,polygonOffset:-2.5});
+  var lotGrass=trGroundPlane(26,105,lotGrassMat,21,0.05,-28,1);
+  var lguv=lotGrass.geometry.attributes.uv;
+  for(var li3=0;li3<lguv.count;li3++)
+    lguv.setXY(li3,lguv.getX(li3)*26/7,lguv.getY(li3)*105/7);
+  lguv.needsUpdate=true;
+  /* 駅前広場・各駅前 */
+  [[-34,-80,68,17],[-84,146,52,16],[20,146,52,16]].forEach(function(p){
+    var pm=trGroundPlane(p[2],p[3],M.plaza,p[0],0.115,p[1],3);
+    var puv=pm.geometry.attributes.uv;
+    for(var pi=0;pi<puv.count;pi++)
+      puv.setXY(pi,puv.getX(pi)*p[2]/6,puv.getY(pi)*p[3]/6);
+    puv.needsUpdate=true;
+  });
+  /* 縁石（交差点では切る） */
+  var curbParts=[];
+  function insideOtherRoad(x,z,self){
+    for(var i=0;i<roadRects.length;i++){
+      if(i===self)continue;
+      var r=roadRects[i];
+      if(Math.abs(x-r.x)<r.w/2+0.4&&Math.abs(z-r.z)<r.d/2+0.4)return true;
+    }
+    return false;
+  }
+  roadRects.forEach(function(r,ri){
+    var horiz=r.w>r.d,len=horiz?r.w:r.d,wid=horiz?r.d:r.w;
+    for(var s=-len/2+3;s<len/2-2;s+=6){
+      [-1,1].forEach(function(sd){
+        var x=horiz?r.x+s:r.x+sd*(wid/2+0.12);
+        var z=horiz?r.z+sd*(wid/2+0.12):r.z+s;
+        if(insideOtherRoad(x,z,ri))return;
+        if(Math.abs(x-riverX(z))<17&&onBridgeZ(z,2))return;
+        trPushBox(curbParts,x,0.13,z,horiz?5.9:0.24,0.26,horiz?0.24:5.9,
+          0,(Math.floor(s)%12===0)?0xb8b2a4:0xc4beb0);
+      });
+    }
+  });
+  trMergeGrid(curbParts,M.concrete,false,110);
+  /* 路面標示：中央線・外側線・横断歩道・停止線 */
+  var dashL=[],edgeL=[],zebraL=[];
+  roadRects.forEach(function(r,ri){
+    var horiz=r.w>r.d,len=horiz?r.w:r.d,wid=horiz?r.d:r.w;
+    if(wid<5)return;
+    for(var s=-len/2+4;s<len/2-3;s+=6.5){
+      var x=horiz?r.x+s:r.x,z=horiz?r.z:r.z+s;
+      if(insideOtherRoad(x,z,ri))continue;
+      if(Math.abs(x-riverX(z))<18&&onBridgeZ(z,2))continue;
+      dashL.push([x,0.228,z,0,horiz?Math.PI/2:0,0,1,1,1]);
+    }
+    for(var s2=-len/2+3;s2<len/2-2;s2+=6){
+      [-1,1].forEach(function(sd){
+        var ex=horiz?r.x+s2:r.x+sd*(wid/2-0.42);
+        var ez=horiz?r.z+sd*(wid/2-0.42):r.z+s2;
+        if(insideOtherRoad(ex,ez,ri))return;
+        if(Math.abs(ex-riverX(ez))<18&&onBridgeZ(ez,2))return;
+        edgeL.push([ex,0.226,ez,0,horiz?Math.PI/2:0,0,1,1,1]);
+      });
+    }
+  });
+  var markMat=new THREE.MeshStandardMaterial({color:0xf6f2e2,roughness:0.62,
+    envMapIntensity:0.5,polygonOffset:true,polygonOffsetFactor:-6.5,
+    polygonOffsetUnits:-6.5});
+  var dashGeo=new THREE.PlaneGeometry(0.3,2.7);dashGeo.rotateX(-Math.PI/2);
+  trInst(dashGeo,markMat,dashL,false,6);
+  var edgeGeo=new THREE.PlaneGeometry(0.18,5.9);edgeGeo.rotateX(-Math.PI/2);
+  trInst(edgeGeo,markMat,edgeL,false,6);
+  /* 横断歩道（主要交差点＋駅前） */
+  var crossings=[[0,10.5,0],[0,25.5,0],[-8.5,18,1],[8.5,18,1],
+    [-34,-78,1],[0,-70.5,0],[0,-85.5,0],[-8.5,-78,1],[8.5,-78,1],
+    [38,10.5,0],[38,25.5,0],[-46,88.5,0],[-46,103.5,0]];
+  crossings.forEach(function(cp){
+    for(var i=-3;i<=3;i++){
+      if(cp[2]===0)zebraL.push([cp[0]+i*1.55,0.238,cp[1],0,0,0,1,1,1]);
+      else zebraL.push([cp[0],0.238,cp[1]+i*1.55,0,Math.PI/2,0,1,1,1]);
+    }
+  });
+  var zebraGeo=new THREE.PlaneGeometry(0.95,4.4);zebraGeo.rotateX(-Math.PI/2);
+  trInst(zebraGeo,markMat,zebraL,false,7);
+  /* 点字ブロック（駅前・メインストリートの歩道） */
+  var tactileMat=trStdFromSet(M.tactileSet,{env:0.4,normalScale:0.55,
+    polygonOffset:-6.5});
+  function tactileStrip(w,d,x,y,z){
+    var tm=trGroundPlane(w,d,tactileMat,x,y,z,3);
+    var tuv=tm.geometry.attributes.uv;
+    for(var ti=0;ti<tuv.count;ti++)
+      tuv.setXY(ti,tuv.getX(ti)*w/0.42,tuv.getY(ti)*d/0.42);
+    tuv.needsUpdate=true;
+  }
+  tactileStrip(64,0.42,-34,0.13,-72.4);
+  [-6.4,6.4].forEach(function(tx){tactileStrip(0.42,150,tx,0.095,0)});
+  /* 水たまり（環境を映す平面反射の軽量代替） */
+  var puddleL=[];
+  var tries=0;
+  while(puddleL.length<110&&tries++<900){
+    var r=roadRects[Math.floor(rnd()*roadRects.length)];
+    var px=r.x+(rnd()-0.5)*(r.w-2),pz=r.z+(rnd()-0.5)*(r.d-2);
+    if(Math.abs(px-riverX(pz))<18&&onBridgeZ(pz,2))continue;
+    puddleL.push([px,0.242,pz,0,rnd()*Math.PI,0,
+      0.9+rnd()*2.4,1,0.55+rnd()*1.1]);
+  }
+  [[-40,-76],[-26,-73],[-34,-82],[2,16],[-3,22],[14,-76]].forEach(function(p){
+    puddleL.push([p[0],0.242,p[1],0,rnd()*3,0,2.2+rnd()*1.6,1,1.1+rnd()*0.8]);
+  });
+  var puddleGeo=new THREE.CircleGeometry(1,26);puddleGeo.rotateX(-Math.PI/2);
+  M.puddle=trPhys({color:0xa8cadd,roughness:0.03,
+    metalness:0,envMapIntensity:2.15,clearcoat:1,clearcoatRoughness:0.03,
+    transparent:true,opacity:0,depthWrite:false,
+    normalMap:trCloneTex(M.asphaltSet.normalMap,2,2),normalScale:new THREE.Vector2(0.25,0.25),
+    polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-8});
+  var puddles=trInst(puddleGeo,M.puddle,puddleL,false,8);
+  if(puddles)puddles.receiveShadow=false;
+  /* 川の水面・砂地 */
+  var sandMat=trStdFromSet(M.plasterSet,{rx:3,ry:40,env:0.32,
+    normalScale:0.4,color:0xd8c8a4,polygonOffset:-1.5});
+  var sand=new THREE.Mesh(stripGeometry(27,0.035),sandMat);
+  sand.receiveShadow=true;sand.renderOrder=1;sand.userData.visManaged=true;
+  sand.frustumCulled=false;TOWN_REBUILD.group.add(sand);
+  M.water=trPhys({color:0x3d7ea6,roughness:0.045,
+    metalness:0,envMapIntensity:1.95,clearcoat:0.85,clearcoatRoughness:0.05,
+    transparent:true,opacity:0.9,depthWrite:false,
+    normalMap:trCloneTex(M.asphaltSet.normalMap,3,26),
+    normalScale:new THREE.Vector2(0.55,0.55)});
+  var water=new THREE.Mesh(stripGeometry(16.5,0.075),M.water);
+  water.renderOrder=2;water.userData.visManaged=true;water.frustumCulled=false;
+  TOWN_REBUILD.group.add(water);
+  /* 橋の欄干・親柱・橋面の上張り */
+  var railParts=[],postParts=[];
+  BRIDGE_ZS.forEach(function(bz){
+    var bx=riverX(bz);
+    var road=roadRects.filter(function(r){return r.z===bz&&r.w>r.d})[0];
+    var halfW=road?road.d/2:4.5;
+    [-1,1].forEach(function(sd){
+      var prev=null;
+      for(var dx=-27;dx<=27;dx+=3){
+        var x=bx+dx,y=bridgeProfileY(dx);
+        var z=bz+sd*(halfW+0.85);
+        trPushBox(postParts,x,y+0.5,z,0.14,1.0,0.14,0,0x5c686f);
+        if(prev){
+          var mx=(prev[0]+x)/2,my=(prev[1]+y)/2;
+          var ang=Math.atan2(y-prev[1],x-prev[0]);
+          trPushBox(railParts,mx,my+1.02,z,3.05,0.1,0.12,0,0x7c8a92,0,ang);
+          trPushBox(railParts,mx,my+0.58,z,3.05,0.07,0.09,0,0x8a979f,0,ang);
+        }
+        prev=[x,y];
+      }
+      [-27,27].forEach(function(dx){
+        trPushBox(postParts,bx+dx,bridgeProfileY(dx)+0.75,bz+sd*(halfW+0.85),
+          0.42,1.5,0.42,0,0xb9b2a2);
+      });
+    });
+    /* 橋面アスファルト（坂道に沿う帯） */
+    var pos=[],uvA=[],idx=[],n=0;
+    for(var dx2=-28;dx2<=28;dx2+=2){
+      var y2=bridgeProfileY(dx2)+0.02;
+      pos.push(bx+dx2,y2,bz-halfW,bx+dx2,y2,bz+halfW);
+      uvA.push(dx2/6,0,dx2/6,halfW*2/6);
+      if(n>0){var a=(n-1)*2;idx.push(a,a+2,a+1,a+1,a+2,a+3)}
+      n++;
+    }
+    var deckGeo=new THREE.BufferGeometry();
+    deckGeo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+    deckGeo.setAttribute("uv",new THREE.Float32BufferAttribute(uvA,2));
+    deckGeo.setIndex(idx);deckGeo.computeVertexNormals();
+    var deck=new THREE.Mesh(deckGeo,M.asphalt);
+    deck.receiveShadow=true;deck.userData.visManaged=true;
+    deck.frustumCulled=false;TOWN_REBUILD.group.add(deck);
+  });
+  trMergeGrid(railParts.concat(postParts),M.metal,false,110);
+  /* 電柱・電線（駅前通りとメインストリート） */
+  var poleParts=[],wireParts=[];
+  function poleLine(x0,z0,x1,z1,step,side){
+    var len=Math.hypot(x1-x0,z1-z0),n=Math.floor(len/step);
+    var tops=[];
+    for(var i=0;i<=n;i++){
+      var t=i/n,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t;
+      var dx=(x1-x0)/len,dz=(z1-z0)/len;
+      var px=x-dz*side,pz=z+dx*side;
+      poleParts.push(trPart(trCylGeo(0.13,0.17,8.6,9),
+        px,4.3,pz,0,0,0,1,1,1,0x6e5a44));
+      trPushBox(poleParts,px,7.9,pz,Math.abs(dz)*2.3+0.14,0.13,Math.abs(dx)*2.3+0.14,
+        0,0x5c4a38);
+      trPushBox(poleParts,px,7.15,pz,Math.abs(dz)*1.7+0.12,0.11,Math.abs(dx)*1.7+0.12,
+        0,0x5c4a38);
+      if(i%3===1){
+        poleParts.push(trPart(trCylGeo(0.34,0.34,0.85,12),
+          px+dz*0.42,6.45,pz-dx*0.42,0,0,0,1,1,1,0x8a949c));
+      }
+      tops.push([px,pz,dx,dz]);
+    }
+    for(var j=0;j+1<tops.length;j++){
+      [-0.95,0,0.95].forEach(function(off){
+        var a=tops[j],b=tops[j+1];
+        var ax=a[0]-a[3]*off,az=a[1]+a[2]*off;
+        var bx2=b[0]-b[3]*off,bz2=b[1]+b[2]*off;
+        var pts=[];
+        for(var k=0;k<=10;k++){
+          var tt=k/10;
+          pts.push(new THREE.Vector3(
+            ax+(bx2-ax)*tt,7.9-Math.sin(tt*Math.PI)*0.55,az+(bz2-az)*tt));
+        }
+        var curve=new THREE.CatmullRomCurve3(pts);
+        wireParts.push(trPart(new THREE.TubeGeometry(curve,12,0.022,5),
+          0,0,0,0,0,0,1,1,1,0x2c3136));
+      });
+    }
+  }
+  poleLine(-64,-72.2,26,-72.2,22.5,0);
+  poleLine(-7.3,-58,-7.3,66,24.8,0);
+  poleLine(7.3,-40,7.3,58,24.5,0);
+  poleLine(-58,23.4,64,23.4,24.4,0);
+  trMergeGrid(poleParts,M.wood,true,110);
+  trMergeGrid(wireParts,M.darkMetal,false,110);
+  /* 街灯の作り替え（灯具＋グロー位置） */
+  var lampParts=[],lampGlow=[];
+  if(typeof lampBulbs!=="undefined"){
+    worldGroup.updateMatrixWorld(true);
+    var v=new THREE.Vector3();
+    lampBulbs.forEach(function(bulb){
+      bulb.getWorldPosition(v);
+      if(v.y<2.4)return;
+      lampParts.push(trPart(trSphereGeo(0.27,14,10),
+        v.x,v.y,v.z,0,0,0,1.25,0.78,1.25,0xfff2d8));
+      trPushBox(lampParts,v.x,v.y+0.24,v.z,0.72,0.1,0.72,0,0x4c565e);
+      lampGlow.push([v.x,v.y,v.z]);
+    });
+  }
+  M.lampHead=new THREE.MeshStandardMaterial({vertexColors:true,
+    emissive:0xffdf9e,emissiveIntensity:0.25,roughness:0.35,
+    envMapIntensity:0.7});
+  var lampMesh=trMerge(lampParts,M.lampHead,false,false);
+  lampMesh.frustumCulled=false;TOWN_REBUILD.group.add(lampMesh);
+  TOWN_REBUILD.dyn.glowPts=(TOWN_REBUILD.dyn.glowPts||[]).concat(lampGlow);
+}
+/* ---- 木・植物・遠景・空 ---- */
+function trBuildVegetation(M){
+  var rnd=trRnd(53535);
+  var trunkParts=[],branchL=[],leafL=[],sakuraL=[],shadowL=[];
+  var trees=[];
+  if(anim.trunkMesh&&anim.trunkMesh.instanceMatrix){
+    var arr=anim.trunkMesh.instanceMatrix.array;
+    var blobCols=anim.leafMesh&&anim.leafMesh.instanceColor?
+      anim.leafMesh.instanceColor.array:null;
+    for(var i=0;i<anim.trunkMesh.count;i++){
+      var x=arr[i*16+12],z=arr[i*16+14];
+      if(x>-54&&x<-14&&z>-104&&z<-60)continue;  /* 駅舎・駅前ロータリー内は木にしない */
+      var s=Math.hypot(arr[i*16],arr[i*16+2])||1;
+      trees.push([x,z,s]);
+      var isSakura=false;
+      if(blobCols){
+        var r=blobCols[i*9],g2=blobCols[i*9+1],b=blobCols[i*9+2];
+        isSakura=r>0.75&&g2<0.72&&b>0.62;
+      }
+      /* 幹（根張り＋曲がり） */
+      trunkParts.push(trPart(trCylGeo(0.15*s,0.34*s,2.9*s,9),
+        x,1.42*s,z,(rnd()-0.5)*0.07,rnd()*3,(rnd()-0.5)*0.07,1,1,1,0xffffff));
+      trunkParts.push(trPart(trCylGeo(0.42*s,0.58*s,0.4*s,9),
+        x,0.18*s,z,0,rnd()*3,0,1,1,1,0xe8ddd2));
+      /* 枝 */
+      var nBranch=5;
+      for(var br=0;br<nBranch;br++){
+        var ba=br/nBranch*Math.PI*2+rnd()*0.8;
+        var tilt=0.65+rnd()*0.5,blen=(1.5+rnd()*0.9)*s;
+        var bx=x+Math.cos(ba)*Math.sin(tilt)*blen*0.5;
+        var bz=z+Math.sin(ba)*Math.sin(tilt)*blen*0.5;
+        branchL.push([bx,(2.55+Math.cos(tilt)*blen*0.5)*s,bz,
+          Math.sin(ba)*tilt,0,-Math.cos(ba)*tilt,s,s,s]);
+      }
+      /* 葉の切り抜きカード（樹冠の球面に散らす） */
+      var cy=4.05*s,cr=1.95*s,nCard=11;
+      for(var ci=0;ci<nCard;ci++){
+        var th=rnd()*Math.PI*2,ph=Math.acos(2*rnd()-1);
+        var rr3=cr*(0.55+rnd()*0.5);
+        var lx=x+Math.sin(ph)*Math.cos(th)*rr3;
+        var ly=cy+Math.cos(ph)*rr3*0.78;
+        var lz=z+Math.sin(ph)*Math.sin(th)*rr3;
+        var tint=isSakura?0xffffff:
+          new THREE.Color().setHSL(0.27+rnd()*0.06,0.38,0.74+rnd()*0.18).getHex();
+        (isSakura?sakuraL:leafL).push([lx,ly,lz,
+          rnd()*0.9-0.45,rnd()*Math.PI*2,rnd()*0.9-0.45,
+          (2.0+rnd()*1.3)*s,(1.7+rnd()*1.1)*s,1,tint]);
+      }
+      shadowL.push([x,0.045,z,0,rnd()*3,0,4.6*s,1,4.6*s]);
+    }
+  }
+  /* 個別配置の旧樹冠・生垣（多面体）も葉カードへ置き換える */
+  var crownMeshes=[],puffMeshes=[];
+  function inGfx2(o){
+    var p=o;
+    while(p){
+      if(typeof GFX2!=="undefined"&&p===GFX2.group)return true;
+      p=p.parent;
+    }
+    return false;
+  }
+  worldGroup.traverse(function(o){
+    if(o.isInstancedMesh&&o.geometry&&
+       o.geometry.type==="IcosahedronGeometry"&&o!==anim.leafMesh){
+      puffMeshes.push(o);return;
+    }
+    if(!o.isMesh||!o.geometry||o.geometry.type!=="IcosahedronGeometry")return;
+    if(o.userData.trNew||inGfx2(o))return;
+    var mat=Array.isArray(o.material)?o.material[0]:o.material;
+    if(!mat||!mat.color)return;
+    var hsl={};mat.color.getHSL(hsl);
+    var green=hsl.h>0.16&&hsl.h<0.48&&hsl.s>0.18;
+    var pink=mat.color.r>0.78&&mat.color.g>0.55&&mat.color.b>0.62;
+    if(green||pink)crownMeshes.push([o,pink]);
+  });
+  var _wp=new THREE.Vector3(),_ws=new THREE.Vector3();
+  crownMeshes.forEach(function(cm){
+    var o=cm[0],pink=cm[1];
+    o.getWorldPosition(_wp);o.getWorldScale(_ws);
+    /* 駅構内など室内の植木は葉カード化せず、旧形状も隠す（駅の中に木が立たない） */
+    if(typeof indoorAt==="function"&&indoorAt(_wp.x,_wp.z)){trHideOld(o);return}
+    var R=((o.geometry.parameters&&o.geometry.parameters.radius)||1)*
+      Math.max(Math.abs(_ws.x),Math.abs(_ws.z));
+    if(R<0.18||R>4.5)return;
+    var n=R>1.15?10:5;
+    for(var ci2=0;ci2<n;ci2++){
+      var th2=rnd()*Math.PI*2,ph2=Math.acos(2*rnd()-1);
+      var rr4=R*(0.45+rnd()*0.55);
+      var tint2=pink?0xffffff:
+        new THREE.Color().setHSL(0.27+rnd()*0.06,0.38,0.74+rnd()*0.18).getHex();
+      (pink?sakuraL:leafL).push([
+        _wp.x+Math.sin(ph2)*Math.cos(th2)*rr4,
+        Math.max(0.35,_wp.y+Math.cos(ph2)*rr4*0.75),
+        _wp.z+Math.sin(ph2)*Math.sin(th2)*rr4,
+        rnd()*0.9-0.45,rnd()*Math.PI*2,rnd()*0.9-0.45,
+        R*(1.05+rnd()*0.5),R*(0.9+rnd()*0.45),1,tint2]);
+    }
+    trHideOld(o);
+  });
+  /* 駅前作り替え等の葉の塊（インスタンス）も葉カードへ */
+  var _m4=new THREE.Matrix4(),_q=new THREE.Quaternion();
+  puffMeshes.forEach(function(o){
+    if(inGfx2(o))return;
+    var arr=o.instanceMatrix.array;
+    o.updateWorldMatrix(true,false);
+    for(var pi=0;pi<o.count;pi++){
+      _m4.fromArray(arr,pi*16).premultiply(o.matrixWorld);
+      _m4.decompose(_wp,_q,_ws);
+      if(typeof indoorAt==="function"&&indoorAt(_wp.x,_wp.z))continue;
+      var R2=Math.max(Math.abs(_ws.x),Math.abs(_ws.z));
+      if(R2<0.12||R2>2.2||_wp.y<0.15)continue;
+      for(var ci3=0;ci3<2;ci3++){
+        leafL.push([_wp.x+(rnd()-0.5)*R2,_wp.y+(rnd()-0.5)*R2*0.7,
+          _wp.z+(rnd()-0.5)*R2,
+          rnd()*0.9-0.45,rnd()*Math.PI*2,rnd()*0.9-0.45,
+          R2*(2.1+rnd()*0.7),R2*(1.8+rnd()*0.6),1,
+          new THREE.Color().setHSL(0.27+rnd()*0.06,0.38,0.74+rnd()*0.18).getHex()]);
+      }
+    }
+    trHideOld(o);
+  });
+  trMergeGrid(trunkParts,M.bark,true,110);
+  var branchGeo=trCylGeo(0.045,0.11,2.1,7);
+  branchGeo.translate(0,0,0);
+  trInst(branchGeo,M.bark,branchL,false);
+  /* 画質で枚数を減らしても特定の木だけ禿げないよう混ぜる */
+  [leafL,sakuraL].forEach(function(list){
+    for(var si=list.length-1;si>0;si--){
+      var sj=Math.floor(rnd()*(si+1)),tmp=list[si];
+      list[si]=list[sj];list[sj]=tmp;
+    }
+  });
+  var cardGeo=new THREE.PlaneGeometry(1,1);
+  TOWN_REBUILD.dyn.leafMeshes=trInstList(trInst(cardGeo,M.leaf,leafL,false,3))
+    .concat(trInstList(trInst(cardGeo,M.sakura,sakuraL,false,3)));
+  TOWN_REBUILD.dyn.leafMeshes.forEach(function(m){
+    m.userData.fullCount=m.count;
+  });
+  /* 木の下の接触影 */
+  var shadowGeo=new THREE.CircleGeometry(0.5,22);shadowGeo.rotateX(-Math.PI/2);
+  var shadowMat=new THREE.MeshBasicMaterial({color:0x1e2c1c,transparent:true,
+    opacity:0.20,depthWrite:false,polygonOffset:true,
+    polygonOffsetFactor:-4,polygonOffsetUnits:-4});
+  trInstList(trInst(shadowGeo,shadowMat,shadowL,false,4))
+    .forEach(function(m){m.receiveShadow=false});
+  TOWN_REBUILD.dyn.treeCount=trees.length;
+  /* 草むら（既存の草の位置に十字カード） */
+  var tuftL=[];
+  if(anim.grass&&anim.grass.instanceMatrix){
+    var garr=anim.grass.instanceMatrix.array;
+    var step=Math.max(1,Math.floor(anim.grassFull/1100));
+    for(var gi=0;gi<anim.grassFull;gi+=step){
+      var gx=garr[gi*16+12],gz=garr[gi*16+14];
+      var gs=Math.hypot(garr[gi*16],garr[gi*16+2])||1;
+      tuftL.push([gx,0.3*gs,gz,0,rnd()*Math.PI,0,1.05*gs,0.62*gs,1,
+        new THREE.Color().setHSL(0.27+rnd()*0.05,0.4,0.76+rnd()*0.16).getHex()]);
+      tuftL.push([gx,0.3*gs,gz,0,rnd()*Math.PI+Math.PI/2,0,1.05*gs,0.62*gs,1,
+        new THREE.Color().setHSL(0.27+rnd()*0.05,0.4,0.74+rnd()*0.16).getHex()]);
+    }
+  }
+  TOWN_REBUILD.dyn.tufts=trInstList(
+    trInst(new THREE.PlaneGeometry(1,1),M.tuft,tuftL,false,3));
+  TOWN_REBUILD.dyn.tufts.forEach(function(m){
+    m.userData.fullCount=m.count;
+  });
+  /* リンゴ畑のマルチと支柱 */
+  var mulchParts=[];
+  trees.forEach(function(t){
+    if(t[0]<-48&&t[0]>-116&&t[1]>58&&t[1]<124){
+      trPushBox(mulchParts,t[0],0.05,t[1],3.4,0.1,2.2,0,0x6e5840);
+    }
+  });
+  if(mulchParts.length){
+    trMergeGrid(mulchParts,M.wood,false,110);
+  }
+}
+function trRidge(radius,hMin,hMax,colLow,colHigh,snowY,seed,tex,M){
+  var seg=220,pos=[],nor=[],uv=[],col=[],idx=[];
+  var rnd=trRnd(seed);
+  var phases=[rnd()*9,rnd()*9,rnd()*9,rnd()*9];
+  function heightAt(a){
+    var h=0.52+0.26*Math.sin(a*3+phases[0])+0.16*Math.sin(a*7+phases[1])+
+      0.10*Math.sin(a*13+phases[2])+0.06*Math.sin(a*29+phases[3]);
+    return hMin+Math.max(0,Math.min(1,h))*(hMax-hMin);
+  }
+  var cLow=new THREE.Color(colLow),cHigh=new THREE.Color(colHigh),
+    cSnow=new THREE.Color(0xf4f8fc),tmp=new THREE.Color();
+  for(var i=0;i<=seg;i++){
+    var a=i/seg*Math.PI*2;
+    var r=radius+Math.sin(a*5+seed)*radius*0.045;
+    var h=heightAt(a);
+    var x=Math.cos(a)*r,z=Math.sin(a)*r;
+    var rows=[[r*1.06,-6,0],[r,h*0.45,0.42],[r*0.985,h,1]];
+    rows.forEach(function(row,ri){
+      var rx=Math.cos(a)*row[0],rz=Math.sin(a)*row[0];
+      var y=ri===0?-6:h*row[2];
+      pos.push(rx,y,rz);
+      nor.push(-Math.cos(a)*0.55,0.83,-Math.sin(a)*0.55);
+      uv.push(i/seg*170,row[2]*4.5);
+      tmp.copy(cLow).lerp(cHigh,row[2]);
+      if(y>snowY)tmp.lerp(cSnow,Math.min(1,(y-snowY)/16));
+      col.push(tmp.r,tmp.g,tmp.b);
+    });
+    if(i<seg){
+      var b0=i*3;
+      idx.push(b0,b0+3,b0+1,b0+1,b0+3,b0+4);
+      idx.push(b0+1,b0+4,b0+2,b0+2,b0+4,b0+5);
+    }
+  }
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  geo.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));
+  geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+  geo.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+  geo.setIndex(idx);
+  var mat=new THREE.MeshStandardMaterial({map:tex,vertexColors:true,
+    roughness:1,envMapIntensity:0.22,fog:true});
+  var mesh=new THREE.Mesh(geo,mat);
+  mesh.userData.visManaged=true;mesh.frustumCulled=false;
+  mesh.renderOrder=-6;
+  TOWN_REBUILD.group.add(mesh);
+  return mesh;
+}
+function trMakeEnv(top,horizon,ground,sunCol,sunAz,sunEl,sunI){
+  try{
+    if(!THREE.PMREMGenerator)return null;
+    var envScene=new THREE.Scene();
+    var skyGeo=trSphereGeo(50,24,14);
+    var skyMat=new THREE.ShaderMaterial({
+      uniforms:{topColor:{value:new THREE.Color(top)},
+        horizonColor:{value:new THREE.Color(horizon)},
+        groundColor:{value:new THREE.Color(ground)}},
+      vertexShader:"varying vec3 vP;void main(){vP=position;"+
+        "gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
+      fragmentShader:"uniform vec3 topColor;uniform vec3 horizonColor;"+
+        "uniform vec3 groundColor;varying vec3 vP;"+
+        "void main(){float h=normalize(vP).y;"+
+        "vec3 c=h>0.0?mix(horizonColor,topColor,pow(h,0.55)):"+
+        "mix(horizonColor,groundColor,pow(-h,0.6));"+
+        "gl_FragColor=vec4(c,1.0);}",
+      side:THREE.BackSide});
+    envScene.add(new THREE.Mesh(skyGeo,skyMat));
+    var sunMesh=new THREE.Mesh(trSphereGeo(4.2,16,12),
+      new THREE.MeshBasicMaterial({color:new THREE.Color(sunCol)
+        .multiplyScalar(sunI)}));
+    sunMesh.position.set(Math.sin(sunAz)*Math.cos(sunEl)*42,
+      Math.sin(sunEl)*42,Math.cos(sunAz)*Math.cos(sunEl)*42);
+    envScene.add(sunMesh);
+    var groundMesh=new THREE.Mesh(new THREE.CircleGeometry(46,24),
+      new THREE.MeshBasicMaterial({color:ground}));
+    groundMesh.rotation.x=-Math.PI/2;groundMesh.position.y=-6;
+    envScene.add(groundMesh);
+    var pmrem=new THREE.PMREMGenerator(renderer);
+    var tex=pmrem.fromScene(envScene,0.06).texture;
+    pmrem.dispose();
+    return tex;
+  }catch(e){return null}
+}
+function trBuildSky(M){
+  /* 空ドーム（朝の暖かい地平線＋太陽の輝き） */
+  M.skyMat=new THREE.ShaderMaterial({
+    uniforms:{topColor:{value:new THREE.Color(0x4f9fe0)},
+      horizonColor:{value:new THREE.Color(0xd8eef8)},
+      sunDir:{value:new THREE.Vector3(0.5,0.4,0.4)},
+      sunColor:{value:new THREE.Color(0xffe9c4)},
+      sunI:{value:1}},
+    vertexShader:"varying vec3 vWorld;void main(){"+
+      "vWorld=(modelMatrix*vec4(position,1.0)).xyz;"+
+      "gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
+    fragmentShader:"uniform vec3 topColor;uniform vec3 horizonColor;"+
+      "uniform vec3 sunDir;uniform vec3 sunColor;uniform float sunI;"+
+      "varying vec3 vWorld;"+
+      "void main(){vec3 dir=normalize(vWorld-cameraPosition);"+
+      "float h=dir.y;float t=pow(clamp(h,0.0,1.0),0.52);"+
+      "vec3 col=mix(horizonColor,topColor,t);"+
+      "col=mix(col,horizonColor*0.94,smoothstep(0.0,-0.16,h));"+
+      "float sd=max(dot(dir,normalize(sunDir)),0.0);"+
+      "col+=sunColor*(pow(sd,340.0)*1.5+pow(sd,24.0)*0.34+pow(sd,5.0)*0.13)*sunI;"+
+      "gl_FragColor=vec4(col,1.0);"+
+      "\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}",
+    side:THREE.BackSide,depthWrite:false,fog:false});
+  var dome=new THREE.Mesh(trSphereGeo(655,32,18),M.skyMat);
+  dome.renderOrder=-9;dome.frustumCulled=false;dome.userData.visManaged=true;
+  TOWN_REBUILD.group.add(dome);
+  TOWN_REBUILD.dyn.skyDome=dome;
+  /* 山並み（稜線の重なり＋森林の粒＋雪） */
+  trRidge(478,58,128,0x87a9c2,0xc7dcee,94,111,M.ridgeTex,M);
+  trRidge(396,40,92,0x648ca4,0xa9c7d5,76,222,M.ridgeTex,M);
+  trRidge(318,25,64,0x4d7a5c,0x86ad86,999,333,M.ridgeTex,M);
+  trRidge(252,11,34,0x466e4c,0x6f9c68,999,444,M.ridgeTex,M);
+  /* 雲（積雲の切り抜き） */
+  var clouds=[];
+  var rnd=trRnd(64646);
+  for(var i=0;i<16;i++){
+    var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:M.cloudTex,
+      transparent:true,opacity:0.62+rnd()*0.3,depthWrite:false,fog:false}));
+    sp.position.set(-460+rnd()*920,128+rnd()*66,-460+rnd()*920);
+    var sc=110+rnd()*130;
+    sp.scale.set(sc,sc*0.42,1);
+    sp.userData.visManaged=true;
+    TOWN_REBUILD.group.add(sp);clouds.push(sp);
+  }
+  TOWN_REBUILD.dyn.clouds=clouds;
+  /* 太陽グロー（ブルーム代替） */
+  var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX.soft,
+    color:0xffe2ae,transparent:true,opacity:0.55,depthWrite:false,
+    fog:false,blending:THREE.AdditiveBlending}));
+  glow.scale.set(300,300,1);glow.userData.visManaged=true;
+  TOWN_REBUILD.group.add(glow);
+  TOWN_REBUILD.dyn.sunGlow=glow;
+  /* 光の筋（ボリューメトリック代替） */
+  var shafts=[];
+  var shaftMat=new THREE.MeshBasicMaterial({map:M.shaftTex,transparent:true,
+    opacity:0,depthWrite:false,side:THREE.DoubleSide,
+    blending:THREE.AdditiveBlending,fog:false});
+  [[-30,-70],[-12,-64],[4,-30],[2,6],[-4,34],[16,16],[-40,-84],[30,-46]]
+    .forEach(function(p,i){
+      var sh=new THREE.Mesh(new THREE.PlaneGeometry(4.5+i%3*1.6,26),shaftMat);
+      sh.position.set(p[0],13,p[1]);
+      sh.rotation.z=0.38;
+      sh.renderOrder=9;sh.userData.visManaged=true;sh.frustumCulled=false;
+      TOWN_REBUILD.group.add(sh);shafts.push(sh);
+    });
+  TOWN_REBUILD.dyn.shafts=shafts;
+  TOWN_REBUILD.dyn.shaftMat=shaftMat;
+  /* 画像ベース照明（時間帯別） */
+  if(!IS_SOFTWARE_GL){
+    TOWN_REBUILD.envOff=scene.environment||null;
+    TOWN_REBUILD.envs={
+      morning:trMakeEnv(0x6fb6e8,0xffe3c0,0x5d7a4a,0xffd9a0,-0.9,0.24,7),
+      noon:trMakeEnv(0x4f9fe0,0xdff2fa,0x6d8a55,0xfff4e0,0.15,0.95,8),
+      evening:trMakeEnv(0x5a7fc0,0xffb37a,0x55663f,0xff9a55,0.95,0.2,7),
+      night:trMakeEnv(0x16243e,0x33465e,0x22301f,0xcfe0f4,0.4,0.7,1.6)
+    };
+  }
+}
+/* ---- 車・バス・電車の作り替え ---- */
+function trProfileGeo(pts,width,bevel){
+  /* pts: [x,y] の輪郭（x=前後方向）。幅方向へ押し出して角を丸める */
+  var shape=new THREE.Shape();
+  shape.moveTo(pts[0][0],pts[0][1]);
+  for(var i=1;i<pts.length;i++){
+    var p=pts[i];
+    if(p.length>2)shape.quadraticCurveTo(p[2],p[3],p[0],p[1]);
+    else shape.lineTo(p[0],p[1]);
+  }
+  shape.closePath();
+  var depth=Math.max(0.1,width-bevel*2);
+  var geo=new THREE.ExtrudeGeometry(shape,{
+    depth:depth,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel*0.92,
+    bevelSegments:2,steps:1,curveSegments:7});
+  geo.translate(0,0,-depth/2);
+  return geo;
+}
+function trPhys(opts){
+  if(typeof IS_SOFTWARE_GL!=="undefined"&&IS_SOFTWARE_GL)
+    return new THREE.MeshStandardMaterial(opts);
+  return new THREE.MeshPhysicalMaterial(opts);
+}
+function trPaintMat(color){
+  if(typeof IS_SOFTWARE_GL!=="undefined"&&IS_SOFTWARE_GL)
+    return new THREE.MeshStandardMaterial({color:color,roughness:0.32,
+      metalness:0.25,envMapIntensity:1.1});
+  return trPhys({color:color,roughness:0.26,
+    metalness:0.12,envMapIntensity:1.5,clearcoat:1,
+    clearcoatRoughness:0.05,
+    normalMap:trCloneTex(TOWN_REBUILD.mats.fabricSet.normalMap,4,2),
+    normalScale:new THREE.Vector2(0.12,0.12)});
+}
+function trWheelMeshes(spin,wheelR,rimColor,M){
+  var tire=new THREE.Mesh(
+    new THREE.TorusGeometry(wheelR-0.085,0.092,10,20),M.tire);
+  tire.rotation.y=Math.PI/2;tire.castShadow=true;
+  trDetail(tire,spin);
+  var rimParts=[];
+  rimParts.push(trPart(trCylGeo(wheelR*0.62,wheelR*0.62,0.1,20),
+    0,0,0,0,0,Math.PI/2,1,1,1,0x8a9298));
+  for(var i=0;i<5;i++){
+    var a=i/5*Math.PI*2;
+    rimParts.push(trPart(trBoxGeo(0.13,wheelR*1.08,0.11),
+      0,0,0,a,0,0,1,1,1,rimColor));
+  }
+  rimParts.push(trPart(trCylGeo(0.085,0.085,0.17,14),
+    0,0,0,0,0,Math.PI/2,1,1,1,rimColor));
+  var rim=trMerge(rimParts,M.metal,false,false);
+  trDetail(rim,spin);
+}
+function trHideVehicleOld(root,keepColors){
+  root.children.slice().forEach(function(child){
+    if(child.isGroup){
+      /* 車輪ピボットの中の旧タイヤだけ隠す。乗客は残す */
+      var isWheel=false;
+      child.traverse(function(o){
+        if(o.userData&&o.userData.pivot)isWheel=true;
+      });
+      if(isWheel){
+        child.traverse(function(o){if(o.isMesh)trHideOld(o)});
+      }
+      return;
+    }
+    if(!child.isMesh)return;
+    if(child.material&&child.material.map)return; /* 看板 */
+    if(child.geometry&&child.geometry.type==="TorusGeometry")return; /* ハンドル */
+    if(keepColors&&child.material&&child.material.color&&
+      keepColors.indexOf(child.material.color.getHex())>=0)return;
+    trHideOld(child);
+  });
+}
+function trBuildCar(car,M){
+  var model=CAR_MODELS[car.model]||CAR_MODELS.compact;
+  var key=car.model,W=model.bodyW,L=model.bodyL+0.55;
+  var bodyY=model.wheelR+0.27,beltY=bodyY+model.bodyH/2+0.02;
+  var cabinY=bodyY+model.bodyH/2+model.cabinH/2-0.07;
+  var roofY=cabinY+model.cabinH/2+0.07;
+  var paint=trPaintMat(car.paintColor);
+  var trimParts=[],paintParts=[],darkParts=[],chromeParts=[],leatherParts=[];
+  /* 下回りボディ（曲面プロファイル） */
+  var noseDrop=key==="kei"||key==="suv"?0.16:0.30;
+  var bodyPts=[
+    [-L/2+0.14,0.34],
+    [-L/2+0.02,beltY-0.34,-L/2-0.03,beltY-0.1],
+    [-L/2+0.5,beltY+0.02,-L/2+0.16,beltY+0.03],
+    [L*0.16,beltY],
+    [L/2-0.62,beltY-noseDrop*0.55,L*0.3,beltY-0.02],
+    [L/2-0.04,beltY-noseDrop-0.16,L/2+0.03,beltY-noseDrop*0.7],
+    [L/2-0.16,0.36,L/2-0.02,0.32],
+    [-L/2+0.14,0.34]
+  ];
+  paintParts.push(trPart(trProfileGeo(bodyPts,W,0.11),0,0,0,0,-Math.PI/2,0,1,1,1,0xffffff));
+  /* キャビンガラス */
+  var cabL=model.cabinL,cabOff=-0.18;
+  var rearSlope=key==="kei"||key==="suv"||key==="compact"?0.34:0.72;
+  var glassPts=[
+    [cabOff-cabL/2-rearSlope*0.55,beltY-0.05],
+    [cabOff-cabL/2+0.18,roofY-0.04,cabOff-cabL/2-rearSlope*0.2,roofY-0.16],
+    [cabOff+cabL/2-0.52,roofY,cabOff+cabL*0.08,roofY+0.035],
+    [cabOff+cabL/2+0.42,beltY+0.02,cabOff+cabL/2+0.05,roofY-0.3],
+    [cabOff-cabL/2-rearSlope*0.55,beltY-0.05]
+  ];
+  var glassMesh=new THREE.Mesh(trProfileGeo(glassPts,W-0.3,0.09),M.vehicleGlass);
+  glassMesh.rotation.y=-Math.PI/2;glassMesh.castShadow=true;
+  glassMesh.renderOrder=4;
+  trDetail(glassMesh,car.inner);
+  /* ルーフパネル */
+  var roofPts=[
+    [cabOff-cabL/2+0.1,roofY-0.02],
+    [cabOff+cabL/2-0.46,roofY+0.015,cabOff+cabL*0.05,roofY+0.07],
+    [cabOff+cabL/2-0.4,roofY-0.075],
+    [cabOff-cabL/2+0.16,roofY-0.09],
+    [cabOff-cabL/2+0.1,roofY-0.02]
+  ];
+  paintParts.push(trPart(trProfileGeo(roofPts,W-0.38,0.05),0,0,0,0,-Math.PI/2,0,1,1,1,0xffffff));
+  /* フェンダーアーチ・ホイールハウス */
+  var wx=W/2-0.07,wz=model.bodyL/2-0.82;
+  [[-wx,wz],[wx,wz],[-wx,-wz],[wx,-wz]].forEach(function(p){
+    var sd=p[0]>0?1:-1;
+    darkParts.push(trPart(new THREE.CircleGeometry(model.wheelR+0.1,22),
+      sd*(W/2-0.015),model.wheelR,p[1],0,sd>0?Math.PI/2:-Math.PI/2,0,1,1,1,0x14171a));
+    paintParts.push(trPart(new THREE.TorusGeometry(model.wheelR+0.1,0.06,9,20,Math.PI),
+      sd*(W/2+0.015),model.wheelR,p[1],0,Math.PI/2,0,1,1,1,0xffffff));
+  });
+  /* バンパー・グリル・スカート・モール */
+  paintParts.push(trPart(trSphereGeo(1,15,10),
+    0,0.52,L/2-0.16,0,0,0,W*0.5,0.3,0.3,0xffffff));
+  paintParts.push(trPart(trSphereGeo(1,15,10),
+    0,0.56,-L/2+0.14,0,0,0,W*0.5,0.32,0.3,0xffffff));
+  darkParts.push(trPart(trBoxGeo(W*0.62,0.24,0.1),
+    0,beltY-noseDrop-0.2,L/2+0.015,0,0,0,1,1,1,0x1c2126));
+  for(var gi=0;gi<3;gi++)
+    chromeParts.push(trPart(trBoxGeo(W*0.58,0.035,0.05),
+      0,beltY-noseDrop-0.28+gi*0.085,L/2+0.06,0,0,0,1,1,1,0xd8dde2));
+  darkParts.push(trPart(trBoxGeo(W*0.78,0.17,0.08),
+    0,0.38,L/2+0.02,0,0,0,1,1,1,0x22262a));
+  darkParts.push(trPart(trBoxGeo(W*0.8,0.15,0.08),
+    0,0.4,-L/2-0.01,0,0,0,1,1,1,0x22262a));
+  [-1,1].forEach(function(sd){
+    darkParts.push(trPart(trBoxGeo(0.07,0.17,L*0.52),
+      sd*(W/2+0.01),0.36,0,0,0,0,1,1,1,0x2a2f34));
+    chromeParts.push(trPart(trBoxGeo(0.045,0.05,L*0.72),
+      sd*(W/2+0.045),beltY-0.3,-0.05,0,0,0,1,1,1,0xe2e7ec));
+    chromeParts.push(trPart(trBoxGeo(0.04,0.045,cabL+0.5),
+      sd*(W/2-0.13),beltY+0.015,cabOff,0,0,0,1,1,1,0xe2e7ec));
+    /* ドアハンドル・ドアの継ぎ目 */
+    [0.42,-0.62].forEach(function(dz){
+      chromeParts.push(trPart(trBoxGeo(0.05,0.045,0.24),
+        sd*(W/2+0.05),beltY-0.16,dz,0,0,0,1,1,1,0xd8dde2));
+    });
+    [-0.08,-1.12,0.92].forEach(function(dz){
+      darkParts.push(trPart(trBoxGeo(0.03,beltY-0.42,0.035),
+        sd*(W/2+0.035),(beltY+0.36)/2,dz,0,0,0,1,1,1,0x2c3136));
+    });
+    /* ミラー */
+    paintParts.push(trPart(trSphereGeo(1,11,8),
+      sd*(W/2+0.14),cabinY+0.06,0.74,0,0,0,0.11,0.1,0.17,0xffffff));
+    darkParts.push(trPart(trBoxGeo(0.05,0.14,0.24),
+      sd*(W/2+0.2),cabinY+0.06,0.7,0,0,0,1,1,1,0x9fc4d8));
+    /* ピラー */
+    darkParts.push(trPart(trBoxGeo(0.06,model.cabinH+0.12,0.1),
+      sd*(W/2-0.16),cabinY,cabOff-0.12,0,0,0,1,1,1,0x22262a));
+    /* 排気管 */
+    chromeParts.push(trPart(trCylGeo(0.055,0.06,0.24,12),
+      sd*W*0.3,0.34,-L/2-0.08,Math.PI/2,0,0,1,1,1,0xc9ced4));
+  });
+  /* ナンバー */
+  trimParts.push(trPart(trBoxGeo(0.46,0.24,0.04),
+    0,0.56,L/2+0.07,0,0,0,1,1,1,0xf4f6f2));
+  trimParts.push(trPart(trBoxGeo(0.46,0.24,0.04),
+    0,0.66,-L/2-0.06,0,0,0,1,1,1,0xf4f6f2));
+  /* スポイラー */
+  if(key==="sports"||key==="supercar"){
+    var spY=beltY+(key==="supercar"?0.44:0.3);
+    darkParts.push(trPart(trBoxGeo(W-0.14,0.07,0.46),
+      0,spY,-L/2+0.24,-0.16,0,0,1,1,1,0x1c1f23));
+    [-1,1].forEach(function(sd){
+      darkParts.push(trPart(trBoxGeo(0.09,spY-beltY,0.3),
+        sd*(W/2-0.26),(spY+beltY)/2,-L/2+0.24,0,0,0,1,1,1,0x1c1f23));
+    });
+  }
+  if(key==="suv"){
+    [-0.62,0.62].forEach(function(dx){
+      chromeParts.push(trPart(trBoxGeo(0.08,0.08,cabL-0.2),
+        dx,roofY+0.1,cabOff,0,0,0,1,1,1,0x3a4046));
+    });
+  }
+  if(car.taxi){
+    trimParts.push(trPart(trBoxGeo(0.74,0.32,0.44),
+      0,roofY+0.2,cabOff,0,0,0,1,1,1,0xf6f2e2));
+    [-1,1].forEach(function(sd){
+      trimParts.push(trPart(trBoxGeo(0.045,0.2,L*0.9),
+        sd*(W/2+0.03),bodyY+0.12,0,0,0,0,1,1,1,0xf2d13c));
+    });
+  }
+  if(car.police){
+    [-1,1].forEach(function(sd){
+      trimParts.push(trPart(trBoxGeo(0.045,0.3,L*0.9),
+        sd*(W/2+0.03),bodyY+0.16,0,0,0,0,1,1,1,0x1d3f73));
+    });
+    darkParts.push(trPart(trBoxGeo(1.28,0.14,0.44),
+      0,roofY+0.14,0.55,0,0,0,1,1,1,0x22262a));
+  }
+  /* 内装（革シート・ダッシュボード） */
+  [-0.42,0.42].forEach(function(sx){
+    leatherParts.push(trPart(trBoxGeo(0.56,0.16,0.56),
+      sx,beltY-0.12,0.18,0,0,0,1,1,1,0x3a3430));
+    leatherParts.push(trPart(trBoxGeo(0.56,0.72,0.16),
+      sx,beltY+0.24,-0.12,-0.16,0,0,1,1,1,0x443c36));
+    leatherParts.push(trPart(trBoxGeo(0.3,0.2,0.12),
+      sx,beltY+0.68,-0.2,-0.16,0,0,1,1,1,0x3a3430));
+  });
+  leatherParts.push(trPart(trBoxGeo(W-0.5,0.16,0.52),
+    0,beltY-0.12,-0.95,0,0,0,1,1,1,0x3a3430));
+  leatherParts.push(trPart(trBoxGeo(W-0.5,0.66,0.15),
+    0,beltY+0.2,-1.22,-0.14,0,0,1,1,1,0x443c36));
+  darkParts.push(trPart(trBoxGeo(W-0.42,0.3,0.42),
+    0,beltY+0.02,0.78,0,0,0,1,1,1,0x2c3136));
+  darkParts.push(trPart(trBoxGeo(0.34,0.34,0.8),
+    0,beltY-0.14,0.28,0,0,0,1,1,1,0x2c3136));
+  var paintMesh=trMerge(paintParts,paint,true,true);
+  trDetail(paintMesh,car.inner);
+  trDetail(trMerge(darkParts.concat(chromeParts,trimParts,leatherParts),
+    M.vehicleTrim,false,true),car.inner);
+  /* ライト（発光） */
+  var headMat=trPhys({color:0xfff3c4,
+    emissive:0xffedb0,emissiveIntensity:0.65,roughness:0.12,
+    clearcoat:1,clearcoatRoughness:0.05,envMapIntensity:1.4});
+  var tailMat=trPhys({color:0xc1272d,
+    emissive:0xd9261c,emissiveIntensity:0.55,roughness:0.16,
+    clearcoat:1,clearcoatRoughness:0.06,envMapIntensity:1.3});
+  var headParts=[],tailParts=[];
+  [-1,1].forEach(function(sd){
+    headParts.push(trPart(trSphereGeo(1,16,10),
+      sd*W*0.34,beltY-noseDrop-0.1,L/2-0.03,0,sd*0.22,0,0.17,0.07,0.1,0xffffff));
+    headParts.push(trPart(trBoxGeo(0.44,0.045,0.05),
+      sd*W*0.34,beltY-noseDrop+0.015,L/2+0.02,0,0,0,1,1,1,0xffffff));
+    tailParts.push(trPart(trSphereGeo(1,16,10),
+      sd*W*0.35,beltY-0.14,-L/2+0.01,0,-sd*0.18,0,0.16,0.06,0.09,0xffffff));
+    var hg=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX.soft,
+      color:0xffe9b8,transparent:true,opacity:0,depthWrite:false,
+      blending:THREE.AdditiveBlending}));
+    hg.scale.set(1.15,1.15,1);hg.position.set(sd*W*0.34,beltY-noseDrop-0.1,L/2+0.18);
+    trDetail(hg,car.inner);
+    var tg=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX.soft,
+      color:0xff4a3a,transparent:true,opacity:0,depthWrite:false,
+      blending:THREE.AdditiveBlending}));
+    tg.scale.set(0.95,0.95,1);tg.position.set(sd*W*0.35,beltY-0.14,-L/2-0.16);
+    trDetail(tg,car.inner);
+    TOWN_REBUILD.dyn.carGlows.push({sprite:hg,kind:"head",car:car});
+    TOWN_REBUILD.dyn.carGlows.push({sprite:tg,kind:"tail",car:car});
+  });
+  tailParts.push(trPart(trBoxGeo(W*0.42,0.055,0.05),
+    0,beltY-0.1,-L/2-0.015,0,0,0,1,1,1,0xffffff));
+  trDetail(trMerge(headParts,headMat,false,false),car.inner);
+  trDetail(trMerge(tailParts,tailMat,false,false),car.inner);
+  /* 車輪 */
+  car.wheels.forEach(function(spin){
+    trWheelMeshes(spin,model.wheelR,key==="supercar"?0xf2c94c:0xd4d9de,M);
+  });
+  if(car.lamps)car.lamps.forEach(function(l){l.userData.trKeep=true});
+  trHideVehicleOld(car.inner,null);
+  TOWN_REBUILD.dyn.carPaints.push({car:car,paint:paint,head:headMat,tail:tailMat});
+}
+function trBuildBus(bus,M){
+  var paint=trPaintMat(0x2e8b6a);
+  var trimParts=[],darkParts=[],chromeParts=[],paintParts=[];
+  var bodyPts=[
+    [-4.72,0.42],[-4.86,2.7,-4.9,3.05],[-4.35,3.24,-4.8,3.24],
+    [4.3,3.24],[4.82,2.85,4.86,3.2],[4.88,0.72,4.9,0.5],
+    [4.55,0.4],[-4.72,0.42]
+  ];
+  paintParts.push(trPart(trProfileGeo(bodyPts,2.6,0.13),0,0,0,0,-Math.PI/2,0,1,1,1,0xffffff));
+  var paintMesh=trMerge(paintParts,paint,true,true);
+  trDetail(paintMesh,bus.group);
+  /* 窓ガラス：側面・前面・後面・乗降ドア。
+     車体は面取りで前後 ±5.02m・左右 ±1.30m まで膨らむため、
+     平面を表面すれすれ（前面 z=4.9 等）に置くと埋まって見えない。
+     枠とガラスを厚みのある箱にして、表面より外へ確実に出す */
+  var busGlass=(typeof IS_SOFTWARE_GL!=="undefined"&&IS_SOFTWARE_GL)?
+    new THREE.MeshStandardMaterial({color:0x24424f,roughness:0.08,
+      metalness:0.3,envMapIntensity:1.4,transparent:true,opacity:0.92,
+      depthWrite:false}):
+    trPhys({color:0x24424f,roughness:0.04,metalness:0.08,
+      envMapIntensity:1.95,clearcoat:1,clearcoatRoughness:0.04,
+      transparent:true,opacity:0.92,depthWrite:false});
+  var glassParts=[];
+  [-1,1].forEach(function(sd){
+    /* 側面：枠の帯＋柱で区切ったガラス（右側前方だけ乗降ドア） */
+    darkParts.push(trPart(trBoxGeo(0.09,1.18,9.0),
+      sd*1.34,2.48,0,0,0,0,1,1,1,0x1f3d31));
+    for(var pz=-3.9;pz<=3.91;pz+=1.3){
+      if(sd>0&&pz>2.6)continue; /* 乗降ドアの位置 */
+      glassParts.push(trPart(trBoxGeo(0.07,1.04,1.16),
+        sd*1.385,2.48,pz,0,0,0,1,1,1,0xffffff));
+    }
+    for(var qz=-4.55;qz<=4.56;qz+=1.3)
+      darkParts.push(trPart(trBoxGeo(0.1,1.14,0.15),
+        sd*1.39,2.48,qz,0,0,0,1,1,1,0x1f3d31));
+    trimParts.push(trPart(trBoxGeo(0.05,0.5,9.5),
+      sd*1.32,0.92,0,0,0,0,1,1,1,0xf2f4f6));
+    chromeParts.push(trPart(trBoxGeo(0.05,0.07,9.5),
+      sd*1.32,1.86,0,0,0,0,1,1,1,0xd8dde2));
+    /* ミラー */
+    darkParts.push(trPart(trBoxGeo(0.07,0.42,0.24),
+      sd*1.48,2.62,4.72,0,0,0,1,1,1,0x22262a));
+  });
+  /* 前面ガラス（枠・中央柱付き）と後面ガラス */
+  darkParts.push(trPart(trBoxGeo(2.42,1.18,0.09),0,2.5,5.0,0,0,0,1,1,1,0x1f3d31));
+  glassParts.push(trPart(trBoxGeo(2.28,1.04,0.07),0,2.5,5.05,0,0,0,1,1,1,0xffffff));
+  darkParts.push(trPart(trBoxGeo(0.08,1.08,0.08),0,2.5,5.07,0,0,0,1,1,1,0x1f3d31));
+  darkParts.push(trPart(trBoxGeo(2.24,1.08,0.09),0,2.52,-5.0,0,0,0,1,1,1,0x1f3d31));
+  glassParts.push(trPart(trBoxGeo(2.1,0.94,0.07),0,2.52,-5.05,0,0,0,1,1,1,0xffffff));
+  /* 乗降ドア（枠＋ガラス＋中央の柱と横桟） */
+  darkParts.push(trPart(trBoxGeo(0.09,2.04,1.18),1.34,1.55,3.55,0,0,0,1,1,1,0x1f3d31));
+  glassParts.push(trPart(trBoxGeo(0.07,1.92,1.04),1.385,1.55,3.55,0,0,0,1,1,1,0xffffff));
+  darkParts.push(trPart(trBoxGeo(0.1,1.98,0.09),1.39,1.55,3.55,0,0,0,1,1,1,0x1f3d31));
+  darkParts.push(trPart(trBoxGeo(0.1,0.08,1.1),1.39,1.55,3.55,0,0,0,1,1,1,0x1f3d31));
+  var glassMesh=trMerge(glassParts,busGlass,false,false);
+  glassMesh.renderOrder=4;
+  trDetail(glassMesh,bus.group);
+  /* 行先表示：旧看板は新しい車体の中に埋まるため、表面の外へ出し直す */
+  trDetail(signPlane("町内循環バス",2.0,0.34,"#173f57","#ffffff",
+    0,3.17,5.1,0,bus.group),bus.group);
+  trDetail(signPlane("町内循環バス",2.0,0.34,"#173f57","#ffffff",
+    0,3.17,-5.1,Math.PI,bus.group),bus.group);
+  darkParts.push(trPart(trBoxGeo(2.2,0.34,0.12),0,0.72,5.0,0,0,0,1,1,1,0x22262a));
+  darkParts.push(trPart(trBoxGeo(2.3,0.3,0.12),0,0.66,-5.0,0,0,0,1,1,1,0x22262a));
+  trimParts.push(trPart(trBoxGeo(0.52,0.27,0.06),0,0.98,5.06,0,0,0,1,1,1,0xf4f6f2));
+  trimParts.push(trPart(trBoxGeo(2.25,0.2,8.9),0,3.34,0,0,0,0,1,1,1,0xd8dde2));
+  darkParts.push(trPart(trBoxGeo(1.7,0.24,3.4),0,3.5,-0.6,0,0,0,1,1,1,0x9aa4a8));
+  trDetail(trMerge(darkParts.concat(chromeParts,trimParts),
+    M.vehicleTrim,false,true),bus.group);
+  var headMat=trPhys({color:0xfff3c4,
+    emissive:0xffedb0,emissiveIntensity:0.9,roughness:0.12,clearcoat:1,
+    envMapIntensity:1.4});
+  var tailMat=trPhys({color:0xc1272d,
+    emissive:0xd9261c,emissiveIntensity:0.7,roughness:0.16,clearcoat:1,
+    envMapIntensity:1.3});
+  var headParts=[],tailParts=[];
+  [-1,1].forEach(function(sd){
+    headParts.push(trPart(trSphereGeo(1,16,10),
+      sd*0.88,1.08,5.02,0,0,0,0.3,0.16,0.12,0xffffff));
+    tailParts.push(trPart(trBoxGeo(0.34,0.42,0.08),
+      sd*1.02,1.35,-5.02,0,0,0,1,1,1,0xffffff));
+  });
+  trDetail(trMerge(headParts,headMat,false,false),bus.group);
+  trDetail(trMerge(tailParts,tailMat,false,false),bus.group);
+  bus.wheels.forEach(function(w){
+    /* 旧車輪は回転する円柱そのもの。新タイヤは同じ位置に置いて回転を同期 */
+    var holder=new THREE.Group();
+    holder.position.copy(w.position);
+    bus.group.add(holder);
+    trWheelMeshes(holder,0.48,0xd4d9de,M);
+    trHideOld(w);
+    holder.visible=TOWN_REBUILD.on;
+    holder.userData.visManaged=true;
+    TOWN_REBUILD.detailMeshes.push(holder);
+    TOWN_REBUILD.dyn.busWheels.push({holder:holder,wheel:w});
+  });
+  trHideVehicleOld(bus.group,[0x3a6ea8,0x4a5258]);
+  /* 接触影 */
+  var shGeo=new THREE.CircleGeometry(0.5,24);shGeo.rotateX(-Math.PI/2);
+  var sh=new THREE.Mesh(shGeo,new THREE.MeshBasicMaterial({color:0x14181c,
+    transparent:true,opacity:0.3,depthWrite:false}));
+  sh.scale.set(3.6,1,11);sh.position.y=0.035;sh.renderOrder=7;
+  trDetail(sh,bus.group);
+  TOWN_REBUILD.dyn.busPaints.push({bus:bus,paint:paint,head:headMat,tail:tailMat});
+}
+function trBuildTrain(train,M){
+  var accent=train.dir>0?0x2e8b6a:0x7b3fa0;
+  var paint=trPaintMat(0xe8edf0);
+  train.cars.forEach(function(cg,ci){
+    var paintParts=[],trimParts=[],darkParts=[],chromeParts=[],glassParts=[];
+    var bodyPts=[
+      [-8.85,0.62],[-8.98,3.3,-9.0,3.62],[-8.4,3.78,-8.95,3.78],
+      [8.4,3.78],[8.98,3.3,9.0,3.62],[8.85,0.62,8.98,0.72],
+      [-8.85,0.62]
+    ];
+    /* 電車は長さがX方向。押し出し幅が車体幅になるよう回転なしで使う */
+    paintParts.push(trPart(trProfileGeo(bodyPts,2.95,0.12),0,0,0,0,0,0,1,1,1,0xffffff));
+    var paintMesh=trMerge(paintParts,paint,true,true);
+    trDetail(paintMesh,cg);
+    [-1,1].forEach(function(sd){
+      glassParts.push(trPart(new THREE.PlaneGeometry(17.4,0.86),
+        0,2.74,sd*1.5,0,sd>0?0:Math.PI,0,1,1,1,0xffffff));
+      trimParts.push(trPart(trBoxGeo(17.9,0.58,0.06),
+        0,1.58,sd*1.5,0,0,0,1,1,1,accent));
+      chromeParts.push(trPart(trBoxGeo(17.9,0.07,0.06),
+        0,1.92,sd*1.51,0,0,0,1,1,1,0xd8dde2));
+      for(var px=-8;px<=8.01;px+=2.285)
+        trimParts.push(trPart(trBoxGeo(0.2,0.9,0.08),
+          px,2.74,sd*1.51,0,0,0,1,1,1,0xe8edf0));
+      /* ドア枠 */
+      [-6.2,-2.1,2.1,6.2].forEach(function(dx){
+        darkParts.push(trPart(trBoxGeo(0.07,1.95,0.07),
+          dx-0.62,1.72,sd*1.52,0,0,0,1,1,1,0x5c686f));
+        darkParts.push(trPart(trBoxGeo(0.07,1.95,0.07),
+          dx+0.62,1.72,sd*1.52,0,0,0,1,1,1,0x5c686f));
+        darkParts.push(trPart(trBoxGeo(1.3,0.08,0.07),
+          dx,2.72,sd*1.52,0,0,0,1,1,1,0x5c686f));
+        glassParts.push(trPart(new THREE.PlaneGeometry(1.14,1.05),
+          dx,2.12,sd*1.515,0,sd>0?0:Math.PI,0,1,1,1,0xffffff));
+      });
+    });
+    var glassMesh=trMerge(glassParts,M.vehicleGlass,false,false);
+    glassMesh.renderOrder=4;
+    trDetail(glassMesh,cg);
+    /* 屋上機器・パンタグラフ */
+    trimParts.push(trPart(trBoxGeo(17.5,0.22,2.55),
+      0,3.88,0,0,0,0,1,1,1,0x9aa4a8));
+    [-4.5,0,4.5].forEach(function(dx){
+      darkParts.push(trPart(trBoxGeo(2.6,0.34,1.7),
+        dx,4.12,0,0,0,0,1,1,1,0x7c868e));
+    });
+    if(ci===1){
+      darkParts.push(trPart(trBoxGeo(1.7,0.09,0.12),
+        0,4.95,0,0,0,0,1,1,1,0x3a4046));
+      [-0.55,0.55].forEach(function(dz){
+        darkParts.push(trPart(trBoxGeo(1.15,0.07,0.07),
+          -0.28,4.62,dz,0,0,0.62,1,1,1,0x3a4046));
+        darkParts.push(trPart(trBoxGeo(1.15,0.07,0.07),
+          0.28,4.62,dz,0,0,-0.62,1,1,1,0x3a4046));
+      });
+    }
+    /* 床下・台車 */
+    darkParts.push(trPart(trBoxGeo(15.5,0.5,2.2),
+      0,0.48,0,0,0,0,1,1,1,0x2c3136));
+    [-6.5,6.5].forEach(function(dx){
+      darkParts.push(trPart(trBoxGeo(3.3,0.62,2.15),
+        dx,0.46,0,0,0,0,1,1,1,0x22262a));
+      [-1.08,1.08].forEach(function(wx){
+        [-1.02,1.02].forEach(function(wz){
+          chromeParts.push(trPart(trCylGeo(0.42,0.42,0.14,20),
+            dx+wx,0.42,wz,Math.PI/2,0,0,1,1,1,0x565e64));
+        });
+      });
+    });
+    /* 貫通幌 */
+    [-8.95,8.95].forEach(function(dx){
+      darkParts.push(trPart(trBoxGeo(0.22,2.5,2.1),
+        dx,2.05,0,0,0,0,1,1,1,0x33383e));
+    });
+    /* 先頭・最後尾 */
+    var headMat=null,tailMat=null;
+    if(ci===2||ci===0){
+      var front=ci===2,sd2=front?1:-1;
+      trimParts.push(trPart(trSphereGeo(1,15,11),
+        sd2*8.86,2.05,0,0,0,0,0.34,1.62,1.42,accent));
+      var shield=new THREE.Mesh(new THREE.PlaneGeometry(2.15,0.95),M.vehicleGlass);
+      shield.position.set(sd2*9.16,2.78,0);
+      shield.rotation.y=sd2>0?Math.PI/2:-Math.PI/2;
+      shield.renderOrder=4;
+      trDetail(shield,cg);
+      var lampMat=trPhys({
+        color:front?0xfff3c4:0xc1272d,
+        emissive:front?0xffedb0:0xd9261c,emissiveIntensity:front?1.5:1.1,
+        roughness:0.14,clearcoat:1,envMapIntensity:1.4});
+      var lampParts=[];
+      [-0.82,0.82].forEach(function(dz){
+        lampParts.push(trPart(trSphereGeo(1,16,10),
+          sd2*9.14,1.32,dz,0,0,0,0.12,0.2,0.3,0xffffff));
+        var lg=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX.soft,
+          color:front?0xffe9b8:0xff4a3a,transparent:true,opacity:0.35,
+          depthWrite:false,blending:THREE.AdditiveBlending}));
+        lg.scale.set(1.5,1.5,1);lg.position.set(sd2*9.4,1.32,dz);
+        trDetail(lg,cg);
+        TOWN_REBUILD.dyn.trainGlows.push({sprite:lg,front:front});
+      });
+      trDetail(trMerge(lampParts,lampMat,false,false),cg);
+      if(front)headMat=lampMat;else tailMat=lampMat;
+    }
+    trDetail(trMerge(trimParts.concat(darkParts,chromeParts),
+      M.vehicleTrim,false,true),cg);
+    /* 接触影 */
+    var shGeo=new THREE.CircleGeometry(0.5,24);shGeo.rotateX(-Math.PI/2);
+    var sh=new THREE.Mesh(shGeo,new THREE.MeshBasicMaterial({color:0x14181c,
+      transparent:true,opacity:0.28,depthWrite:false}));
+    sh.scale.set(19,1,3.9);sh.position.y=0.16;sh.renderOrder=7;
+    trDetail(sh,cg);
+    trHideVehicleOld(cg,[0x2e7d5b,0x4a5258]);
+    TOWN_REBUILD.dyn.trainPaints.push({paint:paint,head:headMat,tail:tailMat});
+  });
+}
+function trBuildVehicles(M){
+  M.vehicleGlass=(typeof IS_SOFTWARE_GL!=="undefined"&&IS_SOFTWARE_GL)?
+    new THREE.MeshStandardMaterial({color:0x33505e,roughness:0.08,
+      metalness:0.3,envMapIntensity:1.4,transparent:true,opacity:0.66,
+      depthWrite:false,side:THREE.DoubleSide}):
+    trPhys({color:0x33505e,
+    roughness:0.04,metalness:0.08,envMapIntensity:1.95,clearcoat:1,
+    clearcoatRoughness:0.04,transparent:true,opacity:0.62,depthWrite:false,
+    side:THREE.DoubleSide});
+  TOWN_REBUILD.dyn.carPaints=[];TOWN_REBUILD.dyn.busPaints=[];
+  TOWN_REBUILD.dyn.trainPaints=[];TOWN_REBUILD.dyn.carGlows=[];
+  TOWN_REBUILD.dyn.busWheels=[];
+  TOWN_REBUILD.dyn.trainGlows=[];
+  cars.forEach(function(car){trBuildCar(car,M)});
+  if(typeof BUS!=="undefined"&&BUS.buses)
+    BUS.buses.forEach(function(bus){trBuildBus(bus,M)});
+  if(anim.trains)anim.trains.forEach(function(train){trBuildTrain(train,M)});
+  /* 車の反射の筋（濡れた路面） */
+  var streakGeo=new THREE.PlaneGeometry(1,1);streakGeo.rotateX(-Math.PI/2);
+  var streakMat=new THREE.MeshBasicMaterial({map:M.streakTex,
+    transparent:true,opacity:0,depthWrite:false,
+    blending:THREE.AdditiveBlending,polygonOffset:true,
+    polygonOffsetFactor:-8.5,polygonOffsetUnits:-8.5});
+  var nStreak=cars.length+((typeof BUS!=="undefined"&&BUS.buses)?BUS.buses.length:0)+4;
+  var streaks=new THREE.InstancedMesh(streakGeo,streakMat,nStreak);
+  streaks.frustumCulled=false;streaks.userData.visManaged=true;
+  streaks.renderOrder=8;streaks.receiveShadow=false;
+  TOWN_REBUILD.group.add(streaks);
+  TOWN_REBUILD.dyn.streaks=streaks;
+  TOWN_REBUILD.dyn.streakMat=streakMat;
+}
+/* ---- 人の作り替え（肉付き・服・髪・顔） ---- */
+function trPersonShell(person,look,role,M,seed){
+  if(!person||!person.group||person.group.userData.trShell)return;
+  person.group.userData.trShell=true;
+  look=look||{};
+  var rnd=trRnd(seed||777);
+  var skin=look.skin||0xf0c8a0,top=look.top||0x3a6ea8,
+    bottom=look.bottom||0x33404e,hair=look.hair||0x2c2118;
+  /* 性別・年齢・体格で体型を変える（全員同じ肉付きにしない） */
+  var name=look.name||"";
+  var gender=look.gender||
+    (/おばあちゃん|ゆい|めい|ひな|おばさん|女性|女子/.test(name)?"female":
+     look.longHair?"female":"male");
+  var grayHair=(hair===0xd8d8d8||hair===0xcccccc);
+  var ageGroup=role==="child"||(look.scale&&look.scale<=0.8)?"child":
+    role==="elder"||grayHair?"elder":
+    (role==="student"||role==="student2"||role==="delivery"||role==="player")?"young":"adult";
+  if(ageGroup==="elder"&&!look.hair)hair=0xd8d8d8;
+  var buildRoll=rnd();
+  var build=buildRoll<0.3?0.88:buildRoll<0.78?1.0:1.15; /* 細身／標準／がっしり */
+  if(ageGroup==="child")build*=0.9;
+  if(ageGroup==="elder")build*=1.03;
+  var female=gender==="female";
+  var shoulderW=(female?0.9:1.09)*(ageGroup==="child"?0.82:ageGroup==="elder"?0.93:1)*build;
+  var hipW=(female?1.1:0.94)*(ageGroup==="child"?0.84:1)*build;
+  var chestW=(female?0.94:1.05)*build;
+  var belly=(ageGroup==="adult"&&build>1.05)?1:ageGroup==="elder"?0.7:0;
+  var headR=(ageGroup==="child"?1.2:female?0.96:1.02)*(ageGroup==="elder"?0.98:1);
+  var armR=(female?0.9:1.05)*build*(ageGroup==="child"?0.82:1);
+  var legR=(female?0.95:1.04)*build*(ageGroup==="child"?0.85:1);
+  var lean=ageGroup==="elder"?0.17:ageGroup==="adult"?0.025:0.005; /* 猫背 */
+  var skirt=female&&ageGroup!=="child"&&ageGroup!=="elder"&&
+    !!look.longHair&&rnd()<0.5&&role!=="police";
+  var shorts=ageGroup==="child"&&rnd()<0.65;
+  var shortSleeve=(ageGroup==="child"||(female&&ageGroup==="young"&&rnd()<0.4))&&role!=="police";
+  /* 身長の差（子どもは既存のscale、高齢者は少し低く） */
+  if(role!=="player"&&ageGroup!=="child"){
+    var heightF=ageGroup==="elder"?0.94+rnd()*0.03:
+      female?0.95+rnd()*0.05:0.98+rnd()*0.07;
+    if(look.scale)heightF*=1; /* 既存scaleは尊重し、追加分だけ掛ける */
+    person.group.scale.multiplyScalar(heightF);
+  }
+  person.lifeSeed=rnd()*20;
+  person.baseLean=lean*0.55;
+  person.strideRate=ageGroup==="child"?1.35:ageGroup==="elder"?0.72:0.92+rnd()*0.16;
+  person.strideAmp=ageGroup==="elder"?0.55:ageGroup==="child"?0.85:0.9+rnd()*0.2;
+  person.armSwingF=(female?0.85:1.0)*(ageGroup==="elder"?0.6:0.85+rnd()*0.3);
+  person.breathRate=ageGroup==="child"?1.5:ageGroup==="elder"?0.8:1.0+rnd()*0.25;
+  person.gazeRate=ageGroup==="child"?1.6:ageGroup==="elder"?0.55:0.8+rnd()*0.5;
+  function leanZ(y){return lean*Math.max(0,y-1.0)}
+  var bodyParts=[],chestParts=[],headParts=[],swayParts=[];
+  var cur=bodyParts,curY=0,curZ=0;
+  function use(parts,yOff,zOff){cur=parts;curY=yOff||0;curZ=zOff||0}
+  function sph(x,y,z,sx,sy,sz,color){
+    cur.push(trPart(trSphereGeo(1,11,8),x,y-curY,z+leanZ(y)-curZ,0,0,0,sx,sy,sz,color));
+  }
+  function cap(x,y,z,r,len,color,rx,rz,sx,sz){
+    cur.push(trPart(trCapsuleGeo(r,len,3,9),x,y-curY,z+leanZ(y)-curZ,rx||0,0,rz||0,
+      sx||1,1,sz||1,color));
+  }
+  function bx(x,y,z,w,h,d,color,rx,ry,rz){
+    cur.push(trPart(trBoxGeo(w,h,d),x,y-curY,z+leanZ(y)-curZ,rx||0,ry||0,rz||0,1,1,1,color));
+  }
+  /* 骨盤・腹・ベルト（腰回りは性別・体格で変える） */
+  use(bodyParts);
+  sph(0,0.98,0,0.27*hipW,0.24,0.20*hipW,bottom);
+  cap(0,1.2,0.01,0.25*hipW,0.26,top,0,0,1,0.78);
+  if(belly)sph(0,1.13,0.1,0.24*build,0.22,0.17,top); /* お腹 */
+  if(look.stripe)bx(0,1.14,0.185*hipW,0.5*hipW,0.11,0.06,look.stripe,0.1,0,0);
+  cur.push(trPart(new THREE.TorusGeometry(0.245*hipW,0.04,8,20),
+    0,1.045,0,Math.PI/2,0,0,1,0.78,1,0x4a3a2c));
+  bx(0,1.045,0.19*hipW,0.11,0.075,0.035,0xd9c27a,0,0,0);
+  if(look.backpack){
+    sph(0,1.3,-0.3,0.235,0.32,0.15,look.backpack);
+    sph(0,1.6,-0.3,0.2,0.09,0.12,look.backpack);
+    sph(0,1.16,-0.43,0.15,0.17,0.05,
+      new THREE.Color(look.backpack).multiplyScalar(0.82).getHex());
+    bx(0,1.16,-0.45,0.34,0.3,0.07,0x2c343a,0,0,0);
+    [-0.17,0.17].forEach(function(sx){
+      bx(sx,1.42,0.2,0.09,0.42,0.045,
+        new THREE.Color(look.backpack).multiplyScalar(0.8).getHex(),0.12,0,0);
+    });
+  }
+  /* 胸・肩（呼吸でわずかに膨らむ別パーツ） */
+  use(chestParts,1.18,leanZ(1.18)*0.5);
+  cap(0,1.3,0.01,0.26*chestW,0.28,top,0,0,1,0.76);
+  sph(0,1.45,0.015,0.285*chestW,0.255,0.21*chestW,top);
+  sph(-0.27*shoulderW,1.56,0,0.14*armR+0.02,0.14,0.14,top);
+  sph(0.27*shoulderW,1.56,0,0.14*armR+0.02,0.14,0.14,top);
+  if(ageGroup==="elder"){
+    /* ベスト／カーディガンの前身頃 */
+    bx(-0.13*chestW,1.36,0.19*chestW,0.2*chestW,0.44,0.05,
+      new THREE.Color(top).multiplyScalar(0.72).getHex(),0.06,0.1,0);
+    bx(0.13*chestW,1.36,0.19*chestW,0.2*chestW,0.44,0.05,
+      new THREE.Color(top).multiplyScalar(0.72).getHex(),0.06,-0.1,0);
+  }else if(female&&ageGroup!=="child"&&rnd()<0.45){
+    /* カーディガンの前開きと中の服 */
+    bx(0,1.4,0.2*chestW,0.16*chestW,0.4,0.045,0xf4efe4,0.05,0,0);
+  }
+  cur.push(trPart(new THREE.TorusGeometry(0.14,0.042,9,18),
+    0,1.635-curY,0.01+leanZ(1.635)-curZ,Math.PI/2-0.25,0,0,1,1,1,
+    new THREE.Color(top).multiplyScalar(0.78).getHex()));
+  for(var bi=0;bi<3;bi++)
+    sph(0,1.47-bi*0.17,0.21*chestW-bi*0.012,0.024,0.024,0.018,0xf2ead8);
+  if(look.badge)bx(-0.17,1.46,0.21,0.11,0.14,0.035,0xf2d13c,0,0,0);
+  /* スカート（歩行・風で揺れる別パーツ） */
+  if(skirt){
+    use(swayParts,1.02,0);
+    cur.push(trPart(new THREE.CylinderGeometry(0.26*hipW,0.44*hipW,0.54,18,1,true),
+      0,0.8-curY,0,0,0,0,1,1,0.82,
+      new THREE.Color(bottom).lerp(new THREE.Color(0xffffff),0.12).getHex()));
+    cur.push(trPart(new THREE.TorusGeometry(0.43*hipW,0.025,7,20),
+      0,0.54-curY,0,Math.PI/2,0,0,1,0.82,1,
+      new THREE.Color(bottom).multiplyScalar(0.85).getHex()));
+  }
+  /* 首・頭・顔（視線で動く別パーツ。原点は首） */
+  use(headParts,1.68,leanZ(1.68));
+  cap(0,1.68,0,0.082*(female?0.9:1),0.1,skin,0,0,1,1);
+  sph(0,1.875,0.01,0.21*headR,0.24*headR,0.22*headR,skin);
+  sph(0,1.8,0.07,0.16*headR,0.145*headR,0.155*headR,skin); /* 顎・頬 */
+  if(ageGroup==="child")sph(0,1.78,0.1,0.15*headR,0.11*headR,0.12*headR,skin);
+  sph(0,1.855,0.23*headR,0.036,0.048,0.042,skin); /* 鼻 */
+  sph(-0.21*headR,1.875,0,0.042,0.062,0.038,skin);
+  sph(0.21*headR,1.875,0,0.042,0.062,0.038,skin);
+  [-0.076,0.076].forEach(function(dx){
+    sph(dx*headR,1.905,0.213*headR,0.026,0.033,0.018,0x201a16);
+    bx(dx*headR,1.965,0.217*headR,0.08,0.016,0.018,
+      ageGroup==="elder"?0xbdbdbd:hair,0,0,dx>0?-0.14:0.14);
+    if(female||ageGroup==="child")
+      sph(dx*1.85*headR,1.815,0.18*headR,0.042,0.026,0.018,0xf2b8a0);
+  });
+  bx(0,1.755,0.22*headR,0.07,0.015,0.018,0xb46a5e,0,0,0);
+  /* 髪：年齢・性別で形を変える */
+  var hairStyle=look.longHair?(rnd()<0.3?"bun":rnd()<0.55?"ponytail":"long"):
+    ageGroup==="elder"?(female?"bun":"thin"):
+    ageGroup==="child"?(female?"pigtails":"short"):
+    female?(rnd()<0.5?"bob":"long"):rnd()<0.3?"buzz":"short";
+  if(hairStyle==="thin"){
+    /* 薄毛：側頭部と後頭部だけ */
+    sph(0,1.93,-0.07,0.215*headR,0.19*headR,0.22*headR,hair);
+    [-0.19,0.19].forEach(function(dx){
+      cap(dx*headR,1.85,-0.03,0.07,0.14,hair,0,dx>0?-0.12:0.12,1,1);
+    });
+  }else{
+    sph(0,1.955,-0.035,0.23*headR,0.22*headR,0.235*headR,hair);
+    sph(0,2.03,-0.02,0.195*headR,0.135*headR,0.205*headR,hair);
+    bx(0,2.0,0.165*headR,0.33*headR,0.12,0.11,hair,0.35,0,0); /* 前髪 */
+    if(hairStyle!=="buzz"){
+      [-0.19,0.19].forEach(function(dx){
+        cap(dx*headR,1.87,-0.03,0.072,0.15,hair,0,dx>0?-0.12:0.12,1,1);
+      });
+    }
+  }
+  if(hairStyle==="long"||hairStyle==="bob"){
+    var hairLen=hairStyle==="bob"?0.24:0.44;
+    cap(0,1.72-hairLen*0.4,-0.19,0.185*headR,hairLen,hair,0.08,0,1.05,0.55);
+    [-0.205,0.205].forEach(function(dx){
+      cap(dx*headR,1.66,0.02,0.065,hairLen*0.8,hair,0,dx>0?-0.06:0.06,1,1);
+    });
+  }else if(hairStyle==="bun"){
+    sph(0,2.13,-0.13,0.105,0.105,0.105,hair);
+    cap(0,1.78,-0.19,0.16*headR,0.2,hair,0.08,0,1.05,0.55);
+  }else if(hairStyle==="ponytail"){
+    cap(0,1.78,-0.26,0.085,0.42,hair,0.35,0,1,1);
+    sph(0,2.08,-0.16,0.07,0.07,0.07,0xc15a7a);
+  }else if(hairStyle==="pigtails"){
+    [-0.24,0.24].forEach(function(dx){
+      cap(dx*headR,1.8,-0.02,0.07,0.3,hair,0,dx>0?-0.35:0.35,1,1);
+      sph(dx*0.92*headR,1.97,0.02,0.045,0.045,0.045,0xe85a7a);
+    });
+  }else if(hairStyle==="short"&&rnd()<0.4){
+    sph(0,2.1,-0.08,0.12,0.085,0.12,hair); /* 寝ぐせ／毛束 */
+  }
+  if(look.hat==="cap"||look.hat==="police"){
+    var hatCol=look.hat==="police"?0x1d3557:(look.hatColor||0x274b73);
+    sph(0,2.045,0,0.24*headR,0.125,0.245*headR,hatCol);
+    bx(0,1.995,0.31,0.35,0.045,0.3,hatCol,0.08,0,0);
+    if(look.hat==="police")bx(0,2.06,0.245,0.12,0.12,0.03,0xf2d13c,0,0,0);
+  }else if(look.hat==="straw"){
+    cur.push(trPart(trCylGeo(0.46,0.5,0.045,20),
+      0,2.03-curY,leanZ(2.03)-curZ,0,0,0,1,1,1,0xdcc27a));
+    sph(0,2.09,0,0.21,0.13,0.21,0xdcc27a);
+    cur.push(trPart(new THREE.TorusGeometry(0.215,0.03,8,20),
+      0,2.045-curY,leanZ(2.045)-curZ,Math.PI/2,0,0,1,1,1,0x8a6a3a));
+  }
+  var shellMeshes=[];
+  var body=trMerge(bodyParts,M.fabric,true,true);
+  trDetail(body,person.group);shellMeshes.push(body);
+  var chest=trMerge(chestParts,M.fabric,true,true);
+  chest.position.set(0,1.18,leanZ(1.18)*0.5);
+  trDetail(chest,person.group);shellMeshes.push(chest);
+  person.shellChest=chest;
+  var headMesh=trMerge(headParts,M.fabric,true,true);
+  headMesh.position.set(0,1.68,leanZ(1.68));
+  trDetail(headMesh,person.group);shellMeshes.push(headMesh);
+  person.shellHead=headMesh;
+  person.headBaseX=lean*0.75;
+  if(swayParts.length){
+    var sway=trMerge(swayParts,M.fabric,false,true);
+    sway.position.set(0,1.02,0);
+    trDetail(sway,person.group);shellMeshes.push(sway);
+    person.shellSway=sway;
+  }
+  /* 腕（袖・前腕・手。太さと袖丈は体型・年齢で変える） */
+  function armShell(pivot,elbow,sd){
+    var upper=[];
+    upper.push(trPart(trCapsuleGeo(0.11*armR,0.24,5,12),
+      0,-0.19,0,0,0,sd*0.05,1,1,1,top));
+    upper.push(trPart(trSphereGeo(1,11,8),
+      0,-0.02,0,0,0,0,0.125*armR,0.125,0.125,top));
+    var upperMesh=trMerge(upper,M.fabric,false,true);
+    trDetail(upperMesh,pivot);shellMeshes.push(upperMesh);
+    var fore=[];
+    fore.push(trPart(trCapsuleGeo(0.082*armR,0.2,5,12),
+      0,-0.15,0.01,0,0,0,1,1,1,shortSleeve?skin:top));
+    fore.push(trPart(trSphereGeo(1,11,8),
+      0,-0.34,0.02,0,0,0,0.078*(female?0.9:1),0.1,0.086,skin));
+    fore.push(trPart(trSphereGeo(1,10,8),
+      -sd*0.065,-0.3,0.06,0,0,0,0.032,0.055,0.038,skin));
+    if(elbow){
+      var fm=trMerge(fore,M.fabric,false,true);
+      fm.position.y=0.02;
+      trDetail(fm,elbow);shellMeshes.push(fm);
+    }else{
+      var fm2=trMerge(fore,M.fabric,false,true);
+      fm2.position.y=-0.31;
+      trDetail(fm2,pivot);shellMeshes.push(fm2);
+    }
+  }
+  armShell(person.armL,person.elbowL,-1);
+  armShell(person.armR,person.elbowR,1);
+  /* 脚（太もも・ふくらはぎ・靴。子どもは短パン、高齢者は細め） */
+  function legShell(pivot){
+    var lp=[];
+    lp.push(trPart(trCapsuleGeo(0.14*legR,0.3,5,13),
+      0,-0.24,0,0,0,0,1,1,0.92,bottom));
+    lp.push(trPart(trCapsuleGeo(0.1*legR,0.28,5,12),
+      0,-0.62,-0.01,0,0,0,1,1,0.92,(skirt||shorts)?skin:bottom));
+    if(shorts)lp.push(trPart(trCylGeo(0.145*legR,0.155*legR,0.16,12),
+      0,-0.42,0,0,0,0,1,1,0.92,bottom));
+    var shoeCol=look.shoes||0xf0f0ea;
+    var shoeW=female?0.16:0.18,shoeL=ageGroup==="child"?0.3:0.36;
+    lp.push(trPart(trBoxGeo(shoeW,0.11,shoeL),
+      0,-0.835,0.075,0,0,0,1,1,1,shoeCol));
+    lp.push(trPart(trSphereGeo(1,11,8),
+      0,-0.835,0.24,0,0,0,shoeW*0.5,0.06,0.09,shoeCol));
+    lp.push(trPart(trBoxGeo(shoeW+0.01,0.045,shoeL+0.04),
+      0,-0.895,0.08,0,0,0,1,1,1,0xf8f8f4));
+    lp.push(trPart(trBoxGeo(shoeW+0.005,0.05,0.2),
+      0,-0.795,0.02,0,0,0,1,1,1,
+      new THREE.Color(shoeCol).multiplyScalar(0.82).getHex()));
+    var legMesh=trMerge(lp,M.fabric,false,true);
+    trDetail(legMesh,pivot);shellMeshes.push(legMesh);
+  }
+  legShell(person.legL);
+  legShell(person.legR);
+  if(!TOWN_REBUILD.dyn.personShells)TOWN_REBUILD.dyn.personShells=[];
+  TOWN_REBUILD.dyn.personShells.push({meshes:shellMeshes,
+    group:person.group,player:role==="player"});
+  /* 旧形状を隠す（傘・ラベル・武器は残す） */
+  person.group.traverse(function(o){
+    if(!o.isMesh||o.userData.trNew)return;
+    var p=o,keep=false;
+    while(p){
+      if(p===person.umbrella){keep=true;break}
+      p=p.parent;
+    }
+    if(!keep)trHideOld(o);
+  });
+}
+function trBuildPeople(M){
+  var seed=9000;
+  npcs.forEach(function(n){
+    if(n.role==="cat"||!n.person)return;
+    var look=Object.assign({},n.look||{},{name:n.name});
+    trPersonShell(n.person,look,n.role,M,seed+=37);
+  });
+  if(player&&player.person){
+    var savedGender=null;
+    try{var sv=loadSaveData();if(sv)savedGender=sv.gender}catch(e){}
+    trPersonShell(player.person,
+      {top:0x1f6fb2,bottom:0x2c3644,backpack:0xd96a2e,shoes:0xffffff,
+       gender:savedGender||S.gender||"male",longHair:savedGender==="female"},
+      "player",M,4242);
+  }
+  /* 乗客（座った姿） */
+  PASSENGER_FIGURES.forEach(function(fig,fi){
+    if(fig.group.userData.trShell)return;
+    fig.group.userData.trShell=true;
+    var rnd=trRnd(6000+fi*29);
+    var skin=[0xf0c8a0,0xe0aa7c,0xf2cfa8][fi%3];
+    var hair=[0x2c2118,0x3a2a1c,0x555049,0xd8d8d8][fi%4];
+    var parts=[];
+    function sph(x,y,z,sx,sy,sz,color){
+      parts.push(trPart(trSphereGeo(1,12,9),x,y,z,0,0,0,sx,sy,sz,color));
+    }
+    function cap(x,y,z,r,len,color,rx,rz,sx,sz){
+      parts.push(trPart(trCapsuleGeo(r,len,3,9),x,y,z,rx||0,0,rz||0,
+        sx||1,1,sz||1,color));
+    }
+    cap(0,0.34,0,0.26,0.3,fig.top,0,0,1,0.76);
+    sph(0,0.52,0.01,0.28,0.24,0.21,fig.top);
+    sph(-0.26,0.62,0,0.13,0.13,0.13,fig.top);
+    sph(0.26,0.62,0,0.13,0.13,0.13,fig.top);
+    cap(0,0.74,0,0.08,0.08,skin,0,0,1,1);
+    sph(0,0.92,0.01,0.205,0.235,0.215,skin);
+    sph(0,0.845,0.07,0.155,0.14,0.15,skin);
+    sph(0,0.9,0.225,0.035,0.045,0.04,skin);
+    [-0.075,0.075].forEach(function(dx){
+      sph(dx,0.945,0.208,0.025,0.032,0.018,0x201a16);
+    });
+    sph(0,0.995,-0.035,0.225,0.215,0.23,hair);
+    sph(0,1.07,-0.02,0.19,0.13,0.2,hair);
+    if(fig.longHair)cap(0,0.62,-0.19,0.18,0.36,hair,0.08,0,1.05,0.55);
+    [-1,1].forEach(function(sd){
+      cap(sd*0.32,0.42,0.08,0.1,0.3,fig.top,-0.55,sd*0.14,1,1);
+      sph(sd*0.3,0.18,0.3,0.075,0.09,0.08,skin);
+      /* 太もも（座り） */
+      cap(sd*0.15,0.02,0.22,0.13,0.3,0x3a4048,Math.PI/2-0.12,0,1,1);
+    });
+    var mesh=trMerge(parts,M.fabric,false,false);
+    /* 乗客も体格・背丈に差を付ける（女性は肩を狭く、高齢者は少し小さく） */
+    var pw=fig.longHair?0.9+rnd()*0.12:0.98+rnd()*0.18;
+    var ph=(hair===0xd8d8d8?0.93:0.97)+rnd()*0.06;
+    mesh.scale.set(pw,ph,1);
+    trDetail(mesh,fig.group);
+    if(!TOWN_REBUILD.dyn.passengerShells)TOWN_REBUILD.dyn.passengerShells=[];
+    TOWN_REBUILD.dyn.passengerShells.push({mesh:mesh,group:fig.group});
+    fig.group.traverse(function(o){
+      if(o.isMesh&&!o.userData.trNew)trHideOld(o);
+    });
+  });
+  /* 猫（毛のボリューム） */
+  CAT_FIGURES.forEach(function(cat,ci){
+    if(cat.group.userData.trShell)return;
+    cat.group.userData.trShell=true;
+    var parts=[];
+    var fur=cat.color||0xe8a34c;
+    parts.push(trPart(trCapsuleGeo(0.21,0.4,6,14),
+      0,0.36,0,Math.PI/2,0,0,1,1,1,fur));
+    parts.push(trPart(trSphereGeo(1,12,9),
+      0,0.52,0.34,0,0,0,0.19,0.18,0.19,fur));
+    [-0.11,0.11].forEach(function(dx){
+      parts.push(trPart(new THREE.ConeGeometry(0.075,0.16,8),
+        dx,0.7,0.32,0,0,dx>0?-0.18:0.18,1,1,1,fur));
+      parts.push(trPart(trSphereGeo(1,10,8),
+        dx*0.55,0.54,0.51,0,0,0,0.028,0.036,0.02,0x201a16));
+    });
+    parts.push(trPart(trSphereGeo(1,12,9),
+      0,0.46,0.5,0,0,0,0.07,0.055,0.06,0xf6ead2));
+    [-0.13,0.13].forEach(function(dx){
+      [0.22,-0.24].forEach(function(dz){
+        parts.push(trPart(trCapsuleGeo(0.055,0.2,4,10),
+          dx,0.17,dz,0,0,0,1,1,1,fur));
+      });
+    });
+    parts.push(trPart(trCapsuleGeo(0.05,0.42,5,10),
+      0.16,0.48,-0.42,-0.7,0,-0.4,1,1,1,fur));
+    var mesh=trMerge(parts,M.fabric,true,true);
+    trDetail(mesh,cat.group);
+    cat.group.traverse(function(o){
+      if(o.isMesh&&!o.userData.trNew)trHideOld(o);
+    });
+  });
+}
+/* ---- 粒子（雨の跳ね・水しぶき） ---- */
+function trMakeParticles(count,size,color,opacity){
+  var geo=new THREE.BufferGeometry();
+  var pos=new Float32Array(count*3);
+  for(var i=0;i<count;i++){pos[i*3+1]=-50}
+  geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  var mat=new THREE.PointsMaterial({map:TEX.soft,color:color,size:size,
+    transparent:true,opacity:opacity,depthWrite:false,sizeAttenuation:true});
+  var pts=new THREE.Points(geo,mat);
+  pts.frustumCulled=false;pts.userData.visManaged=true;pts.renderOrder=10;
+  TOWN_REBUILD.group.add(pts);
+  return {points:pts,pos:pos,vel:new Float32Array(count*3),
+    life:new Float32Array(count),count:count,head:0};
+}
+function trSpawnParticle(P,x,y,z,vx,vy,vz,life){
+  var i=P.head;P.head=(P.head+1)%P.count;
+  P.pos[i*3]=x;P.pos[i*3+1]=y;P.pos[i*3+2]=z;
+  P.vel[i*3]=vx;P.vel[i*3+1]=vy;P.vel[i*3+2]=vz;
+  P.life[i]=life;
+}
+function trUpdateParticles(P,dt,gravity){
+  var any=false;
+  for(var i=0;i<P.count;i++){
+    if(P.life[i]<=0)continue;
+    any=true;
+    P.life[i]-=dt;
+    if(P.life[i]<=0){P.pos[i*3+1]=-50;continue}
+    P.vel[i*3+1]-=gravity*dt;
+    P.pos[i*3]+=P.vel[i*3]*dt;
+    P.pos[i*3+1]+=P.vel[i*3+1]*dt;
+    P.pos[i*3+2]+=P.vel[i*3+2]*dt;
+    if(P.pos[i*3+1]<0.05)P.pos[i*3+1]=0.05;
+  }
+  P.points.geometry.attributes.position.needsUpdate=true;
+  return any;
+}
+/* ---- 構築・切替・更新 ---- */
+function buildTownRebuildSteps(){
+  var _t0=performance.now();
+  var M=null;
+  return [
+  ["街の素材",function(){
+    TOWN_REBUILD.group=new THREE.Group();
+    TOWN_REBUILD.group.userData.townRebuild=true;
+    TOWN_REBUILD.detailMeshes=[];TOWN_REBUILD.oldHidden=[];
+    TOWN_REBUILD.dyn={glowPts:[]};
+    TOWN_REBUILD.on=gfxTrialPref();
+    worldGroup.add(TOWN_REBUILD.group);
+    M=trMakeMaterials();
+  }],
+  ["建物",function(){trBuildBuildings(M);
+    if(gfxTrialPref())OLD_TOWN_ROOFS.forEach(function(m){m.visible=false})}],
+  ["地面と道路",function(){trBuildGround(M);
+    /* 新しい地面と重なる旧地面（住宅敷地のコンクリ・旧歩道・旧車道・
+       旧駅前広場・旧草地）は描かない。重ねたままだと深度競合で
+       近づいた瞬間に素材が急に切り替わって見える。OFFでは従来表示へ戻る */
+    worldGroup.traverse(function(o){
+      if(o.isMesh&&o.userData&&o.userData.trReplaceGround)trHideOld(o);
+    });}],
+  ["木々",function(){trBuildVegetation(M)}],
+  ["空と山並み",function(){trBuildSky(M)}],
+  ["車両",function(){trBuildVehicles(M)}],
+  ["町の人々",function(){trBuildPeople(M)}],
+  ["街の仕上げ",function(){
+  /* 灯りのグロー（ブルーム代替） */
+  var glowPts=TOWN_REBUILD.dyn.glowPts||[];
+  if(glowPts.length){
+    var gpos=new Float32Array(glowPts.length*3);
+    glowPts.forEach(function(p,i){
+      gpos[i*3]=p[0];gpos[i*3+1]=p[1];gpos[i*3+2]=p[2];
+    });
+    var ggeo=new THREE.BufferGeometry();
+    ggeo.setAttribute("position",new THREE.BufferAttribute(gpos,3));
+    M.lampGlow=new THREE.PointsMaterial({map:TEX.soft,color:0xffd98a,
+      size:2.6,transparent:true,opacity:0,depthWrite:false,
+      blending:THREE.AdditiveBlending,sizeAttenuation:true});
+    var glowPoints=new THREE.Points(ggeo,M.lampGlow);
+    glowPoints.frustumCulled=false;glowPoints.userData.visManaged=true;
+    glowPoints.renderOrder=10;
+    TOWN_REBUILD.group.add(glowPoints);
+  }
+  TOWN_REBUILD.dyn.splash=trMakeParticles(650,0.15,0xd6ecff,0.85);
+  TOWN_REBUILD.dyn.spray=trMakeParticles(850,0.42,0xcfe2ee,0.32);
+  /* 高速走行の風の筋（モーションブラー代替） */
+  var streakGeo=new THREE.PlaneGeometry(0.05,2.6);
+  var speedMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,
+    opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
+  var speedStreaks=new THREE.InstancedMesh(streakGeo,speedMat,26);
+  speedStreaks.frustumCulled=false;speedStreaks.userData.visManaged=true;
+  speedStreaks.renderOrder=10;
+  TOWN_REBUILD.group.add(speedStreaks);
+  TOWN_REBUILD.dyn.speedStreaks=speedStreaks;
+  TOWN_REBUILD.dyn.speedMat=speedMat;
+  TOWN_REBUILD.built=true;
+  /* 統計 */
+  var stats={meshes:0,instances:0,triangles:0,detailMeshes:0,oldHidden:0};
+  function countObj(o){
+    if(o.isInstancedMesh){
+      stats.meshes++;stats.instances+=o.count;
+      var gi=o.geometry.index?o.geometry.index.count:
+        o.geometry.attributes.position.count;
+      stats.triangles+=Math.round(gi/3)*o.count;
+    }else if(o.isMesh){
+      stats.meshes++;
+      var gj=o.geometry.index?o.geometry.index.count:
+        o.geometry.attributes.position.count;
+      stats.triangles+=Math.round(gj/3);
+    }else if(o.isPoints||o.isSprite){
+      stats.meshes++;
+    }
+  }
+  TOWN_REBUILD.group.traverse(countObj);
+  TOWN_REBUILD.detailMeshes.forEach(function(m){
+    stats.detailMeshes++;countObj(m);
+  });
+  stats.oldHidden=TOWN_REBUILD.oldHidden.length;
+  stats.buildMs=Math.round(performance.now()-_t0);
+  TOWN_REBUILD.stats=stats;
+  TOWN_REBUILD.buildMs=stats.buildMs;
+  applyTownRebuild(gfxTrialPref());
+  /* 街全体作り替えが入ったら旧GFX2の重ね描きを止める
+     （従来は両方描かれていて負荷が二重になっていた） */
+  if(typeof applyGfx2==="function")applyGfx2(gfxTrialPref());
+  }]
+  ];
+}
+function buildTownRebuild(){
+  buildTownRebuildSteps().forEach(function(step){step[1]()});
+}
+function applyTownRebuild(on){
+  TOWN_REBUILD.on=!!on;
+  if(!TOWN_REBUILD.built)return;
+  if(TOWN_REBUILD.group)TOWN_REBUILD.group.visible=!!on;
+  TOWN_REBUILD.detailMeshes.forEach(function(m){m.visible=!!on});
+  TOWN_REBUILD.oldHidden.forEach(function(e){
+    e.mesh.visible=on?false:e.orig;
+  });
+  /* 旧屋根は新しい屋根と二重に描かない（OFFでは従来の屋根へ戻る） */
+  OLD_TOWN_ROOFS.forEach(function(m){m.visible=!on});
+  /* 旧い木・草は作り替え側と入れ替える */
+  if(anim.leafMesh)anim.leafMesh.visible=!on;
+  if(anim.trunkMesh)anim.trunkMesh.visible=!on;
+  if(anim.grass)anim.grass.visible=!on;
+  /* 画像ベース照明の切替 */
+  if(TOWN_REBUILD.envs&&Object.keys(TOWN_REBUILD.envs).length){
+    if(on){
+      var key=TOWN_REBUILD.envKey||"noon";
+      if(TOWN_REBUILD.envs[key])scene.environment=TOWN_REBUILD.envs[key];
+    }else if(TOWN_REBUILD.envOff!==undefined){
+      scene.environment=TOWN_REBUILD.envOff;
+    }
+  }
+  if(on)updateTownRebuild(0,true);
+}
+var _trDummy=new THREE.Object3D();
+var _trColor=new THREE.Color(),_trColor2=new THREE.Color();
+function updateTownRebuild(dt,force){
+  if(!TOWN_REBUILD.built||!TOWN_REBUILD.on)return;
+  var M=TOWN_REBUILD.mats,dyn=TOWN_REBUILD.dyn;
+  var hour=hourNow(),dark=darkness();
+  var label="晴れ";
+  try{label=weatherFor(0).cond.label}catch(e){}
+  var raining=label==="雨",snowing=label==="雪";
+  if(TOWN_REBUILD.windTime)
+    TOWN_REBUILD.windTime.value=performance.now()*0.001;
+  if(TOWN_REBUILD.windAmp)
+    TOWN_REBUILD.windAmp.value=raining?1.9:snowing?0.55:1;
+  /* 濡れ具合：雨で濡れ、朝は雨上がりの朝露でしっとり映る */
+  var dew=0;
+  if(hour>=5.6&&hour<=10.2)dew=0.52*Math.sin((hour-5.6)/4.6*Math.PI);
+  var wetTarget=raining?1:Math.max(dew,(anim.puddleLevel||0)*0.9);
+  if(snowing)wetTarget=Math.min(wetTarget,0.18);
+  var wet=TOWN_REBUILD.wet;
+  wet+=(wetTarget-wet)*Math.min(1,(dt||0)*0.55+(force?1:0));
+  TOWN_REBUILD.wet=wet;
+  if(M.asphalt){
+    M.asphalt.roughness=0.93-wet*0.60;
+    M.asphalt.envMapIntensity=0.72+wet*1.15;
+    M.asphalt.color.copy(_trColor.set(0xffffff))
+      .lerp(_trColor2.set(0xc2d2de),wet*0.5);
+  }
+  if(M.sidewalk){
+    M.sidewalk.roughness=1-wet*0.42;
+    M.sidewalk.envMapIntensity=0.42+wet*0.6;
+  }
+  /* 晴れた日でも水たまりの跡がうっすら光る（テカリ）。雨・朝露で強くなる */
+  if(M.puddle)M.puddle.opacity=0.10+wet*0.55;
+  if(M.water&&M.water.normalMap){
+    M.water.normalMap.offset.y-=dt*0.035;
+    M.water.normalMap.offset.x=Math.sin(performance.now()*0.00011)*0.04;
+  }
+  /* 空・太陽・環境照明 */
+  var warm=clamp(1-Math.abs(sunElevation())/0.38,0,1)*(1-dark*0.55);
+  var az=lerp(-1.15,1.15,clamp((hour-6)/12,0,1));
+  var sunDir=_trColor; /* 色用を流用しないため別に計算 */
+  var sdx=Math.sin(az)*0.85,sdy=Math.max(sunElevation(),0.05)*1.15,sdz=0.42;
+  var slen=Math.hypot(sdx,sdy,sdz);sdx/=slen;sdy/=slen;sdz/=slen;
+  if(M.skyMat){
+    var top=_trColor.set(0x4f9fe0),hor=_trColor2.set(0xd8eef8);
+    if(dark>0.05){
+      top.lerp(new THREE.Color(0x14223c),dark);
+      hor.lerp(new THREE.Color(0x2c3e55),dark);
+    }
+    if(warm>0.03){
+      hor.lerp(new THREE.Color(0xffc98f),warm*0.72);
+      top.lerp(new THREE.Color(0x6fa8d8),warm*0.4);
+    }
+    if(raining||label==="曇り"){
+      top.lerp(new THREE.Color(0x8aa4b4),0.45);
+      hor.lerp(new THREE.Color(0xc4d2da),0.45);
+    }
+    M.skyMat.uniforms.topColor.value.copy(top);
+    M.skyMat.uniforms.horizonColor.value.copy(hor);
+    M.skyMat.uniforms.sunDir.value.set(sdx,sdy,sdz);
+    M.skyMat.uniforms.sunColor.value.set(0xffe9c4)
+      .lerp(new THREE.Color(0xff9a55),warm*0.8);
+    M.skyMat.uniforms.sunI.value=(1-dark)*(raining?0.25:1);
+    if(dyn.skyDome)dyn.skyDome.position.copy(camera.position);
+  }
+  var envKey=dark>0.62?"night":hour<9.6?"morning":hour>16.4?"evening":"noon";
+  if(envKey!==TOWN_REBUILD.envKey){
+    TOWN_REBUILD.envKey=envKey;
+    if(TOWN_REBUILD.envs&&TOWN_REBUILD.envs[envKey])
+      scene.environment=TOWN_REBUILD.envs[envKey];
+  }
+  if(dyn.sunGlow&&player){
+    var fp=S.driving?S.driving.group.position:player.group.position;
+    dyn.sunGlow.position.set(fp.x+sdx*600,Math.max(sdy,0.06)*600,fp.z+sdz*600);
+    dyn.sunGlow.material.opacity=(1-dark)*(raining?0.08:0.34+warm*0.3);
+    dyn.sunGlow.material.color.set(0xffe2ae)
+      .lerp(new THREE.Color(0xff9a55),warm*0.75);
+  }
+  if(dyn.clouds){
+    dyn.clouds.forEach(function(c,i){
+      c.position.x+=dt*(1.1+i%3*0.35);
+      if(c.position.x>500)c.position.x=-500;
+      c.material.opacity=(raining?0.5:0.78)*(1-dark*0.72);
+      c.material.color.set(0xffffff)
+        .lerp(new THREE.Color(0xffc9a0),warm*0.55)
+        .lerp(new THREE.Color(0x33465e),dark*0.8);
+    });
+  }
+  /* 光の筋 */
+  if(dyn.shafts&&dyn.shaftMat){
+    var shaftI=warm*(raining?0.015:0.065)*(1-dark);
+    dyn.shaftMat.opacity=shaftI;
+    if(shaftI>0.004){
+      dyn.shafts.forEach(function(sh){
+        sh.rotation.y=Math.atan2(camera.position.x-sh.position.x,
+          camera.position.z-sh.position.z);
+      });
+    }
+  }
+  /* 発光：窓・街灯・車・電車 */
+  if(M.glassLit)M.glassLit.emissiveIntensity=dark*0.95;
+  if(M.lampHead)M.lampHead.emissiveIntensity=0.25+dark*2.3;
+  if(M.lampGlow)M.lampGlow.opacity=dark*0.75;
+  if(M.bladeSign)M.bladeSign.color.setScalar(0.92+dark*0.35);
+  var headI=dark>0.32?2.5:0.7;
+  (dyn.carPaints||[]).forEach(function(cp){
+    cp.paint.color.copy(cp.car.paint.color);
+    cp.paint.roughness=0.26+(cp.car.paint.roughness-0.36)*0.7-wet*0.08;
+    cp.paint.envMapIntensity=1.5+wet*0.55;
+    cp.paint.clearcoatRoughness=0.05-wet*0.03;
+    cp.head.emissiveIntensity=headI;
+    var braking=cp.car===S.driving&&
+      (typeof driveInput!=="undefined"&&(driveInput.brake||keys.KeyS||keys.ArrowDown));
+    cp.tail.emissiveIntensity=braking?3.1:(dark>0.32?1.5:0.6);
+    cp.car._trBraking=braking;
+  });
+  (dyn.busPaints||[]).forEach(function(bp){
+    bp.head.emissiveIntensity=headI;
+    bp.tail.emissiveIntensity=dark>0.32?1.4:0.7;
+    bp.paint.envMapIntensity=1.5+wet*0.5;
+  });
+  (dyn.trainPaints||[]).forEach(function(tp){
+    tp.paint.envMapIntensity=1.4+wet*0.4;
+    if(tp.head)tp.head.emissiveIntensity=1.4+dark*1.2;
+    if(tp.tail)tp.tail.emissiveIntensity=1.0+dark*1.0;
+  });
+  (dyn.carGlows||[]).forEach(function(g){
+    if(g.kind==="head")g.sprite.material.opacity=dark>0.32?0.55:0.1;
+    else{
+      g.sprite.material.opacity=g.car._trBraking?0.85:(dark>0.32?0.42:0.08);
+    }
+  });
+  (dyn.trainGlows||[]).forEach(function(g){
+    g.sprite.material.opacity=(g.front?0.3:0.24)+dark*0.4;
+  });
+  /* バス車輪の回転同期 */
+  (dyn.busWheels||[]).forEach(function(bw){
+    bw.holder.rotation.x=bw.wheel.rotation.x;
+  });
+  /* 車の反射の筋（カメラ方向へ伸びる） */
+  if(dyn.streaks&&dyn.streakMat){
+    dyn.streakMat.opacity=wet*(0.16+dark*0.1);
+    var d=_trDummy,ci=0,cap=dyn.streaks.count;
+    var camX=camera.position.x,camZ=camera.position.z;
+    function streak(x,y,z,w,len,color){
+      if(ci>=cap)return;
+      var dx=camX-x,dz=camZ-z,dl=Math.hypot(dx,dz)||1;
+      dx/=dl;dz/=dl;
+      d.position.set(x+dx*len*0.42,y,z+dz*len*0.42);
+      d.rotation.set(0,Math.atan2(dx,dz)+Math.PI,0);
+      d.scale.set(w,1,len);
+      d.updateMatrix();
+      dyn.streaks.setMatrixAt(ci,d.matrix);
+      dyn.streaks.setColorAt(ci,_trColor.set(color)
+        .lerp(_trColor2.set(0xcfe4f2),0.45));
+      ci++;
+    }
+    if(wet>0.06){
+      cars.forEach(function(car){
+        if(!car.group.visible)return;
+        var p=car.group.position;
+        if(Math.hypot(p.x-camX,p.z-camZ)>95)return;
+        var model=CAR_MODELS[car.model]||CAR_MODELS.compact;
+        streak(p.x,(p.y||0)+0.255,p.z,model.bodyW*0.92,
+          model.bodyL*(0.75+wet*0.7),car.paintColor);
+      });
+      if(typeof BUS!=="undefined"&&BUS.buses)BUS.buses.forEach(function(bus){
+        var p=bus.group.position;
+        if(Math.hypot(p.x-camX,p.z-camZ)>95)return;
+        streak(p.x,(p.y||0)+0.255,p.z,2.4,8.5,0x2e8b6a);
+      });
+    }
+    for(var i=ci;i<cap;i++){
+      d.position.set(0,-20,0);d.scale.set(0.001,1,0.001);
+      d.rotation.set(0,0,0);d.updateMatrix();
+      dyn.streaks.setMatrixAt(i,d.matrix);
+    }
+    dyn.streaks.instanceMatrix.needsUpdate=true;
+    if(dyn.streaks.instanceColor)dyn.streaks.instanceColor.needsUpdate=true;
+  }
+  /* 雨の跳ね・水しぶき */
+  if(dyn.splash){
+    if(raining&&player&&!S.inside){
+      var pp=player.group.position;
+      var n=Math.min(26,Math.round(dt*420)+1);
+      for(var si=0;si<n;si++){
+        var a=Math.random()*Math.PI*2,rad=Math.random()*17;
+        trSpawnParticle(dyn.splash,
+          pp.x+Math.cos(a)*rad,0.24,pp.z+Math.sin(a)*rad,
+          (Math.random()-0.5)*0.7,1.1+Math.random()*1.5,
+          (Math.random()-0.5)*0.7,0.32+Math.random()*0.2);
+      }
+    }
+    trUpdateParticles(dyn.splash,dt,7.5);
+  }
+  if(dyn.spray){
+    if(wet>0.42){
+      cars.forEach(function(car){
+        if(!car.group.visible||Math.abs(car.speed||0)<3.2)return;
+        var p=car.group.position;
+        if(Math.hypot(p.x-camera.position.x,p.z-camera.position.z)>70)return;
+        var backX=-Math.sin(car.heading),backZ=-Math.cos(car.heading);
+        var sideX=Math.cos(car.heading),sideZ=-Math.sin(car.heading);
+        var nSp=Math.min(5,Math.round(Math.abs(car.speed)*dt*2.4)+1);
+        for(var s2=0;s2<nSp;s2++){
+          var sd=Math.random()<0.5?-0.78:0.78;
+          trSpawnParticle(dyn.spray,
+            p.x+backX*1.9+sideX*sd,0.32,p.z+backZ*1.9+sideZ*sd,
+            backX*(2+Math.random()*2.4)+(Math.random()-0.5)*1.1,
+            1.3+Math.random()*1.9,
+            backZ*(2+Math.random()*2.4)+(Math.random()-0.5)*1.1,
+            0.42+Math.random()*0.3);
+        }
+      });
+    }
+    trUpdateParticles(dyn.spray,dt,6.2);
+  }
+  /* 高速走行の風の筋 */
+  if(dyn.speedStreaks&&dyn.speedMat){
+    var spd=S.driving?Math.abs(S.driving.speed||0):0;
+    var target=spd>13?Math.min(0.34,(spd-13)*0.022):0;
+    dyn.speedMat.opacity+=(target-dyn.speedMat.opacity)*Math.min(1,dt*5+0.02);
+    if(dyn.speedMat.opacity>0.01&&S.driving){
+      var car=S.driving,cp2=car.group.position;
+      var fx=Math.sin(car.heading),fz=Math.cos(car.heading);
+      var sx2=Math.cos(car.heading),sz2=-Math.sin(car.heading);
+      var tNow=performance.now()*0.001;
+      for(var wi=0;wi<26;wi++){
+        var lane=((wi*37)%11-5)*0.62;
+        var along=((wi*53+tNow*spd*2.6)%16)-8;
+        var wy=0.5+((wi*29)%7)*0.24;
+        _trDummy.position.set(
+          cp2.x+fx*along+sx2*lane,wy,cp2.z+fz*along+sz2*lane);
+        _trDummy.rotation.set(Math.PI/2,0,-car.heading);
+        _trDummy.scale.set(1,0.7+spd*0.045,1);
+        _trDummy.updateMatrix();
+        dyn.speedStreaks.setMatrixAt(wi,_trDummy.matrix);
+      }
+      dyn.speedStreaks.instanceMatrix.needsUpdate=true;
+    }
+  }
+  /* 遠くの人・乗客の作り替え形状は描かない（負荷対策） */
+  dyn._distT=(dyn._distT||0)+dt;
+  if(force||dyn._distT>0.4){
+    dyn._distT=0;
+    var camP=camera.position;
+    (dyn.personShells||[]).forEach(function(ps){
+      if(ps.player)return;
+      var p=ps.group.position;
+      var vis=Math.hypot(p.x-camP.x,p.z-camP.z)<(IS_SOFTWARE_GL?46:DEVICE_PROFILE==="phone"?74:98);
+      ps.meshes.forEach(function(m){m.visible=vis});
+    });
+    var tmpV=new THREE.Vector3();
+    (dyn.passengerShells||[]).forEach(function(ps){
+      ps.group.getWorldPosition(tmpV);
+      ps.mesh.visible=Math.hypot(tmpV.x-camP.x,tmpV.z-camP.z)<(IS_SOFTWARE_GL?30:DEVICE_PROFILE==="phone"?58:78);
+    });
+    /* 遠方チャンク（葉・草・枝・窓まわり等の細部）だけを隠す。
+       上限は画質で変えるが、近く（上限以内）の要素は必ず描く。
+       建物本体・道路・山並みはこの対象に入れていない。
+       重いときは dynFar で遠方上限だけを縮める（近くの解像度は落とさない）。
+       画面外の遠方チャンクも描かないが、近距離（70m以内）は
+       影の欠けや振り向き時の遅れを避けるため常に対象にする。 */
+    var farBase=IS_SOFTWARE_GL?130:DEVICE_PROFILE==="pc"?
+      (S.quality>=3?150:S.quality===2?210:S.quality===1?260:310):
+      (S.quality>=3?125:S.quality===2?150:S.quality===1?190:240);
+    var farLimit=Math.max(88,farBase*(typeof dynFar!=="undefined"?dynFar:1));
+    dyn._farLimit=farLimit;
+    (dyn.farChunks||[]).forEach(function(fc){
+      fc.mesh.visible=
+        Math.hypot(fc.cx-camP.x,fc.cz-camP.z)<farLimit+fc.r;
+    });
+    /* 草・葉：近くのチャンクは間引かず全部描く。遠いチャンクだけ
+       画質と dynFar で減らす（近くがスカスカにならないように） */
+    if(typeof QUALITY!=="undefined"&&QUALITY[S.quality]){
+      var q2=QUALITY[S.quality];
+      var shed=(typeof dynFar!=="undefined"?dynFar:1);
+      function nearCount(m,farScale){
+        var full=m.userData.fullCount||m.instanceMatrix.count;
+        var cx=m.userData.chunkCx,cz=m.userData.chunkCz;
+        if(cx==null)return Math.floor(full*Math.max(0.65,farScale));
+        var dEff=Math.max(0,Math.hypot(cx-camP.x,cz-camP.z)-
+          (m.userData.chunkR||0));
+        var t=clamp((dEff-55)/60,0,1);   /* 55m以内は全部、115m以遠は遠方量 */
+        return Math.floor(full*(1-(1-farScale*shed)*t));
+      }
+      (dyn.tufts||[]).forEach(function(m){
+        m.count=nearCount(m,q2.grass);
+      });
+      (dyn.leafMeshes||[]).forEach(function(m){
+        m.count=nearCount(m,0.45+q2.fx*0.55);
+      });
+    }
+  }
+  /* 画面外の遠方チャンクは毎フレーム判定して描かない。
+     近距離チャンクは画面外でも残す（影と振り向きの遅れ対策） */
+  if(dyn.farChunks&&dyn.farChunks.length&&typeof THREE!=="undefined"){
+    if(!dyn._frustum){
+      dyn._frustum=new THREE.Frustum();
+      dyn._frustumM=new THREE.Matrix4();
+      dyn._frustumS=new THREE.Sphere();
+    }
+    camera.updateMatrixWorld();
+    dyn._frustumM.multiplyMatrices(camera.projectionMatrix,
+      camera.matrixWorldInverse);
+    dyn._frustum.setFromProjectionMatrix(dyn._frustumM);
+    var farLim2=dyn._farLimit||160;
+    var camX2=camera.position.x,camZ2=camera.position.z;
+    dyn.farChunks.forEach(function(fc){
+      var dx=fc.cx-camX2,dz=fc.cz-camZ2;
+      var dist=Math.hypot(dx,dz);
+      if(dist>=farLim2+fc.r){fc.mesh.visible=false;return}
+      if(dist<70+fc.r){fc.mesh.visible=true;return}
+      dyn._frustumS.center.set(fc.cx,3,fc.cz);
+      dyn._frustumS.radius=fc.r+9;
+      fc.mesh.visible=dyn._frustum.intersectsSphere(dyn._frustumS);
+    });
+  }
+}
+var _gfxDummy=new THREE.Object3D();
+function updateGfx2Dynamic(force){
+  if(!GFX2.built||!GFX2.on)return;
+  var d=_gfxDummy;
+  if(GFX2.carShadow){
+    var ci=0,cap=GFX2.carShadow.count;
+    cars.forEach(function(car){
+      if(ci>=cap||!car||!car.group)return;
+      var model=(typeof CAR_MODELS!=="undefined"&&CAR_MODELS[car.model])||
+        {bodyW:1.8,bodyL:4.4};
+      var p=car.group.position;
+      var vis=car.group.visible!==false;
+      d.rotation.set(0,car.heading||0,0);
+      d.position.set(p.x,(p.y||0)+0.03,p.z);
+      d.scale.set(vis?model.bodyW+0.85:0.001,1,vis?model.bodyL+1.0:0.001);
+      d.updateMatrix();GFX2.carShadow.setMatrixAt(ci,d.matrix);
+      d.position.set(p.x,p.y||0,p.z);
+      d.scale.set(vis?model.bodyW:0.001,1,vis?model.bodyL:0.001);
+      d.updateMatrix();
+      GFX2.carTrim.setMatrixAt(ci,d.matrix);
+      GFX2.carPlate.setMatrixAt(ci,d.matrix);
+      ci++;
+    });
+    for(var i=ci;i<cap;i++){
+      d.position.set(0,-10,0);d.scale.set(0.001,1,0.001);
+      d.rotation.set(0,0,0);d.updateMatrix();
+      GFX2.carShadow.setMatrixAt(i,d.matrix);
+      GFX2.carTrim.setMatrixAt(i,d.matrix);
+      GFX2.carPlate.setMatrixAt(i,d.matrix);
+    }
+    GFX2.carShadow.instanceMatrix.needsUpdate=true;
+    GFX2.carTrim.instanceMatrix.needsUpdate=true;
+    GFX2.carPlate.instanceMatrix.needsUpdate=true;
+  }
+  if(GFX2.peopleShadow){
+    var pi=0,pcap=GFX2.peopleShadow.count;
+    function personShadow(x,y,z,scale,vis){
+      if(pi>=pcap)return;
+      d.rotation.set(0,0,0);
+      d.position.set(x,y,z);
+      d.scale.set(vis?scale:0.001,1,vis?scale:0.001);
+      d.updateMatrix();
+      GFX2.peopleShadow.setMatrixAt(pi++,d.matrix);
+    }
+    if(player&&player.group){
+      var pp=player.group.position;
+      var py=S.inside?pp.y:
+        Math.max(surfaceYAt(pp.x,pp.z),Math.min(pp.y||0,1.25));
+      personShadow(pp.x,py+0.035,pp.z,1.05,
+        !S.driving&&!S.riding&&!S.firstPerson&&player.group.visible);
+    }
+    npcs.forEach(function(n){
+      if(!n.group)return;
+      var p=n.group.position;
+      var vis=n.group.visible!==false&&
+        (!!n.inside===!!S.inside);
+      var y=n.inside?p.y:
+        Math.max(surfaceYAt(p.x,p.z),Math.min(p.y||0,1.25));
+      personShadow(p.x,y+0.035,p.z,
+        n.role==="cat"?0.62:(n.role==="child"?0.82:1.0),vis);
+    });
+    for(var j=pi;j<pcap;j++)personShadow(0,-10,0,0.001,false);
+    GFX2.peopleShadow.instanceMatrix.needsUpdate=true;
+  }
+}
 function buildTown(){
   lampBulbs=[];
   /* ---- 駅（中に入れる） ---- */
   var st=building(-34,-94,30,12,6.4,"#e6ddcb",7,2,0x51606e,0,"#2e5f7a",
-    {hollow:true,kind:"station",name:place.station+"の中",doorSide:"south",doorW:3.8,ceilH:4.6,
+    {hollow:true,kind:"station",trial:true,name:place.station+"の中",doorSide:"south",doorW:3.8,ceilH:4.6,doorLabel:"駅前",
+     extraDoors:[{side:"north",w:4.8,off:0,h:3.55,label:"ホーム"}], /* 北口：ホーム(y=1)から構内へ直接入れる */
      floorTex:TEX.concrete,floorColor:0xe2ddd2,wallColor:0xe8f0f2});
   /* 駅の内装：窓口・改札・ベンチ・発車案内・売店 */
   furn(-44.5,-97.6,7,1.2,1.12,0x7a8a94);
@@ -7211,13 +13906,13 @@ function buildTown(){
   benchSet(-24,-97.2,0);benchSet(-24,-92.5,Math.PI);benchSet(-42,-91.5,0);
   shelfUnit(-20.5,-98.9,0,0x2b6cb0);shelfUnit(-17.2,-98.9,0,0xc1272d);
   furn(-18.8,-95.8,4.6,1.1,1.05,0x8b6a48);
-  plantPot(-47.8,-90.2);plantPot(-20.2,-90.2);
+  plantPot(-44,-86.4);plantPot(-24,-86.4);  /* 駅構内には植木を置かない（駅前の広場側へ） */
   vendingMachine(-47.6,-93.5,Math.PI/2,0x2b6cb0);
   interiorNpcDefs.push({name:"駅員・高木さん",role:"clerk",x:-44.5,z:-98.9,wander:0,heading:0,
     look:{top:0x274b73,bottom:0x2c3644,hat:"cap",hatColor:0x274b73,stripe:0xf2d13c}});
   interiorNpcDefs.push({name:"乗客・おじさん",role:"passenger",x:-24,z:-95.6,wander:0,heading:Math.PI,
     look:{top:0x6a5a4a,bottom:0x3a3f45,hat:"cap",hatColor:0x5c5248}});
-  signPlane(place.station,10,1.6,"#173f57","#ffffff",-34,7.3,-87.1,0);
+  signPlane(place.station,10,1.6,"#173f57","#ffffff",-34,7.02,-87.22,0);
   box(34,0.35,5.5,mat(0x7a8894,0.5,0.5),-34,4.2,-84.5);           // 駅前ひさし（高くして視界を塞がない）
   addCamBox(-34,-84.5,34,5.5,3.92,4.48);
   [-48,-40,-28,-20].forEach(function(x){
@@ -7225,7 +13920,7 @@ function buildTown(){
     registerFootprint("pole",x,-82.4,0.3,0.3);
     addCamCyl(x,-82.4,0.24,0,4.2);
   });
-  layeredPlane(68,17,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,68,17,6),roughness:0.95}),-34,"plaza",-80); // 駅前広場（東西に拡幅）
+  layeredPlane(68,17,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,68,17,6),roughness:0.95}),-34,"plaza",-80).userData.trReplaceGround=true; // 駅前広場（東西に拡幅）
   // ホームと線路（西へカーブして南下し、リンゴ畑の新駅へ）
   /* 以前はホームが96mあって東端がメインストリート（x-5.5〜5.5）を横切り、
      図書館側まで伸びて道路を塞いでいた。東端を歩道の西（x=-10）まで短くした */
@@ -7234,15 +13929,20 @@ function buildTown(){
   buildTrack();
   landmarks.push({name:place.station,x:-34,z:-88,type:"station",color:"#4db2ff"});
   mapRects.push({x:-46,z:-104,w:72,d:5.5,color:"#b9c4ca"});
-  /* ホームの屋根・駅名標・階段（西端と、東側は南向きの階段から上がれる） */
+  /* ホームの屋根・駅名標 */
   buildPlatformShelter(-40,44,place.station);
-  buildPlatformStairs(-82,-1);
-  /* 東側の階段：ホーム南側（駅舎と図書館の間の通路）へ下りる */
-  for(var psi=0;psi<5;psi++){
-    var ph=1-(psi+0.5)/5;
-    box(4.0,ph,1.0,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),
-      -14,ph/2,-101.1+(psi+0.5));
-  }
+  /* ホームを駅舎北壁まで延ばして北口へ直接入れるようにし、段差は
+     構内の階段で下げる（南町駅・東岸駅と同じ形。床の高さは
+     groundHeightAt が同じ範囲で斜面として返す）。ホームの出入りは
+     駅構内を通る形にし、まわりはフェンスで囲う（buildIchinosekiStationFence）。
+     以前あった西端と東側の階段は撤去した */
+  box(30,1.0,1.3,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),-34,0.5,-100.6);
+  box(4.8,0.66,1.15,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),-34,0.33,-99.42);
+  box(4.8,0.33,1.15,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),-34,0.165,-98.27);
+  box(4.8,0.07,0.09,mat(0xf2d13c,0.8),-34,0.68,-100.0,worldGroup,false);
+  signPlane("駅構内・出口",3.4,0.7,"#173f57","#ffffff",-34,4.05,-100.14,Math.PI);
+  signPlane("のりば",2.2,0.6,"#173f57","#ffffff",-34,3.95,-99.48,0);
+  buildIchinosekiStationFence();
   /* 駅前ロータリー（バス／タクシー）は住宅の配置が決まった後に作る。
      先に敷地や生垣を登録すると、駅前通りの南側の家が建たなくなるため */
   /* ---- 旧西駅跡（移転して公園になった） ---- */
@@ -7257,7 +13957,7 @@ function buildTown(){
   /* ---- リンゴ畑駅（リンゴ畑の南。カーブした路線の終点） ---- */
   var westName=westStationName();
   building(-84,141,20,8.4,5.2,"#f0e2cc",5,2,0x8a4a3a,0,"#7a2e22",
-    {hollow:true,kind:"station",name:westName+"の中",doorSide:"north",doorW:3.2,ceilH:4.2,
+    {hollow:true,kind:"station",name:westName+"の中",doorSide:"north",doorW:3.2,ceilH:4.2,doorLabel:"ホーム",
      floorTex:TEX.concrete,floorColor:0xe8ded0,wallColor:0xf6eedd});
   signPlane(westName,7,1.3,"#7a2e22","#ffe9c9",-84,5.9,135.9,Math.PI);
   furn(-90,138.55,5.4,1.1,1.12,0x9a7a54);
@@ -7270,7 +13970,7 @@ function buildTown(){
     look:{top:0x274b73,bottom:0x2c3644,hat:"cap",hatColor:0x274b73,stripe:0xf2d13c,longHair:true}});
   interiorNpcDefs.push({name:"乗客・おばあさん",role:"passenger",x:-78,z:141.5,wander:0,heading:Math.PI,
     look:{top:0x7a5a7a,bottom:0x4a4238,hair:0xd8d8d8,scale:0.94}});
-  layeredPlane(52,16,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,52,16,6),roughness:0.95}),-84,"plaza",146);
+  layeredPlane(52,16,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,52,16,6),roughness:0.95}),-84,"plaza",146).userData.trReplaceGround=true;
   box(64,1.0,5.5,new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.95}),-84,0.5,133);
   box(64,0.14,0.5,mat(0xf2d13c,0.8),-84,1.04,131.0);
   mapRects.push({x:-84,z:133,w:64,d:5.5,color:"#b9c4ca"});
@@ -7286,9 +13986,9 @@ function buildTown(){
   /* 北口はホーム(y=1)から入るので東岸駅と同じく扉を高くし、幅も広げた。
      東口はコンビニ連絡通路へ、南口は南環状通りの歩道へ出る道路側の出口 */
   building(20,141,20,8.4,5.2,"#e6ddcb",5,2,0x51606e,0,"#2e5f7a",
-    {hollow:true,kind:"station",name:"南町駅の中",doorSide:"north",doorW:4.8,ceilH:4.2,doorH:3.55,
-     extraDoors:[{side:"east",w:3.4,off:-3},   /* 東口：コンビニへの連絡通路へ */
-                 {side:"south",w:3.6,off:0}], /* 南口：道路（南環状通り）側の出口 */
+    {hollow:true,kind:"station",name:"南町駅の中",doorSide:"north",doorW:4.8,ceilH:4.2,doorH:3.55,doorLabel:"ホーム",
+     extraDoors:[{side:"east",w:3.4,off:-3,label:"東口"},   /* 東口：コンビニへの連絡通路へ */
+                 {side:"south",w:3.6,off:0,label:"南口"}], /* 南口：道路（南環状通り）側の出口 */
      floorTex:TEX.concrete,floorColor:0xe2ddd2,wallColor:0xe8f0f2});
   /* 駅名は正面（道路側）に1枚だけ。構内はホームの駅名標1枚に集約 */
   signPlane("南町駅",7,1.3,"#173f57","#ffffff",20,5.9,145.32,0);
@@ -7332,7 +14032,7 @@ function buildTown(){
   plantPot(11.5,137.75);plantPot(28.5,137.75);
   interiorNpcDefs.push({name:"駅員・大野さん",role:"clerk",x:14,z:137.62,wander:0,heading:0,
     look:{top:0x274b73,bottom:0x2c3644,hat:"cap",hatColor:0x274b73,stripe:0xf2d13c}});
-  layeredPlane(52,14,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,52,14,6),roughness:0.95}),20,"plaza",147);
+  layeredPlane(52,14,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,52,14,6),roughness:0.95}),20,"plaza",147).userData.trReplaceGround=true;
   /* ホームはメインストリート（車道x-5.5〜5.5・歩道端x7.2）にはみ出さないよう
      西端をx=8まで引いた。東端x=42はコンビニ西壁に接する。
      以前はホーム南端(z=135.75)と駅舎北壁(z=136.8)の間に幅1mほどの
@@ -7373,8 +14073,8 @@ function buildTown(){
   buildPassingStationExtras();   /* 一関・南町の待避線ホームと跨線橋 */
   /* ---- 東岸駅（環状線・東側の新駅。ホームは南北向き） ---- */
   building(131,32,14,16,5.2,"#e6ddcb",4,2,0x51606e,0,"#2e5f7a",
-    {hollow:true,kind:"station",name:"東岸駅の中",doorSide:"east",doorW:3.2,ceilH:4.2,doorH:3.55,
-     extraDoors:[{side:"west",w:3.0,off:0}],   /* 川側（西）の出口。北側は塞いである */
+    {hollow:true,kind:"station",name:"東岸駅の中",doorSide:"east",doorW:3.2,ceilH:4.2,doorH:3.55,doorLabel:"ホーム",
+     extraDoors:[{side:"west",w:3.0,off:0,label:"西口"}],   /* 川側（西）の出口。北側は塞いである */
      floorTex:TEX.concrete,floorColor:0xe2ddd2,wallColor:0xe8f0f2});
   /* 駅名は正面（川側の入口）に1枚だけ。構内はホームの駅名標1枚に集約 */
   signPlane("東岸駅",5.6,0.95,"#173f57","#ffffff",123.82,4.55,32,-Math.PI/2);
@@ -7587,7 +14287,7 @@ function buildTown(){
   })();
   /* ---- 交番（中に入れる） ---- */
   building(-13,-92,9,8,4.2,"#e9e4d8",3,1,0x3c5a78,0,"#274b73",
-    {hollow:true,kind:"police",name:"交番の中",doorSide:"south",doorW:1.9,ceilH:3.3,
+    {hollow:true,kind:"police",trial:true,name:"交番の中",doorSide:"south",doorW:1.9,ceilH:3.3,
      floorTex:TEX.concrete,floorColor:0xdcd6c8,wallColor:0xeef0e6});
   signPlane("交番",3.6,1.0,"#274b73","#ffffff",-13,4.7,-87.2,0);
   /* 交番の内装：受付机・管内地図・棚・ベンチ */
@@ -7744,8 +14444,8 @@ buildGasStations(); /* ガソリンスタンド2か所（住宅より先に敷�
      中央＝バスロータリー（青の停車帯＋南側の待合エプロン）、
      東＝一般車の駐車スペース、に分けた。タクシーはバスの車線から
      南へ6m以上離れ、停車中のバス（x=-39〜-29）とも重ならない。 */
-  layeredPlane(57.6,9.2,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,57.6,9.2,5),roughness:0.95}),-34,"sidewalk",-69.55);
-  layeredPlane(56,7.6,new THREE.MeshStandardMaterial({map:groundTex(TEX.asphalt,56,7.6,9),roughness:0.92}),-34,"road",-69.7);
+  layeredPlane(57.6,9.2,new THREE.MeshStandardMaterial({map:groundTex(TEX.paving,57.6,9.2,5),roughness:0.95}),-34,"sidewalk",-69.55).userData.trReplaceGround=true;
+  layeredPlane(56,7.6,new THREE.MeshStandardMaterial({map:groundTex(TEX.asphalt,56,7.6,9),roughness:0.92}),-34,"road",-69.7).userData.trReplaceGround=true;
   mapRects.push({x:-34,z:-69.7,w:56,d:7.6,color:"#8a949c"});
   /* バス停車帯（青）：駅前通りの南車線 x=-44〜-24 */
   layeredPlane(20,3.6,mat(0x2456a6,1),-34,"marking",-75.1);
@@ -7760,14 +14460,16 @@ buildGasStations(); /* ガソリンスタンド2か所（住宅より先に敷�
     layeredPlane(3.4,0.95,rotaryLineMat,-41.5,"crosswalk",cz);
   });
   /* 乗り場の看板（南側は道路の出入りを塞がないよう開けておく） */
-  cyl(0.07,0.07,3.2,mat(0x8a949c,0.4,0.8),-51,1.6,-65.55,worldGroup,8);
-  signPlane("タクシー乗り場",3.6,0.85,"#1d5c43","#ffffff",-51,3.35,-65.55,Math.PI);
-  addCamBox(-51,-65.55,4.8,0.35,2.72,3.98);
-  addCamCyl(-51,-65.55,0.18,0,3.2);
-  cyl(0.07,0.07,3.2,mat(0x8a949c,0.4,0.8),-34,1.6,-65.55,worldGroup,8);
-  signPlane("バスのりば",3.6,0.85,"#2456a6","#ffffff",-34,3.35,-65.55,Math.PI);
-  addCamBox(-34,-65.55,4.8,0.35,2.72,3.98);
-  addCamCyl(-34,-65.55,0.18,0,3.2);
+  /* 乗り場看板は縁石際（道路へ飛び出して見えた）から歩道側へ下げ、
+     待合所の端に置く。横断歩道の着地（x-41.5）と動線は空ける */
+  cyl(0.07,0.07,3.2,mat(0x8a949c,0.4,0.8),-46.7,1.6,-64.65,worldGroup,8);
+  signPlane("タクシー乗り場",3.6,0.85,"#1d5c43","#ffffff",-46.7,3.35,-64.65,Math.PI);
+  addCamBox(-46.7,-64.65,4.8,0.35,2.72,3.98);
+  addCamCyl(-46.7,-64.65,0.18,0,3.2);
+  cyl(0.07,0.07,3.2,mat(0x8a949c,0.4,0.8),-39.3,1.6,-64.65,worldGroup,8);
+  signPlane("バスのりば",3.6,0.85,"#2456a6","#ffffff",-39.3,3.35,-64.65,Math.PI);
+  addCamBox(-39.3,-64.65,4.8,0.35,2.72,3.98);
+  addCamCyl(-39.3,-64.65,0.18,0,3.2);
   /* ---- リンゴ畑の納屋・倉庫 ---- */
   building(-80,58,15,10,6,"#cbb59a",4,1,0x7a4a3a,0,null,{kind:"barn"});
   /* カーディーラー（中に入れる。販売車は南の駐車場）
@@ -8371,7 +15073,7 @@ function buildPark(){
   function ptex(tex,rx,ry){
     var t=tex.clone();t.needsUpdate=true;
     t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);
-    t.userData={grassy:tex===TEX.grass||tex===TEX.lawn};return t;
+    t.userData={grassy:tex===TEX.grass||tex===TEX.lawn,ground:true,baseRepeat:[t.repeat.x,t.repeat.y]};return t;
   }
   function pbox(w,h,d,color,x,y,z,parent){
     return box(w,h,d,mat(color,0.72,0.18),x,y,z,parent||worldGroup);
@@ -9685,7 +16387,8 @@ function buildVegetation(){
   /* 自宅駐車場（家の東側）には木を生やさない */
   trees=trees.filter(function(t){
     return!(t[0]>HOME_POS.x-9&&t[0]<HOME_POS.x+18&&t[1]>HOME_POS.z-8&&t[1]<HOME_POS.z+13)&&
-      !(Math.abs(t[0]-HOTEL_POS.x)<18&&Math.abs(t[1]-HOTEL_POS.z)<10);
+      !(Math.abs(t[0]-HOTEL_POS.x)<18&&Math.abs(t[1]-HOTEL_POS.z)<10)&&
+      !(t[0]>-54&&t[0]<-14&&t[1]>-104&&t[1]<-60);  /* 一関駅舎・駅前広場・ロータリーの中に木を生やさない */
   });
   for(var ci=0;ci<16;ci++){var cz=-120+ci*16,czz=cz+rr(-3,3),cxx=riverX(czz)-14.5;
     if(footprintViolations({x:cxx,z:czz,hw:1.1,hd:1.1},null)===0)cherries.push([cxx,czz,rr(0.95,1.25)])}
@@ -9703,7 +16406,7 @@ function buildVegetation(){
   }
   blobGeo.computeVertexNormals();
   var blobs=new THREE.InstancedMesh(blobGeo,new THREE.MeshStandardMaterial({roughness:0.95}),all.length*3);
-  anim.leafMat=blobs.material;
+  anim.leafMat=blobs.material;anim.leafMesh=blobs;anim.trunkMesh=trunks;
   all.forEach(function(t,i){
     dummy.position.set(t[0],0,t[1]);dummy.rotation.set(rr(-0.04,0.04),rng()*3,rr(-0.04,0.04));
     dummy.scale.setScalar(t[2]);dummy.updateMatrix();trunks.setMatrixAt(i,dummy.matrix);
@@ -9741,7 +16444,7 @@ function buildVegetation(){
   worldGroup.add(applesMesh);
   /* ---- 草 ---- */
   var bladeGeo=new THREE.PlaneGeometry(0.85,0.62);bladeGeo.translate(0,0.31,0);
-  var grassMat=new THREE.MeshStandardMaterial({map:TEX.blade,alphaTest:0.42,side:THREE.DoubleSide,roughness:1});
+  var grassMat=new THREE.MeshStandardMaterial({map:TEX.blade,alphaTest:0.42,alphaToCoverage:true,side:THREE.DoubleSide,roughness:1});
   var grassCount=3000;
   var grass=new THREE.InstancedMesh(bladeGeo,grassMat,grassCount);
   var gi=0,gt=0;
@@ -9831,7 +16534,8 @@ compact: {name:"コンパクトカー", price:60000, maxHp:95, bodyW:1.76,bodyH:
 sedan: {name:"セダン", price:120000,maxHp:140, bodyW:1.86,bodyH:0.70,bodyL:4.65,cabinH:0.64,cabinL:2.10,wheelR:0.35,topSpeed:24.5,accel:12, tank:50,fuelUse:0.0060},
 suv: {name:"SUV", price:200000,maxHp:200, bodyW:1.98,bodyH:0.88,bodyL:4.55,cabinH:0.80,cabinL:2.45,wheelR:0.42,topSpeed:23.5,accel:11.5,tank:60,fuelUse:0.0075},
 sports: {name:"スポーツカー", price:350000,maxHp:300, bodyW:1.92,bodyH:0.58,bodyL:4.45,cabinH:0.52,cabinL:1.95,wheelR:0.36,topSpeed:27.5,accel:13.5,tank:55,fuelUse:0.0090},
-supercar:{name:"スーパーカー", price:800000,maxHp:520, bodyW:2.04,bodyH:0.52,bodyL:4.70,cabinH:0.46,cabinL:1.85,wheelR:0.37,topSpeed:32, accel:17, tank:70,fuelUse:0.0120}
+supercar:{name:"スーパーカー", price:800000,maxHp:520, bodyW:2.04,bodyH:0.52,bodyL:4.70,cabinH:0.46,cabinL:1.85,wheelR:0.37,topSpeed:32, accel:17, tank:70,fuelUse:0.0120},
+bicycle:{name:"レンタル自転車", price:300, maxHp:100, bodyW:0.55,bodyH:0.10,bodyL:1.75,cabinH:0.10,cabinL:0.50,wheelR:0.34,topSpeed:7.6, accel:4.6, tank:999,fuelUse:0}
 };
 function fuelText(car){
 return "燃料 "+car.fuel.toFixed(1)+"/"+car.fuelMax+"L";
@@ -9970,6 +16674,222 @@ fuelMax:model.tank||40,fuel:model.tank||40,fuelUse:model.fuelUse||0.005,
     headlightMats:headlightMats,taillightMats:taillightMats,smokeT:0};
   cars.push(car);return car;
 }
+
+/* ============================== レンタル自転車 ==============================
+   ポートで借りて、どのポートでも返せる。車の操作・カメラを流用するが、
+   当たり判定は自転車の実寸（前後±0.55m・半径0.34m）だけにする。
+   車サイズの判定を使うと、自転車の周りに見えない壁ができてしまうため。 */
+var BIKE_FEE=300;
+function bikeTube(parent,ax,ay,az,bx,by,bz,r,material){
+  var dx=bx-ax,dy=by-ay,dz=bz-az,len=Math.hypot(dx,dy,dz)||0.01;
+  var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,8),material);
+  m.position.set((ax+bx)/2,(ay+by)/2,(az+bz)/2);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),
+    new THREE.Vector3(dx/len,dy/len,dz/len));
+  m.castShadow=true;parent.add(m);return m;
+}
+function createRentalBike(color){
+  var outer=new THREE.Group(),inner=new THREE.Group();
+  outer.add(inner);
+  var paint=(typeof THREE.MeshPhysicalMaterial==="function"&&
+    !(typeof IS_SOFTWARE_GL!=="undefined"&&IS_SOFTWARE_GL))
+    ?new THREE.MeshPhysicalMaterial({color:color,roughness:0.28,
+      metalness:0.15,envMapIntensity:1.5,clearcoat:1,clearcoatRoughness:0.06})
+    :new THREE.MeshStandardMaterial({color:color,roughness:0.32,
+      metalness:0.3,envMapIntensity:1.2});
+  var chrome=new THREE.MeshStandardMaterial({color:0xd8dde2,roughness:0.22,
+    metalness:0.9,envMapIntensity:1.35});
+  var dark=mat(0x22262a,0.85),tireM=mat(0x17191c,0.95);
+  var seatTop=[0,0.95,-0.28],headTop=[0,0.92,0.42],bb=[0,0.32,-0.05];
+  var rearAxle=[0,0.34,-0.55];
+  bikeTube(inner,seatTop[0],seatTop[1],seatTop[2],headTop[0],headTop[1],headTop[2],0.028,paint);
+  bikeTube(inner,headTop[0],headTop[1]-0.06,headTop[2],bb[0],bb[1],bb[2],0.032,paint);
+  bikeTube(inner,bb[0],bb[1],bb[2],seatTop[0],seatTop[1],seatTop[2],0.028,paint);
+  [-0.045,0.045].forEach(function(off){
+    bikeTube(inner,off,0.90,-0.30,off,rearAxle[1],rearAxle[2],0.016,paint);
+    bikeTube(inner,off,bb[1],bb[2],off,rearAxle[1],rearAxle[2],0.016,paint);
+  });
+  /* サドル・シートポスト */
+  bikeTube(inner,0,0.86,-0.27,0,0.98,-0.29,0.02,chrome);
+  var saddle=roundedBox(0.19,0.07,0.30,0.03,mat(0x4a3524,0.8));
+  saddle.position.set(0,1.0,-0.30);saddle.castShadow=true;inner.add(saddle);
+  /* クランクとペダル（回る） */
+  var crank=new THREE.Group();crank.position.set(0,bb[1],bb[2]);inner.add(crank);
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(0.11,0.018,8,20),chrome);
+  ring.rotation.y=Math.PI/2;crank.add(ring);
+  [-1,1].forEach(function(sd){
+    bikeTube(crank,sd*0.07,0,0,sd*0.10,sd*0.17,0,0.016,chrome);
+    var pedal=box(0.16,0.035,0.11,dark,sd*0.13,sd*0.19,0,crank);
+    pedal.castShadow=false;
+  });
+  /* 車輪（タイヤ＋リム＋スポーク） */
+  function makeWheel(){
+    var spin=new THREE.Group();
+    var tire=new THREE.Mesh(new THREE.TorusGeometry(0.30,0.042,10,28),tireM);
+    tire.rotation.y=Math.PI/2;tire.castShadow=true;spin.add(tire);
+    var rim=new THREE.Mesh(new THREE.TorusGeometry(0.27,0.014,8,28),chrome);
+    rim.rotation.y=Math.PI/2;spin.add(rim);
+    for(var i=0;i<6;i++){
+      var a=i*Math.PI/3;
+      bikeTube(spin,0,0,0,0,Math.sin(a)*0.27,Math.cos(a)*0.27,0.006,chrome);
+    }
+    var hub=cyl(0.035,0.035,0.09,chrome,0,0,0,spin,10);
+    hub.rotation.z=Math.PI/2;
+    return spin;
+  }
+  var rearWheel=makeWheel();
+  rearWheel.position.set(rearAxle[0],rearAxle[1],rearAxle[2]);inner.add(rearWheel);
+  /* 前輪まわりはハンドルと一緒に切れる */
+  var steerPivot=new THREE.Group();
+  steerPivot.position.set(headTop[0],headTop[1],headTop[2]);inner.add(steerPivot);
+  [-0.045,0.045].forEach(function(off){
+    bikeTube(steerPivot,off,0.02,0.01,off,-0.58,0.13,0.017,paint);
+  });
+  var frontWheel=makeWheel();
+  frontWheel.position.set(0,-0.58,0.13);steerPivot.add(frontWheel);
+  frontWheel.userData.pivot=steerPivot;
+  bikeTube(steerPivot,0,0,0,0,0.14,-0.05,0.022,chrome);
+  bikeTube(steerPivot,-0.27,0.16,-0.07,0.27,0.16,-0.07,0.02,chrome);
+  [-1,1].forEach(function(sd){
+    bikeTube(steerPivot,sd*0.27,0.16,-0.07,sd*0.30,0.15,-0.17,0.024,dark);
+  });
+  var bell=new THREE.Mesh(new THREE.SphereGeometry(0.04,10,8),chrome);
+  bell.position.set(0.12,0.19,-0.07);steerPivot.add(bell);
+  /* 前かご・ライト・泥よけ・反射板 */
+  var basket=roundedBox(0.42,0.30,0.32,0.04,mat(0x8a949c,0.55,0.55));
+  basket.position.set(0,-0.18,0.34);basket.castShadow=true;steerPivot.add(basket);
+  var lamp=new THREE.Mesh(new THREE.SphereGeometry(0.055,10,8),
+    new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffedb0,
+      emissiveIntensity:0.9,roughness:0.15}));
+  lamp.position.set(0,-0.34,0.30);steerPivot.add(lamp);
+  [[0,0.36,-0.55,inner],[0,-0.56,0.13,steerPivot]].forEach(function(cfg){
+    var guard=new THREE.Mesh(
+      new THREE.TorusGeometry(0.37,0.02,6,18,Math.PI*0.85),paint);
+    guard.position.set(cfg[0],cfg[1],cfg[2]);
+    guard.rotation.y=Math.PI/2;guard.rotation.x=0.25;
+    guard.castShadow=true;cfg[3].add(guard);
+  });
+  var refl=box(0.10,0.06,0.03,new THREE.MeshStandardMaterial({color:0xc1272d,
+    emissive:0x8f1414,emissiveIntensity:0.6}),0,0.62,-0.72,inner,false);
+  refl.castShadow=false;
+  /* スタンド（停めているときだけ出す） */
+  var stand=bikeTube(inner,-0.05,0.34,-0.42,-0.30,0.02,-0.55,0.016,chrome);
+  worldGroup.add(outer);
+  var bike={group:outer,inner:inner,bike:true,rented:false,owned:false,
+    wheels:[frontWheel,rearWheel],crank:crank,stand:stand,
+    paint:paint,paintColor:color,heading:0,speed:0,steer:0,lastHitT:0,
+    name:"レンタル自転車",model:"bicycle",modelName:"レンタル自転車",
+    price:BIKE_FEE,maxHp:100,hp:100,fuelMax:999,fuel:999,fuelUse:0,
+    topSpeed:7.6,accelPower:4.6,turnDiv:1.15,
+    samples:[-0.55,0,0.55],radius:0.34,pedalPhase:0,homePort:null};
+  rentalBikes.push(bike);
+  return bike;
+}
+function bikePortSlots(port){
+  var sx=Math.cos(port.heading),sz=-Math.sin(port.heading);
+  return[-1.15,0,1.15].map(function(off){
+    return{x:port.x+sx*off,z:port.z+sz*off,heading:port.heading};
+  });
+}
+function placeBikeAt(bike,x,z,heading){
+  bike.group.position.set(x,surfaceYAt(x,z),z);
+  bike.heading=heading;bike.group.rotation.y=heading;bike.speed=0;bike.steer=0;
+  if(bike.stand)bike.stand.visible=!bike.rented||S.driving!==bike;
+}
+function resetRentalBikes(){
+  rentalBikes.forEach(function(bike,i){
+    bike.rented=false;bike.owned=false;bike.speed=0;
+    var port=bike.homePort||bikePorts[i%bikePorts.length];
+    if(!port)return;
+    var slot=bikePortSlots(port)[1];
+    placeBikeAt(bike,slot.x,slot.z,slot.heading);
+  });
+}
+function nearestBikePort(x,z,maxDist){
+  var best=null,bd=(maxDist||9)*(maxDist||9);
+  bikePorts.forEach(function(port){
+    var d=dist2(x,z,port.x,port.z);
+    if(d<bd){bd=d;best=port}
+  });
+  return best;
+}
+function buildRentalBikes(){
+  bikePorts=[
+    {name:"駅前ポート",x:-60,z:-83,heading:Math.PI/2},
+    {name:"市営駐車場ポート",x:-29.6,z:76,heading:Math.PI/2},
+    {name:"リンゴ畑駅前ポート",x:-66,z:142.5,heading:Math.PI/2}
+  ];
+  var colors=[0x2e9a6a,0x2b6cb0,0xe07a1e];
+  bikePorts.forEach(function(port,i){
+    /* 置き場の表示（当たり判定は看板の柱だけ。見えない壁は作らない） */
+    var pad=box(2.2,0.05,3.4,mat(0x2e7d5b,0.9),port.x,0.06,port.z);
+    pad.rotation.y=port.heading;pad.castShadow=false;
+    var sx=Math.cos(port.heading),sz=-Math.sin(port.heading);
+    [-1.15,0,1.15].forEach(function(off){
+      var rail=box(0.07,0.5,1.5,mat(0x8a949c,0.45,0.7),
+        port.x+sx*off-Math.sin(port.heading)*0.55,0.25,
+        port.z+sz*off-Math.cos(port.heading)*0.55);
+      rail.rotation.y=port.heading;
+    });
+    var poleX=port.x+sx*2.1,poleZ=port.z+sz*2.1;
+    cyl(0.06,0.07,2.5,mat(0x4a565e,0.6,0.4),poleX,1.25,poleZ,worldGroup,8);
+    circles.push({x:poleX,z:poleZ,r:0.18,h:2.5});
+    signPlane("レンタル自転車",2.3,0.55,"#1d5c43","#ffffff",
+      poleX,2.25,poleZ,port.heading+Math.PI/2);
+    signPlane("1回¥300・返却はどのポートでも",2.3,0.42,"#ffffff","#1d5c43",
+      poleX,1.72,poleZ,port.heading+Math.PI/2);
+    landmarks.push({name:"レンタル自転車（"+port.name+"）",x:port.x,z:port.z,
+      type:"bike",color:"#2e9a6a"});
+    var bike=createRentalBike(colors[i%colors.length]);
+    bike.homePort=port;
+    var slot=bikePortSlots(port)[1];
+    placeBikeAt(bike,slot.x,slot.z,slot.heading);
+  });
+}
+function bikeInteract(bike){
+  if(!bike.rented){
+    showDialogue([
+      {name:"レンタル自転車",text:"ポートの自転車です。1回"+fmtMoney(BIKE_FEE)+
+        "で借りられ、返却は駅前・市営駐車場・リンゴ畑駅前のどのポートでもできます。操作は車と同じです。"},
+      {name:"あなた",text:"（所持金は"+fmtMoney(S.money)+"）"}
+    ],null,[
+      {label:fmtMoney(BIKE_FEE)+"で借りる",action:function(){
+        if(S.money<BIKE_FEE){toast("お金が足りない","#ff8a7a");return}
+        S.money-=BIKE_FEE;recordTx("レンタル自転車",-BIKE_FEE);
+        bike.rented=true;bike.owned=true;
+        sfx("coin");updateHUD();saveGame(false);
+        toast("レンタル自転車を借りた。近づいて乗ろう。返却はどのポートでもできる","#7ee787");
+      }},
+      {label:"やめる",action:null}
+    ]);
+    return;
+  }
+  var p=bike.group.position;
+  var port=nearestBikePort(p.x,p.z,7);
+  var choices=[{label:"乗る",action:function(){enterCar(bike)}}];
+  if(port)choices.push({label:port.name+"へ返却する",action:function(){
+    var slots=bikePortSlots(port),slot=null;
+    for(var i=0;i<slots.length;i++){
+      var occupied=rentalBikes.some(function(other){
+        return other!==bike&&
+          Math.hypot(other.group.position.x-slots[i].x,
+            other.group.position.z-slots[i].z)<1.0;
+      });
+      if(!occupied){slot=slots[i];break}
+    }
+    if(!slot)slot=slots[1];
+    bike.rented=false;bike.owned=false;
+    placeBikeAt(bike,slot.x,slot.z,slot.heading);
+    sfx("coin");saveGame(false);
+    toast("レンタル自転車を"+port.name+"へ返却した","#7ee787");
+  }});
+  choices.push({label:"やめる",action:null});
+  showDialogue([
+    {name:"レンタル自転車",text:port
+      ?"借りている自転車です。ここ（"+port.name+"）で返却できます。"
+      :"借りている自転車です。返却はポート（駅前・市営駐車場・リンゴ畑駅前）の近くでできます。"}
+  ],null,choices);
+}
 function repairCost(car){
   if(car.hp>=car.maxHp)return 0;
   var cost=Math.max(300,Math.ceil((car.maxHp-car.hp)/car.maxHp*car.price*0.50/100)*100);
@@ -9990,7 +16910,7 @@ function updateCarDamageVisual(car){
   }
 }
 function damageCar(car,amount){
-  if(amount<=0||car.hp<=0||car.taxi)return;   // タクシーは壊れない（営業車）
+  if(amount<=0||car.hp<=0||car.taxi||car.bike)return;   // タクシー・自転車は壊れない
   /* 税金で道路が補修されると車が傷みにくくなる */
   if(typeof cityProjectLevel==="function")
     amount*=1-cityProjectLevel("road")*0.08;
@@ -10118,7 +17038,8 @@ saveGame(false);
 var PASSENGER_TOPS=[0x7a6a9a,0x2e8b6a,0xc15a7a,0x2b6cb0,0xe8a34c,0x5c7a4a,0x9a4a5a,0x44586b,0xd8d2c4,0x8a4a3a];
 function makePassengerFigure(topColor){
   var g=new THREE.Group();
-  var topM=mat(topColor||PASSENGER_TOPS[Math.floor(rng()*PASSENGER_TOPS.length)],0.85);
+  var topCol=topColor||PASSENGER_TOPS[Math.floor(rng()*PASSENGER_TOPS.length)];
+  var topM=mat(topCol,0.85);
   var skinM=mat([0xf0c8a0,0xe0aa7c,0xf2cfa8][Math.floor(rng()*3)],0.62);
   var hairM=mat([0x2c2118,0x3a2a1c,0x555049,0xd8d8d8][Math.floor(rng()*4)],0.9);
   var torso=roundedBox(0.46,0.62,0.30,0.10,topM);torso.position.y=0.31;g.add(torso);
@@ -10126,12 +17047,15 @@ function makePassengerFigure(topColor){
   head.position.y=0.82;g.add(head);
   var hair=new THREE.Mesh(new THREE.SphereGeometry(0.212,16,10,0,Math.PI*2,0,Math.PI*0.52),hairM);
   hair.position.y=0.86;g.add(hair);
-  if(rng()<0.4){var lh=roundedBox(0.36,0.5,0.14,0.06,hairM);lh.position.set(0,0.58,-0.16);g.add(lh)}
+  var longHair=rng()<0.4;
+  if(longHair){var lh=roundedBox(0.36,0.5,0.14,0.06,hairM);lh.position.set(0,0.58,-0.16);g.add(lh)}
   [-0.30,0.30].forEach(function(dx){
     var arm=roundedBox(0.13,0.5,0.13,0.05,topM);
     arm.position.set(dx,0.30,0.10);arm.rotation.x=-0.7;g.add(arm);
   });
   g.traverse(function(o){o.castShadow=false;o.receiveShadow=false});
+  if(typeof PASSENGER_FIGURES!=="undefined")
+    PASSENGER_FIGURES.push({group:g,top:topCol,longHair:longHair});
   return g;
 }
 function passengerOccupancy(){
@@ -10294,6 +17218,7 @@ pc.fuel=Math.round(pc.fuelMax*0.8*10)/10;
   anim.trains=[makeTrain(1),makeTrain(-1)];   /* 上り（緑）・下り（紫） */
   anim.train=anim.trains[0].group;
   anim.trainCenterX=-34;anim.trainCenterZ=-109.35;anim.trainSpeedVal=0;anim.trainPrevKey="";
+  buildRentalBikes();
 }
 
 /* ============================== 人物 ============================== */
@@ -10306,7 +17231,7 @@ function createPerson(opts){
   var hipY=0.92;
   function limb(x,y,len,r,material){
     var pivot=new THREE.Group();pivot.position.set(x,y,0);g.add(pivot);
-    var m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,4,10),material);
+    var m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,3,9),material);
     m.position.y=-len/2;m.castShadow=true;pivot.add(m);return pivot;
   }
   var legL=limb(-0.14,hipY,0.72,0.105,bottomM),legR=limb(0.14,hipY,0.72,0.105,bottomM);
@@ -10386,11 +17311,14 @@ function createPerson(opts){
 function animatePerson(p,speed,dt,time){
   var moving=speed>0.25;
   var rf=clamp((speed-4.6)/3.6,0,1);           // ダッシュ度 0〜1
-  p.phase+=dt*(2.2+speed*1.55+rf*2.2);
-  var amp=moving?clamp(0.28+speed*0.085,0.3,0.95)+rf*0.28:0;
+  var seed=p.lifeSeed||0;
+  /* 歩き方の個体差：子どもは速く小刻み、高齢者はゆっくり小さい歩幅 */
+  p.phase+=dt*(2.2+speed*1.55+rf*2.2)*(p.strideRate||1);
+  var amp=moving?(clamp(0.28+speed*0.085,0.3,0.95)+rf*0.28)*(p.strideAmp||1):0;
   var s=Math.sin(p.phase)*amp;
   p.legL.rotation.x=s;p.legR.rotation.x=-s;
-  if(!p.swinging){p.armL.rotation.x=-s*(0.85+rf*0.45);p.armR.rotation.x=s*(0.85+rf*0.45)}
+  var armF=(0.85+rf*0.45)*(p.armSwingF||1);
+  if(!p.swinging){p.armL.rotation.x=-s*armF;p.armR.rotation.x=s*armF}
   p.armL.rotation.y=0;p.armR.rotation.y=0;   /* 武器IKのねじれを通常の腕振りへ残さない */
   p.armL.rotation.z=0.09+rf*0.16;p.armR.rotation.z=-0.09-rf*0.16;
   if(p.elbowL&&p.elbowR){
@@ -10398,8 +17326,37 @@ function animatePerson(p,speed,dt,time){
     p.elbowL.rotation.set(elbowBend,0,0);p.elbowR.rotation.set(elbowBend,0,0);
   }
   p.lean=lerp(p.lean||0,rf*0.30,clamp(dt*7,0,1));   // 前傾姿勢
-  p.group.rotation.x=p.lean;
+  p.group.rotation.x=p.lean+(p.baseLean||0);
+  /* 立ち止まっているときの重心移動（生きている感じ） */
+  p.group.rotation.z=moving?Math.sin(p.phase)*0.018
+    :Math.sin(time*0.55+seed)*0.012;
   p.bob=moving?Math.abs(Math.cos(p.phase))*0.055*(1+rf*1.1):Math.sin(time*1.7+p.phase)*0.012;
+  /* 呼吸：胸がわずかに膨らむ。走ると速く深くなる */
+  if(p.shellChest){
+    var breath=Math.sin(time*(1.55*(p.breathRate||1)+rf*2.4)+seed);
+    var bAmp=0.012+rf*0.02+(moving?0.006:0);
+    p.shellChest.scale.set(1+breath*bAmp,1+breath*bAmp*0.55,1+breath*bAmp*1.25);
+  }
+  /* 視線：止まっているときは周りを見回し、歩くときは進行方向へ戻る */
+  if(p.shellHead){
+    var gaze=(p.gazeRate||1);
+    var lookY=moving?Math.sin(time*0.7*gaze+seed)*0.08
+      :Math.sin(time*0.42*gaze+seed)*0.34+Math.sin(time*1.13*gaze+seed*2)*0.07;
+    var lookX=(p.headBaseX||0)+(moving?rf*0.12
+      :Math.sin(time*0.31*gaze+seed*1.7)*0.07);
+    var k=clamp(dt*3.2,0,1);
+    p.shellHead.rotation.y=lerp(p.shellHead.rotation.y,lookY,k);
+    p.shellHead.rotation.x=lerp(p.shellHead.rotation.x,lookX,k);
+    p.shellHead.rotation.z=moving?Math.sin(p.phase)*0.02
+      :Math.sin(time*0.5+seed)*0.018;
+  }
+  /* 服（スカート）の揺れ：歩行と風でなびく */
+  if(p.shellSway){
+    p.shellSway.rotation.x=moving?Math.sin(p.phase*1.0)*0.07-0.03
+      :Math.sin(time*1.25+seed)*0.025;
+    p.shellSway.rotation.z=moving?Math.cos(p.phase)*0.05
+      :Math.cos(time*0.95+seed)*0.02;
+  }
 }
 /* 傘を右手の位置に合わせ、車両・バスを路面の高さに合わせる。
    ポーズ確定後（stepSimulation の最後）に呼ぶこと。 */
@@ -10426,6 +17383,40 @@ function syncHeldAndGround(dt){
     var ty=surfaceYAt(car.group.position.x,car.group.position.z);
     car.group.position.y+=(ty-car.group.position.y)*k;
     if(Math.abs(ty-car.group.position.y)<0.004)car.group.position.y=ty;
+    /* 車の重さ：加速で後ろが沈み、制動で前が沈み、旋回で外側へ傾く。
+       近くの車だけ計算し、遠くの車は姿勢を戻すだけにする */
+    var cp=car.group.position;
+    var nearCar=!player||Math.hypot(cp.x-player.group.position.x,
+      cp.z-player.group.position.z)<95;
+    if(car.group.rotation.order!=="YXZ")car.group.rotation.order="YXZ";
+    var spd=car.speed||0;
+    var accel=dt>0?(spd-(car._prevSpeed==null?spd:car._prevSpeed))/dt:0;
+    car._prevSpeed=spd;
+    var dh=(car.heading||0)-(car._prevHeading==null?car.heading||0:car._prevHeading);
+    while(dh>Math.PI)dh-=Math.PI*2;
+    while(dh<-Math.PI)dh+=Math.PI*2;
+    car._prevHeading=car.heading||0;
+    var yawRate=dt>0?dh/dt:0;
+    /* 沈み込みは加速・制動・旋回のはっきりした時だけ。
+       加速度をならし、小さい変化は不感帯で切り捨てるので、
+       停車中や一定速度の通常走行では車体は上下にも前後にも動かない。
+       時間で繰り返す上下動（呼吸のような膨らみ）は入れない。 */
+    var sk=clamp(dt*4,0,1);
+    car._suspAccel=nearCar?lerp(car._suspAccel||0,accel,sk):0;
+    car._suspLat=nearCar?lerp(car._suspLat||0,yawRate*spd,sk):0;
+    var aEff=Math.abs(car._suspAccel)<0.7?0
+      :car._suspAccel-(car._suspAccel>0?0.7:-0.7);
+    var lEff=Math.abs(car._suspLat)<1.0||Math.abs(spd)<1.5?0
+      :car._suspLat-(car._suspLat>0?1.0:-1.0);
+    var targetPitch=clamp(-aEff*0.011,-0.045,0.045);
+    var targetRoll=clamp(lEff*0.006,-0.05,0.05);
+    var kk=clamp(dt*6,0,1);
+    car._suspPitch=lerp(car._suspPitch||0,targetPitch,kk);
+    car._suspRoll=lerp(car._suspRoll||0,targetRoll,kk);
+    if(targetPitch===0&&Math.abs(car._suspPitch)<0.0015)car._suspPitch=0;
+    if(targetRoll===0&&Math.abs(car._suspRoll)<0.0015)car._suspRoll=0;
+    car.group.rotation.x=car._suspPitch;
+    car.group.rotation.z=car._suspRoll;
   }
   if(typeof BUS!=="undefined"&&BUS.buses)for(var bi=0;bi<BUS.buses.length;bi++){
     var bus=BUS.buses[bi];
@@ -10456,6 +17447,8 @@ function createCat(x,z,opts){
   });
   var tail=new THREE.Mesh(new THREE.CapsuleGeometry(0.045,0.42,4,8),fur);
   tail.position.set(0,0.55,-0.42);tail.rotation.x=-0.8;g.add(tail);
+  if(typeof CAT_FIGURES!=="undefined")
+    CAT_FIGURES.push({group:g,color:opts.color||0xe8a34c});
   return {group:g,tail:tail,head:head};
 }
 /* ============================== 音 ============================== */
@@ -10492,6 +17485,7 @@ $("btnSound").addEventListener("click",function(){
 /* 環境音：外部ファイルを使わず、生成ノイズをフィルタして場所・状況で音量を変える。
    町のざわめき／川のせせらぎ／道路の車／電車の走行音／室内の静けさ／風。鳥と虫は間欠音。 */
 var AMB={started:false,town:null,river:null,road:null,train:null,room:null,wind:null,crowd:null,
+  bath:null,bathEcho:null,bathDripT:1,
   clickT:0,cricketT:2,noiseBuf:null};
 function ambLayer(type,freq,q,lfoRate,lfoDepth){
   var src=audioCtx.createBufferSource();
@@ -10524,6 +17518,19 @@ function startAmbient(){
   AMB.room=ambLayer("lowpass",230,0.5,0,0);           // 室内の静けさ
   AMB.wind=ambLayer("bandpass",520,0.45,0.09,190);    // 風・野外の空気
   AMB.crowd=ambLayer("bandpass",480,0.4,0.17,150);    // 街の喧騒（人のざわめき）
+  /* 大浴場：シャワーと湯の水音。タイル張りの浴室らしい反響を
+     ディレイのフィードバックで付ける（水滴の音もここへ送る） */
+  AMB.bath=ambLayer("bandpass",2100,0.45,0.07,520);
+  var echoIn=audioCtx.createGain();echoIn.gain.value=1;
+  var echoDelay=audioCtx.createDelay(1);echoDelay.delayTime.value=0.17;
+  var echoFb=audioCtx.createGain();echoFb.gain.value=0.42;
+  var echoFilter=audioCtx.createBiquadFilter();
+  echoFilter.type="lowpass";echoFilter.frequency.value=2600;
+  var echoOut=audioCtx.createGain();echoOut.gain.value=0.55;
+  echoIn.connect(echoDelay);echoDelay.connect(echoFilter);
+  echoFilter.connect(echoFb);echoFb.connect(echoDelay);
+  echoFilter.connect(echoOut);echoOut.connect(masterGain);
+  AMB.bathEcho=echoIn;
   /* 喧騒はゆっくり swell する（人の波のようなうねり） */
   var crowdLfo=audioCtx.createOscillator();crowdLfo.frequency.value=0.13;
   var crowdLg=audioCtx.createGain();crowdLg.gain.value=0.005;
@@ -10549,6 +17556,20 @@ function noiseBurst(delay,vol,freq,panVal){
 function ambSet(gainNode,value){
   if(gainNode&&audioCtx)
     gainNode.gain.setTargetAtTime(clamp(value,0,0.11),audioCtx.currentTime,0.35);
+}
+/* 水滴が湯船・タイルに落ちて反響する音 */
+function bathDrip(vol){
+  if(!audioCtx||!masterGain)return;
+  var t=audioCtx.currentTime;
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type="sine";
+  o.frequency.setValueAtTime(760+Math.random()*520,t);
+  o.frequency.exponentialRampToValueAtTime(400+Math.random()*140,t+0.09);
+  g.gain.setValueAtTime(vol||0.04,t);
+  g.gain.exponentialRampToValueAtTime(0.001,t+0.16);
+  o.connect(g);g.connect(masterGain);
+  if(AMB.bathEcho)g.connect(AMB.bathEcho);
+  o.start(t);o.stop(t+0.2);
 }
 function updateAmbient(dt){
   if(!AMB.started||!player||!S.started)return;
@@ -10624,6 +17645,21 @@ var town=(0.008+0.034*clamp(1-townD/95,0,1))*
         noiseBurst(at,vol*0.55,155,panT);
         noiseBurst(at,vol*0.2,1050,panT);
       });
+    }
+  }
+  /* 大浴場の水音：浴室内ははっきり、廊下・階段ではこもって聞こえる。
+     ときどき水滴がタイルに反響する音がする */
+  var bathLvl=0;
+  if(indoor&&S.inside&&S.inside.hotel&&pp.y<-1.6&&
+     pp.x>HOTEL_POS.x+2.4&&pp.x<HOTEL_POS.x+11.6&&
+     Math.abs(pp.z-HOTEL_POS.z)<7)
+    bathLvl=(pp.x<HOTEL_POS.x+9.8&&pp.z>HOTEL_POS.z-4.8)?0.05:0.018;
+  ambSet(AMB.bath,bathLvl);
+  if(bathLvl>0){
+    AMB.bathDripT-=dt;
+    if(AMB.bathDripT<=0){
+      AMB.bathDripT=0.7+Math.random()*2.6;
+      bathDrip(bathLvl>0.03?0.05:0.02);
     }
   }
   /* 夜の虫の声（野外・川辺や畑の近く） */
@@ -13098,6 +20134,17 @@ function renderDevPanel(preserve){
       devBtn("view","third","三人称",!S.firstPerson&&!devAerial)+
       devBtn("view","first","一人称",S.firstPerson&&!devAerial)+
       devBtn("view","aerial","上空",devAerial)+"</div>")+
+    devRow("グラフィック改善＋街全体作り替え",
+      gfxTrialPref()?"ON（新しい見た目）":"OFF（従来の見た目）",
+      '<div class="dev-btns">'+
+      devBtn("gfx","on","改善ON",gfxTrialPref())+
+      devBtn("gfx","off","改善OFF",!gfxTrialPref())+"</div>",
+      "同じ場所・同じ時刻で前後の見た目を比べられます。"+
+      (typeof TOWN_REBUILD!=="undefined"&&TOWN_REBUILD.stats?
+        " 作り替え統計：メッシュ"+TOWN_REBUILD.stats.meshes+
+        "／インスタンス"+TOWN_REBUILD.stats.instances+
+        "／三角形"+TOWN_REBUILD.stats.triangles+
+        "／構築"+TOWN_REBUILD.stats.buildMs+"ms":""))+
     devRow("ワープ（点検用）","",
       '<div class="dev-btns">'+lmList.map(function(l){
         return devBtn("warp",l.name,l.name,false);
@@ -13340,6 +20387,10 @@ function devApplyAction(action,arg){
       S.gameMin=(clamp(parseInt(arg,10)||0,0,23))*60;
       S.lastPhase="";
       devAfter("時刻を"+clockText()+"にしました。");
+      return;
+    case "gfx":
+      setGfxTrial(arg==="on");
+      devAfter("グラフィック改善を"+(arg==="on"?"ON":"OFF")+"にしました。");
       return;
     case "weather":
       ov.weather=arg==="real"?null:arg;
@@ -14152,7 +21203,9 @@ tiers:[[10,"運動好き"],[30,"トレーニー"],[70,"筋トレの達人"],[140
 {id:"explore",label:"探索",unit:"種発見",value:function(){return subProgress().found},
 tiers:[[4,"町歩き好き"],[8,"探索者"],[12,"町の探検家"],[14,"発見の達人"],[16,"一関を知り尽くした者"]]},
 {id:"blackjack",label:"ブラックジャック",unit:"分",value:function(){return econState().bjMinutes||0},
-tiers:[[180,"カード好き"],[600,"ブラックジャック常連"],[1500,"紫の部屋の住人"],[3600,"カードの魔物"],[7200,"伝説のギャンブラー"]]}
+tiers:[[180,"カード好き"],[600,"ブラックジャック常連"],[1500,"紫の部屋の住人"],[3600,"カードの魔物"],[7200,"伝説のギャンブラー"]]},
+{id:"rail",label:"鉄道経営",unit:"人",value:function(){var c=(typeof railCo==="function")?railCo():null;return c?c.totalPassengers:0},
+tiers:[[50,"小さな鉄道会社"],[200,"町の足"],[500,"人気路線"],[1200,"地域の要"],[3000,"伝説の鉄道王"]]}
 ];
 /* マイナスの称号は「今の状態」で判定する。以前は生涯累計（借金は過去最高額）
    だったため、一度付くと二度と消えず、犯罪指数が下がって「善良な市民」に
@@ -14520,7 +21573,7 @@ function renderDialogue(){
   var ch=$("dlgChoices");ch.innerHTML="";
   if(last&&d.choices){
     ch.style.display="flex";$("dlgNext").style.display="none";
-    ch.className=d.choices.length>6?"many":"";
+    ch.className=d.choices.length>10?"grid":d.choices.length>6?"many":"";
     d.choices.forEach(function(c){
       var b=document.createElement("button");b.className="choice";b.textContent=c.label;
       if(c.disabled)b.disabled=true;
@@ -15247,13 +22300,20 @@ if(it.hp)S.hp=clamp(S.hp+it.hp,0,100);
       sfx("pickup");toast(it.name+"を使った（"+it.desc+"）");saveGame(false);updateHUD();renderItems();
     },(S.items[key]||0)<=0);
   });
+  if(S.hotelStay&&S.hotelStay.room&&S.hotelStay.key!==false)
+    row("🔑 ホテルの部屋鍵（"+S.hotelStay.room+"号室）",
+      HOTEL_NAME+"・"+(S.hotelStay.nights||1)+"泊"+
+      (S.hotelStay.companion?"・"+S.hotelStay.companion+"とツイン":"")+
+      "／チェックアウトは"+hotelCheckoutDay(S.hotelStay)+"日目10:00"+
+      (hotelStayValid()?"":"（期限切れ・鍵は使えない）")+
+      "。フロントで鍵を返すとデポジット"+fmtMoney(S.hotelStay.deposit||0)+"が返ってくる");
   var pp2=prizePassState();
   if(pp2.transitTickets>0)
     row("公共交通機関1日無料券 × "+pp2.transitTickets,
-      "超レア景品。ゲームセンターの景品カウンターでスタッフに伝えて引き換えると、その時点から24時間、電車とバスが無料になる（引き換えるまで期限なし）");
+      "超レア景品。ゲームセンターのプリクラ台のそばにある無料券交換台で引き換えると、その時点から24時間、電車とバスが無料になる（引き換えるまで期限なし）");
   if(pp2.hotelTickets>0)
     row("ホテル2泊無料券 × "+pp2.hotelTickets,
-      "超レア景品。ゲームセンターの景品カウンターでスタッフに伝えて引き換えると、その時点から24時間以内にチェックインする宿泊が2泊分無料になる（引き換えるまで期限なし）");
+      "超レア景品。ゲームセンターのプリクラ台のそばにある無料券交換台で引き換えると、その時点から24時間以内にチェックインする宿泊が2泊分無料になる（引き換えるまで期限なし）");
   if(transitPassActive())
     row("公共交通機関1日無料券（適用中）",
       prizePassUntilText(pp2.transitUntil)+"まで電車とバスが無料（あと"+prizePassRemainText(pp2.transitUntil)+"）");
@@ -16565,7 +23625,7 @@ function fpMakeArm(side){   /* side: 1=右 -1=左。原点は拳、腕は画面�
   var dir=new THREE.Vector3(side*0.42,-1,0.62).normalize();
   var up=new THREE.Vector3(0,1,0);
   function segment(r,len,dist,material){
-    var m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,4,10),material);
+    var m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,3,9),material);
     m.position.copy(dir).multiplyScalar(dist);
     m.quaternion.setFromUnitVectors(up,dir);
     g.add(m);return m;
@@ -17088,7 +24148,7 @@ function sellPrice(car){
   if(car.boughtDay===S.dayCount)price*=0.8;   /* 買ったその日の転売は査定が下がる */
   return Math.max(1000,Math.round(price/100)*100);
 }
-function ownedCarsList(){return cars.filter(function(c){return c.owned&&c.group.visible})}
+function ownedCarsList(){return cars.filter(function(c){return c.owned&&c.group.visible&&!c.bike})}
 function openSellPanel(){if(!requireShopOpen("カーディーラー"))return;renderSell();openPanel("sellPanel")}
 function renderSell(){
   $("sellMoney").textContent=fmtMoney(S.money);
@@ -18736,7 +25796,7 @@ function socialChoices(npc){
   }
   if((isPartnerNpc(npc)||S.spouse===npc.name||(canHotelCompanion(npc)&&aff>=30))&&
      !hotelStayValid())
-    choices.push({label:"🏨 一関ステーションホテルに一緒に泊まる（ツイン"+(hotelPassActive()?"・ホテル無料券で0円":"¥"+HOTEL_TWIN)+"）",
+    choices.push({label:"🏨 一関ステーションホテルに一緒に泊まる（ツイン1泊¥"+HOTEL_TWIN+"・最大14泊）",
       action:function(){
         npc.followUntil=absMin()+(1440-S.gameMin+10*60);
         npc.followBondAt=absMin()+30;
@@ -19747,6 +26807,7 @@ function onNewDay(){
   }
   updateElectionDaily();
   cityDailyUpdate();   /* 市民税の徴収・資産分の週次徴収・NPC市長の判断 */
+  if(typeof railDailyUpdate==="function")railDailyUpdate();   /* 鉄道会社の給料・維持費 */
   if(isFestivalDay())toast("今日はお祭りの日！　夕方から商店街に屋台と花火が出る","#ffd23f");
   Object.keys(S.affinity||{}).forEach(function(name){
     if(S.affinity[name]>=20&&isNpcBirthday({name:name}))
@@ -19776,6 +26837,7 @@ function updateLife(dt){
   if(lifeTimer>0)return;
   lifeTimer=2;
   cityDailyUpdate();   /* 寝て日をまたいだ場合の税金・市長の判断を取りこぼさない */
+  if(typeof railDailyUpdate==="function")railDailyUpdate();   /* 寝て日をまたいだ場合の給料・維持費 */
   if(S.pet.owned&&!S.pet.escaped){
     /* 空腹はゲーム内時間で進める：1時間で2.5（1日で60）。
        満腹から「お腹が空いた」(25)まで約30ゲーム時間あるので、1日1回のご飯で足りる。
@@ -19964,11 +27026,10 @@ function buildWeatherFx(){
     worldGroup.add(puddle);anim.puddles.push(puddle);
   });
   /* 積雪（地面を白く覆う） */
-  anim.snowCover=new THREE.Mesh(new THREE.PlaneGeometry(372,360),
-    new THREE.MeshStandardMaterial({color:0xf4f8fc,roughness:1,transparent:true,opacity:0,depthWrite:false}));
-  anim.snowCover.rotation.x=-Math.PI/2;anim.snowCover.position.set(6,GROUND_LAYERS.snow.y,0);   /* 東岸通りの東側（境界185）まで雪を被せる */
-  applyGroundLayer(anim.snowCover,"snow",true);
-  worldGroup.add(anim.snowCover);
+  /* 積雪もホテル地下の吹き抜けには張らない（階段で雪を貫通しない） */
+  anim.snowCover=groundWithBasementHole(372,360,6,0,
+    new THREE.MeshStandardMaterial({color:0xf4f8fc,roughness:1,transparent:true,opacity:0,depthWrite:false}),
+    GROUND_LAYERS.snow.y,"snow");
   /* 雪の山（道端・草地に積もる雪）。専用の乱数で置き、世界の生成順には影響させない。
      高さは積雪量に合わせて updateWeatherFx が伸ばす */
   var snowRng=mulberry(20261218),moundPts=[],guard=0;
@@ -20545,6 +27606,8 @@ function collectSave(){
     p={x:dc.group.position.x-Math.cos(dc.heading)*2.0,
        z:dc.group.position.z+Math.sin(dc.heading)*2.0};
     saveHeading=dc.heading;
+  }else if(S.riding&&S.riding.kind==="kimagure"){
+    p={x:-124,z:149};saveHeading=-Math.PI/2;   // 車庫入口で再開する
   }else if(S.riding&&(S.riding.kind==="bus"||S.riding.kind==="taxi")){
     var vc=S.riding.kind==="bus"?(BUS.buses[S.riding.busIdx]||{}).group
       :(typeof TAXI!=="undefined"&&TAXI.car?TAXI.car.group:null);
@@ -20554,7 +27617,14 @@ function collectSave(){
     place:{name:place.name,short:place.short,pref:place.pref,school:place.school,
       station:place.station,river:place.river,lat:place.lat,lon:place.lon,isIchinoseki:place.isIchinoseki},
     money:Math.min(S.money,MONEY_CAP),devInspect:!!S.devInspect,devOverride:normalizeDevOverride(S.devOverride),hp:S.hp,stamina:S.stamina,maxStamina:S.maxStamina,gymDay:S.gymDay,gymGainToday:S.gymGainToday,items:S.items,weapon:S.weapon,equipped:S.equipped,
-    carOwned:S.carOwned,carColor:S.carColor,quest:S.quest,apples:S.apples,questDone:S.questDone,
+    carOwned:S.carOwned,carColor:S.carColor,
+    bike:(function(){
+      var bk=(typeof rentalBikes!=="undefined")
+        ?rentalBikes.filter(function(b){return b.rented})[0]:null;
+      return bk?{rented:true,x:bk.group.position.x,z:bk.group.position.z,
+        heading:bk.heading}:{rented:false};
+    })(),
+    quest:S.quest,apples:S.apples,questDone:S.questDone,
     captures:S.captures,escapes:S.escapes,wantedApologyPaid:!!S.wantedApologyPaid,gameMin:S.gameMin,dayCount:S.dayCount,firstPerson:S.firstPerson,
     wanted:S.wanted,crimeReason:S.crimeReason,wantedTimer:S.wantedTimer,
     lastKnownPos:S.lastKnownPos,policeCooldown:S.policeCooldown,
@@ -20573,7 +27643,7 @@ sessions:playStats().sessions,firstPlayedAt:playStats().firstPlayedAt,
 lastPlayedAt:playStats().lastPlayedAt},
 feedbackDraft:normalizeFeedbackDraft(S.feedbackDraft),
 feedbackHistory:normalizeFeedbackHistory(S.feedbackHistory),records:normalizeRecords(S.records),
-jobDoneDay:S.jobDoneDay,jobDoneCount:S.jobDoneCount||0,econ:econState(),library:S.library,
+jobDoneDay:S.jobDoneDay,jobDoneCount:S.jobDoneCount||0,econ:econState(),library:S.library,railCo:S.railCo||null,
     player:{x:p.x,y:(S.driving||S.riding)?0:(p.y||0),z:p.z,heading:saveHeading},
     cars:ownedCarsList().map(function(c){
  return{model:c.model,mine:c===anim.myCar,color:c.paint.color.getHex(),hp:c.hp,fuel:c.fuel,
@@ -20739,6 +27809,8 @@ S.jobDoneCount=(typeof d.jobDoneCount==="number")?Math.max(0,Math.min(DAY_JOB_LI
   S.townQuest=normalizeTownQuest(d.townQuest);
   S.topicLog=(d.topicLog&&typeof d.topicLog==="object"&&!Array.isArray(d.topicLog))?d.topicLog:{};
   S.jobPlay=(d.jobPlay&&typeof d.jobPlay==="object"&&!Array.isArray(d.jobPlay))?d.jobPlay:{};
+  S.railCo=(typeof normalizeRailCo==="function")?normalizeRailCo(d.railCo):null;
+  if(typeof railSyncWorld==="function")railSyncWorld();
   S.job=null;S.lastSavedAt=d.savedAt||0;S.saveOff=false;
   if(player&&d.player){
     player.group.position.set(d.player.x,groundHeightAt(d.player.x,d.player.z,d.player.y||0),d.player.z);
@@ -20769,6 +27841,18 @@ car.fuel=cd.fuel==null?car.fuelMax:clamp(cd.fuel,0,car.fuelMax);
     if(car===anim.myCar){S.carOwned=true;S.carHpRatio=car.hp/car.maxHp}
   });
   if(anim.myCar&&!S.carOwned)anim.myCar.group.visible=false;
+  /* レンタル自転車：借りている状態と置き場所を戻す */
+  if(typeof rentalBikes!=="undefined"&&rentalBikes.length){
+    resetRentalBikes();
+    if(d.bike&&d.bike.rented){
+      var bk2=rentalBikes[0];
+      bk2.rented=true;bk2.owned=true;
+      placeBikeAt(bk2,
+        clamp(typeof d.bike.x==="number"?d.bike.x:-60,-176,185),
+        clamp(typeof d.bike.z==="number"?d.bike.z:-83,-176,176),
+        typeof d.bike.heading==="number"?d.bike.heading:Math.PI/2);
+    }
+  }
   setFirstPerson(!!d.firstPerson,true);
   updateHUD();
 }
@@ -20815,6 +27899,7 @@ function refreshStartSaveUI(){
     :saveSlotLabel(selectedSaveSlot)+"は空きです。ほかのスロットのデータを残したまま、新しく始められます。";
 }
 $("continueBtn").addEventListener("click",function(){
+ try{
   var slot=selectedSaveSlot;
   var d=loadSaveData(slot);
   if(!d){refreshStartSaveUI();return}
@@ -20834,6 +27919,22 @@ $("continueBtn").addEventListener("click",function(){
   toast(saveSlotLabel(slot)+"のつづきから再開した。所持金 "+fmtMoney(S.money)+
     (S.wanted>0?"。手配度 "+"★".repeat(S.wanted)+" のまま再開（警察に気をつけて）":""),
     S.wanted>0?"#ff8a7a":"#ffd23f");
+ }catch(err){
+  /* 再開処理で例外が出ても、再読み込みループにはせずセーブを残して
+     タイトルに留まる（もう一度押すか、画質を下げてから再開できる） */
+  try{console.error("continue failed",err)}catch(e){}
+  try{localStorage.removeItem(CRASH_AUTO_KEY)}catch(e){}
+  if(typeof endOpening==="function")endOpening();
+  var st=$("start");if(st&&!S.started)st.style.display="";
+  var b=$("errBox");
+  if(b){
+    b.style.display="block";
+    b.textContent="ごめんね、「つづきから」の再開で不具合が起きました。セーブデータは残っています。"+
+      "もう一度「つづきから」を押してみてください。繰り返す場合は、スマホの「開発者へ」から教えてください。";
+    if(_errHideTimer)clearTimeout(_errHideTimer);
+    _errHideTimer=setTimeout(function(){b.style.display="none"},7000);
+  }
+ }
 });
 var deleteArm=false;
 $("deleteSaveBtn").addEventListener("click",function(){
@@ -20972,6 +28073,9 @@ function sanitizeSaveData(d){
     room:Math.floor(num(hotelStayIn.room,0,0,999)),
     day:Math.floor(num(hotelStayIn.day,0,0,100000)),
     companion:str(hotelStayIn.companion,60)||null,
+    nights:clamp(Math.floor(num(hotelStayIn.nights,1,1,14)),1,14),
+    checkoutDay:Math.floor(num(hotelStayIn.checkoutDay,0,0,100000)),
+    deposit:Math.floor(num(hotelStayIn.deposit,0,0,1000000)),
     twin:bool(hotelStayIn.twin),key:hotelStayIn.key!==false}:null;
   var prizePassIn=(d.arcadePrizePass&&typeof d.arcadePrizePass==="object")?d.arcadePrizePass:{};
   var arcadePrizePass={
@@ -21157,6 +28261,10 @@ boughtDay:num(c.boughtDay,0,0,100000),
     gymDay:num(d.gymDay,0,0,100000),gymGainToday:num(d.gymGainToday,0,0,1000),
     items:items,weapon:bool(d.weapon),equipped:bool(d.equipped),
     carOwned:bool(d.carOwned),carColor:Math.floor(num(d.carColor,0xc1272d,0,0xffffff)),
+    bike:(d.bike&&typeof d.bike==="object"&&d.bike.rented)
+      ?{rented:true,x:num(d.bike.x,-60,-176,185),z:num(d.bike.z,-83,-176,176),
+        heading:num(d.bike.heading,Math.PI/2,-7,7)}
+      :{rented:false},
     quest:Math.floor(num(d.quest,0,0,100)),apples:Math.floor(num(d.apples,0,0,9999)),
     questDone:bool(d.questDone),
     captures:Math.floor(num(d.captures,0,0,100000)),
@@ -21287,6 +28395,7 @@ boughtDay:num(c.boughtDay,0,0,100000),
       lateReason:["school","work","sleep"].indexOf(p.lateReason)>=0?p.lateReason:null,
       sentAt:num(p.sentAt,0,0,1e12)}}):[],
     msgChase:msgChase,msgOptHist:msgOptHist,msgTextHist:msgTextHist,msgPlanUI:normalizeMsgPlanUI(d.msgPlanUI),jobs:jobsSan,guns:gunsSan,
+    railCo:(typeof normalizeRailCo==="function")?normalizeRailCo(d.railCo):null,
     navDest:(d.navDest&&typeof d.navDest==="object")
       ?{x:num(d.navDest.x,0,-400,400),z:num(d.navDest.z,0,-400,400),name:str(d.navDest.name,60)}:null,
     call:normalizeCallState(d.call),
@@ -22522,7 +29631,7 @@ phoneApp=app;phoneParam=param||null;
     weather:"天気",map:"地図",transport:"交通",messages:"メッセージ",
     chat:(app==="chat"&&threadById(param)?threadById(param).name:"メッセージ"),call:"電話",
     sns:"つぶやき",bank:"銀行アプリ",
-    car:"マイカー",jobs:"求人",jobdetail:"求人の詳細",settings:"設定",camera:"カメラ",photos:"写真",photo:"写真",profile:"記録",school:(typeof regularListing==="function"&&regularListing()?"仕事の連絡":S.droppedOut?"社会人":"学校"),onlineshop:"通販",health:"健康",
+    car:"マイカー",jobs:"求人",jobdetail:"求人の詳細",rail:"鉄道会社",settings:"設定",camera:"カメラ",photos:"写真",photo:"写真",profile:"記録",school:(typeof regularListing==="function"&&regularListing()?"仕事の連絡":S.droppedOut?"社会人":"学校"),onlineshop:"通販",health:"健康",
 ranking:"ランキング",feedback:"開発者へ",help:"遊び方",calendar:"カレンダー",city:"市政"};
   $("phoneTitle").innerHTML=appIconSvg(app)+esc(titles[app]||"ホーム");
  var body=$("phoneBody");
@@ -23324,7 +30433,167 @@ body:"ご指摘のあったところを直しました。\n\n"+
  "・パソコンでもゲームセンターは問題なく遊べます。シューティングはマウスクリック、リズムはD・F・J・Kキー（レーンのクリックでもOK）、クレーンはSpaceキー、スロットは1・2・3キー、レーシングは矢印キー、エアホッケーはマウスドラッグです。リズム・クレーン・スロットのボタンは、押した瞬間に反応するようにもしました。\n"+
  "・所持金の上限を1,000万円に決めました。いちばん高いスーパーカー（80万円）や家の改装（合計50万円）を買っても十分余る額なので、普通に遊んで届くことはまずありません。上限を超えた分は受け取れなくなります。すでに上限を超えているセーブデータは、再開時に上限まで調整されます。\n\n"+
  "気づいたことがあれば、スマホの「開発者へ」から教えてください。\n\n"+
- "シューティングの的とリズムのレーン、触ったところが反応するか試してみてくださいね。"}
+ "シューティングの的とリズムのレーン、触ったところが反応するか試してみてくださいね。"},
+{id:"2026-12-20-hotel-stay-bath-fix16",date:"2026年12月20日",
+ title:"ホテルの連泊・部屋鍵と大浴場まわりを直しました（Ver. 2026.12.20-16）",
+ body:"市民の皆さん、{greeting}。開発者です。一関ステーションホテルについて、ご要望のあったところを直しました。\n\n"+
+ "・ホテルは1泊だけでなく、最大14泊（2週間）まで泊数を選んで事前に支払えるようになりました。フロントで「何泊いたしますか？」と聞かれるので、泊数のボタンを押してください。デポジット5,000円込みで、チェックアウトの日に鍵を持ってフロントへ行くと、鍵の返却とあわせてデポジットが全額返ってきます。\n"+
+ "・お部屋の鍵は持ち物に表示されます。何号室か、何泊か、チェックアウトが何日目かも持ち物で確認できます。\n"+
+ "・地下大浴場へ降りる階段の前にあった物をどかして、入りやすくしました。階段で地面を貫通して見える問題も直し、階段自体も実体のある作りにしました。ゲームセンター2階への階段も同じく直しています。\n"+
+ "・大浴場の白すぎる見た目を直しました。廊下は木の板張り、浴室内はタイル張りになりました。浴室ではシャワーと湯の水音がタイルに反響して聞こえます。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。\n\n"+
+ "連泊して、ゆっくり大浴場を楽しんでくださいね。"},
+{id:"2026-12-20-station-fence-bath-stairs17",date:"2026年12月20日",
+ title:"一関駅のホームと駅構内をつなぎ、まわりをフェンスで囲いました（Ver. 2026.12.20-17）",
+ body:"市民の皆さん、{greeting}。開発者です。一関駅について、ご要望のあったところを直しました。\n\n"+
+ "・一関駅の上りホームから、駅舎の北口を通って駅構内へ直接入れるようになりました。ホームと駅舎の間の隙間を埋めて、段差は構内の階段で緩やかに下げる形にしています。ホーム側には「駅構内・出口」、構内側には「のりば」の看板も付けました。\n"+
+ "・ホームのまわりは金網フェンスで囲いました。以前あったホーム西端と東側の階段は撤去したので、ホームからは駅構内を通らないと外へ出られません。線路の部分も歩いて出られないようになっています。下りホームへは、これまで通り跨線橋を渡ってください。住民の皆さんも、駅構内を通ってホームへ行くようになりました。\n"+
+ "・ホテルの地下大浴場へ降りる階段の下が壁に近くて降りられなかった問題も直しました。階段の南側の手すりが東の廊下への曲がり角を塞いでいたのが原因です。手すりを踊り場の手前で止めて、降りた先でそのまま廊下へ曲がれるようにしました。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。\n\n"+
+ "電車に乗るときは、駅構内からのりばへどうぞ。"},
+{id:"2026-12-20-ichinoseki-loop-platform-fence18",date:"2026年12月20日",
+ title:"一関駅の対向ホームも駅構内からしか出られない形にしました（Ver. 2026.12.20-18）",
+ body:"市民の皆さん、{greeting}。開発者です。一関駅の対向（下り）ホームについて、ご指摘のあったところを直しました。\n\n"+
+ "・下りホームも上りホームと同じフェンスの囲いの中にあります。外へ出るときは、跨線橋を渡って上りホームへ行き、駅舎の北口から駅構内を通ってください。下りホームの跨線橋の階段の手前に「出口は跨線橋から駅構内へ」の看板も付けました。\n"+
+ "・跨線橋の上から飛び降りてフェンスを越えられてしまう場所（北側と南側の東寄り）は、判定を高くして越えられないようにしました。\n"+
+ "・線路の部分は塞いでいません。東西の端は電車が通る部分だけ金網を空けたままで、電車はこれまで通り通ります。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。\n\n"+
+ "下り列車を降りたら、跨線橋から駅構内へどうぞ。"},
+{id:"2026-12-20-arcade-jackpot-fx19",date:"2026年12月20日",
+ title:"ゲームセンターの超レア無料券に超大当たり演出を付けました（Ver. 2026.12.20-19）",
+ body:"市民の皆さん、{greeting}。開発者です。ゲームセンターの景品について、ご要望のあった演出を付けました。\n\n"+
+ "・景品で超レア枠の「公共交通機関1日無料券」や「ホテル2泊無料券」が出たとき、画面が金色に光って紙吹雪が舞い、大きな「超大当たり！」の文字と無料券の名前がファンファーレと一緒に数秒表示されるようになりました。1階のゲームでも、2階のブラックジャックでも同じ演出が出ます。\n"+
+ "・演出は数秒で自動的に終わります。急ぐときは画面をタップすれば閉じられます。当たった無料券はこれまで通り、景品カウンターのスタッフに伝えて引き換えた時点から24時間適用されます。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。\n\n"+
+ "超レア景品が出たら、ぜひその瞬間を味わってくださいね。"},
+{id:"2026-12-20-arcade-exchange20",date:"2026年12月20日",
+ title:"無料券の交換台をプリクラ台のそばに設置しました（Ver. 2026.12.20-20）",
+ body:"市民の皆さん、{greeting}。開発者です。ゲームセンターの超レア無料券について、交換の方法を分かりやすくしました。\n\n"+
+ "・1階のプリクラ台と自動販売機の間、東の壁沿いに「無料券交換台」を設置しました。壁に小さな表示も出しています。無料券が当たったら、交換台の前に立って「交換」ボタンを押すだけで引き換えられます（景品カウンターのスタッフに伝える方法も今まで通り使えます）。\n"+
+ "・無料券を持っているときは、交換台の画面とランプが金色に光ります。持っていないときは画面が灰色になり、前に立っても交換ボタンが灰色で押せません。片方の券だけ持っている場合は、持っていない方のボタンだけが灰色になります。\n"+
+ "・引き換えた時点から24時間適用されることや、引き換えるまで期限がないことは今まで通りです。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。\n\n"+
+ "超大当たりが出たら、プリクラ台のそばの交換台へどうぞ。"},
+{id:"2026-12-20-kimagure-line21",date:"2026年12月20日",
+ title:"外周気まぐれ線（高架）を開業しました（Ver. 2026.12.20-21）",
+ body:"市民の皆さん、{greeting}。開発者です。マップの外周を回る高架鉄道「外周気まぐれ線」を開業しました。\n\n"+
+ "・線路は外周道路の外側を、緩やかなカーブとアップダウンで回ります。橋脚は道路・川・既存の線路を避けて立てたので、下の町の道路は塞がれていません。駅は北環状・東大通り・南環状・西環状の4駅で、乗客は階段を上ってホームへ行きます。\n"+
+ "・この電車は時刻表なしで、運行できるのはプレイヤーだけです。南西の地上の車庫に置いてある電車の運転台から仕事を始められます。操作は車のアクセル・ブレーキではなく、スライド式のワンハンドル（下へ引くと力行、上へ押すとブレーキ）と、ドア開閉・前後進・分岐（本線／車庫）のボタンです。\n"+
+ "・駅の停車目標に止めてドアを開けると、乗客が乗り降りして運賃と停車手当が入ります。車庫へ戻して仕事を終えると帰還手当も付きます。好きな駅でドアを開けて仕事を終えることもでき、その場合は電車はその駅に置いてあります。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。\n\n"+
+ "気まぐれ運転、ぜひ楽しんでくださいね。"},
+{id:"2026-12-20-cab-split22",date:"2026年12月20日",
+ title:"車庫を駅にして向きを変えられるようにし、運転台も直しました（Ver. 2026.12.20-22）",
+ body:"市民の皆さん、{greeting}。開発者です。外周気まぐれ線の運転を見直しました。\n\n"+
+ "・車庫を「車庫駅」にしました。ホームと上屋、階段、駅名看板を付け、乗客も乗り降りします。車庫駅行きの乗客もいます。\n"+
+ "・電車は前進のみの一方通行になりました。バック走行はしません。車庫駅で「向きを変える」ボタンを押すと反対側の運転台へ移り、前進のまま本線へ出発できます。周回する向きは出発のたびに反対になります。駅を行き過ぎたら、そのまま一周して戻ってください。\n"+
+ "・画面中央を覆っていた操作盤を2つに分け、左下にドア開閉・向き変更・分岐などのボタンと速度表示、右下に加速・減速のレバーを置きました。中央の視界は空いています。\n"+
+ "・レバーは上へ押すと加速（緑）、下へ引くと減速（赤）にしました。スマホを縦に持って画面が回転表示になっているとき、指の動きとレバーがずれていた判定も直しました。\n"+
+ "・パソコンでも運転できます。レバーはマウスでドラッグ、またはホイールで操作でき、W・↑キーで加速、S・↓キーで減速、Spaceで非常ブレーキ、Eでドア開閉、Hで警笛、Rで向きを変える（車庫駅のみ）ができます。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。\n\n"+
+ "引き続き、気まぐれ運転をお楽しみください。"},
+{id:"2026-12-20-junction-roof23",date:"2026年12月20日",
+ title:"車庫駅から本線への合流と、ホームの屋根を歩く人を直しました（Ver. 2026.12.20-23）",
+ body:"市民の皆さん、{greeting}。開発者です。外周気まぐれ線の不具合を2つ直しました。\n\n"+
+ "・車庫駅を出て本線に合流するところで線路が切れて見え、電車が一瞬止まってから詰まって本線に乗っていたのを直しました。車庫線の線路を本線へなめらかにつなぎ、合流の上り勾配も緩やかにしたので、そのままスムーズに本線へ出られます。\n"+
+ "・駅のホームの屋根の上を歩く人がいたのを直しました。階段を上る乗客が少しずつ浮き上がっていたのが原因です。ホームと階段の高さの判定も見直し、地上からホームの横に入っても持ち上げられないようにしました。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。\n\n"+
+ "引き続き、気まぐれ運転をお楽しみください。"},
+{id:"2026-12-25-rail-company",date:"2026年12月25日",
+ title:"外周気まぐれ線は開通準備中から。鉄道会社を設立して経営できるようになりました（Ver. 2026.12.25）",
+ body:"市民の皆さん、{greeting}。開発者です。外周気まぐれ線の仕組みを大きく変えました。\n\n"+
+ "・電車は最初から簡単にお金を稼げる乗り物ではなくなりました。開通準備中の間は運転できず、駅にも乗客はいません。\n"+
+ "・日雇いバイトや正規雇用で経営経験を積み（日雇い完了+1pt／正規雇用勤務+3pt、合計30pt）、設立費用¥20,000を用意すると、スマホの「鉄道会社」から自分の会社を設立して開通できます。会社名だけ自由入力で、運賃・ダイヤ・車両・社員は選択制です。選んだ内容はセーブに残ります。\n"+
+ "・開通後はこれまで通り自分で運転できます。さらに運転士を雇って「社員運転」を始めると、運行計画の時間帯に社員が自動で運転し、運賃が会社に入ります。車掌・駅員を雇うと乗客や評判が増えます。\n"+
+ "・社員の給料と車両の維持費は、日付が変わるときに所持金から支払われます。払えない日が続くと社員運転が止まり、社員が辞めることもあります。\n"+
+ "・運賃を安くすると乗客は増え、高くすると1人あたりは稼げますが乗客と評判が下がります。朝夕重視・終日バランス・昼間観光のダイヤと、各駅停車型・快速型・観光型の車両でも乗客数や収入が変わります。\n\n"+
+ "気づいたことがあれば、スマホの「開発者へ」から教えてください。\n\n"+
+ "まずは仕事で経験を積んで、自分の鉄道会社を開業してみてくださいね。"},
+{id:"2026-12-25-gfx-trial",date:"2026年12月25日",
+ title:"一関駅前の一区画でグラフィック試作を始めました（Ver. 2026.12.25-2）",
+ body:"市民の皆さん、{greeting}。開発者です。街の見た目を良くする第1段階として、一関駅前の一区画だけで試作を始めました。街全体にはまだ適用していません。\n\n"+
+ "・駅舎と交番：外壁タイルの目地や型枠の継ぎ目、窓枠と水切り、反射するガラス、石張りの巾木、屋根まわりを追加しました。\n"+
+ "・駅前通りと歩道：アスファルトの骨材や補修跡、車輪の帯、摩耗した路面表示、縁石と側溝、舗装ブロックと点字ブロックを描き分けました。\n"+
+ "・ホームと線路：ホームの舗装と白線、側面のコンクリート、バラストの肩、コンクリート枕木、磨かれて光るレールの頭部を追加しました。\n"+
+ "・光と影：壁際やひさし下の接触影、素材ごとの反射の違い、夜に光るひさしの天井照明を入れました。\n\n"+
+ "スマホの「設定・セーブ」にある「グラフィック試作（一関駅前）」をOFFにすると、同じ場所・同じ時間帯で改善前の見た目と比べられます。\n\n"+
+ "建物の位置や道路・線路の形、当たり判定、操作方法、セーブデータは変えていません。気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-25-gfx-trial2",date:"2026年12月25日",
+ title:"駅前の試作区画で、窓を小さく減らし、道路の質感を強めました（Ver. 2026.12.25-3）",
+ body:"市民の皆さん、{greeting}。開発者です。一関駅前の一区画だけのグラフィック試作を、いただいた感想に合わせて直しました。街全体への適用はまだしていません。\n\n"+
+ "・窓：駅舎は上階だけに1つおきに置き、1枚ずつ小さくしました。交番は入口の両脇だけに小さめの窓を置いています。窓枠や水切りも細く控えめにしました。\n"+
+ "・道路：アスファルトの色むらと骨材の粒を強め、場所ごとに大きさの違う補修跡とタールの目地を入れました。白線は擦れて剥げた質感にしています。\n"+
+ "・線路の見た目は好評だったので、そのまま変えていません。\n\n"+
+ "スマホの「設定・セーブ」にある「グラフィック試作（一関駅前）」をOFFにすると、同じ場所・同じ時間帯で改善前と比べられます。建物の位置や道路の形、当たり判定、操作方法、セーブデータは変えていません。"},
+{id:"2026-12-27-gfx-all",date:"2026年12月27日",
+ title:"街全体の光・影・素材・遠景を改善しました（Ver. 2026.12.27-1）",
+ body:"市民の皆さん、{greeting}。開発者です。駅前の一区画で試していたグラフィック改善を、街全体へ広げました。\n\n"+
+ "・光と色：環境光を落として影側を締め、露出と彩度を整えました。壁・地面・木の反射を弱め、ガラスや金属の反射は残しています。\n"+
+ "・影：影の範囲を締めて輪郭を柔らかくし、建物際・車の下・人の足元・小物の下に接触影を広げました。\n"+
+ "・素材：アスファルト・舗装・外壁・屋根に粗さと凹凸、色むらを入れ、窓枠・水切り・巾木・雨樋・室外機・縁石・側溝などの小物を増やしました。タクシー乗り場とバスのりばの色付き路面も、離れた場所から色が読めるように直しました。\n"+
+ "・遠景：とんがった円錐の山を、稜線が重なる山並みに替え、霧と大気遠近を効かせました。\n"+
+ "・街並み：駅前・商店街は市街地らしく、住宅地や田畑側は田舎らしく、建物の色味や小物を分けています。カメラも少し低く近づけて、屋根より壁面が見える画にしました。\n\n"+
+ "スマホの「設定・セーブ」にある「グラフィック改善（街全体）」をOFFにすると、同じ場所・同じ時間帯で従来の見た目と比べられます。建物の位置や道路の形、当たり判定、操作方法、セーブデータは変えていません。気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-27-station-rebuild",date:"2026年12月27日",
+ title:"駅前だけ形から作り替えました（Ver. 2026.12.27-2）",
+ body:"市民の皆さん、{greeting}。開発者です。前回の改善は色が濃く暗くなりすぎたので、明るさは戻しました。その上で、駅前だけ試作として形そのものを作り替えています。駅前以外への展開はまだしていません。\n\n"+
+ "・駅舎：切妻屋根と妻面の丸窓、1階のガラス張りと入口ポーチ、時計、木目のひさし天井、雨樋・室外機・配管まで作り直しました。\n"+
+ "・交番：寄棟屋根と赤色灯、格子付きの窓、入口ポーチ。病院・図書館・コンビニ駅前店も外見を作り替えました。\n"+
+ "・ロータリー：バスとタクシーの待合所、待ち列レール、駅前案内板と時計塔、ベンチ、街灯、車止めポール。道路と歩道は明るい舗装に替え、横断歩道・停止線・矢印・排水桝・点字ブロックの突起まで入れました。タクシー乗り場とバスのりばの色も通常の距離で読めます。\n"+
+ "・木は幹と枝と葉の重なりで作り直し、車・バス・電車は窓枠・ドア・タイヤまわり・ライト・屋上機器などの細部を増やしました。遠くの山は稜線と大気遠近で明るくしています。\n\n"+
+ "スマホの「設定・セーブ」にある「グラフィック改善＋駅前作り替え試作」をOFFにすると、同じ場所・同じ時間帯で従来の見た目と比べられます。お店や機能、建物の位置、当たり判定、操作方法、セーブデータは変えていません。気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-27-station-clear",date:"2026年12月27日",
+ title:"駅前ロータリーの待合所などが道路を塞いで見える問題を直しました（Ver. 2026.12.27-3）",
+ body:"市民の皆さん、{greeting}。開発者です。駅前作り替え試作で、バス・タクシーの待合所などが道路や歩行路を塞いで見えるという指摘を受けて、配置を見直しました。\n\n"+
+ "・待合所：バス・タクシーとも短く細くして、車道から下げて歩道の南寄りに置きました。縁石との間に歩行路が残り、両端のガラスも外して横から出入りできます。\n"+
+ "・待ち列レールと南側の車止めポールは、車両の通行や一般車の出入りを塞いでいたため撤去しました。横断歩道の着地と駅入口の正面も空けています。\n"+
+ "・街路樹・街灯・時計塔・案内板：横断歩道、駅入口、一般車スペースの出入りから外し、歩道側へ寄せました。コンビニ前の駐車スペースに立っていた木も店先へ移しました。\n\n"+
+ "お店や機能、建物の位置、当たり判定、操作方法、セーブデータは変えていません。気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-27-town-rebuild",date:"2026年12月27日",
+ title:"街全体を形から作り替えました（Ver. 2026.12.27-4）",
+ body:"市民の皆さん、{greeting}。開発者です。駅前だけだった作り替えを、街全体へ広げました。\n\n"+
+ "・建物・家・店：壁の素材（サイディング・タイル・塗り壁・板張り）、屋根瓦、窓枠とカーテン、店先ガラスと庇、玄関ポーチ、生垣まで形から作り替えました。市街地は店らしく、郊外は田舎の家らしくしています。\n"+
+ "・車・バス・電車：曲面のボディとクリアコートの艶、ガラス、タイヤとホイール、発光するライト、革シートの内装まで作り替えました。図形感を減らしています。\n"+
+ "・人：胴・腕・脚に肉付きを持たせ、服の襟やボタン、髪のボリューム、顔まで作り替えました。\n"+
+ "・道路・木・遠景：法線マップのアスファルトと歩道、縁石と路面標示、葉の切り抜きの木と草、稜線の山並みと積雲、朝の光の筋を入れました。朝や雨の日は路面が濡れて映り込み、水たまりや水しぶきも出ます。\n\n"+
+ "スマホの「設定・セーブ」にある「グラフィック改善＋街全体作り替え」をOFFにすると、同じ場所・同じ時間帯で従来の見た目と比べられます。お店や機能、建物の位置、当たり判定、操作方法、セーブデータは変えていません。気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-27-continue-fix",date:"2026年12月27日",
+ title:"「つづきから」でオープニングに戻る不具合を直し、人と街に動きを付けました（Ver. 2026.12.27-5）",
+ body:"市民の皆さん、{greeting}。開発者です。スマホで「つづきから」を押すとオープニングに戻って繰り返す不具合を直しました。\n\n"+
+ "・再開時の不具合で自動再起動を繰り返さないようにし、セーブデータを残したままタイトルへ戻れるようにしました。スマホでは描画の上限を少し抑え、遠く・画面外の葉や草などの細部だけを描かないようにして、近くの見た目は変えていません。山並みの見た目も変えていません。\n"+
+ "・人は性別・年齢・体格で身長、肩幅、腰回り、姿勢、髪型、服の形が変わるようになりました。子どもは頭が大きく脚が短く、高齢の方は背中が少し丸く歩幅も小さくなります。\n"+
+ "・呼吸、視線の動き、服や髪の揺れ、木の葉と草の風の揺れ、車の加速・旋回での沈み込みを加え、ただの形ではなく生きて動く感じに近づけました。\n\n"+
+ "お店や機能、建物の位置、当たり判定、操作方法、セーブデータは変えていません。気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-27-station-fix-auto",date:"2026年12月27日",
+ title:"駅前のバス停・木・屋根を直し、スマホ版とパソコン版を自動で分けるようにしました（Ver. 2026.12.27-6）",
+ body:"市民の皆さん、{greeting}。開発者です。一関駅前で指摘のあった3点と、端末ごとの表示を直しました。\n\n"+
+ "・バス停：駅前の待つ場所・標識・電光掲示板・乗り場看板を、車両が通るエプロン側から南側歩道の待合所まわりへ移しました。道路と横断歩道の動線は塞ぎません。降りる場所も歩道側になります。\n"+
+ "・木：駅構内の植木を駅前の広場へ移し、駅舎正面のひさし下と駅前ロータリーの中には木を立てないようにしました。\n"+
+ "・屋根：駅舎の切妻屋根を厚みのある板で作り直し、勾配と軒の出を自然な高さにしました。古い陸屋根と新しい屋根が二重に見えていたのも直しています。交番の寄棟屋根と待合所の屋根も勾配・厚みを見直しました。\n"+
+ "・スマホ版とパソコン版：開いた時に端末を自動で判定します。スマホ版は近くを高解像度で鮮明に保ち、遠くと画面外だけ軽くして落ちにくくします。パソコン版は解像度・影・反射・遠方描画を上げます。選ぶ操作は要りません。\n\n"+
+ "お店や機能、建物の位置、当たり判定、操作方法、セーブデータは変えていません。気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-27-roof-bus-place",date:"2026年12月27日",
+ title:"駅前の屋根とバスの窓、場所ごとの判定を直しました（Ver. 2026.12.27-7）",
+ body:"市民の皆さん、{greeting}。開発者です。屋根とバス、場所の判定について指摘のあったところを直しました。\n\n"+
+ "・屋根：一関駅舎の切妻屋根は勾配を約23度にし、軒先と棟を結ぶ面に厚みのある板を沿わせました。軒天・鼻隠し・軒樋・破風・棟包みを付け、壁との隙間や浮きをなくしています。交番は四角錐ではなく棟の線を持つ寄棟にし、病院・図書館・コンビニの陸屋根にはパラペットと笠木、駅前ひさしと待合所には勾配のある屋根板を付けました。ホームの屋根も厚みと幕板・軒樋を付け、柱とベンチを駅舎側に置いて線路を向いて座れる向きにしました。家や店の切妻屋根で妻面が真っ黒な三角形になっていたのも、面の向きを直して壁と同じ色で見えるようにしました。\n"+
+ "・バス：側面・前面・後面・乗降ドアに、枠付きの窓ガラスを付けました。車体の面取りに埋まって見えなくなっていたのが原因です。行先表示も車体の外へ出し直しています。\n"+
+ "・場所ごとの判定：駅のホーム屋根は駅施設として扱い、お店として反応しません。ドアの案内は場所ごとに分け、ホーム側は「ホームから駅舎に入る」、駅前側は「駅前から駅舎に入る」と出ます。お店だけに縞の庇と袖看板を付け、駅はホーム屋根と同じ系統の平らなキャノピー、病院・図書館・学校・ホテルは無地の入口庇にしました。営業時間と定休日の判定もお店と公共施設だけに分けています。\n\n"+
+ "お店や機能、建物の位置、操作方法、セーブデータは変えていません。気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-27-bus-station-entrance",date:"2026年12月27日",
+ title:"バスの窓と駅の入口を直しました（Ver. 2026.12.27-8）",
+ body:"市民の皆さん、{greeting}。開発者です。前回直したはずのバスの窓が直っていなかった件と、駅の入口に窓があった件を直しました。\n\n"+
+ "・バス：前回の修正は、古い作りが後から上書きして効いていませんでした。重なっていた作りを1つにまとめ、側面・前面・後面・乗降ドアに枠付きの窓ガラスを厚みのある形で付け直しています。行先表示も車体の外に出しています。\n"+
+ "・駅の入口：一関駅の入口にあった欄間の窓ガラスをやめ、無地のまぐさと「入口」の看板にしました。ホーム側の入口も、帯が入口を横切らないよう分けて枠を付けています。他の駅の裏口や連絡口の上にも窓が重ならないようにしました。入口は出入口として開いています。\n\n"+
+ "お店や機能、建物の位置、操作方法、セーブデータは変えていません。実機未確認です。気づいたことがあれば、スマホの「開発者へ」から教えてください。"},
+{id:"2026-12-28-near-far-bike-depot",date:"2026年12月28日",
+ title:"近くは綺麗・遠くは簡略、テカリ、レンタル自転車、車庫分岐、鉄道会社の条件を直しました（Ver. 2026.12.28-1）",
+ body:"市民の皆さん、{greeting}。開発者です。表示の方針と、記録していた項目をまとめて進めました。\n\n"+
+ "・近くは綺麗、遠くは簡略：重いときはまず遠方の描画範囲・草や葉・影の更新だけを落とし、近くの解像度は最後まで保つようにしました。近くの草・葉・人・看板は間引かず、画面外の遠方だけ描きません。スマホ版とパソコン版の自動判定はそのままです。\n"+
+ "・テカリ：近くの車の塗装・ガラス、水たまり、川の水面に反射の光沢を強めました。晴れた日でも水たまりの跡がうっすら光ります。重い反射処理は増やしていません。\n"+
+ "・レンタル自転車：駅前・市営駐車場・リンゴ畑駅前のポートで1回¥300で借りられ、返却はどのポートでもできます。操作は車と同じで、当たり判定は自転車の実寸だけにして見えない壁にならないようにしました。\n"+
+ "・車庫分岐：車庫線は本線から分岐して車庫駅を通り、そのまま前進で本線へ合流する通り抜け形にしました。入庫・出庫ともバック運転は要りません。既存のオレンジ色の環状線はそのままです。\n"+
+ "・鉄道会社：開通準備中の解除条件を確認し、簡単には届かないよう経営経験50pt（日雇い+1pt／正規雇用+3pt）と設立費用¥80,000にしました。会社名だけ自由入力で、運賃・ダイヤ・車両・社員は選択制、運転士を雇えば社員が自動で運転し、給料は日付が変わるときに支払われます。\n"+
+ "セーブ・仕組み・操作・UI・山・マップ配置は維持しています（借りている自転車の状態だけセーブに足しました）。実機未確認です。気づいたことがあれば、スマホの「開発者へ」から教えてください。"}
 ];
 function developerThread(){
 return{id:"developer",name:"開発者",short:"開発者",npcName:null,color:"#173f57",
@@ -27119,6 +34388,7 @@ var APP_ICON_PATHS={
   weather:'<circle cx="9" cy="9" r="3.4"/><path d="M9 2.5v2M2.5 9h2M4.4 4.4l1.4 1.4M13.6 4.4l-1.4 1.4"/><path d="M10 20h7.5a3.5 3.5 0 0 0 .6-6.95A5 5 0 0 0 8.6 15 3 3 0 0 0 10 20z"/>',
   map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
   transport:'<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 11h14"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M8 20l2.5-4M16 20l-2.5-4"/>',
+  rail:'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16M4 14h16"/><circle cx="8" cy="12" r="1" fill="currentColor"/><circle cx="16" cy="12" r="1" fill="currentColor"/><path d="M7 21l2.5-4M17 21l-2.5-4M9 6.5h6"/>',
   messages:'<path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/>',
   sns:'<path d="M4 4h16v12H9l-5 4z"/><path d="M12 13.2s-2.6-1.7-2.6-3.4A1.55 1.55 0 0 1 12 8.6a1.55 1.55 0 0 1 2.6 1.2c0 1.7-2.6 3.4-2.6 3.4z"/>',
   bank:'<path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8"/><path d="M3 20h18"/>',
@@ -27189,6 +34459,14 @@ body:"・時間は現実3分でゲーム内1時間進みます。日付と天気
 "・お泊まりの招待は2階改装で解放されます（それまでは泊まる部屋がないため選択できません）。2階改装でゲストルーム同居、3階改装で主寝室と恋人・配偶者との同居が解放されます。同居人は朝・夕方・夜を家で過ごし、昼間は仕事や学校へ出かけます。同居の確認・解消は玄関ホールでできます。\n"+
 "・病院の隣に「一関ステーションホテル」（全12室）があります。シングル4,800円、恋人・配偶者・友人とのツイン7,800円で朝食・大浴場つき。工事中の宿泊や、誰かと一緒に泊まるのに使えます。町の人も泊まっています。バス停は「ホテル前」、タクシーの行き先にもあります。\n"+
 "・市民ランク「模範市民」以上で駅員さんからタクシー市民パス（5,000円）が買え、タクシーがどこまで乗っても500円になります。"},
+{id:"rail",icon:"鉄",color:"#e07a1e",title:"外周気まぐれ線と鉄道会社",sub:"開通準備中から会社設立・社員運転まで",
+body:"・マップ外周の高架鉄道「外周気まぐれ線」は、最初は開通準備中で運転できません。\n"+
+"・日雇いバイトを終えるごとに経営経験+1pt、正規雇用で勤務するごとに+3ptたまります。経営経験50ptと設立費用¥80,000がそろうと、スマホの「鉄道会社」から自分の会社を設立して開通できます。簡単には届かない条件です。会社名だけ自由入力で、運賃・ダイヤ（運行計画）・車両・社員は選択制で、選んだ内容はセーブに残ります。\n"+
+"・車庫線は本線から分岐して車庫駅を通り、そのまま前進で本線へ合流する通り抜け形です。入庫・出庫ともバック運転は要りません。分岐は運転台の「分岐」ボタンで切り替えます。\n"+
+"・開通後は、南西の車庫駅（または電車が止まっている駅）から自分で運転できます。駅に止めてドアを開けると乗客が乗り降りし、運賃が会社の収入になります。\n"+
+"・運転士を雇って「社員運転」を始めると、運行計画の時間帯に社員が自動で運転します。車掌や駅員を雇うと乗客や評判が増えます。\n"+
+"・社員の給料と車両の維持費は、日付が変わるときに所持金から支払われます。払えない日が続くと社員運転が止まり、社員が辞めることもあります。\n"+
+"・運賃を安くすると乗客は増え、高くすると1人あたりは稼げますが乗客と評判が下がります。ダイヤと車両の相性も乗客数に効きます。"},
 {id:"money",icon:"金",color:"#b8860b",title:"お金の稼ぎ方",sub:"バイト・クエスト・釣り・車の売却",
 body:"・日雇いバイトは、どの仕事でも合わせて1日3回まで。スマホの「求人」アプリで探せます。今日何回働いたかは求人アプリに表示されます。\n"+
 "・クエスト（町の人のお願い）をこなすと報酬がもらえます。\n"+
@@ -27223,6 +34501,7 @@ body:"・車はカーディーラーで買えます。軽自動車からスー�
 "・電車は環状線で上り（緑・一関→リンゴ畑→南町→東岸）・下り（紫・逆回り）各30分間隔・一周30分。単線のため一関駅と南町駅で待ち合わせます。対向駅では跨線橋で反対側のホームへ行けます。乗るときに降りる駅を選べます。時刻表はスマホの「交通」アプリで。\n"+
 "・タクシーは交通アプリや駅前の乗り場から。初乗り400円＋距離制です。\n"+
 "・バスは町内循環。バス停の電光掲示板に、バスの現在位置から割り出した「あと約○分」が表示されます。バス停で止まったら近づいて乗れます。\n"+
+"・レンタル自転車は駅前・市営駐車場・リンゴ畑駅前のポートで借りられます（1回¥300、返却はどのポートでも）。操作は車と同じで、降りてポートの近くで話しかけると返却できます。\n"+
 "・地図で場所をタップすると、紫の点線でナビしてくれます。"},
 {id:"crime",icon:"警",color:"#7a2e22",title:"警察と犯罪",sub:"手配度・職務質問・罰金・銃のルール",
 body:"・悪いことをすると手配度（★）が上がり、警察が追ってきます。逃げ切るか、捕まると罰金などがかかります。\n"+
@@ -27541,6 +34820,8 @@ function phoneHTML(app,param){
       appIcon("car","マイカー","車","linear-gradient(150deg,#b01e1e,#e05252)")+
       /* 仕事・お金・市政 */
       appIcon("jobs","求人","職","linear-gradient(150deg,#2e8b57,#37c978)")+
+      appIcon("rail","鉄道会社","鉄","linear-gradient(150deg,#e07a1e,#173f57)",
+        (typeof railCanFound==="function"&&railCanFound())?"!":0)+
       appIcon("school",regularListing()?"仕事の連絡":S.droppedOut?"社会人":"学校","学","linear-gradient(150deg,#7a3b2e,#c46a4a)")+
       appIcon("city","市政","市","linear-gradient(150deg,#1d4e79,#2e7d6b)")+
       appIcon("bank","銀行","¥","linear-gradient(150deg,#c9930a,#f2b03a)")+
@@ -29693,6 +36974,7 @@ html2+='<div id="chatIgnoreWrap">'+chatIgnoreHTML(th)+"</div>";
 return html2+chatStatusBarHTML(th);
 }
 if(app==="jobs")return jobsHTML(param||"all");
+  if(app==="rail")return railCompanyHTML();
   if(app==="jobdetail")return jobDetailHTML(param);
   if(app==="sns"){
     var html3='<div class="ph-page"><div class="ph-card"><p class="ph-h">投稿する</p>'+
@@ -29813,13 +37095,15 @@ html4+='<div class="ph-card"><p class="ph-h">'+esc(car.modelName)+"</p>"+
       '<div style="font-size:12px;color:#7a8794;margin-top:6px;line-height:1.6">進行は15秒ごとと、画面を閉じるときに'+esc(saveSlotLabel(activeSaveSlot))+'へ自動でセーブされる。次に開いたとき、タイトル画面でスロットを選んで「つづきから」で再開できる。</div>'+
       slotRows+
       '<div style="font-size:12px;color:#7a8794;line-height:1.6;margin-top:6px">別のスロットにセーブすると、自動セーブ先もそちらに切り替わり、元のスロットはその時点のまま残ります。ほかのスロットの読み込み・削除・新規開始はタイトル画面で行えます。</div></div>'+
-      '<div class="ph-card"><p class="ph-h">画質</p>'+
-      '<div style="display:flex;gap:8px;margin:4px 0 8px">'+
-      '<button class="ph-btn" style="flex:1;margin:0;'+(S.qualityMode==="high"?'background:#1d7a48;color:#fff;font-weight:800':'')+'" data-act="quality-mode" data-arg="high">'+(S.qualityMode==="high"?'✓ ':'')+'高画質</button>'+
-      '<button class="ph-btn" style="flex:1;margin:0;'+(S.qualityMode==="low"?'background:#1d7a48;color:#fff;font-weight:800':'')+'" data-act="quality-mode" data-arg="low">'+(S.qualityMode==="low"?'✓ ':'')+'低画質</button>'+
-      '<button class="ph-btn" style="flex:1;margin:0;'+(S.qualityMode==="saver"?'background:#1d7a48;color:#fff;font-weight:800':'')+'" data-act="quality-mode" data-arg="saver">'+(S.qualityMode==="saver"?'✓ ':'')+'省電力</button></div>'+
+      '<div class="ph-card"><p class="ph-h">画質（自動判定）</p>'+
+      '<div style="font-size:15px;font-weight:800;color:#1d7a48;margin:4px 0 8px">'+esc(deviceProfileLabel())+'</div>'+
       '<div style="font-size:12.5px;color:#3d4a56;line-height:1.6">'+esc(qualityStatusText())+'</div>'+
-      '<div style="font-size:12px;color:#7a8794;line-height:1.6;margin-top:4px">省電力は30fps上限で、描画解像度・影・遠くの人や車の更新を減らして電池の減りを抑えます。電池が25%以下で充電していないときは自動で省電力になります。Wi-Fi環境下にないときは自動で低画質になります。</div></div>'+
+      '<div style="font-size:12px;color:#7a8794;line-height:1.6;margin-top:4px">開いた時に端末を判定します。スマホ版は近くを高解像度で鮮明に保ち、遠くと画面外だけ軽くして落ちにくくします。パソコン版は解像度・影・反射・遠方描画を上げます。電池が25%以下で充電していないときは自動で省電力になり、Wi-Fi環境下にないときは自動で低画質になります。</div></div>'+
+      '<div class="ph-card"><p class="ph-h">グラフィック改善＋街全体作り替え</p>'+
+      '<div style="display:flex;gap:8px;margin:4px 0 8px">'+
+      '<button class="ph-btn" style="flex:1;margin:0;'+(gfxTrialPref()?'background:#1d7a48;color:#fff;font-weight:800':'')+'" data-act="gfx-trial" data-arg="on">'+(gfxTrialPref()?'✓ ':'')+'改善ON（新しい見た目）</button>'+
+      '<button class="ph-btn" style="flex:1;margin:0;'+(!gfxTrialPref()?'background:#1d7a48;color:#fff;font-weight:800':'')+'" data-act="gfx-trial" data-arg="off">'+(!gfxTrialPref()?'✓ ':'')+'改善OFF（従来の見た目）</button></div>'+
+      '<div style="font-size:12px;color:#7a8794;line-height:1.6">明るさは保ったまま、街全体の建物・家・店・道路・歩道・木・車・バス・電車・人の形と素材、光・影・反射を作り替えました。朝は雨上がりのように路面が映り、車の塗装には艶が出ます。OFFにすると同じ場所・同じ時間帯で従来の見た目と比べられます。</div></div>'+
       '<div class="ph-card"><p class="ph-h">サウンド</p>'+
       '<div style="font-size:13.5px">音量 <b id="volLabel">'+Math.round(S.soundVol*100)+'%</b>'+
       (S.muted?'（ミュート中）':'')+'</div>'+
@@ -29848,6 +37132,7 @@ html4+='<div class="ph-card"><p class="ph-h">'+esc(car.modelName)+"</p>"+
 }
 var feedbackSending=false;
 function phoneAction(act,arg){
+ if(act&&act.indexOf("rail-")===0){railPhoneAction(act,arg);return}
  if(act==="call-dial"){callDial(arg,false);return}
  if(act==="call-choice"){callChoose(arg);return}
  if(act==="call-answer"){
@@ -30376,6 +37661,7 @@ if(act==="ignore-msg"){
   }
   if(act==="lang-mode"){setLanguage(arg);return}
   if(act==="quality-mode"){
+    window._qualityUserChose=true;
     S.qualityMode=(arg==="saver"?"saver":arg==="low"?"low":"high");
     _batteryOverride=true;dynPr=1;
     applyQuality();saveGame(false);showPhoneApp("settings");
@@ -30901,6 +38187,9 @@ function groundHeightAt(x,z,yHint){
   if(z>=-121.5&&z<=-116.9&&x>=-82&&x<=-10)return 1;         // 一関駅・北ホーム（下り）
   if(z>=117&&z<=121.5&&x>=8&&x<=48)return 1;                // 南町駅・北ホーム（下り）
   if(z>=-106.9&&z<=-101.1&&x>=-82&&x<=-10)return 1;         // 本駅ホーム（東端はメインストリートの西）
+  if(z>-101.1&&z<=-100&&x>=-49&&x<=-19)return 1;            // ホーム延長部（駅舎北壁まで）
+  /* 一関駅：北口内側の階段（ホーム1.0→構内0へ緩やかに下がる） */
+  if(x>=-36.6&&x<=-31.4&&z>-100&&z<=-97)return clamp((-97-z)/3,0,1);
   if(z>=130.1&&z<=135.9&&x>=-116&&x<=-52)return 1;          // リンゴ畑駅ホーム
   /* 南町駅：北口内側の階段（ホーム1.0→構内0へ緩やかに下がる。東岸駅と同じ） */
   if(x>=17.4&&x<=22.6&&z>136.6&&z<=139.6)return clamp((139.6-z)/3,0,1);
@@ -30916,10 +38205,7 @@ function groundHeightAt(x,z,yHint){
   }
   /* 東岸駅：ホームから構内への入口階段（ホーム1.0→構内0へ緩やかに下がる） */
   if(z>=30.3&&z<=33.7&&x>=135.3&&x<=138.3)return clamp((x-135.3)/3,0,1);
-  if(x>=-16&&x<=-12&&z>-101.1&&z<-96.1)return (-96.1-z)/5; // 本駅・東側の南向き階段
-  if(z>=-106.2&&z<=-101.8){
-    if(x>-87&&x<-82)return (x+87)/5;                        // 本駅・西階段
-  }
+  /* 一関駅ホームの西端・東側の階段は撤去済み（出入りは駅構内から） */
   if(z>=130.4&&z<=135.6){
     if(x>-52&&x<-47)return 1-(x+52)/5;                      // リンゴ畑駅・東階段
     if(x>-121&&x<-116)return (x+121)/5;                     // リンゴ畑駅・西階段
@@ -30927,6 +38213,8 @@ function groundHeightAt(x,z,yHint){
   if(x>=139&&x<=143){
     if(z>59&&z<64)return 1-(z-59)/5;                        // 東岸駅・北階段
   }
+  var kf=kimagureFloorY(x,z,yHint);
+  if(kf!=null)return kf;                                    // 気まぐれ線のホーム・階段
   return 0;
 }
 var rideHudCache="";
@@ -31171,6 +38459,2135 @@ function updateTrain(dt){
     }
   }
 }
+
+/* ============================== 外周気まぐれ線：鉄道会社経営 ==============================
+   序盤は「開通準備中」で運転できない。日雇いバイト・正規雇用で経営経験を積み、
+   設立費用を用意して自分の鉄道会社を設立すると開通する。
+   会社名だけ自由入力で、運賃・ダイヤ（運行計画）・車両・社員は選択制。
+   選択内容はセーブ（S.railCo）に残り、乗客数・運賃・最高速度・車両の色・
+   社員運転（自動運行）・毎日の給料と維持費の精算に反映される。 */
+/* 設立条件は簡単には届かない水準にする：
+   経営経験50pt（日雇いだけなら約17日、正規雇用なら約17勤務）と
+   設立費用¥80,000（軽自動車より高い）。序盤の金稼ぎにはならない。 */
+var RAIL_FOUND_EXP=50;      /* 設立に必要な経営経験（日雇い1回=1pt／正規雇用1勤務=3pt） */
+var RAIL_FOUND_COST=80000;  /* 設立費用 */
+var RAIL_FARES={
+  cheap:{label:"安い運賃",base:160,per:60,depot:250,demand:1.28,
+    desc:"初乗り¥160〜。乗客は増えるが、1人あたりの収入は少ない"},
+  standard:{label:"標準運賃",base:220,per:80,depot:340,demand:1.0,
+    desc:"初乗り¥220〜。乗客数と収入のバランス型"},
+  premium:{label:"高い運賃",base:320,per:110,depot:480,demand:0.72,
+    desc:"初乗り¥320〜。1人あたりは稼げるが、乗客は減り評判も下がりやすい"}
+};
+var RAIL_PLANS={
+  commuter:{label:"朝夕重視ダイヤ",start:6,end:22,
+    desc:"6:00〜22:00運行。朝夕の通勤・通学で乗客が増え、昼間は少なめ"},
+  balanced:{label:"終日バランスダイヤ",start:7,end:21,
+    desc:"7:00〜21:00運行。時間帯による偏りが少ない"},
+  tourist:{label:"昼間・観光ダイヤ",start:9,end:19,
+    desc:"9:00〜19:00運行。昼間の乗客が増える。観光型車両と相性がいい"}
+};
+var RAIL_VEHICLES={
+  local:{label:"各駅停車型（初期車両）",price:0,capacity:36,speedKmh:60,
+    maint:800,demand:1.0,fareMult:1.0,body:0xf6ead2,accent:0xe07a1e,teal:0x1d7a6a,
+    desc:"定員36人・最高60km/h・維持費¥800/日。扱いやすい標準車両"},
+  rapid:{label:"快速型",price:60000,capacity:44,speedKmh:75,
+    maint:1400,demand:1.1,fareMult:1.05,body:0xe8f0f6,accent:0x1d6fd1,teal:0x173f57,
+    desc:"定員44人・最高75km/h・維持費¥1,400/日。速くて大人数を運べる"},
+  scenic:{label:"観光型",price:45000,capacity:30,speedKmh:55,
+    maint:1100,demand:1.05,fareMult:1.15,body:0xf3e6cf,accent:0x2e8b57,teal:0xc9930a,
+    desc:"定員30人・最高55km/h・維持費¥1,100/日。運賃を少し高く取れ、観光ダイヤで人気"}
+};
+var RAIL_STAFF=[
+  {id:"drv-yui",name:"高橋 ゆい",role:"driver",roleLabel:"運転士",wage:4600,skill:1,
+    desc:"新人運転士。給料は控えめ。雇うと社員運転ができる"},
+  {id:"drv-sato",name:"佐藤 健",role:"driver",roleLabel:"運転士",wage:5200,skill:2,
+    desc:"環状線の運転経験あり。安定した運転で評判が上がりやすい"},
+  {id:"drv-ken",name:"鈴木 賢",role:"driver",roleLabel:"運転士",wage:6400,skill:3,
+    desc:"ベテラン運転士。運転士が2人以上だと社員運転の時間が延びる"},
+  {id:"con-haru",name:"田中 はる",role:"conductor",roleLabel:"車掌",wage:3000,skill:1,
+    desc:"明るい車内放送が人気。乗客が少し増える"},
+  {id:"con-aoi",name:"青木 あおい",role:"conductor",roleLabel:"車掌",wage:3400,skill:2,
+    desc:"案内が丁寧で乗客が増え、評判も上がりやすい"},
+  {id:"stn-ryo",name:"渡辺 涼",role:"station",roleLabel:"駅員",wage:2900,skill:1,
+    desc:"清掃と案内を担当。駅で待つ乗客が少し増える"},
+  {id:"stn-mika",name:"伊藤 みか",role:"station",roleLabel:"駅員",wage:3200,skill:2,
+    desc:"駅の案内がうまく、待つ乗客が増えて評判も上がりやすい"}
+];
+function railStaffById(id){
+  for(var i=0;i<RAIL_STAFF.length;i++)if(RAIL_STAFF[i].id===id)return RAIL_STAFF[i];
+  return null;
+}
+function normalizeRailCo(raw){
+  if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;
+  var name=(typeof raw.name==="string")
+    ?raw.name.replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,20):"";
+  if(!name)return null;
+  function num(v,def,min,max){
+    v=(typeof v==="number"&&isFinite(v))?v:def;
+    return clamp(v,min,max);
+  }
+  var staff=[];
+  if(Array.isArray(raw.staff))raw.staff.forEach(function(id){
+    if(railStaffById(id)&&staff.indexOf(id)<0&&staff.length<RAIL_STAFF.length)
+      staff.push(id);
+  });
+  var owned=["local"];
+  if(Array.isArray(raw.ownedVehicles))raw.ownedVehicles.forEach(function(id){
+    if(RAIL_VEHICLES[id]&&owned.indexOf(id)<0)owned.push(id);
+  });
+  var vehicle=(RAIL_VEHICLES[raw.vehicle]&&owned.indexOf(raw.vehicle)>=0)
+    ?raw.vehicle:"local";
+  return{name:name,
+    foundedDay:Math.floor(num(raw.foundedDay,1,1,100000)),
+    fare:RAIL_FARES[raw.fare]?raw.fare:"standard",
+    plan:RAIL_PLANS[raw.plan]?raw.plan:"balanced",
+    vehicle:vehicle,ownedVehicles:owned,staff:staff,
+    autoRun:!!raw.autoRun,
+    reputation:Math.round(num(raw.reputation,50,0,100)),
+    lastSettleDay:Math.floor(num(raw.lastSettleDay,0,0,100000)),
+    unpaidDays:Math.floor(num(raw.unpaidDays,0,0,99)),
+    totalRevenue:Math.floor(num(raw.totalRevenue,0,0,1e12)),
+    totalCost:Math.floor(num(raw.totalCost,0,0,1e12)),
+    totalPassengers:Math.floor(num(raw.totalPassengers,0,0,1e9)),
+    selfTrips:Math.floor(num(raw.selfTrips,0,0,1e9)),
+    autoStops:Math.floor(num(raw.autoStops,0,0,1e9)),
+    autoMinutesDay:Math.floor(num(raw.autoMinutesDay,0,0,100000)),
+    autoMinutes:Math.floor(num(raw.autoMinutes,0,0,100000))};
+}
+function railCo(){
+  var co=S.railCo;
+  if(!co||typeof co!=="object"||!co.name)return null;
+  /* 旧形式・途中形式でも落ちないよう、欠けた項目だけ補う */
+  if(!RAIL_FARES[co.fare])co.fare="standard";
+  if(!RAIL_PLANS[co.plan])co.plan="balanced";
+  if(!Array.isArray(co.ownedVehicles)||!co.ownedVehicles.length)
+    co.ownedVehicles=["local"];
+  if(!RAIL_VEHICLES[co.vehicle]||co.ownedVehicles.indexOf(co.vehicle)<0)
+    co.vehicle="local";
+  if(!Array.isArray(co.staff))co.staff=[];
+  ["reputation","lastSettleDay","unpaidDays","totalRevenue","totalCost",
+   "totalPassengers","selfTrips","autoStops","autoMinutesDay","autoMinutes"]
+   .forEach(function(k){
+     if(typeof co[k]!=="number"||!isFinite(co[k]))co[k]=(k==="reputation"?50:0);
+   });
+  co.reputation=clamp(Math.round(co.reputation),0,100);
+  return co;
+}
+function railOpened(){return !!railCo()}
+function railRegularShifts(){
+  if(typeof JOB_LISTINGS==="undefined"||typeof jobsState!=="function")return 0;
+  var shifts=jobsState().shifts||{},total=0;
+  JOB_LISTINGS.forEach(function(l){
+    if(isRegularListing(l))total+=Math.max(0,Math.floor(shifts[l.id]||0));
+  });
+  return total;
+}
+/* 経営経験：仕事を終えた回数（日雇い・正規雇用とも1回=1pt）に、
+   正規雇用の勤務1回につき+2pt（合計3pt）を上乗せする */
+function railWorkExp(){
+  var done=(typeof records==="function")?Math.max(0,records().jobsDone||0):0;
+  return done+railRegularShifts()*2;
+}
+function railLevel(exp){return Math.floor(Math.max(0,exp)/10)+1}
+function railCanFound(){
+  return !railCo()&&(S.devInspect||railWorkExp()>=RAIL_FOUND_EXP)&&
+    S.money>=RAIL_FOUND_COST;
+}
+function railStaffList(co){
+  co=co||railCo();if(!co)return[];
+  return co.staff.map(railStaffById).filter(function(x){return !!x});
+}
+function railStaffCount(role,co){
+  return railStaffList(co).filter(function(x){return x.role===role}).length;
+}
+function railStaffSkill(role,co){
+  return railStaffList(co).reduce(function(a,x){
+    return a+(x.role===role?x.skill:0)},0);
+}
+function railDailyWage(co){
+  return railStaffList(co).reduce(function(a,x){return a+x.wage},0);
+}
+function railDailyCost(co){
+  co=co||railCo();if(!co)return 0;
+  return railDailyWage(co)+RAIL_VEHICLES[co.vehicle].maint;
+}
+function railCapacity(co){
+  co=co||railCo();
+  return co?RAIL_VEHICLES[co.vehicle].capacity:36;
+}
+function railFareFor(stops,co){
+  co=co||railCo();
+  var f=co?RAIL_FARES[co.fare]:RAIL_FARES.standard;
+  var mult=co?RAIL_VEHICLES[co.vehicle].fareMult:1;
+  return Math.max(10,Math.round((f.base+f.per*Math.max(0,stops-1))*mult/10)*10);
+}
+function railDepotFare(co){
+  co=co||railCo();
+  var f=co?RAIL_FARES[co.fare]:RAIL_FARES.standard;
+  var mult=co?RAIL_VEHICLES[co.vehicle].fareMult:1;
+  return Math.max(10,Math.round(f.depot*mult/10)*10);
+}
+/* 時間帯と運行計画による乗客の増減 */
+function railPlanDemand(co){
+  if(!co)return 1;
+  var h=hourNow();
+  var peak=(h>=7&&h<9.5)||(h>=16.5&&h<19.5);
+  var day=(h>=9.5&&h<16.5);
+  if(co.plan==="commuter")return peak?1.3:(day?0.8:0.7);
+  if(co.plan==="tourist")return day?1.35:(peak?0.85:0.6);
+  return 1;
+}
+function railDemandMult(co){
+  co=co||railCo();if(!co)return 0;
+  var mult=RAIL_FARES[co.fare].demand*railPlanDemand(co)*
+    RAIL_VEHICLES[co.vehicle].demand*
+    (1+railStaffSkill("conductor",co)*0.04+railStaffSkill("station",co)*0.03)*
+    (0.7+co.reputation*0.006);
+  if(co.vehicle==="scenic"&&co.plan==="tourist")mult*=1.2;
+  return clamp(mult,0.25,2.6);
+}
+/* 社員運転の1日の上限（ゲーム内分）。運転士が多いほど長く走れる */
+function railAutoCapMinutes(co){
+  var drivers=railStaffCount("driver",co);
+  return drivers<=0?0:(drivers===1?420:(drivers===2?720:840));
+}
+function railAutoMinutesToday(co){
+  co=co||railCo();if(!co)return 0;
+  return co.autoMinutesDay===S.dayCount?co.autoMinutes:0;
+}
+function railInServiceHours(co){
+  co=co||railCo();if(!co)return false;
+  var plan=RAIL_PLANS[co.plan],h=hourNow();
+  return h>=plan.start&&h<plan.end;
+}
+function railAutoCanRun(co){
+  co=co||railCo();
+  return !!(co&&co.autoRun&&railStaffCount("driver",co)>0&&
+    co.unpaidDays===0&&railInServiceHours(co)&&
+    railAutoMinutesToday(co)<railAutoCapMinutes(co));
+}
+/* 開通状態と車両選択を3D側へ反映する（開通準備中の看板・車両の色・乗客） */
+function railSyncWorld(){
+  if(typeof KIMA==="undefined"||!KIMA)return;
+  var co=railCo(),opened=!!co;
+  if(KIMA.prepSigns)KIMA.prepSigns.forEach(function(m){m.visible=!opened});
+  if(KIMA.trainMats&&co){
+    var v=RAIL_VEHICLES[co.vehicle];
+    KIMA.trainMats.body.color.setHex(v.body);
+    KIMA.trainMats.accent.color.setHex(v.accent);
+    KIMA.trainMats.teal.color.setHex(v.teal);
+  }
+  if(!opened&&KIMA.passengers){
+    KIMA.passengers.forEach(function(pax){
+      pax.state="idle";pax.station=-1;pax.path=[];pax.wp=0;
+      if(pax.person&&pax.person.group)pax.person.group.visible=false;
+    });
+    KIMA.onboard=[];
+  }
+}
+function railFoundCompany(name){
+  if(railCo()){toast("すでに鉄道会社を設立している","#ffb03a");return false}
+  name=String(name||"").replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,20);
+  if(!name){toast("会社名を入力してね","#ffb03a");return false}
+  if(!S.devInspect&&railWorkExp()<RAIL_FOUND_EXP){
+    toast("経営経験が足りない（あと"+(RAIL_FOUND_EXP-railWorkExp())+
+      "pt）。日雇いバイトや正規雇用で経験を積もう","#ffb03a");
+    return false;
+  }
+  if(S.money<RAIL_FOUND_COST){
+    toast("設立費用"+fmtMoney(RAIL_FOUND_COST)+"が足りない（所持金"+
+      fmtMoney(S.money)+"）","#ff8a7a");
+    return false;
+  }
+  S.money-=RAIL_FOUND_COST;
+  recordTx(name+" 設立費用",-RAIL_FOUND_COST);
+  S.railCo=normalizeRailCo({name:name,foundedDay:S.dayCount,
+    fare:"standard",plan:"balanced",vehicle:"local",
+    ownedVehicles:["local"],staff:[],autoRun:false,reputation:50,
+    lastSettleDay:S.dayCount});
+  railSyncWorld();
+  if(typeof KIMA!=="undefined"&&KIMA)KIMA.spawnT=Math.min(KIMA.spawnT||1.5,1.5);
+  sfx("quest");updateHUD();saveGame(false);
+  toast("🎉「"+name+"」を設立！　外周気まぐれ線が開通した。"+
+    "車庫駅の電車から自分で運転できる。スマホの「鉄道会社」で運賃・ダイヤ・社員を決めよう",
+    "#ffd23f");
+  return true;
+}
+/* 毎日の精算：社員の給料と車両の維持費を払い、評判を少し動かす。
+   払えない日は未払いになり、社員運転が止まる。2日続くと社員が1人辞める。 */
+function railDailyUpdate(){
+  var co=railCo();
+  if(!co||!S.started)return;
+  if(co.lastSettleDay>=S.dayCount)return;
+  var days=Math.min(7,S.dayCount-co.lastSettleDay);
+  var cost=railDailyCost(co),paidTotal=0,quitName="";
+  for(var i=0;i<days;i++){
+    if(cost>0){
+      if(S.money>=cost){
+        S.money-=cost;paidTotal+=cost;co.totalCost+=cost;
+        recordTx(co.name+" 給料・維持費",-cost);
+        co.unpaidDays=0;
+      }else{
+        var paid=Math.max(0,S.money);
+        S.money-=paid;paidTotal+=paid;co.totalCost+=paid;
+        if(paid>0)recordTx(co.name+" 給料・維持費（一部）",-paid);
+        co.unpaidDays++;
+        co.reputation=clamp(co.reputation-8,0,100);
+        if(co.unpaidDays>=2&&co.staff.length){
+          var quitId=co.staff[co.staff.length-1];
+          var quit=railStaffById(quitId);
+          co.staff=co.staff.filter(function(id){return id!==quitId});
+          quitName=quit?quit.name:"社員";
+          co.unpaidDays=1;
+          cost=railDailyCost(co);
+        }
+      }
+    }else co.unpaidDays=0;
+    var target=50+railStaffSkill("conductor",co)*3+
+      railStaffSkill("station",co)*2+railStaffSkill("driver",co)+
+      (co.fare==="cheap"?8:(co.fare==="premium"?-10:0))+
+      (co.vehicle==="scenic"&&co.plan==="tourist"?6:0);
+    co.reputation=clamp(co.reputation+
+      clamp(target-co.reputation,-3,3),0,100);
+  }
+  co.lastSettleDay=S.dayCount;
+  co.autoMinutesDay=S.dayCount;co.autoMinutes=0;
+  if(quitName)
+    toast("給料の未払いが続いたため、"+quitName+"が"+co.name+"を辞めた","#ff8a7a");
+  else if(co.unpaidDays>0)
+    toast(co.name+"：給料・維持費"+fmtMoney(cost)+"を払えなかった。"+
+      "社員運転は止まっている。お金を用意しよう","#ff8a7a");
+  else if(paidTotal>0)
+    toast(co.name+"：給料・維持費"+fmtMoney(paidTotal)+
+      "を支払った（評判"+co.reputation+"）","#9be7ff");
+  updateHUD();saveGame(false);
+}
+/* ---- 社員運転（自動運行） ----
+   運転士がいて社員運転ONのとき、運行計画の時間帯に電車が自動で走る。
+   各駅に止まってドアを開け、乗客を運んで運賃が会社に入る。
+   運行時間が終わると車庫駅へ回送して入庫し、翌朝また出庫する。
+   プレイヤーが運転台に乗ると社員運転は止まり、仕事を終えると再開する。 */
+function kimaAutoState(){
+  if(!KIMA.auto)KIMA.auto={mode:"idle",timer:0,targetIdx:-1,
+    returning:false,finishing:false,servedIdx:-1};
+  return KIMA.auto;
+}
+function kimaDistAhead(targetS){
+  var dir=KIMA.dir||1;
+  var d=dir>0?((targetS-KIMA.s)%KIMA.total+KIMA.total)%KIMA.total
+             :((KIMA.s-targetS)%KIMA.total+KIMA.total)%KIMA.total;
+  return d;
+}
+function kimaAutoNextStation(){
+  var best=null,bestD=1e18;
+  KIMA.stations.forEach(function(st){
+    var d=kimaDistAhead(st.s);
+    if(d<3)d+=KIMA.total;   /* 今いる駅は次に回す */
+    if(d<bestD){bestD=d;best=st}
+  });
+  return best;
+}
+function kimaAutoDepart(a){
+  /* 車庫線は通り抜け形なので、どちらの向きでも前進のまま本線へ出られる */
+  KIMA.points=a.returning?"depot":"main";
+  a.mode="run";a.timer=0;
+  if(KIMA.route==="loop"&&!a.returning){
+    var next=kimaAutoNextStation();
+    a.targetIdx=next?next.idx:-1;
+  }else a.targetIdx=a.returning?4:-1;
+}
+function kimaAutoArrive(a,stationIdx){
+  KIMA.v=0;KIMA.notch=0;
+  a.mode="dwell";a.timer=7;a.targetIdx=stationIdx;
+  a.servedIdx=stationIdx;
+  KIMA.doorTarget=1;KIMA.doorProcessed=false;
+  if(typeof kimaDoorChime==="function")kimaDoorChime(true);
+  var co=railCo();if(co)co.autoStops++;
+}
+function updateKimagureAuto(dt){
+  if(!KIMA||KIMA.driving)return;
+  var co=railCo();if(!co)return;
+  if(S.panelOpen||S.dialogue||S.interrogating||S.transporting||!S.started)
+    return;   /* スマホ等を開いている間は時刻と同じく止める */
+  var a=kimaAutoState();
+  var drivers=railStaffCount("driver",co);
+  var wantRun=!!(co.autoRun&&drivers>0&&co.unpaidDays===0);
+  var inHours=railInServiceHours(co)&&
+    railAutoMinutesToday(co)<railAutoCapMinutes(co);
+  if(wantRun&&inHours){a.returning=false;a.finishing=false}
+  else if(a.mode!=="idle"||Math.abs(KIMA.v)>0.05){
+    if(wantRun)a.returning=true;   /* 時間外・上限到達：車庫へ回送 */
+    else a.finishing=true;         /* OFF・未払い・運転士なし：次の駅で止まる */
+  }
+  var active=(wantRun&&inHours)||a.returning||a.finishing;
+  if(!active){
+    if(a.mode==="idle")KIMA.v=0;
+    return;
+  }
+  if(co.autoMinutesDay!==S.dayCount){
+    co.autoMinutesDay=S.dayCount;co.autoMinutes=0;
+  }
+  if(wantRun&&inHours)co.autoMinutes+=dt/3;   /* 実時間3秒＝ゲーム内1分 */
+  /* 停車中（ドア開閉と乗降） */
+  if(a.mode==="dwell"){
+    KIMA.v=0;
+    var busy=KIMA.passengers.some(function(p){
+      return p.state==="board"||p.state==="leave"});
+    a.timer-=dt;
+    if(KIMA.doorTarget===1&&a.timer<=0&&!busy){
+      KIMA.doorTarget=0;
+      if(typeof kimaDoorChime==="function")kimaDoorChime(false);
+      a.timer=1.6;
+    }else if(KIMA.doorTarget===0&&KIMA.doors<=0.04&&a.timer<=0){
+      var atIdx=a.targetIdx;
+      if(atIdx===4&&a.returning){
+        KIMA.onboard=[];   /* 回送入庫：残った乗客にも降りてもらう */
+        a.mode="idle";a.returning=false;a.finishing=false;a.targetIdx=-1;
+        toast(co.name+"：社員運転を終えて車庫駅に入庫した","#9be7ff");
+        saveGame(false);
+        return;
+      }
+      if(a.finishing){
+        a.mode="idle";a.finishing=false;a.targetIdx=-1;
+        toast(co.name+"：社員運転を止めた（電車はこの駅にいる）","#9be7ff");
+        saveGame(false);
+        return;
+      }
+      kimaAutoDepart(a);
+    }
+    kimaPlaceTrain();
+    return;
+  }
+  if(a.mode==="idle"){
+    /* 駅に止まっていて、まだ乗降していない場合はまずドアを開ける */
+    var at=kimaStationAtTrain();
+    if(at&&Math.abs(KIMA.v)<0.05&&KIMA.servedStation!==at.station.idx&&
+       !a.returning&&!a.finishing){
+      kimaAutoArrive(a,at.station.idx);
+      kimaPlaceTrain();
+      return;
+    }
+    if(KIMA.doors>0.04){   /* プレイヤーがドアを開けたまま降りた場合 */
+      a.mode="dwell";a.timer=3;
+      a.targetIdx=at?at.station.idx:-1;
+      return;
+    }
+    kimaAutoDepart(a);
+  }
+  /* 走行：目標までの距離で速度を決める（ブレーキ曲線） */
+  var dir=KIMA.dir||1;
+  var capSpeed=RAIL_VEHICLES[co.vehicle].speedKmh/3.6*0.82;
+  var dist=null,stopAtEnd=true;
+  if(KIMA.route==="spur"){
+    var toDepot=dir>0?KIMA.depotStation.s-KIMA.s
+      :KIMA.s-KIMA.depotStation.s;
+    if(a.returning&&toDepot>=-11){
+      dist=Math.max(0,toDepot);                     /* 車庫駅へ入庫 */
+    }else{
+      /* 本線へ出庫中（入庫のつもりで車庫駅を通り過ぎた場合も、
+         そのまま本線へ抜けて一周してから入り直す） */
+      dist=dir>0?KIMA.spur.total-KIMA.s:KIMA.s;stopAtEnd=false;
+    }
+  }else if(a.returning){
+    KIMA.points="depot";
+    dist=kimaDistAhead(dir>0?KIMA.junctionS:KIMA.junctionBS);
+    stopAtEnd=false;
+  }else{
+    KIMA.points="main";
+    var target=KIMA.stations[a.targetIdx];
+    if(!target){
+      var next=kimaAutoNextStation();
+      if(!next)return;
+      a.targetIdx=next.idx;target=next;
+    }
+    dist=kimaDistAhead(target.s);
+    if(dist>KIMA.total-6)dist=0;   /* 目標を通り過ぎた直後 */
+  }
+  if(dist==null||!isFinite(dist))return;
+  if(stopAtEnd&&dist<=1.4&&Math.abs(KIMA.v)<1.2){
+    var idx=(KIMA.route==="spur")?4:a.targetIdx;
+    KIMA.servedStation=idx;
+    kimaAutoArrive(a,idx);
+    kimaPlaceTrain();
+    return;
+  }
+  var desired=stopAtEnd
+    ?Math.min(capSpeed,Math.sqrt(2*0.85*Math.max(0,dist-1.0))+0.25)
+    :capSpeed*0.55;
+  if(stopAtEnd&&dist<14)desired=Math.min(desired,Math.max(1.1,dist*0.32));
+  var speed=Math.abs(KIMA.v);
+  speed+=clamp(desired-speed,-1.0*dt,0.65*dt);
+  if(KIMA.doors>0.04)speed=0;
+  var prevS=KIMA.s;
+  KIMA.v=dir*speed;
+  KIMA.s+=KIMA.v*dt;
+  var trans2=kimaRouteTransition(prevS);
+  if(trans2==="enter")a.targetIdx=4;
+  else if(trans2==="exit"&&!a.returning){
+    var nx=kimaAutoNextStation();
+    a.targetIdx=nx?nx.idx:-1;
+  }
+  if(KIMA.servedStation>=0){
+    if(KIMA.servedStation===4){
+      if(KIMA.route!=="spur"||
+         Math.abs(KIMA.s-KIMA.depotStation.s)>48)KIMA.servedStation=-1;
+    }else{
+      var servedSt=KIMA.stations[KIMA.servedStation];
+      if(servedSt&&(KIMA.route!=="loop"||
+         kimaCircDist(KIMA.s,servedSt.s)>48))KIMA.servedStation=-1;
+    }
+  }
+  if(typeof records==="function")records().trainDistanceM+=speed*dt;
+  kimaPlaceTrain();
+  if(typeof engineGain!=="undefined"&&engineGain&&engineOsc){
+    engineGain.gain.value=S.started?0.008+speed*0.0007:0;
+    engineOsc.frequency.value=46+speed*3.2;
+  }
+}
+/* 開通準備中の電車に近づいたときの案内 */
+function openRailPrepDialogue(){
+  var exp=railWorkExp();
+  var expOk=S.devInspect||exp>=RAIL_FOUND_EXP;
+  var moneyOk=S.money>=RAIL_FOUND_COST;
+  var text="外周気まぐれ線は開通準備中です。運転して稼ぐには、まず自分の鉄道会社を設立して開通させる必要があります。\n"+
+    "条件は、経営経験"+RAIL_FOUND_EXP+"pt（現在"+exp+"pt・Lv"+railLevel(exp)+"）と設立費用"+
+    fmtMoney(RAIL_FOUND_COST)+"（所持金"+fmtMoney(S.money)+"）です。\n"+
+    "経営経験は、日雇いバイトを終えるごとに+1pt、正規雇用で勤務するごとに+3ptたまります。"+
+    (expOk&&moneyOk
+      ?"条件はそろっています。スマホの「鉄道会社」から会社名を決めて設立しましょう。"
+      :"スマホの「求人」で仕事を探して経験とお金をためましょう。");
+  showDialogue([{name:"外周気まぐれ線（開通準備中）",text:text}],null,[
+    {label:"スマホの「鉄道会社」を見る",action:function(){
+      openPhone();showPhoneApp("rail",null,{scrollTop0:true});
+    }},
+    {label:"やめる",action:null}
+  ]);
+}
+/* ---- スマホ「鉄道会社」アプリ ---- */
+var railBuyArm="";
+function railOptionBtn(act,arg,label,desc,selected,disabled){
+  return '<button class="ph-btn '+(selected?"":"plain")+'" '+
+    'style="width:100%;margin:8px 0 0;text-align:left;'+
+    (selected?"background:#173f57;color:#fff;":"")+'" '+
+    'data-act="'+act+'" data-arg="'+arg+'"'+(disabled?" disabled":"")+'>'+
+    (selected?"● ":"○ ")+esc(label)+
+    '<small style="display:block;font-weight:600;opacity:.82;margin-top:3px;line-height:1.5">'+
+    esc(desc)+"</small></button>";
+}
+function railCompanyHTML(){
+  var co=railCo(),exp=railWorkExp();
+  if(!co){
+    var expOk=S.devInspect||exp>=RAIL_FOUND_EXP;
+    var moneyOk=S.money>=RAIL_FOUND_COST;
+    var pct=clamp(Math.round(exp/RAIL_FOUND_EXP*100),0,100);
+    return '<div class="ph-page">'+
+      '<div class="ph-card"><p class="ph-h">外周気まぐれ線</p>'+
+      '<div style="font-size:19px;font-weight:900">開通準備中</div>'+
+      '<p style="font-size:13px;line-height:1.7;color:#4a5864;margin:8px 0 0">'+
+      "この電車は、まだ誰でも運転して稼げる状態ではありません。"+
+      "日雇いバイトや正規雇用で経験を積み、自分の鉄道会社を設立すると開通します。"+
+      "開通後は自分で運転できるほか、運転士を雇えば社員に運転させて、"+
+      "運賃収入から給料と維持費を払う経営ができます。</p></div>"+
+      '<div class="ph-card"><p class="ph-h">会社設立の条件</p>'+
+      '<div class="tx-row"><span>経営経験（Lv'+railLevel(exp)+'）'+
+      '<small style="display:block;color:#7a8794">日雇いバイト完了+1pt／正規雇用勤務+3pt</small></span>'+
+      '<span class="ta">'+exp+" / "+RAIL_FOUND_EXP+"pt "+(expOk?"✓":"")+"</span></div>"+
+      '<div class="rank-progress" style="background:#e6ebef"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="tx-row"><span>設立費用</span><span class="ta">'+
+      fmtMoney(RAIL_FOUND_COST)+"（所持金"+fmtMoney(S.money)+"）"+(moneyOk?" ✓":"")+
+      "</span></div>"+
+      (S.devInspect?'<p class="ph-note" style="margin:8px 0 0">開発者点検モードのため、経営経験の条件は免除されています。</p>':"")+
+      '<label class="fb-label" for="railNameInput">会社名（自由入力・20文字まで）</label>'+
+      '<input class="fb-input" id="railNameInput" maxlength="20" autocomplete="off" '+
+      'placeholder="例：一関気まぐれ鉄道" value="">'+
+      '<button class="ph-btn" data-act="rail-found"'+
+      (expOk&&moneyOk?"":" disabled")+">会社を設立して開通する（"+
+      fmtMoney(RAIL_FOUND_COST)+"）</button>"+
+      (expOk&&moneyOk
+        ?'<p class="ph-note" style="margin:8px 0 0">条件がそろっています。会社名を入れて設立しましょう。</p>'
+        :'<p class="ph-note" style="margin:8px 0 0">条件がそろうと設立できます。仕事は「求人」アプリから探せます。</p>')+
+      "</div>"+
+      '<button class="ph-btn plain" data-app="jobs">求人アプリを開く</button>'+
+      "</div>";
+  }
+  var fare=RAIL_FARES[co.fare],plan=RAIL_PLANS[co.plan],
+      vehicle=RAIL_VEHICLES[co.vehicle];
+  var drivers=railStaffCount("driver",co);
+  var autoState=co.unpaidDays>0?"未払いのため停止中"
+    :(!co.autoRun?"OFF":(drivers===0?"運転士がいないため停止中"
+      :(railAutoCanRun(co)?"運行中（"+plan.start+":00〜"+plan.end+":00）"
+        :"待機中（運行は"+plan.start+":00〜"+plan.end+":00）")));
+  var html='<div class="ph-page">'+
+    '<div class="ph-card"><p class="ph-h">鉄道会社（'+co.foundedDay+'日目設立）</p>'+
+    '<div style="font-size:19px;font-weight:900">'+esc(co.name)+
+    '<span style="font-size:12.5px;color:#1d7a48;font-weight:800">　外周気まぐれ線 開通中</span></div>'+
+    '<div class="tx-row"><span>評判</span><span class="ta">'+co.reputation+" / 100</span></div>"+
+    '<div class="tx-row"><span>累計運賃収入</span><span class="ta plus">'+
+    fmtMoney(co.totalRevenue)+"</span></div>"+
+    '<div class="tx-row"><span>累計費用（給料・維持費など）</span><span class="ta minus">−'+
+    fmtMoney(co.totalCost)+"</span></div>"+
+    '<div class="tx-row"><span>運んだ乗客</span><span class="ta">'+
+    co.totalPassengers.toLocaleString("ja-JP")+"人</span></div>"+
+    '<div class="tx-row"><span>自分の停車／社員運転の停車</span><span class="ta">'+
+    co.selfTrips+"駅 / "+co.autoStops+"駅</span></div>"+
+    '<div class="tx-row"><span>今日の費用見込み（給料'+fmtMoney(railDailyWage(co))+
+    "＋維持費"+fmtMoney(vehicle.maint)+"）</span><span class=\"ta\">"+
+    fmtMoney(railDailyCost(co))+"/日</span></div>"+
+    (co.unpaidDays>0?'<p style="font-size:13px;color:#e0261c;font-weight:800;line-height:1.6;margin:8px 0 0">給料・維持費が未払いです。社員運転は止まっています。次の精算で払えないと社員が辞めることがあります。</p>':"")+
+    '<label class="fb-label" for="railNameInput">会社名を変更（自由入力）</label>'+
+    '<input class="fb-input" id="railNameInput" maxlength="20" autocomplete="off" value="'+
+    esc(co.name)+'">'+
+    '<button class="ph-btn plain" data-act="rail-rename">会社名を変更する</button>'+
+    "</div>";
+  /* 社員運転 */
+  html+='<div class="ph-card"><p class="ph-h">社員運転（自動運行）</p>'+
+    '<div class="tx-row"><span>状態</span><span class="ta">'+esc(autoState)+"</span></div>"+
+    '<div class="tx-row"><span>今日の社員運転</span><span class="ta">'+
+    Math.floor(railAutoMinutesToday(co))+"分 / 上限"+
+    railAutoCapMinutes(co)+"分（運転士"+drivers+"人）</span></div>"+
+    '<button class="ph-btn '+(co.autoRun?"plain":"")+'" data-act="rail-auto"'+
+    (drivers===0&&!co.autoRun?" disabled":"")+">"+
+    (co.autoRun?"社員運転を止める":"社員運転を始める")+"</button>"+
+    '<p class="ph-note" style="margin:8px 0 0">'+
+    (drivers===0
+      ?"運転士を雇うと、運行計画の時間帯に社員が自動で運転し、運賃が会社に入ります。"
+      :"運行時間が終わると車庫駅へ回送して入庫します。自分が運転台に乗ると社員運転は止まり、仕事を終えると再開します。")+
+    "</p></div>";
+  /* 運賃 */
+  html+='<div class="ph-card"><p class="ph-h">運賃プラン（選択制）</p>';
+  Object.keys(RAIL_FARES).forEach(function(id){
+    var f=RAIL_FARES[id];
+    html+=railOptionBtn("rail-fare",id,f.label,f.desc,co.fare===id,false);
+  });
+  html+="</div>";
+  /* ダイヤ */
+  html+='<div class="ph-card"><p class="ph-h">運行計画・ダイヤ（選択制）</p>';
+  Object.keys(RAIL_PLANS).forEach(function(id){
+    var p=RAIL_PLANS[id];
+    html+=railOptionBtn("rail-plan",id,p.label,p.desc,co.plan===id,false);
+  });
+  html+='<p class="ph-note" style="margin:8px 0 0">自分で運転する場合は時間帯に関係なく運転できます。ダイヤは乗客の集まり方と社員運転の時間に効きます。</p></div>';
+  /* 車両 */
+  html+='<div class="ph-card"><p class="ph-h">車両（選択制）</p>';
+  Object.keys(RAIL_VEHICLES).forEach(function(id){
+    var v=RAIL_VEHICLES[id],owned=co.ownedVehicles.indexOf(id)>=0;
+    var label=v.label+(owned?"":"（購入"+fmtMoney(v.price)+"）");
+    var desc=v.desc+(owned?"":(S.money>=v.price
+      ?(railBuyArm===id?"　もう一度押すと購入します":"")
+      :"　所持金が足りません"));
+    html+=railOptionBtn("rail-vehicle",id,label,desc,co.vehicle===id,
+      !owned&&S.money<v.price);
+  });
+  html+="</div>";
+  /* 社員 */
+  html+='<div class="ph-card"><p class="ph-h">社員（選択制・給料は毎日精算）</p>';
+  RAIL_STAFF.forEach(function(st){
+    var hired=co.staff.indexOf(st.id)>=0;
+    html+='<div class="tx-row"><span>'+esc(st.name)+
+      '<small style="display:block;color:#7a8794">'+esc(st.roleLabel)+
+      "・給料"+fmtMoney(st.wage)+"/日<br>"+esc(st.desc)+"</small></span>"+
+      '<button class="ph-btn '+(hired?"plain":"")+'" '+
+      'style="width:auto;margin:0;padding:8px 14px;min-height:42px" '+
+      'data-act="rail-staff" data-arg="'+st.id+'">'+
+      (hired?"解雇する":"雇う")+"</button></div>";
+  });
+  html+='<p class="ph-note" style="margin:8px 0 0">給料と維持費は日付が変わるときに所持金から支払われます。払えない日が続くと社員が辞めます。</p></div>';
+  html+='<div class="ph-card"><p class="ph-h">自分で運転する</p>'+
+    '<p style="font-size:13px;line-height:1.7;color:#4a5864;margin:0">'+
+    "南西の車庫駅（または電車が止まっている駅）で電車に近づき、「運転」ボタンから運転台に入れます。"+
+    "駅に止めてドアを開けると乗客が乗り降りし、運賃が"+esc(co.name)+"の収入になります。</p></div>";
+  return html+"</div>";
+}
+function railPhoneAction(act,arg){
+  var co=railCo();
+  if(act==="rail-found"){
+    var input=$("railNameInput");
+    if(railFoundCompany(input?input.value:""))showPhoneApp("rail");
+    return;
+  }
+  if(!co){showPhoneApp("rail");return}
+  if(act==="rail-rename"){
+    var input2=$("railNameInput");
+    var name=String(input2?input2.value:"")
+      .replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,20);
+    if(!name){toast("会社名を入力してね","#ffb03a");return}
+    co.name=name;saveGame(false);showPhoneApp("rail");
+    toast("会社名を「"+name+"」に変更した","#7ee787");
+    return;
+  }
+  if(act==="rail-fare"&&RAIL_FARES[arg]){
+    co.fare=arg;saveGame(false);showPhoneApp("rail");
+    toast("運賃を「"+RAIL_FARES[arg].label+"」にした","#7ee787");
+    return;
+  }
+  if(act==="rail-plan"&&RAIL_PLANS[arg]){
+    co.plan=arg;saveGame(false);showPhoneApp("rail");
+    toast("運行計画を「"+RAIL_PLANS[arg].label+"」にした","#7ee787");
+    return;
+  }
+  if(act==="rail-vehicle"&&RAIL_VEHICLES[arg]){
+    var v=RAIL_VEHICLES[arg];
+    if(co.ownedVehicles.indexOf(arg)<0){
+      if(S.money<v.price){toast("所持金が足りない","#ff8a7a");return}
+      if(railBuyArm!==arg){
+        railBuyArm=arg;showPhoneApp("rail");
+        toast(v.label+"を"+fmtMoney(v.price)+"で買う場合は、もう一度押してね","#ffb03a");
+        return;
+      }
+      railBuyArm="";
+      S.money-=v.price;co.totalCost+=v.price;
+      recordTx(co.name+" 車両購入（"+v.label+"）",-v.price);
+      co.ownedVehicles.push(arg);
+      toast(v.label+"を購入した","#ffd23f");
+    }
+    co.vehicle=arg;railSyncWorld();
+    saveGame(false);updateHUD();showPhoneApp("rail");
+    toast("車両を「"+v.label+"」にした（定員"+v.capacity+"人・最高"+
+      v.speedKmh+"km/h）","#7ee787");
+    return;
+  }
+  if(act==="rail-staff"){
+    var st=railStaffById(arg);if(!st)return;
+    var idx=co.staff.indexOf(arg);
+    if(idx>=0){
+      co.staff.splice(idx,1);
+      toast(st.name+"（"+st.roleLabel+"）を解雇した","#ffb03a");
+    }else{
+      co.staff.push(arg);
+      toast(st.name+"（"+st.roleLabel+"・給料"+fmtMoney(st.wage)+
+        "/日）を雇った","#7ee787");
+      sfx("quest");
+    }
+    saveGame(false);showPhoneApp("rail");
+    return;
+  }
+  if(act==="rail-auto"){
+    if(!co.autoRun&&railStaffCount("driver",co)===0){
+      toast("社員運転には運転士が必要だよ","#ffb03a");return;
+    }
+    co.autoRun=!co.autoRun;
+    saveGame(false);showPhoneApp("rail");
+    toast(co.autoRun
+      ?"社員運転を始めた（"+RAIL_PLANS[co.plan].start+":00〜"+
+        RAIL_PLANS[co.plan].end+":00に自動運行）"
+      :"社員運転を止めた（次の駅で止まります）","#7ee787");
+    return;
+  }
+}
+
+/* ============================== 外周気まぐれ線（高架・プレイヤー運転） ==============================
+   マップ外周の道路の外側を回る高架線。会社設立で開通し、自分で運転するほか、
+   運転士を雇えば社員運転（自動運行）もできる。
+   駅は階段で上がる高架ホーム、車庫は南西の地上。ワンハンドル（スライド式レバー）で運転し、
+   ドア開閉・前後進・分岐（本線／車庫）も運転台から操作する。好きな駅・車庫で仕事を終えられる。 */
+var KIMA=null;
+var KIMA_CTRL=[[-129,60],[-130,0],[-129,-60],[-126,-118],[-108,-148],[-70,-161],
+  [-20,-164],[35,-165],[90,-163],[140,-156],[172,-138],[184,-100],[187,-45],
+  [187,15],[186,75],[180,122],[162,152],[110,165],[55,166],[0,165],[-55,166],
+  [-95,162],[-118,148],[-127,112]];
+/* 車庫線は行き止まりにせず、本線から分岐して車庫を通り、
+   進行方向と同じ向きで再び本線へ合流する通り抜け形。
+   南側（-62,166）で分岐して下り、車庫駅を通って北へ回り、
+   西側（-130,-40）で本線へ合流する。入庫・出庫とも前進のみで、
+   バック運転は要らない。逆回りでも西側から入って南側へ抜けられる。 */
+var KIMA_SPUR_CTRL=[[-62,7.2,166],[-84,6.6,164],[-106,5.2,160],[-124,3.4,154],
+  [-140,1.6,148],[-152,0.55,143.5],[-160,0.4,140],[-168,0.4,132],
+  [-172,0.6,118],[-172,1.2,100],[-170,2.2,80],[-166,3.6,58],
+  [-160,5.0,36],[-152,6.2,16],[-143,7.0,-2],[-136,7.4,-18],
+  [-131.5,7.6,-34]];
+var KIMA_STATION_DEFS=[
+  {name:"西環状",x:-130,z:0},
+  {name:"北環状",x:10,z:-164},
+  {name:"東大通り",x:187,z:15},
+  {name:"南環状",x:10,z:165}
+];
+function kimaSegDist(px,pz,ax,az,bx,bz){
+  var dx=bx-ax,dz=bz-az,l2=dx*dx+dz*dz;
+  var t=l2?clamp(((px-ax)*dx+(pz-az)*dz)/l2,0,1):0;
+  return Math.hypot(px-(ax+dx*t),pz-(az+dz*t));
+}
+/* 植生・スポーンが高架用地（本線・車庫線・車庫・駅）に入らないようにする */
+function nearKimagure(x,z,margin){
+  var lim=(margin||2)+7.5,i,a,b;
+  for(i=0;i<KIMA_CTRL.length;i++){
+    a=KIMA_CTRL[i];b=KIMA_CTRL[(i+1)%KIMA_CTRL.length];
+    if(kimaSegDist(x,z,a[0],a[1],b[0],b[1])<lim)return true;
+  }
+  for(i=0;i<KIMA_SPUR_CTRL.length-1;i++){
+    a=KIMA_SPUR_CTRL[i];b=KIMA_SPUR_CTRL[i+1];
+    if(kimaSegDist(x,z,a[0],a[2],b[0],b[2])<lim)return true;
+  }
+  if(x>-172&&x<-130&&z>124&&z<160)return true;   /* 車庫用地 */
+  return false;
+}
+function kimaRawHeight(s){
+  if(!KIMA)return 7.7;
+  var L=KIMA.total;
+  return 7.7+0.78*Math.sin(2*Math.PI*3*s/L+1.2)+0.34*Math.sin(2*Math.PI*7*s/L+0.4);
+}
+function kimaCircDist(a,b){
+  if(!KIMA)return 1e9;
+  var d=Math.abs(a-b)%KIMA.total;
+  return Math.min(d,KIMA.total-d);
+}
+/* 駅と分岐の前後は水平に近づけ、それ以外は緩やかにアップダウンする */
+function kimaHeightAt(s){
+  if(!KIMA)return 7.7;
+  var h=kimaRawHeight(s);
+  function flat(targetS,targetH,range){
+    var d=kimaCircDist(s,targetS);
+    if(d<range){
+      var t=clamp(d/range,0,1);t=t*t*(3-2*t);
+      h=targetH+(h-targetH)*t;
+    }
+  }
+  KIMA.stations.forEach(function(st){flat(st.s,st.railY,34)});
+  flat(KIMA.junctionS,7.2,30);
+  if(KIMA.junctionBS!=null)flat(KIMA.junctionBS,7.6,30);
+  return h;
+}
+function kimaPointAt(s){
+  var tr=KIMA,s2=((s%tr.total)+tr.total)%tr.total;
+  var lo=0,hi=tr.cum.length-1;
+  while(lo<hi){var mid=(lo+hi)>>1;if(tr.cum[mid]<s2)lo=mid+1;else hi=mid}
+  var i=Math.max(1,lo),s0=tr.cum[i-1],s1=tr.cum[i];
+  var t=s1>s0?(s2-s0)/(s1-s0):0,a=tr.pts[i-1],b=tr.pts[i];
+  var dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1;
+  return{x:a.x+dx*t,z:a.z+dz*t,y:kimaHeightAt(s2),tx:dx/l,tz:dz/l,s:s2};
+}
+function kimaSpurPointAt(s){
+  var tr=KIMA.spur,s2=clamp(s,0,tr.total);
+  var lo=0,hi=tr.cum.length-1;
+  while(lo<hi){var mid=(lo+hi)>>1;if(tr.cum[mid]<s2)lo=mid+1;else hi=mid}
+  var i=Math.max(1,lo),s0=tr.cum[i-1],s1=tr.cum[i];
+  var t=s1>s0?(s2-s0)/(s1-s0):0,a=tr.pts[i-1],b=tr.pts[i];
+  var dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1;
+  return{x:a.x+dx*t,z:a.z+dz*t,y:a.y+(b.y-a.y)*t,tx:dx/l,tz:dz/l,s:s2};
+}
+function kimaRoutePoint(route,s){
+  /* 分岐をまたぐ車両は反対側の線路上の位置を返す。以前は車庫線の
+     端（s<0）でクランプされ、前車両が合流点で一瞬止まってから
+     本線へ飛び移っていた */
+  if(route==="spur"){
+    if(s<0)return kimaPointAt(KIMA.junctionS+s);
+    if(s>KIMA.spur.total)
+      return kimaPointAt(KIMA.junctionBS+(s-KIMA.spur.total));
+    return kimaSpurPointAt(s);
+  }
+  return kimaPointAt(s);
+}
+/* 分岐の通過判定（プレイヤー運転・社員運転で共通）。
+   本線→車庫線：分岐設定が車庫側のとき、南側分岐を前進で越えるか
+   西側分岐を逆回りで越えると車庫線へ入る（向きは変えない）。
+   車庫線→本線：両端どちらから出ても、そのままの向きで合流する。
+   戻り値：遷移したら "enter" / "exit"、しなければ null */
+function kimaRouteTransition(prevS){
+  if(KIMA.route==="loop"){
+    if(KIMA.points!=="depot")return null;
+    var now=KIMA.s,total=KIMA.total;
+    function crossedUp(j){
+      return KIMA.v>0&&((prevS<j&&now>=j)||
+        (prevS>total-40&&now>=total&&j<40));
+    }
+    function crossedDown(j){
+      return KIMA.v<0&&((prevS>j&&now<=j)||
+        (prevS<40&&now<0&&j>total-40));
+    }
+    if(crossedUp(KIMA.junctionS)){
+      KIMA.route="spur";
+      KIMA.s=Math.max(0,now>=total?now-total+ (total-KIMA.junctionS)
+        :now-KIMA.junctionS);
+      KIMA.points="main";
+      return "enter";
+    }
+    if(crossedDown(KIMA.junctionBS)){
+      KIMA.route="spur";
+      KIMA.s=KIMA.spur.total-Math.max(0,
+        now<0?KIMA.junctionBS-now:KIMA.junctionBS-now);
+      KIMA.points="main";
+      return "enter";
+    }
+    KIMA.s=((now%total)+total)%total;
+    return null;
+  }
+  if(KIMA.s<0){
+    KIMA.route="loop";
+    KIMA.s=((KIMA.junctionS+KIMA.s)%KIMA.total+KIMA.total)%KIMA.total;
+    return "exit";
+  }
+  if(KIMA.s>KIMA.spur.total){
+    KIMA.route="loop";
+    KIMA.s=((KIMA.junctionBS+(KIMA.s-KIMA.spur.total))%KIMA.total+
+      KIMA.total)%KIMA.total;
+    return "exit";
+  }
+  return null;
+}
+function kimaRod(ax,ay,az,bx,by,bz,r,color,parent){
+  var dx=bx-ax,dy=by-ay,dz=bz-az,len=Math.hypot(dx,dy,dz)||0.01;
+  var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,7),mat(color,0.55,0.45));
+  m.position.set((ax+bx)/2,(ay+by)/2,(az+bz)/2);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),
+    new THREE.Vector3(dx/len,dy/len,dz/len));
+  m.castShadow=true;(parent||worldGroup).add(m);return m;
+}
+/* 高架デッキ（上面・側面・下面のリボン）。下の道路は橋脚を避けて塞がない */
+function kimaDeckRibbon(pts,width,drop,material){
+  var pos=[],uv=[],idx=[],n=0;
+  var bands=[{a:[-width/2,0],b:[width/2,0]},
+    {a:[-width/2,-drop],b:[-width/2,0]},
+    {a:[width/2,0],b:[width/2,-drop]},
+    {a:[width/2,-drop],b:[-width/2,-drop]}];
+  bands.forEach(function(band){
+    var base=n;
+    pts.forEach(function(p,i){
+      var lx=p.tz,lz=-p.tx;   /* 左方向 */
+      pos.push(p.x+lx*band.a[0],p.y+band.a[1],p.z+lz*band.a[0],
+               p.x+lx*band.b[0],p.y+band.b[1],p.z+lz*band.b[0]);
+      uv.push(0,p.s/6,1,p.s/6);n+=2;
+    });
+    for(var i=0;i<pts.length-1;i++){
+      var a=base+i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);
+    }
+  });
+  var g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(idx);g.computeVertexNormals();
+  var m=new THREE.Mesh(g,material);
+  m.castShadow=true;m.receiveShadow=true;worldGroup.add(m);return m;
+}
+function kimaRailRibbon(pts,offset){
+  var pos=[],idx=[];
+  pts.forEach(function(p,i){
+    var lx=p.tz,lz=-p.tx,cx=p.x+lx*offset,cz=p.z+lz*offset;
+    pos.push(cx-lx*0.09,p.y+0.20,cz-lz*0.09,cx+lx*0.09,p.y+0.20,cz+lz*0.09);
+    if(i>0){var a=(i-1)*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}
+  });
+  var g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  g.setIndex(idx);g.computeVertexNormals();
+  var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x8f9aa2,
+    roughness:0.32,metalness:0.85,side:THREE.DoubleSide}));
+  worldGroup.add(m);return m;
+}
+function kimaTrackFurniture(pts,closed){
+  /* 枕木 */
+  var step=Math.max(1,Math.round(pts.length/(closed?560:44)));
+  var list=pts.filter(function(p,i){return i%step===0});
+  var sleepers=new THREE.InstancedMesh(new THREE.BoxGeometry(2.45,0.13,0.52),
+    mat(0x5c4a36,1),list.length);
+  var dummy=new THREE.Object3D();
+  list.forEach(function(p,i){
+    dummy.position.set(p.x,p.y+0.07,p.z);
+    dummy.rotation.set(0,Math.atan2(p.tx,p.tz),0);
+    dummy.scale.set(1,1,1);dummy.updateMatrix();
+    sleepers.setMatrixAt(i,dummy.matrix);
+  });
+  sleepers.receiveShadow=true;worldGroup.add(sleepers);
+  kimaRailRibbon(pts,-0.75);kimaRailRibbon(pts,0.75);
+  /* 両側の手すり（高架区間だけ） */
+  [-2.52,2.52].forEach(function(off){
+    [0.55,1.02].forEach(function(hh){
+      var rp=[];
+      for(var i=0;i<pts.length;i+=Math.max(1,Math.round(pts.length/110))){
+        var p=pts[i];
+        if(p.y<1.6)continue;
+        rp.push(new THREE.Vector3(p.x+p.tz*off,p.y+hh,p.z-p.tx*off));
+      }
+      if(rp.length<3)return;
+      var tube=new THREE.Mesh(new THREE.TubeGeometry(
+        new THREE.CatmullRomCurve3(rp,closed,"catmullrom",0.1),
+        closed?260:60,0.045,6),mat(0xb9c4ca,0.4,0.7));
+      tube.castShadow=true;worldGroup.add(tube);
+    });
+  });
+}
+function kimaPillarBlocked(x,z){
+  for(var i=0;i<roadRects.length;i++){
+    var r=roadRects[i];
+    if(x>r.x-r.w/2-1.2&&x<r.x+r.w/2+1.2&&z>r.z-r.d/2-1.2&&z<r.z+r.d/2+1.2)return true;
+  }
+  if(Math.abs(x-riverX(z))<15.5)return true;          /* 川の中・橋の上には立てない */
+  if(nearTrack(x,z,4.2))return true;                  /* 既存環状線の上には立てない */
+  if(x>138&&x<172&&z>122&&z<170)return true;          /* 射撃場 */
+  if(x>-158&&x<-132&&z>79&&z<113)return true;         /* キャンプ場 */
+  return false;
+}
+function kimaPillars(route,spacing){
+  var total=route==="spur"?KIMA.spur.total:KIMA.total;
+  var conc=mat(0x9aa4a8,0.9),dark=mat(0x7d878e,0.9);
+  for(var s=spacing*0.5;s<total;s+=spacing){
+    var p=kimaRoutePoint(route,s);
+    if(p.y<2.1)continue;
+    if(route==="loop"&&KIMA.stations.some(function(st){
+      return kimaCircDist(s,st.s)<24}))continue;      /* 駅部はホーム柱で受ける */
+    if(kimaPillarBlocked(p.x,p.z))continue;           /* 道路・川・線路を塞がない */
+    var lx=p.tz,lz=-p.tx,deckY=p.y-0.72;
+    [-1.65,1.65].forEach(function(off){
+      var cx=p.x+lx*off,cz=p.z+lz*off;
+      if(kimaPillarBlocked(cx,cz))return;
+      cyl(0.52,0.62,deckY,conc,cx,deckY/2,cz,worldGroup,10);
+      circles.push({x:cx,z:cz,r:0.72,h:deckY});
+    });
+    var beam=box(4.6,0.62,0.9,dark,p.x,deckY+0.18,p.z);
+    beam.rotation.y=Math.atan2(p.tx,p.tz)+Math.PI/2;
+  }
+}
+function kimaStWorld(st,u,v,y){
+  return{x:st.cx+st.tx*u+st.ix*v,y:y,z:st.cz+st.tz*u+st.iz*v};
+}
+function buildKimagureStation(def,idx){
+  var p=kimaPointAt(def.s);
+  var st={name:def.name,s:def.s,cx:p.x,cz:p.z,tx:p.tx,tz:p.tz,
+    ix:-p.tz,iz:p.tx,railY:def.railY,idx:idx};
+  st.platY=st.railY+1.02;
+  st.horiz=Math.abs(st.tx)>=Math.abs(st.tz);
+  var conc=mat(0xb9c0c4,0.92),dark=mat(0x4a565e,0.7,0.3),
+      accent=mat(0xe07a1e,0.55,0.2),cream=mat(0xf2ead8,0.9);
+  /* ホーム（線路のカーブ・高さに沿う分割スラブ） */
+  for(var u=-19;u<19;u+=3){
+    var q=kimaPointAt(st.s+u+1.5);
+    var cx=q.x+(-q.tz)*3.35,cz=q.z+q.tx*3.35;
+    var slab=box(3.45,0.55,3.1,conc,cx,q.y+1.02-0.28,cz);
+    slab.rotation.y=Math.atan2(q.tx,q.tz);
+    var line=box(0.38,0.05,3.1,mat(0xf2d13c,0.8),
+      q.x+(-q.tz)*1.98,q.y+1.05,q.z+q.tx*1.98);
+    line.rotation.y=Math.atan2(q.tx,q.tz);line.castShadow=false;
+  }
+  /* ホーム下の壁（内側）と支柱。道路側へはみ出さない */
+  for(var u2=-19;u2<19;u2+=5.5){
+    var wp=kimaStWorld(st,u2+2.75,5.02,0);
+    var wall=box(st.horiz?5.6:0.35,st.platY,st.horiz?0.35:5.6,cream,
+      wp.x,st.platY/2,wp.z);
+    wall.castShadow=false;
+    var cp=kimaStWorld(st,u2,4.55,0);
+    cyl(0.26,0.3,st.platY-0.4,dark,cp.x,(st.platY-0.4)/2,cp.z,worldGroup,8);
+    circles.push({x:cp.x,z:cp.z,r:0.42,h:st.platY});
+  }
+  /* 屋根と駅名標 */
+  for(var u3=-15;u3<15;u3+=5){
+    var rp=kimaStWorld(st,u3+2.5,3.45,0);
+    var roof=box(st.horiz?5.15:4.5,0.22,st.horiz?4.5:5.15,accent,
+      rp.x,st.platY+3.15,rp.z);
+    roof.castShadow=true;
+  }
+  [-14,-4.7,4.7,14].forEach(function(uu){
+    var cp2=kimaStWorld(st,uu,4.75,0);
+    cyl(0.14,0.16,3.15,dark,cp2.x,st.platY+1.57,cp2.z,worldGroup,8);
+  });
+  var signPos=kimaStWorld(st,0,3.4,0);
+  signPlane(st.name+"駅",7.6,1.15,"#173f57","#ffffff",
+    signPos.x,st.platY+2.42,signPos.z,Math.atan2(st.ix,st.iz));
+  var subPos=kimaStWorld(st,10.5,4.85,0);
+  signPlane("外周気まぐれ線",4.6,0.72,"#e07a1e","#ffffff",
+    subPos.x,st.platY+1.85,subPos.z,Math.atan2(st.ix,st.iz));
+  /* 開通準備中の看板（会社設立で開通すると消える） */
+  var prepPos=kimaStWorld(st,-10.5,4.85,0);
+  (KIMA.prepSigns=KIMA.prepSigns||[]).push(
+    signPlane("開通準備中",4.6,0.72,"#b01e1e","#ffffff",
+      prepPos.x,st.platY+1.85,prepPos.z,Math.atan2(st.ix,st.iz)));
+  /* ベンチ・停車目標 */
+  [-8,6].forEach(function(uu){
+    var bp=kimaStWorld(st,uu,4.35,0);
+    var bench=box(st.horiz?3.2:0.62,0.14,st.horiz?0.62:3.2,
+      mat(0x8b6a48,0.9),bp.x,st.platY+0.48,bp.z);
+    bench.castShadow=true;
+  });
+  var targetPos=kimaStWorld(st,0,1.86,0);
+  var target=box(0.16,1.5,0.16,mat(0x37d67a,0.4,0.3),
+    targetPos.x,st.platY+0.75,targetPos.z);
+  target.castShadow=false;
+  var targetSign=kimaStWorld(st,0,1.86,0);
+  signPlane("停車目標",1.7,0.5,"#14532d","#ffffff",
+    targetSign.x,st.platY+1.72,targetSign.z,Math.atan2(st.ix,st.iz));
+  /* 階段（ホーム端から地上へ。乗客もプレイヤーもここを上る） */
+  var steps=28;
+  for(var si=0;si<steps;si++){
+    var t=(si+0.5)/steps;
+    var su=-36+17*t,sy=st.platY*t;
+    var sp=kimaStWorld(st,su,3.35,0);
+    var step=box(st.horiz?0.78:2.45,0.24,st.horiz?2.45:0.78,
+      si%2?conc:mat(0xaab4b8,0.92),sp.x,sy-0.1,sp.z);
+    step.castShadow=false;
+  }
+  [2.08,4.62].forEach(function(vv){
+    var a=kimaStWorld(st,-36.2,vv,0),b=kimaStWorld(st,-18.8,vv,0);
+    kimaRod(a.x,1.0,a.z,b.x,st.platY+1.0,b.z,0.055,0xb9c4ca);
+    kimaRod(a.x,0.55,a.z,b.x,st.platY+0.55,b.z,0.04,0x8a949c);
+    [-35,-30,-25,-20].forEach(function(uu){
+      var pp=kimaStWorld(st,uu,vv,0);
+      var baseY=st.platY*clamp((uu+36)/17,0,1);
+      cyl(0.06,0.06,1.0,dark,pp.x,baseY+0.5,pp.z,worldGroup,6);
+    });
+    var sc=kimaStWorld(st,-27.5,vv,0);
+    addCollider(sc.x,sc.z,st.horiz?17.4:0.32,st.horiz?0.32:17.4,st.platY+1.7);
+  });
+  /* 地上の入口看板と案内 */
+  var gate=kimaStWorld(st,-38.5,5.6,0);
+  [-1.6,1.6].forEach(function(off){
+    var gp=kimaStWorld(st,-38.5+off,5.6,0);
+    cyl(0.09,0.11,3.1,dark,gp.x,1.55,gp.z,worldGroup,8);
+    circles.push({x:gp.x,z:gp.z,r:0.3,h:3.1});
+  });
+  signPlane(st.name+"駅　外周気まぐれ線",6.4,1.0,"#173f57","#ffd98a",
+    gate.x,2.75,gate.z,Math.atan2(st.ix,st.iz));
+  (KIMA.prepSigns=KIMA.prepSigns||[]).push(
+    signPlane("開通準備中",4.2,0.8,"#b01e1e","#ffffff",
+      gate.x,1.72,gate.z,Math.atan2(st.ix,st.iz)));
+  var lampPos=kimaStWorld(st,-37,1.4,0);
+  cyl(0.08,0.1,4.4,dark,lampPos.x,2.2,lampPos.z,worldGroup,8);
+  var bulb=new THREE.Mesh(new THREE.SphereGeometry(0.22,10,8),
+    new THREE.MeshStandardMaterial({color:0xfff6da,emissive:0xffedb8,emissiveIntensity:0.7}));
+  bulb.position.set(lampPos.x,4.5,lampPos.z);worldGroup.add(bulb);
+  /* 当たり判定：線路側・内側手すり・ホーム両端（階段口だけ開ける） */
+  var edge=kimaStWorld(st,0,1.62,0);
+  addCollider(edge.x,edge.z,st.horiz?38.4:0.35,st.horiz?0.35:38.4,st.platY+1.7);
+  var inner=kimaStWorld(st,0,5.05,0);
+  addCollider(inner.x,inner.z,st.horiz?38.4:0.35,st.horiz?0.35:38.4,st.platY+1.7);
+  var leadEnd=kimaStWorld(st,19.2,3.35,0);
+  addCollider(leadEnd.x,leadEnd.z,st.horiz?0.35:3.6,st.horiz?3.6:0.35,st.platY+1.7);
+  /* 階段側の端は階段幅（v2.1〜4.6）を開け、両脇だけ塞ぐ */
+  [1.82,4.88].forEach(function(vv){
+    var ep=kimaStWorld(st,-19.2,vv,0);
+    addCollider(ep.x,ep.z,st.horiz?0.35:0.55,st.horiz?0.55:0.35,st.platY+1.7);
+  });
+  landmarks.push({name:st.name+"駅（気まぐれ線）",x:gate.x,z:gate.z,
+    type:"station",color:"#e07a1e"});
+  mapRects.push({x:signPos.x,z:signPos.z,w:st.horiz?38:7,d:st.horiz?7:38,color:"#e8b07a"});
+  return st;
+}
+function buildKimagureDepot(){
+  var conc=mat(0xa8b0b4,0.95),wallM=mat(0xd8cfc0,0.92),
+      roofM=mat(0x3f6a7a,0.8),dark=mat(0x2c343c,0.75,0.3);
+  /* 敷地（地上） */
+  layeredPlane(42,32,new THREE.MeshStandardMaterial(
+    {map:groundTex(TEX.concrete,42,32,6),roughness:0.96}),-150,"plaza",141);
+  layeredPlane(26,4.6,new THREE.MeshStandardMaterial(
+    {map:groundTex(TEX.paving,26,4.6,5),roughness:0.95}),-124,"sidewalk",149);
+  /* 車庫棟（東側から入って、北西側の出口から本線へ抜ける通り抜け形） */
+  box(18.5,5.4,0.45,wallM,-154.75,2.7,131.6);   /* 北壁：西側は出口として開ける */
+  box(7,1.5,0.45,wallM,-167.5,4.65,131.6);      /* 出口のまぐさ */
+  box(25,5.4,0.45,wallM,-158,2.7,148.4);
+  box(0.45,5.4,17.2,wallM,-170.3,2.7,140);
+  box(0.45,1.5,17.2,wallM,-145.7,4.65,140);
+  var roof=box(26.4,0.35,18.6,roofM,-158,5.65,140);roof.rotation.z=0.035;
+  addCollider(-154.75,131.6,18.5,0.5,5.4);addCollider(-158,148.4,25,0.5,5.4);
+  addCollider(-170.3,140,0.5,17.2,5.4);
+  signPlane("車庫駅（外周気まぐれ線）",10.5,1.35,"#173f57","#ffd98a",
+    -145.35,4.55,140,Math.PI/2);
+  signPlane("そのまま前進で本線へ合流できます",9.2,0.85,
+    "#e07a1e","#ffffff",-145.35,3.45,140,Math.PI/2);
+  (KIMA.prepSigns=KIMA.prepSigns||[]).push(
+    signPlane("開通準備中",7.5,1.0,"#b01e1e","#ffffff",
+      -145.35,2.35,140,Math.PI/2));
+  /* 車庫駅ホーム（線路の勾配に合わせて分割）・上屋・階段 */
+  var dst=KIMA.depotStation;
+  for(var du=-11;du<=11;du+=2.75){
+    var dp=kimaSpurPointAt(dst.s+du);
+    var dnx=dp.tz,dnz=-dp.tx;
+    if(dnz<0){dnx*=-1;dnz*=-1}
+    var platTop=dp.y+0.55;
+    var plat=box(3.2,platTop,2.95,conc,
+      dp.x+dnx*3.4,platTop/2,dp.z+dnz*3.4);
+    plat.rotation.y=Math.atan2(dp.tx,dp.tz);
+    var edge=box(0.35,0.06,2.95,mat(0xffd23f,0.8),
+      dp.x+dnx*1.95,platTop+0.03,dp.z+dnz*1.95);
+    edge.rotation.y=Math.atan2(dp.tx,dp.tz);
+    var canopy=box(3.9,0.16,2.95,roofM,
+      dp.x+dnx*3.8,dp.y+3.3,dp.z+dnz*3.8);
+    canopy.rotation.y=Math.atan2(dp.tx,dp.tz);
+    if(Math.round((du+11)/2.75)%2===0){
+      var post=cyl(0.09,0.09,2.75,dark,
+        dp.x+dnx*5.3,platTop+1.37,dp.z+dnz*5.3);
+      post.castShadow=false;
+    }
+  }
+  /* ホーム東端の階段（地上の入口へ） */
+  for(var su=0;su<6;su++){
+    var sp2=kimaDepotWorld(-12.2-su*1.05,0,0);
+    var stepTop=Math.max(0.18,(kimaSpurPointAt(dst.s-11).y+0.55)*(1-(su+1)/7));
+    var step=box(2.7,stepTop,1.1,conc,sp2.x,stepTop/2,sp2.z);
+    step.rotation.y=Math.atan2(dst.tx,dst.tz);
+  }
+  var signPos=kimaDepotWorld(0,5.15,0);
+  signPlane("車庫駅",4.6,1.0,"#173f57","#ffd98a",
+    signPos.x,kimaSpurPointAt(dst.s).y+2.55,signPos.z,
+    Math.atan2(dst.nx,dst.nz));
+  /* 事務所・詰所（ホームと重ならない北東側） */
+  box(7,3.6,5,mat(0xf2ead8,0.92),-133,1.8,138);
+  box(7.8,0.3,5.8,roofM,-133,3.78,138);
+  addCollider(-133,138,7,5,3.6);
+  signPlane("車庫事務所",4.2,0.85,"#26313c","#ffe9a8",-133,2.9,140.56,0);
+  /* 予備線と資材 */
+  [-0.75,0.75].forEach(function(off){
+    box(21,0.14,0.16,mat(0x8f9aa2,0.35,0.8),-149,0.22,133.4+off);
+  });
+  for(var sx=-159;sx<=-139;sx+=2.2)box(0.52,0.12,2.45,mat(0x5c4a36,1),sx,0.1,133.4);
+  [[-137,128.5],[-133.5,130],[-136.4,145.5],[-148,152.5]].forEach(function(p,i){
+    box(1.5,1.1,1.5,mat(i%2?0x8b6a48:0x5c7a8a,0.9),p[0],0.55,p[1]);
+    circles.push({x:p[0],z:p[1],r:1.0,h:1.1});
+  });
+  /* 通り抜け形のため車止めは置かない */
+  /* 敷地フェンス（東側ゲートと線路の出入口だけ開ける） */
+  function fence(x,z,w,d){
+    box(w,1.15,d,mat(0x8a949c,0.6,0.5),x,0.62,z);
+    addCollider(x,z,w,d,1.3);
+  }
+  fence(-148,125.4,38,0.28);          /* 北側：西端は線路の出口として開ける */
+  fence(-150,156.6,42,0.28);
+  fence(-171,141,0.28,31.4);
+  fence(-129,134.5,0.28,18.2);
+  fence(-129,155.4,0.28,2.4);         /* 東側：線路とゲートの分を開ける */
+  signPlane("車庫入口",3.4,0.8,"#173f57","#ffffff",-128.7,2.35,148.2,Math.PI/2);
+  landmarks.push({name:"車庫駅（気まぐれ線）",x:-140,z:149,type:"station",color:"#ffb03a"});
+  mapRects.push({x:-150,z:141,w:42,d:32,color:"#c9b896"});
+}
+function buildKimagureTrain(){
+  var bodyM=new THREE.MeshStandardMaterial({color:0xf6ead2,roughness:0.35,metalness:0.35});
+  var accentM=mat(0xe07a1e,0.4,0.3),tealM=mat(0x1d7a6a,0.45,0.3);
+  var glassM=new THREE.MeshStandardMaterial({color:0x9fc4d8,roughness:0.08,metalness:0.4,
+    transparent:true,opacity:0.32,depthWrite:false});
+  var darkM=mat(0x22282e,0.8);
+  KIMA.trainMats={body:bodyM,accent:accentM,teal:tealM};
+  KIMA.cars=[];KIMA.doorPanels=[];KIMA.seatFigures=[];
+  for(var car=0;car<2;car++){
+    var cg=new THREE.Group();cg.rotation.order="YXZ";worldGroup.add(cg);
+    var lower=roundedBox(2.9,1.65,13.5,0.18,bodyM);lower.position.y=1.42;
+    lower.castShadow=true;cg.add(lower);
+    box(2.9,0.95,13.5,bodyM,0,2.72,0,cg);
+    box(2.94,0.58,13.54,accentM,0,1.52,0,cg);
+    box(2.94,0.22,13.54,tealM,0,2.08,0,cg);
+    box(2.55,0.32,12.9,mat(0x9aa4a8,0.5,0.5),0,3.36,0,cg);
+    /* 窓と車内 */
+    [-1.46,1.46].forEach(function(gx){
+      var gl=box(0.06,0.78,12.6,glassM,gx,2.72,0,cg);
+      gl.castShadow=false;gl.renderOrder=4;
+      for(var px=-5.7;px<=5.71;px+=1.9)box(0.13,0.8,0.2,bodyM,gx,2.72,px,cg);
+    });
+    box(2.62,0.1,13.0,mat(0x4a5258,0.9),0,0.68,0,cg);
+    [-1.02,1.02].forEach(function(sx){
+      box(0.55,0.18,11.5,mat(0xe07a1e,0.85),sx,1.16,0,cg);
+      box(0.14,0.7,11.5,mat(0xe07a1e,0.85),sx+(sx>0?0.3:-0.3),1.52,0,cg);
+    });
+    for(var si=0;si<10;si++){
+      var side=si%2===0?1:-1;
+      var fig=makePassengerFigure();
+      fig.scale.setScalar(1.02);
+      fig.position.set(side*1.0,1.27,-5.4+si*1.2);
+      fig.rotation.y=side>0?-Math.PI/2:Math.PI/2;
+      cg.add(fig);KIMA.seatFigures.push(fig);
+    }
+    /* ドア：右側（local -x＝ホーム側）だけ開く。左側は閉じたまま */
+    [-4.0,4.0].forEach(function(dz){
+      [-1.47,1.47].forEach(function(dx){
+        box(0.07,2.0,1.34,darkM,dx,1.72,dz,cg,false);
+        [-0.32,0.32].forEach(function(off){
+          var panel=box(0.09,1.96,0.62,bodyM,dx+(dx<0?-0.035:0.035),1.72,dz+off,cg);
+          box(0.1,0.62,0.44,glassM,0,0.42,0,panel,false);
+          KIMA.doorPanels.push({mesh:panel,baseZ:dz+off,dir:off>0?1:-1});
+        });
+      });
+    });
+    /* 台車 */
+    [-4.6,4.6].forEach(function(bz){
+      box(2.15,0.62,3.1,mat(0x2c3136,0.8),0,0.42,bz,cg);
+      [-1.05,1.05].forEach(function(wz){[-1.02,1.02].forEach(function(wx){
+        var wh=cyl(0.4,0.4,0.16,mat(0x1c1f23,0.6,0.6),wx,0.4,bz+wz,cg,14);
+        wh.rotation.z=Math.PI/2;
+      })});
+    });
+    if(true){   /* 両運転台：両端とも先頭デザイン */
+      box(2.72,2.5,0.28,accentM,0,2.0,6.78,cg);
+      box(2.25,0.85,0.1,glassM,0,2.78,6.94,cg,false);
+      signPlane("外周気まぐれ線",2.3,0.52,"#14202c","#ffd98a",0,3.42,6.9,0,cg);
+      [-0.82,0.82].forEach(function(dx){
+        var hl=new THREE.Mesh(new THREE.SphereGeometry(0.2,12,10),
+          new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffedb0,emissiveIntensity:1.7}));
+        hl.position.set(dx,1.3,6.95);cg.add(hl);
+      });
+    }else{         /* 後尾車 */
+      box(2.72,2.5,0.28,accentM,0,2.0,-6.78,cg);
+      box(2.25,0.85,0.1,glassM,0,2.78,-6.94,cg,false);
+      signPlane("外周気まぐれ線",2.3,0.52,"#14202c","#9be7ff",0,3.42,-6.9,Math.PI,cg);
+      [-0.82,0.82].forEach(function(dx){
+        var tl=new THREE.Mesh(new THREE.SphereGeometry(0.17,12,10),
+          new THREE.MeshStandardMaterial({color:0xb01e1e,emissive:0xd9261c,emissiveIntensity:1.2}));
+        tl.position.set(dx,1.3,-6.95);cg.add(tl);
+      });
+    }
+    signPlane("気まぐれ線",3.6,0.58,"#173f57","#ffd98a",-1.5,3.08,0,-Math.PI/2,cg);
+    signPlane("気まぐれ線",3.6,0.58,"#173f57","#ffd98a",1.5,3.08,0,Math.PI/2,cg);
+    KIMA.cars.push(cg);
+  }
+}
+function kimaPlaceTrain(){
+  if(!KIMA||!KIMA.cars)return;
+  var dir=KIMA.dir||1;
+  [7.05,-7.05].forEach(function(off,i){
+    var p=kimaRoutePoint(KIMA.route,KIMA.s+off);
+    var pf=kimaRoutePoint(KIMA.route,KIMA.s+off+3);
+    var pr=kimaRoutePoint(KIMA.route,KIMA.s+off-3);
+    var cg=KIMA.cars[i];
+    cg.position.set(p.x,p.y+0.18,p.z);
+    /* 両運転台：後ろの車両は反対向きに置き、両端が先頭になる */
+    cg.rotation.y=Math.atan2(p.tx,p.tz)+(i===1?Math.PI:0);
+    cg.rotation.x=-Math.atan2(pf.y-pr.y,6)*(i===1?-1:1);
+    cg.rotation.z=0;
+  });
+  var center=kimaRoutePoint(KIMA.route,KIMA.s);
+  KIMA.center=center;
+  KIMA.heading=Math.atan2(center.tx,center.tz)+(dir<0?Math.PI:0);
+  if(KIMA.driving&&player){
+    var cab=kimaRoutePoint(KIMA.route,KIMA.s+dir*10.5);
+    player.group.position.set(cab.x,cab.y+1.05,cab.z);
+    player.heading=KIMA.heading;player.speed=Math.abs(KIMA.v);
+    if(S.riding&&S.riding.kind==="kimagure")S.riding.heading=KIMA.heading;
+  }
+  /* 車内の乗客表示は乗車人数に合わせる */
+  var capShow=(typeof railCapacity==="function")?railCapacity():36;
+  var show=Math.round(clamp(KIMA.onboard.length/capShow,0,1)*KIMA.seatFigures.length);
+  KIMA.seatFigures.forEach(function(f,i){f.visible=i<show});
+}
+function buildKimagureLine(){
+  var curve=new THREE.CatmullRomCurve3(
+    KIMA_CTRL.map(function(p){return new THREE.Vector3(p[0],0,p[1])}),
+    true,"catmullrom",0.35);
+  var raw=curve.getSpacedPoints(1500);
+  var pts=raw.map(function(v){return{x:v.x,z:v.z}});
+  var cum=[0];
+  for(var i=1;i<pts.length;i++)
+    cum.push(cum[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].z-pts[i-1].z));
+  function nearestS(x,z){
+    var best=0,bd=1e18;
+    pts.forEach(function(p,i){
+      var d=dist2(p.x,p.z,x,z);if(d<bd){bd=d;best=cum[i]}
+    });
+    return best;
+  }
+  var spurCurve=new THREE.CatmullRomCurve3(
+    KIMA_SPUR_CTRL.map(function(p){return new THREE.Vector3(p[0],p[1],p[2])}),
+    false,"catmullrom",0.25);
+  var spurRaw=spurCurve.getSpacedPoints(260);
+  var spurPts=spurRaw.map(function(v){return{x:v.x,y:v.y,z:v.z}});
+  var spurCum=[0];
+  for(var j=1;j<spurPts.length;j++)
+    spurCum.push(spurCum[j-1]+Math.hypot(spurPts[j].x-spurPts[j-1].x,
+      spurPts[j].z-spurPts[j-1].z));
+  KIMA={pts:pts,cum:cum,total:cum[cum.length-1],
+    spur:{pts:spurPts,cum:spurCum,total:spurCum[spurCum.length-1]},
+    stations:[],junctionS:nearestS(-62,166),junctionBS:nearestS(-130,-40),
+    route:"spur",s:0,v:0,notch:0,reverser:1,dir:1,points:"main",
+    depotStation:{idx:4,name:"車庫",s:0},
+    doors:0,doorTarget:0,doorProcessed:true,driving:false,
+    onboard:[],earnings:0,servedCount:0,servedStation:-1,delivered:0,boarded:0,
+    spawnT:1.5,center:null,heading:0,hudCache:""};
+  /* 車庫線の両端26mを本線へなめらかに寄せる。分岐・合流点で線路が
+     切れて見えたり横にずれたりしないよう、端では本線の中心と高さに
+     ぴったり一致させ、そこから徐々に離れていく */
+  for(var bi=0;bi<KIMA.spur.pts.length;bi++){
+    var bs=KIMA.spur.cum[bi],sp=KIMA.spur.pts[bi];
+    if(bs<26){
+      var bt=clamp(1-bs/26,0,1),bw=bt*bt*(3-2*bt);
+      var bp=kimaPointAt(KIMA.junctionS+bs);
+      sp.x+=(bp.x-sp.x)*bw;sp.z+=(bp.z-sp.z)*bw;sp.y+=(bp.y-sp.y)*bw;
+    }
+    var tail=KIMA.spur.total-bs;
+    if(tail<26){
+      var tt=clamp(1-tail/26,0,1),tw=tt*tt*(3-2*tt);
+      var tp=kimaPointAt(KIMA.junctionBS-tail);
+      sp.x+=(tp.x-sp.x)*tw;sp.z+=(tp.z-sp.z)*tw;sp.y+=(tp.y-sp.y)*tw;
+    }
+  }
+  /* 車庫駅の停車位置は車庫棟の前（-158,141）に一番近い点 */
+  var depotS=0,depotD=1e18;
+  KIMA.spur.pts.forEach(function(pp2,pi2){
+    var dd=dist2(pp2.x,pp2.z,-158,141);
+    if(dd<depotD){depotD=dd;depotS=KIMA.spur.cum[pi2]}
+  });
+  KIMA.s=depotS;   /* 車庫駅で停車中（前進でそのまま本線へ合流できる向き） */
+  /* 車庫駅の停車位置・ホームの向き（南側ホーム） */
+  var depotP=kimaSpurPointAt(KIMA.s);
+  KIMA.depotStation.s=KIMA.s;
+  KIMA.depotStation.cx=depotP.x;KIMA.depotStation.cz=depotP.z;
+  KIMA.depotStation.tx=depotP.tx;KIMA.depotStation.tz=depotP.tz;
+  KIMA.depotStation.nx=depotP.tz;KIMA.depotStation.nz=-depotP.tx;
+  if(KIMA.depotStation.nz<0){
+    KIMA.depotStation.nx*=-1;KIMA.depotStation.nz*=-1;
+  }
+  KIMA_STATION_DEFS.forEach(function(def){
+    def.s=nearestS(def.x,def.z);
+    def.railY=kimaRawHeight(def.s);
+  });
+  KIMA.stations=KIMA_STATION_DEFS.map(function(def){
+    return{s:def.s,railY:def.railY};
+  });
+  KIMA.stations=KIMA_STATION_DEFS.map(function(def,idx){
+    return buildKimagureStation(def,idx);
+  });
+  /* デッキ・線路・橋脚 */
+  var deckPts=[];
+  for(var s=0;s<=KIMA.total;s+=2.2)deckPts.push(kimaPointAt(s));
+  deckPts.push(kimaPointAt(0));
+  var concM=new THREE.MeshStandardMaterial({map:TEX.concrete,roughness:0.92});
+  kimaDeckRibbon(deckPts,5.3,0.72,concM);
+  kimaTrackFurniture(deckPts,true);
+  kimaPillars("loop",23);
+  var spurDeckPts=[];
+  for(var ss=0;ss<=KIMA.spur.total;ss+=2.0)spurDeckPts.push(kimaSpurPointAt(ss));
+  spurDeckPts.push(kimaSpurPointAt(KIMA.spur.total));
+  kimaDeckRibbon(spurDeckPts,5.3,0.72,concM);
+  kimaTrackFurniture(spurDeckPts,false);
+  kimaPillars("spur",17);
+  buildKimagureDepot();
+  buildKimagureTrain();
+  /* 乗客プール（階段を上ってホームで待つ人たち） */
+  KIMA.passengers=[];
+  for(var pi=0;pi<30;pi++){
+    var person=createPerson({
+      top:PASSENGER_TOPS[Math.floor(rng()*PASSENGER_TOPS.length)],
+      bottom:[0x33404e,0x3a4048,0x5c4a36,0x2c3a4a][Math.floor(rng()*4)],
+      longHair:rng()<0.4,backpack:rng()<0.3});
+    person.group.visible=false;
+    person.group.traverse(function(o){o.castShadow=false});
+    KIMA.passengers.push({person:person,state:"idle",station:-1,dest:-1,
+      path:[],wp:0,speed:rr(1.7,2.3),waitU:0});
+  }
+  /* 開通済みのときだけ、最初から各駅に数人待たせておく。
+     開通準備中は乗客を出さない（会社設立後に集まり始める） */
+  if(typeof railOpened==="function"&&railOpened()){
+    KIMA.stations.forEach(function(st){
+      for(var k=0;k<3;k++)kimaSpawnPassenger(st.idx,true);
+    });
+    for(var dk=0;dk<3;dk++)kimaSpawnPassenger(4,true);   /* 車庫駅 */
+  }
+  kimaPlaceTrain();
+  document.body.classList.remove("train-driving");
+  if(typeof railSyncWorld==="function")railSyncWorld();
+  kimaSyncCabUI(true);
+}
+function kimaDepotWorld(u,v,y){
+  var st=KIMA.depotStation;
+  return{x:st.cx+st.tx*u+st.nx*(3.4+v),
+         z:st.cz+st.tz*u+st.nz*(3.4+v),y:y||0};
+}
+function kimaDepotPlatY(u){
+  return kimaSpurPointAt(KIMA.depotStation.s+u).y+0.55;
+}
+function kimagureFloorY(x,z,yHint){
+  if(KIMA&&KIMA.depotStation){
+    var dst=KIMA.depotStation;
+    var ddx=x-dst.cx,ddz=z-dst.cz;
+    var du2=ddx*dst.tx+ddz*dst.tz;
+    var dv2=ddx*dst.nx+ddz*dst.nz-3.4;
+    var yHint2=(typeof yHint==="number"&&isFinite(yHint))?yHint:0;
+    /* ホーム・階段は、今の高さがその床に近いときだけ返す。
+       以前は許容が広く、地上を歩く人がホームの横から入ると
+       ホーム上面へ持ち上げられていた */
+    if(du2>=-12.4&&du2<=12.4&&dv2>=-1.7&&dv2<=1.7&&
+       yHint2>kimaDepotPlatY(clamp(du2,-11,11))-1.05)
+      return kimaDepotPlatY(clamp(du2,-11,11));
+    if(du2>=-18.6&&du2<-12.4&&dv2>=-1.5&&dv2<=1.5){
+      var sy2=kimaDepotPlatY(-11)*clamp((du2+18.6)/6.2,0,1);
+      if(yHint2>sy2-0.9)return sy2;
+    }
+  }
+  if(!KIMA||!KIMA.stations)return null;
+  var y=(typeof yHint==="number"&&isFinite(yHint))?yHint:0;
+  for(var i=0;i<KIMA.stations.length;i++){
+    var st=KIMA.stations[i];
+    var dx=x-st.cx,dz=z-st.cz;
+    var u=dx*st.tx+dz*st.tz,v=dx*st.ix+dz*st.iz;
+    if(u>=-19.5&&u<=19.5&&v>=1.55&&v<=5.15&&y>st.platY-1.2)return st.platY;
+    if(u>=-36.5&&u<=-18.5&&v>=1.95&&v<=4.75){
+      var sy=st.platY*clamp((u+36.5)/17.5,0,1);
+      if(y>sy-0.9)return sy;
+    }
+  }
+  return null;
+}
+function kimaFreePassenger(){
+  if(!KIMA)return null;
+  for(var i=0;i<KIMA.passengers.length;i++)
+    if(KIMA.passengers[i].state==="idle")return KIMA.passengers[i];
+  return null;
+}
+function kimaSetPath(pax,points,state){
+  pax.path=points;pax.wp=0;pax.state=state;pax.bobOff=0;
+  pax.person.group.visible=true;
+  if(points.length){
+    pax.person.group.position.set(points[0].x,points[0].y,points[0].z);
+  }
+}
+function kimaSpawnPassenger(stationIdx,alreadyWaiting){
+  var pax=kimaFreePassenger();if(!pax)return false;
+  if(stationIdx===4){   /* 車庫駅ホーム */
+    pax.station=4;pax.dest=-1;pax.waitU=rr(-8,8);
+    var dwait=kimaDepotWorld(pax.waitU,0.55,kimaDepotPlatY(pax.waitU));
+    if(alreadyWaiting){
+      kimaSetPath(pax,[dwait],"wait");
+      pax.person.group.rotation.y=
+        Math.atan2(-KIMA.depotStation.nx,-KIMA.depotStation.nz);
+    }else{
+      kimaSetPath(pax,[
+        {x:-128,y:0,z:148},
+        kimaDepotWorld(-17.5,0,0),
+        kimaDepotWorld(-12.2,0,kimaDepotPlatY(-11)),
+        dwait],"toWait");
+    }
+    return true;
+  }
+  var st=KIMA.stations[stationIdx];
+  pax.station=stationIdx;pax.dest=-1;
+  pax.waitU=rr(-14,15);
+  var wait=kimaStWorld(st,pax.waitU,4.15,st.platY);
+  if(alreadyWaiting){
+    kimaSetPath(pax,[wait],"wait");
+    pax.person.group.rotation.y=Math.atan2(-st.ix,-st.iz);
+  }else{
+    kimaSetPath(pax,[
+      kimaStWorld(st,-42,7.2,0),
+      kimaStWorld(st,-37.5,3.35,0),
+      kimaStWorld(st,-18.5,3.35,st.platY),
+      wait],"toWait");
+  }
+  return true;
+}
+function kimaWaitingCount(stationIdx){
+  var n=0;
+  KIMA.passengers.forEach(function(p){
+    if(p.station===stationIdx&&(p.state==="wait"||p.state==="toWait"))n++;
+  });
+  return n;
+}
+function kimaUpdatePassengers(dt){
+  if(!KIMA||!KIMA.passengers)return;
+  /* 開通準備中は乗客を出さない */
+  if(typeof railOpened==="function"&&!railOpened()){
+    if(!KIMA.prepCleared){KIMA.prepCleared=true;railSyncWorld()}
+    return;
+  }
+  KIMA.prepCleared=false;
+  KIMA.spawnT-=dt;
+  if(KIMA.spawnT<=0){
+    KIMA.spawnT=2.6;
+    var occ=passengerOccupancy();
+    /* 運賃・ダイヤ・車両・社員・評判で乗客の集まり方が変わる */
+    var demand=(typeof railDemandMult==="function")?railDemandMult():1;
+    KIMA.stations.forEach(function(st){
+      var target=Math.max(1,Math.round(occ*3.4*demand));
+      if(kimaWaitingCount(st.idx)<target&&rng()<0.62)
+        kimaSpawnPassenger(st.idx,false);
+    });
+    if(kimaWaitingCount(4)<Math.max(1,Math.round(occ*3.0*demand))&&rng()<0.62)
+      kimaSpawnPassenger(4,false);   /* 車庫駅 */
+  }
+  KIMA.passengers.forEach(function(pax){
+    if(pax.state==="idle"||pax.state==="wait"){
+      if(pax.bobOff){
+        pax.person.group.position.y-=pax.bobOff;pax.bobOff=0;
+      }
+      if(pax.state==="wait")animatePerson(pax.person,0,dt,elapsed);
+      return;
+    }
+    var target=pax.path[pax.wp];
+    if(!target){
+      if(pax.state==="toWait"){
+        pax.state="wait";
+        if(pax.station===4){
+          pax.person.group.rotation.y=
+            Math.atan2(-KIMA.depotStation.nx,-KIMA.depotStation.nz);
+        }else{
+          var st=KIMA.stations[pax.station];
+          pax.person.group.rotation.y=Math.atan2(-st.ix,-st.iz);
+        }
+      }else if(pax.state==="board"){
+        pax.state="idle";pax.person.group.visible=false;
+      }else if(pax.state==="leave"){
+        pax.state="idle";pax.person.group.visible=false;
+      }
+      return;
+    }
+    var pos=pax.person.group.position;
+    /* 前フレームの上下動（bob）を戻してから経路の高さを計算する。
+       戻さずに毎フレーム加算していたため、階段を上る乗客が少しずつ
+       浮き上がってホームの屋根の上を歩いていた */
+    pos.y-=(pax.bobOff||0);pax.bobOff=0;
+    var dx=target.x-pos.x,dy=target.y-pos.y,dz=target.z-pos.z;
+    var d=Math.hypot(dx,dz);
+    var step=pax.speed*dt;
+    if(d<Math.max(0.22,step)){
+      pos.set(target.x,target.y,target.z);pax.wp++;
+    }else{
+      pos.x+=dx/d*step;pos.z+=dz/d*step;
+      pos.y+=dy*clamp(step/Math.max(d,0.01),0,1);
+      pax.person.group.rotation.y=Math.atan2(dx,dz);
+    }
+    animatePerson(pax.person,pax.speed,dt,elapsed);
+    pax.bobOff=(pax.person.bob||0)*0.4;
+    pos.y+=pax.bobOff;
+  });
+}
+function kimaStationAtTrain(){
+  if(!KIMA)return null;
+  if(KIMA.route==="spur"){
+    var dd=Math.abs(KIMA.s-KIMA.depotStation.s);
+    return dd<=11?{station:KIMA.depotStation,dist:dd,signed:KIMA.s-KIMA.depotStation.s}:null;
+  }
+  var best=null,bestD=1e18;
+  KIMA.stations.forEach(function(st){
+    var d=kimaCircDist(KIMA.s,st.s);
+    if(d<bestD){bestD=d;best=st}
+  });
+  return bestD<=11?{station:best,dist:bestD,
+    signed:((KIMA.s-best.s+KIMA.total*1.5)%KIMA.total)-KIMA.total/2}:null;
+}
+function kimaInDepot(){
+  return KIMA&&KIMA.route==="spur"&&
+    Math.abs(KIMA.s-KIMA.depotStation.s)<34;
+}
+function kimaEarn(amount,label){
+  if(amount<=0)return;
+  S.money+=amount;recordTx(label,amount);
+  var co=(typeof railCo==="function")?railCo():null;
+  if(co)co.totalRevenue+=amount;
+  if(KIMA.driving)KIMA.earnings+=amount;   /* 社員運転分は今回の売上に入れない */
+  updateHUD();
+}
+function kimaDoorChime(open){
+  if(typeof tone!=="function")return;
+  if(open){tone(880,0.16,"sine",0.035);tone(660,0.22,"sine",0.035,0.17)}
+  else{tone(660,0.16,"sine",0.035);tone(880,0.22,"sine",0.035,0.17)}
+}
+function kimaProcessDoors(st){
+  if(st.idx===4){   /* 車庫駅 */
+    var dAlight=0,dRemain=[];
+    KIMA.onboard.forEach(function(ob){
+      if(ob.dest===4){
+        dAlight++;KIMA.delivered++;
+        var dpax=kimaFreePassenger();
+        if(dpax){
+          dpax.station=4;
+          var dDoorU=pick([-8,-3,3,8]);
+          kimaSetPath(dpax,[
+            kimaDepotWorld(dDoorU,-2.4,kimaDepotPlatY(dDoorU)+0.2),
+            kimaDepotWorld(dDoorU,-0.6,kimaDepotPlatY(dDoorU)),
+            kimaDepotWorld(-12.2,0,kimaDepotPlatY(-11)),
+            kimaDepotWorld(-17.5,0,0),
+            {x:-128,y:0,z:148}],"leave");
+        }
+      }else dRemain.push(ob);
+    });
+    KIMA.onboard=dRemain;
+    var dBoard=0,dFare=0;
+    KIMA.passengers.forEach(function(pax){
+      if(pax.station!==4||pax.state!=="wait")return;
+      if(KIMA.onboard.length>=railCapacity())return;
+      var stops=1+Math.floor(Math.pow(rng(),1.3)*4);   /* 南→東→北→西 */
+      var dest=[3,2,1,0][stops-1];
+      var fare=railFareFor(stops);
+      KIMA.onboard.push({dest:dest,fare:fare});
+      dBoard++;dFare+=fare;KIMA.boarded++;
+      var bDoorU=pick([-8,-3,3,8]);
+      kimaSetPath(pax,[
+        pax.person.group.position.clone(),
+        kimaDepotWorld(bDoorU,-0.6,kimaDepotPlatY(bDoorU)),
+        kimaDepotWorld(bDoorU,-2.4,kimaDepotPlatY(bDoorU)+0.2)],"board");
+      pax.station=-1;
+    });
+    if(dBoard){var coD=railCo();if(coD)coD.totalPassengers+=dBoard}
+    if(dFare>0)kimaEarn(dFare,"気まぐれ線 運賃（車庫駅・"+dBoard+"人）");
+    if(dBoard||dAlight)
+      toast("車庫駅：乗車"+dBoard+"人・降車"+dAlight+"人"+
+        (dFare?"　運賃+"+fmtMoney(dFare):""),"#7ee787");
+    else toast("車庫駅：乗降客なし","#c9d4de");
+    return;
+  }
+  /* 降車：目的地の乗客がホームへ出て階段を降りる */
+  var alighting=0;
+  var remain=[];
+  KIMA.onboard.forEach(function(ob){
+    if(ob.dest===st.idx){
+      alighting++;KIMA.delivered++;
+      var pax=kimaFreePassenger();
+      if(pax){
+        pax.station=st.idx;
+        var doorU=clamp(((KIMA.s-st.s+KIMA.total*1.5)%KIMA.total)-KIMA.total/2,-9,9)
+          +pick([-11,-3,3,11]);
+        kimaSetPath(pax,[
+          kimaStWorld(st,doorU,1.75,st.platY),
+          kimaStWorld(st,doorU,3.6,st.platY),
+          kimaStWorld(st,-18.5,3.35,st.platY),
+          kimaStWorld(st,-37.5,3.35,0),
+          kimaStWorld(st,-43,7.4,0)],"leave");
+      }
+    }else remain.push(ob);
+  });
+  KIMA.onboard=remain;
+  /* 乗車：待っていた人がドアへ歩いて乗り込む。運賃はここで入る */
+  var boarding=0,fareSum=0;
+  KIMA.passengers.forEach(function(pax){
+    if(pax.station!==st.idx||pax.state!=="wait")return;
+    if(KIMA.onboard.length>=railCapacity())return;
+    var stops=1+Math.floor(Math.pow(rng(),1.4)*3);   /* 1〜3駅先 */
+    var dest=(st.idx+stops)%KIMA.stations.length;
+    var fare=railFareFor(stops);
+    if(rng()<0.2){dest=4;fare=railDepotFare()}   /* 車庫駅行き */
+    KIMA.onboard.push({dest:dest,fare:fare});
+    boarding++;fareSum+=fare;KIMA.boarded++;
+    var doorU=clamp(((KIMA.s-st.s+KIMA.total*1.5)%KIMA.total)-KIMA.total/2,-9,9)
+      +pick([-11,-3,3,11]);
+    kimaSetPath(pax,[
+      pax.person.group.position.clone(),
+      kimaStWorld(st,doorU,3.6,st.platY),
+      kimaStWorld(st,doorU,1.7,st.platY)],"board");
+    pax.station=-1;
+  });
+  if(boarding){var coB=railCo();if(coB)coB.totalPassengers+=boarding}
+  if(fareSum>0)kimaEarn(fareSum,"気まぐれ線 運賃（"+st.name+"駅・"+boarding+"人）");
+  if(boarding||alighting)
+    toast(st.name+"駅：乗車"+boarding+"人・降車"+alighting+"人"+
+      (fareSum?"　運賃+"+fmtMoney(fareSum):""),"#7ee787");
+  else toast(st.name+"駅：乗降客なし","#c9d4de");
+}
+function kimaSetDoors(open){
+  if(!KIMA||!KIMA.driving)return;
+  if(open){
+    if(Math.abs(KIMA.v)>0.08){toast("止まってからドアを開けよう","#ffb03a");return}
+    var at=kimaStationAtTrain();
+    if(!at){
+      toast("ここではドアを開けられない。駅の停車目標に止めよう","#ffb03a");return;
+    }
+    if(KIMA.doorTarget===1)return;
+    KIMA.doorTarget=1;KIMA.doorProcessed=false;kimaDoorChime(true);
+    if(at){
+      if(at.dist<=9&&KIMA.servedStation!==at.station.idx){
+        KIMA.servedStation=at.station.idx;KIMA.servedCount++;
+        var bonus=at.dist<=4?200:120;
+        kimaEarn(bonus,"気まぐれ線 停車手当（"+at.station.name+"駅）");
+        toast(at.station.name+"駅に停車"+(at.dist<=4?"（ぴったり！）":"")+
+          "　停車手当+"+fmtMoney(bonus),"#ffd23f");
+      }else if(at.dist>9){
+        toast("停車位置が少しずれている（目標まで約"+Math.round(at.dist)+"m）","#ffb03a");
+      }
+    }
+  }else{
+    if(KIMA.doorTarget===0)return;
+    var busy=KIMA.passengers.some(function(p){
+      return p.state==="board"||p.state==="leave"});
+    if(busy&&KIMA.doors>0.5){toast("乗降中。終わるまでドアを閉められない","#ffb03a");return}
+    KIMA.doorTarget=0;kimaDoorChime(false);
+  }
+  kimaSyncCabUI(true);
+}
+function kimaSetNotch(n){
+  if(!KIMA||!KIMA.driving)return;
+  n=clamp(Math.round(n),-5,5);
+  if(n===KIMA.notch)return;
+  if(n>0&&KIMA.doors>0.04){
+    toast("ドアが開いている。閉めてから力行しよう","#ffb03a");
+    n=0;
+  }
+  KIMA.notch=n;
+  if(typeof tone==="function")tone(n>0?520+n*40:(n<0?420+n*30:470),0.06,"square",0.018);
+  kimaSyncCabUI(true);
+}
+/* 向きを変える：車庫駅で反対側の運転台へ移る（前進のみ・一方通行） */
+function kimaTurnAtDepot(){
+  if(!KIMA||!KIMA.driving)return;
+  if(!kimaInDepot()){
+    toast("向きを変えられるのは車庫駅だけ","#ffb03a");return;
+  }
+  if(Math.abs(KIMA.v)>0.08){toast("止まってから向きを変えよう","#ffb03a");return}
+  if(KIMA.doorTarget!==0||KIMA.doors>0.05){
+    toast("ドアを閉めてから向きを変えよう","#ffb03a");return;
+  }
+  KIMA.dir=-(KIMA.dir||1);KIMA.reverser=1;KIMA.notch=0;KIMA.v=0;
+  kimaPlaceTrain();camYaw=KIMA.heading;
+  if(typeof tone==="function")tone(520,0.09,"square",0.02);
+  sfx("door");
+  toast(KIMA.dir<0
+    ?"車庫駅で反対側の運転台へ移った。前進で南側の分岐から本線へ合流できる"
+    :"車庫駅で反対側の運転台へ移った。前進で西側の分岐から本線へ合流できる","#7ee787");
+  kimaSyncCabUI(true);
+}
+function kimaHorn(){
+  if(!KIMA||!KIMA.driving)return;
+  if(typeof tone==="function"){
+    tone(370,0.5,"triangle",0.055);tone(466,0.5,"triangle",0.045);
+    tone(370,0.65,"triangle",0.055,0.62);tone(466,0.65,"triangle",0.045,0.62);
+  }
+}
+function startKimagureShift(){
+  if(!KIMA||KIMA.driving||S.driving||S.riding||S.dialogue)return;
+  if(typeof railOpened==="function"&&!railOpened()){
+    openRailPrepDialogue();return;
+  }
+  KIMA.auto={mode:"idle",timer:0,targetIdx:-1,returning:false,
+    finishing:false,servedIdx:-1};   /* 社員運転は自分が乗る間止まる */
+  KIMA.driving=true;KIMA.v=0;KIMA.notch=0;
+  KIMA.earnings=0;KIMA.servedCount=0;KIMA.boarded=0;KIMA.delivered=0;
+  KIMA.servedStation=-1;
+  KIMA.reverser=1;
+  S.riding={kind:"kimagure",heading:KIMA.heading};
+  document.body.classList.add("riding");
+  document.body.classList.add("train-driving");
+  refreshPlayerVisibility();
+  camYaw=KIMA.heading;camDist=Math.max(camDist,15);
+  kimaPlaceTrain();kimaSyncCabUI(true);
+  if(KIMA.route==="spur")
+    toast("気まぐれ線の運転開始。車庫駅から前進で出発すると、そのまま本線へ合流できる。レバーは上へ押すと加速、下へ引くと減速","#ffd23f");
+  else
+    toast("気まぐれ線の運転開始。ドアを閉めて、レバーを上へ押すと加速、下へ引くと減速。前進のみの一方通行","#ffd23f");
+  sfx("door");
+}
+function endKimagureShift(){
+  if(!KIMA||!KIMA.driving)return;
+  if(Math.abs(KIMA.v)>0.08){toast("止まってから仕事を終えよう","#ffb03a");return}
+  var at=kimaStationAtTrain();
+  var inDepot=kimaInDepot();
+  if(!at&&!inDepot){
+    toast("仕事を終えられるのは駅か車庫に止まったときだけ","#ffb03a");return;
+  }
+  if(at&&at.station.idx!==4&&KIMA.doors<0.7){
+    toast("ドアを開けてから仕事を終えよう","#ffb03a");return;
+  }
+  /* 乗客はその場で降りてもらう */
+  if(KIMA.onboard.length&&at){
+    var st=at.station;
+    KIMA.onboard.forEach(function(){
+      var pax=kimaFreePassenger();
+      if(!pax)return;
+      pax.station=st.idx;
+      kimaSetPath(pax,[
+        kimaStWorld(st,pick([-11,-3,3,11]),1.75,st.platY),
+        kimaStWorld(st,-18.5,3.35,st.platY),
+        kimaStWorld(st,-37.5,3.35,0),
+        kimaStWorld(st,-43,7.4,0)],"leave");
+    });
+  }
+  KIMA.onboard=[];
+  if(inDepot&&KIMA.servedCount>0){
+    var bonus=Math.min(600,200+100*KIMA.servedCount);
+    kimaEarn(bonus,"気まぐれ線 車庫へ帰還手当");
+  }
+  var coEnd=(typeof railCo==="function")?railCo():null;
+  if(coEnd)coEnd.selfTrips+=KIMA.servedCount;
+  var summary="運転おつかれさま。停車"+KIMA.servedCount+"駅・乗車"+KIMA.boarded+
+    "人・降車"+KIMA.delivered+"人・今回の売上"+fmtMoney(KIMA.earnings)+
+    (coEnd&&coEnd.autoRun&&railStaffCount("driver",coEnd)>0
+      ?"　社員運転を再開します":"");
+  KIMA.driving=false;KIMA.notch=0;KIMA.v=0;
+  S.riding=null;
+  document.body.classList.remove("riding");
+  document.body.classList.remove("train-driving");
+  if(at&&at.station.idx===4){
+    var dpos=kimaDepotWorld(6,0.55,kimaDepotPlatY(6));
+    player.group.position.set(dpos.x,dpos.y,dpos.z);
+    player.heading=Math.atan2(-KIMA.depotStation.nx,-KIMA.depotStation.nz);
+  }else if(at){
+    var pos=kimaStWorld(at.station,6,3.6,at.station.platY);
+    player.group.position.set(pos.x,pos.y,pos.z);
+    player.heading=Math.atan2(at.station.ix,at.station.iz);
+  }else{
+    var c=kimaRoutePoint("spur",KIMA.s);
+    player.group.position.set(c.x+2,0,c.z+4.2);
+    player.heading=Math.PI;
+  }
+  player.speed=0;refreshPlayerVisibility();sfx("door");
+  toast(summary+(inDepot?"　車庫駅に電車を置いた":"　電車はこの駅に置いてある。また運転台から再開できる"),"#7ee787");
+  saveGame(false);updateHUD();
+}
+function nearKimagureCab(pp){
+  if(!KIMA||KIMA.driving||!KIMA.cars)return false;
+  for(var i=0;i<KIMA.cars.length;i++){
+    var cp=KIMA.cars[i].position;
+    if(Math.hypot(pp.x-cp.x,pp.z-cp.z)<7.2&&Math.abs((pp.y||0)-cp.y)<3.6)
+      return true;
+  }
+  return false;
+}
+function kimaNextStationInfo(){
+  if(KIMA.route==="spur"){
+    if(kimaInDepot()&&Math.abs(KIMA.v)<0.1)return{text:"車庫駅",dist:null};
+    var dd=(KIMA.dir||1)>0?KIMA.depotStation.s-KIMA.s
+      :KIMA.s-KIMA.depotStation.s;
+    if(dd>11)return{text:"次は車庫駅",dist:dd};
+    return{text:"本線へ合流中",dist:null};
+  }
+  var at=kimaStationAtTrain();
+  if(at&&Math.abs(KIMA.v)<0.1)
+    return{text:at.station.name+"駅に停車中",dist:0,station:at.station};
+  var dir=KIMA.v<-0.3?-1:(KIMA.v>0.3?1:(KIMA.dir||1)),best=null,bestD=1e18;
+  KIMA.stations.forEach(function(st){
+    var d=dir>0?((st.s-KIMA.s)%KIMA.total+KIMA.total)%KIMA.total
+               :((KIMA.s-st.s)%KIMA.total+KIMA.total)%KIMA.total;
+    if(d<2)d+=KIMA.total;
+    if(d<bestD){bestD=d;best=st}
+  });
+  return{text:"次は"+best.name+"駅",dist:bestD,station:best};
+}
+function kimaNotchLabel(n){
+  return n>0?"P"+n:(n<0?"B"+(-n):"N");
+}
+
+/* 停止位置サブ画面：次の駅まで170mで出て、35m過ぎたら消える */
+function kimaUpdateStopGuide(){
+  var el=$("stopGuide");if(!el)return;
+  if(!KIMA||!KIMA.driving){
+    el.classList.remove("show");return;
+  }
+  if(KIMA.route==="spur"){   /* 車庫駅への接近（どちらの向きからでも） */
+    var dd2=(KIMA.dir||1)>0?KIMA.depotStation.s-KIMA.s
+      :KIMA.s-KIMA.depotStation.s;
+    if(dd2>170||dd2<-35){
+      el.classList.remove("show");return;
+    }
+    el.classList.add("show");
+    $("stopGuideName").textContent="車庫駅";
+    $("stopGuideDist").textContent=Math.abs(dd2)<=9?"停車位置OK":
+      (dd2>0?"あと"+Math.round(dd2)+"m":"行き過ぎ"+Math.round(-dd2)+"m");
+    $("stopGuideState").textContent=Math.abs(dd2)<=4?"ぴったり":
+      (Math.abs(dd2)<=9?"ドアを開けられる":
+      (dd2>0?(Math.abs(KIMA.v)*3.6>dd2*0.85?"減速":"そのまま接近")
+            :"行き過ぎ・そのまま本線へ"));
+    $("stopGuideState").style.color=Math.abs(dd2)<=9?"#7ee787":
+      (dd2>0&&Math.abs(KIMA.v)*3.6>dd2*0.85?"#ff9a8a":"#ffffff");
+    $("stopGuideMark").style.top=(50-clamp(dd2,-40,120)/160*84)+"%";
+    el.style.borderColor=Math.abs(dd2)<=9?
+      "rgba(126,231,135,.95)":"rgba(255,217,138,.8)";
+    return;
+  }
+  var dir=KIMA.v<-0.3?-1:(KIMA.v>0.3?1:(KIMA.dir||1)),best=null,bestSigned=1e18;
+  KIMA.stations.forEach(function(st){
+    var signed=dir>0?((st.s-KIMA.s)%KIMA.total+KIMA.total)%KIMA.total
+                    :((KIMA.s-st.s)%KIMA.total+KIMA.total)%KIMA.total;
+    if(signed>KIMA.total/2)signed-=KIMA.total;
+    if(Math.abs(signed)<Math.abs(bestSigned)){bestSigned=signed;best=st}
+  });
+  if(!best||bestSigned>170||bestSigned<-35){
+    el.classList.remove("show");return;
+  }
+  el.classList.add("show");
+  var d=bestSigned,ad=Math.abs(d);
+  $("stopGuideName").textContent=best.name+"駅";
+  $("stopGuideDist").textContent=ad<=9?"停車位置OK":
+    (d>0?"あと"+Math.round(d)+"m":"行き過ぎ"+Math.round(ad)+"m");
+  $("stopGuideState").textContent=ad<=4?"ぴったり":(ad<=9?"ドアを開けられる":
+    (d>0?(Math.abs(KIMA.v)*3.6>d*0.85?"減速":"そのまま接近"):"行き過ぎ・周回して戻る"));
+  $("stopGuideState").style.color=ad<=9?"#7ee787":
+    (d>0&&Math.abs(KIMA.v)*3.6>d*0.85?"#ff9a8a":"#ffffff");
+  var pct=50-clamp(d,-40,120)/160*84;
+  $("stopGuideMark").style.top=pct+"%";
+  el.style.borderColor=ad<=9?"rgba(126,231,135,.95)":"rgba(255,217,138,.8)";
+}
+function kimaSyncCabUI(force){
+  if(!KIMA)return;
+  var speedKmh=Math.round(Math.abs(KIMA.v)*3.6);
+  var next=kimaNextStationInfo();
+  var at=kimaStationAtTrain();
+  var canEnd=Math.abs(KIMA.v)<0.08&&((at&&KIMA.doors>0.7)||kimaInDepot());
+  var coCab=(typeof railCo==="function")?railCo():null;
+  var key=[speedKmh,next.text,next.dist==null?"":Math.round(next.dist),
+    KIMA.notch,KIMA.dir,KIMA.points,KIMA.onboard.length,KIMA.earnings,
+    Math.round(KIMA.doors*10),canEnd,KIMA.driving,kimaInDepot(),
+    coCab?coCab.name+"|"+coCab.fare+"|"+coCab.vehicle:""].join("|");
+  kimaUpdateStopGuide();
+  if(!force&&key===KIMA.hudCache)return;
+  KIMA.hudCache=key;
+  $("cabSpeed").innerHTML=speedKmh+"<small> km/h</small>";
+  $("cabNext").textContent=next.text+
+    (next.dist!=null&&next.dist>0?"　あと"+Math.round(next.dist)+"m":"")+
+    (next.dist!=null&&next.dist>0&&next.dist<90&&speedKmh>next.dist*1.15
+      ?"　ブレーキ注意":"");
+  $("cabSub").textContent=(coCab?coCab.name+"・":"")+
+    "乗客"+KIMA.onboard.length+"人・今回の売上"+
+    fmtMoney(KIMA.earnings)+"・分岐は"+(KIMA.points==="depot"?"車庫":"本線")+
+    (KIMA.route==="spur"?"・車庫駅線":"・前進のみ");
+  var lamp=$("cabDoorLamp");
+  var doorOpen=KIMA.doors>0.5;
+  lamp.textContent=doorOpen?"ドア開（戸閉灯 消灯）":"戸閉（ドア閉）";
+  lamp.classList.toggle("open",doorOpen);
+  $("cabRevF").classList.add("on");
+  $("cabTurn").disabled=!(kimaInDepot()&&Math.abs(KIMA.v)<0.08&&
+    KIMA.doorTarget===0&&KIMA.doors<=0.05);
+  $("cabDoorOpen").classList.toggle("on",KIMA.doorTarget===1);
+  $("cabDoorClose").classList.toggle("on",KIMA.doorTarget===0);
+  $("cabDoorOpen").disabled=Math.abs(KIMA.v)>0.08||!at;
+  $("cabDoorClose").disabled=KIMA.doorTarget===0;
+  var pts=$("cabPoints");
+  var jTarget=(KIMA.dir||1)>0?KIMA.junctionS:KIMA.junctionBS;
+  var jDist=KIMA.route==="spur"?0:((KIMA.dir||1)>0
+    ?((jTarget-KIMA.s)%KIMA.total+KIMA.total)%KIMA.total
+    :((KIMA.s-jTarget)%KIMA.total+KIMA.total)%KIMA.total);
+  var nearJunction=KIMA.route==="spur"||jDist<280;
+  pts.innerHTML=nearJunction
+    ?(KIMA.points==="depot"?"本線へ":"車庫駅へ")+"<small>分岐</small>"
+    :"分岐<small>車庫駅近くで操作</small>";
+  pts.classList.toggle("on",KIMA.points==="depot");
+  pts.disabled=!nearJunction;
+  $("cabEnd").disabled=!canEnd;
+  var lever=$("cabLever"),handle=$("cabHandle");
+  var pct=6+(5-KIMA.notch)*8.8;   /* 両端のノッチが枠外にはみ出さないよう内側に寄せる */
+  handle.style.top=pct+"%";
+  handle.textContent=kimaNotchLabel(KIMA.notch);
+  lever.setAttribute("aria-valuenow",String(KIMA.notch));
+  lever.querySelectorAll(".cabNotch").forEach(function(el,i){
+    el.classList.toggle("cur",i-5===KIMA.notch);
+  });
+}
+function updateKimagure(dt){
+  if(!KIMA)return;
+  kimaUpdatePassengers(dt);
+  /* ドア開閉アニメーション */
+  var doorDir=KIMA.doorTarget>KIMA.doors?1:-1;
+  if(KIMA.doors!==KIMA.doorTarget){
+    KIMA.doors=clamp(KIMA.doors+doorDir*dt/1.15,0,1);
+    KIMA.doorPanels.forEach(function(dp){
+      dp.mesh.position.z=dp.baseZ+dp.dir*0.58*KIMA.doors;
+    });
+    if(KIMA.doors>0.85&&KIMA.doorTarget===1&&!KIMA.doorProcessed){
+      KIMA.doorProcessed=true;
+      var atOpen=kimaStationAtTrain();
+      if(atOpen)kimaProcessDoors(atOpen.station);
+    }
+  }
+  if(!KIMA.driving){
+    if(typeof updateKimagureAuto==="function")updateKimagureAuto(dt);
+    if(engineGain&&S.riding==null&&Math.abs(KIMA.v)<0.05)
+      engineGain.gain.value=0;
+    return;
+  }
+  var canDrive=S.started&&!S.panelOpen&&!S.dialogue&&!S.interrogating&&!S.transporting;
+  var notch=canDrive?KIMA.notch:0;
+  var accel=0;
+  if(notch>0&&KIMA.doors<=0.04&&KIMA.reverser!==0){
+    var power=[0,0.34,0.55,0.8,1.08,1.42][notch];
+    var taper=1-clamp(Math.abs(KIMA.v)/22,0,0.62);
+    accel=(KIMA.dir||1)*power*taper;
+  }else if(notch<0){
+    var brake=[0,0.32,0.52,0.76,1.05,1.55][-notch];
+    if(Math.abs(KIMA.v)>0.02)accel=-Math.sign(KIMA.v)*brake;
+  }
+  /* 勾配と抵抗 */
+  var pF=kimaRoutePoint(KIMA.route,KIMA.s+4);
+  var pR=kimaRoutePoint(KIMA.route,KIMA.s-4);
+  var grade=(pF.y-pR.y)/8;
+  /* 車庫線の上り勾配で低ノッチのまま止まって詰まらないよう、
+     勾配抵抗には上限を付ける */
+  var gradeAccel=clamp(9.8*grade*0.38,-0.5,0.5);
+  accel-=gradeAccel;
+  accel-=KIMA.v*0.012;
+  if(notch<0&&Math.abs(KIMA.v)<0.3&&
+     [0,0.32,0.52,0.76,1.05,1.55][-notch]>Math.abs(gradeAccel))KIMA.v=0;
+  else if(notch===0&&Math.abs(KIMA.v)<0.14&&Math.abs(grade)<0.02)KIMA.v=0;
+  else KIMA.v+=accel*dt;
+  /* 一方通行：勾配で後ろへ転がらないよう保持ブレーキ */
+  if(KIMA.v*(KIMA.dir||1)<0)KIMA.v=0;
+  /* 速度上限：車両ごとに変わる（各駅停車型60km/h・快速型75km/h・観光型55km/h） */
+  var coCap=(typeof railCo==="function")?railCo():null;
+  var cap=coCap?RAIL_VEHICLES[coCap.vehicle].speedKmh/3.6:16.7;
+  KIMA.v=clamp(KIMA.v,-cap,cap);
+  if(Math.abs(KIMA.v)>cap)KIMA.v=Math.sign(KIMA.v)*Math.max(cap,Math.abs(KIMA.v)-dt*2.2);
+  var prevS=KIMA.s;
+  KIMA.s+=KIMA.v*dt;
+  var trans=kimaRouteTransition(prevS);
+  if(trans==="enter")
+    toast("分岐を渡って車庫駅へ入った。停車位置でドアを開けよう","#4fd2e8");
+  else if(trans==="exit")
+    toast("本線へ合流した。そのまま前進で周回しよう","#4fd2e8");
+  if(KIMA.servedStation>=0){
+    if(KIMA.servedStation===4){
+      if(KIMA.route!=="spur"||
+         Math.abs(KIMA.s-KIMA.depotStation.s)>48)KIMA.servedStation=-1;
+    }else{
+      var servedSt=KIMA.stations[KIMA.servedStation];
+      if(KIMA.route!=="loop"||kimaCircDist(KIMA.s,servedSt.s)>48)
+        KIMA.servedStation=-1;
+    }
+  }
+  records().trainDistanceM+=Math.abs(KIMA.v)*dt;
+  kimaPlaceTrain();
+  if(engineGain&&engineOsc){
+    engineGain.gain.value=S.started?0.012+Math.abs(KIMA.v)*0.0011+
+      (notch>0?notch*0.004:0):0;
+    engineOsc.frequency.value=46+Math.abs(KIMA.v)*3.4+(notch>0?notch*5:0);
+  }
+  kimaSyncCabUI(false);
+}
+/* 運転台UIの配線（スライド式レバー＋ボタン） */
+(function(){
+  var lever=$("cabLever");
+  if(!lever)return;
+  for(var n=-5;n<=5;n++){
+    var el=document.createElement("div");
+    el.className="cabNotch";
+    el.style.top=(6+(5-n)*8.8)+"%";
+    el.textContent=n<0?"B"+(-n):(n>0?"P"+n:"N");
+    lever.appendChild(el);
+  }
+  var dragPointer=null;
+  function notchFromEvent(e){
+    /* 縦持ち時はステージ全体が90度回転しているため、clientYのままでは
+       スライド方向がずれる。中心からの差分を論理座標へ変換して判定する */
+    var r=lever.getBoundingClientRect();
+    var d=toLogicalDelta(e.clientX-(r.left+r.width/2),
+                         e.clientY-(r.top+r.height/2));
+    var h=lever.offsetHeight||1;   /* 回転前のレイアウト高さ */
+    var t=clamp(((0.5+d.y/h)-0.06)/0.88,0,1);
+    return clamp(5-Math.round(t*10),-5,5);
+  }
+  lever.addEventListener("pointerdown",function(e){
+    if(dragPointer!==null)return;
+    e.preventDefault();dragPointer=e.pointerId;
+    try{lever.setPointerCapture(e.pointerId)}catch(err){}
+    kimaSetNotch(notchFromEvent(e));
+  });
+  lever.addEventListener("pointermove",function(e){
+    if(e.pointerId===dragPointer)kimaSetNotch(notchFromEvent(e));
+  });
+  ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){
+    lever.addEventListener(ev,function(e){
+      if(e.pointerId===dragPointer)dragPointer=null});
+  });
+  /* PC：マウスホイールでも1ノッチずつ動かせる（上回し＝レバーを上へ＝加速） */
+  lever.addEventListener("wheel",function(e){
+    if(!KIMA||!KIMA.driving)return;
+    e.preventDefault();
+    kimaSetNotch(KIMA.notch+(e.deltaY<0?1:-1));
+  },{passive:false});
+  lever.addEventListener("keydown",function(e){
+    if(e.code==="ArrowUp"||e.code==="ArrowRight"){
+      e.preventDefault();e.stopPropagation();
+      kimaSetNotch((KIMA?KIMA.notch:0)+1);
+    }else if(e.code==="ArrowDown"||e.code==="ArrowLeft"){
+      e.preventDefault();e.stopPropagation();
+      kimaSetNotch((KIMA?KIMA.notch:0)-1);
+    }
+  });
+  /* ボタンにフォーカスが残るとSpace（非常ブレーキ）で再クリックされるため外す */
+  document.querySelectorAll(".cabBtn").forEach(function(b){
+    b.addEventListener("click",function(){b.blur()});
+  });
+  $("cabTurn").addEventListener("click",function(){kimaTurnAtDepot()});
+  $("cabRevF").addEventListener("click",function(){
+    toast("この電車は前進のみの一方通行。向きを変えるのは車庫駅で","#4fd2e8")});
+  $("cabEmergency").addEventListener("click",function(){kimaSetNotch(-5)});
+  $("cabDoorOpen").addEventListener("click",function(){kimaSetDoors(true)});
+  $("cabDoorClose").addEventListener("click",function(){kimaSetDoors(false)});
+  $("cabPoints").addEventListener("click",function(){
+    if(!KIMA||!KIMA.driving)return;
+    KIMA.points=KIMA.points==="depot"?"main":"depot";
+    toast(KIMA.points==="depot"
+      ?"分岐を車庫駅側へ切り替えた。このまま進むと車庫駅へ入る"
+      :"分岐を本線側へ切り替えた。このまま本線を進む","#4fd2e8");
+    if(typeof tone==="function")tone(440,0.08,"square",0.02);
+    kimaSyncCabUI(true);
+  });
+  $("cabHorn").addEventListener("click",function(){kimaHorn()});
+  $("cabEnd").addEventListener("click",function(){endKimagureShift()});
+})();
 
 /* ---- タクシー：道路グラフを走って迎えに来て、目的地まで運ぶ ---- */
 var TAXI={car:null,state:"parked",route:[],wp:0,speed:0,pickup:null,dest:null,
@@ -31595,7 +41012,7 @@ var BUS_FARE=200;
    学校前では停留所で反対車線へ横切って（実質Uターン）道路に直角に停まり、
    東岸・コンビニ前は交差点(176,18)の真ん中で斜めに停まっていた */
 var BUS_STOPS=[
-  {name:"駅前",x:-34,z:-78,sx:-34,sz:-73.4,fx:-1,fz:0},
+  {name:"駅前",x:-34,z:-78,sx:-34,sz:-64.7,fx:-1,fz:0},  /* 待つ場所は南側歩道の待合所前（車両エプロン内には置かない） */
   {name:"病院前",x:-68,z:-78,sx:-68,sz:-73.4,fx:-1,fz:0},
   {name:"ホテル前",x:-98,z:-78,sx:-98,sz:-73.4,fx:-1,fz:0},  /* 一関ステーションホテル前（直線区間） */
   {name:"西環状通り",x:-118,z:-30,sx:-113.4,sz:-30,fx:0,fz:1},
@@ -31676,15 +41093,24 @@ function createBusMesh(){
   box(2.6,0.42,9.6,paint,0,3.02,0,g);
   box(2.6,2.5,0.22,paint,0,1.85,-4.70,g);
   box(2.64,0.55,9.64,mat(0xf2f4f6,0.5),0,0.85,0,g);
-  var winM=new THREE.MeshStandardMaterial({color:0x9fc4d8,roughness:0.08,metalness:0.4,
-    transparent:true,opacity:0.30,depthWrite:false});
-  [-1.29,1.29].forEach(function(gx){
-    var gl2=box(0.06,1.0,8.8,winM,gx,2.45,0,g);
+  /* 窓ガラス：側面・前面・後面とも、車体表面より外へ出して
+     枠と一緒に見えるようにする（埋まって見えなくならない） */
+  var winM=new THREE.MeshStandardMaterial({color:0x2e4a5a,roughness:0.08,metalness:0.35,
+    transparent:true,opacity:0.78,depthWrite:false});
+  var winFrameM=mat(0x24473a,0.6);
+  [-1,1].forEach(function(sd){
+    box(0.07,1.14,8.9,winFrameM,sd*1.31,2.45,0,g,false);
+    var gl2=box(0.06,1.0,8.7,winM,sd*1.34,2.45,0,g,false);
     gl2.castShadow=false;gl2.renderOrder=4;
-    for(var pz=-4;pz<=4.01;pz+=1.6)box(0.12,1.0,0.16,paint,gx,2.45,pz,g);
+    for(var pz=-4;pz<=4.01;pz+=1.45)box(0.1,1.08,0.14,winFrameM,sd*1.35,2.45,pz,g,false);
   });
-  var shield=box(2.3,1.0,0.06,winM,0,2.45,4.78,g);
+  box(2.42,1.14,0.07,winFrameM,0,2.45,4.81,g,false);
+  var shield=box(2.28,1.0,0.06,winM,0,2.45,4.85,g,false);
   shield.castShadow=false;shield.renderOrder=4;
+  box(0.08,1.0,0.07,winFrameM,0,2.45,4.86,g,false);
+  box(2.2,1.04,0.07,winFrameM,0,2.48,-4.81,g,false);
+  var rearGlass=box(2.06,0.92,0.06,winM,0,2.48,-4.85,g,false);
+  rearGlass.castShadow=false;rearGlass.renderOrder=4;
   /* 車内：運転手と乗客 */
   box(2.4,0.10,9.2,mat(0x4a5258,0.9),0,0.62,0,g);
   var busDriver=makePassengerFigure(0x274b73);
@@ -31702,8 +41128,8 @@ function createBusMesh(){
   });
   box(2.3,0.18,9.0,mat(0xd8dde2,0.5,0.4),0,3.18,0,g);
   /* 前面・背面の行先表示は車体幅2.6mの中に収める（以前は4.6mで横にはみ出していた） */
-  signPlane("町内循環バス",2.3,0.58,"#173f57","#ffffff",0,2.98,4.84,0,g);
-  signPlane("町内循環バス",2.3,0.58,"#173f57","#ffffff",0,2.98,-4.84,Math.PI,g);
+  signPlane("町内循環バス",2.3,0.4,"#173f57","#ffffff",0,3.08,4.9,0,g);
+  signPlane("町内循環バス",2.3,0.4,"#173f57","#ffffff",0,3.08,-4.9,Math.PI,g);
   signPlane("町内循環",3.6,0.8,"#ffffff","#2e8b6a",1.34,1.55,0,Math.PI/2,g);
   signPlane("町内循環",3.6,0.8,"#ffffff","#2e8b6a",-1.34,1.55,0,-Math.PI/2,g);
   [-0.85,0.85].forEach(function(dx){
@@ -31728,6 +41154,10 @@ function buildBusSystem(){
        幅4.4mの板が停車・旋回するバスの車体にめり込んでいたため */
     var sdx=stop.sx-stop.x,sdz=stop.sz-stop.z,sl=Math.hypot(sdx,sdz)||1;
     var signX=stop.sx+sdx/sl*1.1,signZ=stop.sz+sdz/sl*1.1;
+    /* 駅前だけは待合所（x-38.5〜-29.5）の東端の歩道に標識と掲示板を立てる。
+       以前は待つ場所・標識・ベンチが車両エプロン（z-72付近）の道路側に
+       飛び出していた。歩道は z-65.85〜-61.25 で、標識はその中（z-64.65）。 */
+    if(stop.name==="駅前"){signX=-28.85;signZ=-64.65}
     registerFootprint("bussign",signX,signZ,0.3,0.3);
     cyl(0.07,0.07,3.2,mat(0x5c686f,0.4,0.7),signX,1.6,signZ,worldGroup,8);
     signPlane("バス停　"+stop.name,2.7,0.78,"#2e8b6a","#ffffff",signX,2.62,signZ,
@@ -31741,7 +41171,7 @@ function buildBusSystem(){
       var rot=Math.atan2(stop.x-signX,stop.z-signZ);
       var cv=document.createElement("canvas");cv.width=512;cv.height=144;
       var tex=new THREE.CanvasTexture(cv);
-      tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+      tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=ANISO_CAP;
       var frame=box(2.3,0.72,0.08,mat(0x22282e,0.6,0.3),signX,1.78,signZ);
       frame.rotation.y=rot;
       var ledMat=new THREE.MeshBasicMaterial({map:tex});
@@ -31761,9 +41191,10 @@ function buildBusSystem(){
     /* ベンチは待つ場所から車道と反対へ0.8m下げ、進行方向の手前（上流）へ2.4m寄せる。
        以前は斜めにずらしていたため、停留所によっては車道側や建物側へ出ていた。
        駅前とリンゴ畑駅前はロータリーのエプロン内にそのまま置く */
-    benchSet(stop.sx+sdx/sl*0.8-stop.fx*2.4,stop.sz+sdz/sl*0.8-stop.fz*2.4,
+    /* 駅前は待合所の中にベンチがあるので、道路側へ別ベンチを置かない */
+    if(stop.name!=="駅前")benchSet(stop.sx+sdx/sl*0.8-stop.fx*2.4,stop.sz+sdz/sl*0.8-stop.fz*2.4,
       Math.atan2(stop.x-stop.sx,stop.z-stop.sz),
-      stop.name==="駅前"||stop.name==="リンゴ畑駅前");
+      stop.name==="リンゴ畑駅前");
     landmarks.push({name:"バス停・"+stop.name,x:stop.sx,z:stop.sz,type:"bus",color:"#2e8b6a"});
   });
   /* リンゴ畑駅前のバスロータリー（駅前広場の東側を回る舗装） */
@@ -32964,6 +42395,16 @@ function impoundDrivingCar(){
   var car=S.driving;
   if(!car)return "";
   exitCar(true);
+  if(car.bike){
+    var port=nearestBikePort(car.group.position.x,car.group.position.z,1e9)
+      ||bikePorts[0];
+    if(port){
+      var slot=bikePortSlots(port)[1];
+      car.rented=false;car.owned=false;
+      placeBikeAt(car,slot.x,slot.z,slot.heading);
+    }
+    return "レンタル自転車はポートへ返却された";
+  }
   if(car.owned){
     placeCar(car,97,0.5,0);
     return "車はカーディーラー横の保管場所へ移動された";
@@ -33574,6 +43015,46 @@ function updateNightCrime(dt){
 
 /* ============================== 世界構築・位置情報 ============================== */
 var currentSeed=hashSeed(ICHINOSEKI.lat,ICHINOSEKI.lon);
+/* スマホ用：作り替え分（GFX2・駅前・街全体）の段階読み込み。
+   タイトル前に一気に作ると初回描画と合わせて落ちてオープニングへ
+   戻るため、基本の町でまず入れるようにし、開始後に少しずつ重ねる。
+   完成後の近くの見た目と山並みは従来どおり。 */
+var _deferredQueue=[],_deferredTimer=null,_deferredState="idle";
+function resetDeferredRebuild(){
+  if(_deferredTimer)clearTimeout(_deferredTimer);
+  _deferredTimer=null;_deferredQueue=[];_deferredState="idle";
+  try{window.__deferredDone=false}catch(e){}
+}
+function queueDeferredRebuild(){
+  resetDeferredRebuild();
+  _deferredState="queued";
+  _deferredQueue=[
+    ["駅前の細部",function(){buildGfx2()}],
+    ["駅前作り替え",function(){buildStationRebuild()}]
+  ].concat(buildTownRebuildSteps());
+}
+function scheduleDeferredRebuild(){
+  if(_deferredState!=="queued")return;
+  _deferredState="running";
+  var delay=SAFE_MODE>=2?8000:SAFE_MODE===1?4000:1500;
+  var gap=SAFE_MODE>=1?1400:750;
+  function next(){
+    if(!_deferredQueue.length){
+      _deferredState="done";_deferredTimer=null;
+      try{window.__deferredDone=true}catch(e){}
+      return;
+    }
+    var step=_deferredQueue.shift();
+    try{step[1]()}catch(err){
+      try{console.error("deferred build",step[0],err)}catch(e){}
+      showFriendlyError(err);
+    }
+    try{refreshCullList()}catch(e){}
+    try{renderer.shadowMap.needsUpdate=true}catch(e){}
+    _deferredTimer=setTimeout(next,gap);
+  }
+  _deferredTimer=setTimeout(next,delay);
+}
 function buildWorldSteps(seed){
   return [
   ["町を準備中",function(){
@@ -33588,10 +43069,20 @@ function buildWorldSteps(seed){
   rng=mulberry(seed);currentSeed=seed;
   anim.riverPhase=rr(0,6.28);
   colliders=[];circles=[];camBlockers=[];npcs=[];police=[];props=[];applePickups=[];cars=[];traffic=[];
+  BUILDING_RECTS=[];resetGfx2();resetDeferredRebuild();
+  if(typeof TOWN_REBUILD!=="undefined"){
+    TOWN_REBUILD.built=false;TOWN_REBUILD.group=null;
+    TOWN_REBUILD.detailMeshes=[];TOWN_REBUILD.oldHidden=[];
+    TOWN_REBUILD.dyn={glowPts:[]};
+  }
+  if(typeof STATION_REBUILD!=="undefined"){
+    STATION_REBUILD.group=null;STATION_REBUILD.detailMeshes=[];
+  }
+  OLD_STATION_ROOFS=[];OLD_TOWN_ROOFS=[];
  landmarks=[];mapRects=[];roadRects=[];interiors=[];carBlockers=[];interiorNpcDefs=[];gasStations=[];anim.shopDoors=[];
   propFootprints=[];vendingMachines=[];konbiniStores=[];groundPatches=[];
   S.driving=null;S.riding=null;S.job=null;S.wanted=0;S.crimeReason="";S.inside=null;S.fleeTime=0;S.warned=false;
-  document.body.classList.remove("riding");rideHudCache="";
+  document.body.classList.remove("riding");document.body.classList.remove("train-driving");rideHudCache="";
   S.sub.active=null;S.sub.timer=24;S.transporting=false;
   S.dialogueNpc=null;chatter.pairs=[];chatter.bubbles=[];
   S.nightEvent=null;S.nightTimer=55;S.nightCooldown=0;S.sleeping=false;S.lastPhase="";
@@ -33603,10 +43094,11 @@ function buildWorldSteps(seed){
   worldGroup=new THREE.Group();scene.add(worldGroup);
   }],
   ["空と地面",function(){buildSky();buildTerrain()}],
-  ["町並み",function(){buildTown()}],
+  ["町並み",function(){GFX_TRIAL.texSwaps=[];GFX_TRIAL.matSwaps=[];
+    buildTown();buildGfxTrial()}],
   ["公園と新しい地区",function(){buildPark();buildExpansion()}],
   ["木と草花",function(){buildVegetation()}],
-  ["車と電車",function(){buildCarsAndTrain()}],
+  ["車と電車",function(){buildCarsAndTrain();buildKimagureLine()}],
   ["バスと信号",function(){buildBusSystem();buildSignals()}],
   ["お祭りと天気",function(){buildFestival();buildEventDecorations();buildWeatherFx();
     refreshCityProjectVisuals()}],
@@ -33614,9 +43106,11 @@ function buildWorldSteps(seed){
     spawnApples();spawnMarkers()}],
   ["仕上げ",function(){
     buildRouteGrid();routePts=[];jobRoutePts=[];routeTimer=0;
-    player.heading=1.05;player.group.rotation.y=1.05;camYaw=1.05;camPitch=0.34;fpPitch=0;
+    player.heading=1.05;player.group.rotation.y=1.05;camYaw=1.05;camPitch=gfxCamPitch();camDist=gfxCamDist();fpPitch=0;
     refreshPlayerVisibility();
     if(player.bat)player.bat.visible=S.equipped;
+    if(DEVICE_PROFILE==="phone")queueDeferredRebuild();
+    else{buildGfx2();buildStationRebuild();buildTownRebuild()}
     updateHUD();
   }]
   ];
@@ -33640,10 +43134,25 @@ function clearDriveInput(){
 window.addEventListener("keydown",function(e){
 if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
 keys[e.code]=true;
-  if(e.repeat)return;
+  if(e.repeat&&!(KIMA&&KIMA.driving&&
+    /^(KeyW|KeyS|ArrowUp|ArrowDown)$/.test(e.code)))return;
   if(!S.started&&!openingDone&&(e.code==="Enter"||e.code==="Space"))endOpening();
   else if(!S.started&&!openingDone)startOpeningMusic();
   else if(!S.started&&(e.code==="Enter"||e.code==="Space")){if(pendingSave)$("continueBtn").click();else $("startBtn").click()}
+  if(KIMA&&KIMA.driving){
+    /* W／↑＝加速（レバーを上へ）、S／↓＝減速（レバーを下へ）。
+       長押しリピートは160ms間隔に間引く */
+    if(/^(KeyW|KeyS|ArrowUp|ArrowDown)$/.test(e.code)){
+      var nowK=performance.now();
+      if(e.repeat&&nowK-(window._kimaKeyT||0)<160)return;
+      window._kimaKeyT=nowK;
+      kimaSetNotch(KIMA.notch+
+        ((e.code==="KeyW"||e.code==="ArrowUp")?1:-1));return}
+    if(e.code==="Space"){kimaSetNotch(-5);e.preventDefault();return}
+    if(e.code==="KeyE"){kimaSetDoors(KIMA.doorTarget!==1);return}
+    if(e.code==="KeyH"){kimaHorn();return}
+    if(e.code==="KeyR"){kimaTurnAtDepot();return}
+  }
   if(e.code==="KeyE")doInteract();
   if(e.code==="Space"){doJump();e.preventDefault()}
   if(e.code==="KeyF")doAttack();
@@ -33893,42 +43402,59 @@ function nearestNpcInteract(pp,maxD){
   });
   return best;
 }
+/* ドア判定は場所の種類ごとに分ける。
+   駅（ホーム側の出入口を含む）は駅施設として案内し、お店の営業時間や
+   閉店の判定には入れない。お店だけが営業時間・定休日の対象になる */
+function doorListOf(r){
+  return (r.doors&&r.doors.length)?r.doors:
+    [{x:r.doorX,z:r.doorZ,w:r.doorW,side:r.doorSide,extra:false}];
+}
 function nearestDoorInteract(pp){
   if((pp.y||0)>2)return null;   /* 豪邸の2・3階から玄関ドアは使えない */
-  var best=null,bestD=3.5*3.5;
+  var best=null,bestDoor=null,bestD=3.5*3.5;
   for(var i=0;i<interiors.length;i++){
     var r=interiors[i];
-    var d=dist2(pp.x,pp.z,r.doorX,r.doorZ);
-    if(d>=bestD)continue;
-    /* 中にいる場合はその建物のドア、外では入れる建物のドアだけ */
     if(S.inside&&S.inside!==r)continue;
-    bestD=d;best=r;
+    var doors=doorListOf(r);
+    for(var j=0;j<doors.length;j++){
+      var d=dist2(pp.x,pp.z,doors[j].x,doors[j].z);
+      if(d<bestD){bestD=d;best=r;bestDoor=doors[j]}
+    }
   }
   if(!best)return null;
-  var shopName=best.name.replace(/の中$/,"");
-  var hoursLabel=shopHoursLabel(shopName);
-  if(S.inside)return{type:"door",door:best,btn:"出る",
-    label:"ドアから外に出る"};
-  if(hoursLabel&&!isShopOpen(shopName)){
-    var closedWord=shopHoursFor(shopName)&&shopHoursFor(shopName).school
-      ?"休校日":isShopClosedDay(shopName)?"定休日":"閉店中";
-    return{type:"door",door:best,btn:"確認",closed:true,
-      label:shopName+"は"+closedWord+"（"+hoursLabel+"）"};
+  var placeName=best.name.replace(/の中$/,"");
+  if(best.placeType==="station"){
+    var doorLabel=bestDoor.label||"外";
+    if(S.inside)return{type:"door",door:best,doorInfo:bestDoor,btn:"出る",
+      label:"ドアから"+doorLabel+"へ出る"};
+    return{type:"door",door:best,doorInfo:bestDoor,btn:"入る",
+      label:doorLabel+"から"+placeName+"の駅舎に入る"};
   }
-  return{type:"door",door:best,btn:"入る",
-    label:"ドアから"+shopName+"に入る"+(hoursLabel?"（"+hoursLabel+"）":"")};
+  var hoursLabel=best.placeType==="shop"||best.placeType==="public"?
+    shopHoursLabel(placeName):"";
+  if(S.inside)return{type:"door",door:best,doorInfo:bestDoor,btn:"出る",
+    label:"ドアから外に出る"};
+  if(hoursLabel&&!isShopOpen(placeName)){
+    var closedWord=shopHoursFor(placeName)&&shopHoursFor(placeName).school
+      ?"休校日":isShopClosedDay(placeName)?"定休日":"閉店中";
+    return{type:"door",door:best,doorInfo:bestDoor,btn:"確認",closed:true,
+      label:placeName+"は"+closedWord+"（"+hoursLabel+"）"};
+  }
+  return{type:"door",door:best,doorInfo:bestDoor,btn:"入る",
+    label:"ドアから"+placeName+"に入る"+(hoursLabel?"（"+hoursLabel+"）":"")};
 }
 function useDoor(it){
   var r=it.door,pp=player.group.position;
   if(it.closed){
     toast(it.label+"。今は入れない","#ffb03a");sfx("talk");return;
   }
-  var dx=r.doorX-r.x,dz=r.doorZ-r.z;
+  var di=it.doorInfo||{x:r.doorX,z:r.doorZ};
+  var dx=di.x-r.x,dz=di.z-r.z;
   var horiz=Math.abs(dx)>=Math.abs(dz);
   var outX=horiz?Math.sign(dx||1):0,outZ=horiz?0:Math.sign(dz||1);
   var dir=S.inside?1:-1; /* 中→外は+、外→中は- */
-  pp.x=r.doorX+outX*1.7*dir;
-  pp.z=r.doorZ+outZ*1.7*dir;
+  pp.x=di.x+outX*1.7*dir;
+  pp.z=di.z+outZ*1.7*dir;
   pp.y=groundHeightAt(pp.x,pp.z,pp.y);
   player.heading=Math.atan2(outX*dir,outZ*dir);
   player.group.rotation.y=player.heading;
@@ -33938,8 +43464,10 @@ function useDoor(it){
 }
 function nearestInteract(){
   if(!player)return null;
-  if(S.driving)return{type:"exitCar",label:"車から降りる"};
+  if(S.driving)return{type:"exitCar",
+    label:S.driving.bike?"自転車を降りる":"車から降りる"};
   if(S.riding){
+    if(S.riding.kind==="kimagure")return null;
     if(S.riding.kind==="train"&&trainState().mode==="dwell")
       return{type:"alightTrain",label:"電車から降りる"};
     if(S.riding.kind==="bus"){
@@ -33955,6 +43483,7 @@ function nearestInteract(){
      以前はドア・自販機・店員が先に判定され、景品カウンターの前に
      立っても「出る」や自販機が出て押せなかった */
   if(S.inside&&S.inside.arcade){
+    refreshExchangeMachine();
     for(var ai0=0;ai0<arcadePoints.length;ai0++){
       var apt0=arcadePoints[ai0];
       if(Math.abs((pp.y||0)-(apt0.y||0))>1.6)continue;
@@ -33963,8 +43492,18 @@ function nearestInteract(){
       var inArcadeZone=apt0.hw!=null
         ?(Math.abs(pp.x-apt0.x)<=apt0.hw&&pp.z>=apt0.zMin&&pp.z<=apt0.zMax)
         :dist2(pp.x,pp.z,apt0.x,apt0.z)<2.9*2.9;
-      if(inArcadeZone)
+      if(inArcadeZone){
+        if(apt0.id==="exchange"){
+          /* 無料券を持っていないときは、交換ボタン自体を灰色にして
+             押せなくする（持っているときだけ黄色く光って押せる） */
+          var ppEx=prizePassState();
+          var hasTicket=(ppEx.transitTickets+ppEx.hotelTickets)>0;
+          return{type:"arcade",point:apt0,btn:"交換",
+            disabled:!hasTicket,
+            label:hasTicket?apt0.label:"無料券交換台（無料券を持っていない）"};
+        }
         return{type:"arcade",point:apt0,label:apt0.label};
+      }
     }
   }
   /* 近くに人がいたら、電車・授業・投票より話しかけを優先する
@@ -33985,6 +43524,16 @@ function nearestInteract(){
     return{type:"train",label:"環状線"+trainDirLabel(tsNow.dir)+"（"+trainColorLabel(tsNow.dir)+
       "）に乗る（次は"+stNow[((platIdx+tsNow.dir)%4+4)%4].name+"・"+
       (transitPassActive()?"無料券で無料":fmtMoney(trainFare(1))+"から")+"）"};
+  }
+  /* 外周気まぐれ線の運転台（車庫・駅に置いてある電車）。
+     開通準備中は運転できず、会社設立の条件案内を出す */
+  if(nearKimagureCab(pp)){
+    var coNear=(typeof railCo==="function")?railCo():null;
+    if(!coNear)
+      return{type:"kimagureCab",btn:"確認",
+        label:"外周気まぐれ線（開通準備中）— 会社設立の条件を見る"};
+    return{type:"kimagureCab",btn:"運転",
+      label:coNear.name+"の電車を運転する（外周気まぐれ線・乗客を運んで運賃収入）"};
   }
   /* 選挙の投票（学校の体育館） */
   if(S.inside&&/体育館/.test(S.inside.name||"")&&isElectionDay())
@@ -34083,6 +43632,16 @@ function nearestInteract(){
   }
   var npcCand=nearestNpcInteract(pp,3.4);
   if(npcCand&&npcCand.dist2<bestD){bestD=npcCand.dist2;best=npcCand}
+  if(!S.inside&&typeof rentalBikes!=="undefined")rentalBikes.forEach(function(bk){
+    if(!bk.group.visible)return;
+    var d=dist2(pp.x,pp.z,bk.group.position.x,bk.group.position.z);
+    if(d<3.2*3.2&&(!best||d<bestD)){
+      best={type:"bike",bike:bk,label:bk.rented
+        ?"レンタル自転車に乗る／返却する"
+        :"レンタル自転車を借りる（"+fmtMoney(BIKE_FEE)+"・返却はどのポートでも）"};
+      bestD=d;
+    }
+  });
   cars.forEach(function(c){
     if(c.traffic||c.taxi||!c.group.visible)return;
     var d=dist2(pp.x,pp.z,c.group.position.x,c.group.position.z);
@@ -34120,6 +43679,7 @@ function doInteract(){
   }
   if(!it)it=nearestInteract();
   shownInteract=null;
+  if(it&&it.disabled)return;   /* 灰色の交換ボタンはEキーでも押せない */
   if(!it){
     /* 無反応に見えないよう、対象が無いときは理由を出す（連打では出さない） */
     var nowMs=performance.now();
@@ -34136,6 +43696,7 @@ function doInteract(){
     return;
   }
   if(it.type==="exitCar")exitCar();
+  else if(it.type==="kimagureCab")startKimagureShift();
   else if(it.type==="train")boardTrain();
   else if(it.type==="alightTrain")alightTrain(false);
   else if(it.type==="bus")boardBus(it.busIdx,it.stopIdx);
@@ -34185,11 +43746,22 @@ function doInteract(){
           it.npc.role==="police"?[{label:"やめる",action:null}]:socialChoices(it.npc),it.npc);
     }
   }
+  else if(it.type==="bike")bikeInteract(it.bike);
   else if(it.type==="car"){if(it.car.buyable)buyCarDialogue(it.car);else enterCar(it.car)}
 }
 function updateCarInfo(){
 var car=S.driving;
 if(!car)return;
+if(car.bike){
+  $("carName").textContent="レンタル自転車（借りている）";
+  $("carHpFill").style.width="100%";
+  $("carHpFill").style.background="linear-gradient(90deg,#37d67a,#a6f06a)";
+  $("carFuelText").textContent="返却はポートで（駅前・市営駐車場・リンゴ畑駅前）";
+  $("carFuelFill").style.width="100%";
+  $("btnRepair").style.display="none";
+  $("btnFuel").style.display="none";
+  return;
+}
 $("carName").textContent=car.modelName+"（"+fmtMoney(car.price)+"）耐久 "+Math.ceil(car.hp)+"/"+car.maxHp;
 var ratio=clamp(car.hp/car.maxHp,0,1);
 var fill=$("carHpFill");
@@ -34363,9 +43935,13 @@ function honk(){
     vx=TAXI.car.group.position.x;vz=TAXI.car.group.position.z;
     heading=TAXI.car.heading;
   }else return;
-  initAudio();sfx("honk",{force:true});
+  initAudio();
+  if(S.driving&&S.driving.bike){
+    if(typeof tone==="function"){tone(1560,0.12,"sine",0.05);tone(1560,0.12,"sine",0.05,0.16)}
+  }else sfx("honk",{force:true});
   var moved=honkAt(vx,vz,heading,15,3.1);
-  if(moved)toast("クラクションで"+moved+"人が道を空けた","#ffd23f");
+  if(moved)toast((S.driving&&S.driving.bike?"ベル":"クラクション")+
+    "で"+moved+"人が道を空けた","#ffd23f");
   if(S.driving){
     var fx=Math.sin(heading),fz=Math.cos(heading);
     traffic.forEach(function(c){
@@ -34400,33 +43976,49 @@ car.fuel=car.fuelMax;
   ]);
 }
 function enterCar(car){
+  if(car.bike&&!car.rented){bikeInteract(car);return}
   if(!car.owned){
     addCrime(car.police?3:2,car.police?"パトカーの盗難":"車の無断使用");
     toast("無断で車に乗った！　アクセル長押しで発進、警察が追ってくる","#ff8a7a");sfx("siren");
-}else toast(car.modelName+"（"+fmtMoney(car.price)+"・耐久"+Math.ceil(car.hp)+"/"+car.maxHp+"・"+fuelText(car)+"）に乗った。アクセル長押しで発進");
+}else if(car.bike)toast("レンタル自転車に乗った。アクセル長押しでこいで進む。返却はポートの近くで降りて話しかけよう");
+else toast(car.modelName+"（"+fmtMoney(car.price)+"・耐久"+Math.ceil(car.hp)+"/"+car.maxHp+"・"+fuelText(car)+"）に乗った。アクセル長押しで発進");
   S.driving=car;car.speed=0;car.steer=0;S.running=false;clearDriveInput();
-  player.group.visible=false;if(S.firstPerson)fpPitch=0;sfx("door");
+  if(car.stand)car.stand.visible=false;
+  refreshPlayerVisibility();if(S.firstPerson)fpPitch=0;sfx(car.bike?"talk":"door");
   document.body.classList.add("driving");
   $("speedo").style.display="block";$("speedNum").textContent="0";$("gear").textContent="N";
   updateCarInfo();
- if(car.hp<=0)toast("この車は壊れていて走れない。修理しよう","#ff8a7a");
-else if(car.fuel<=0)toast("燃料切れでエンジンがかからない。止まったまま「出張給油」ボタンを押そう","#ff8a7a");
-else if(car.fuel/car.fuelMax<=0.25)toast("燃料が少なめ（"+fuelText(car)+"）。ガソリンスタンドで給油しよう","#ffb03a");
+ if(!car.bike&&car.hp<=0)toast("この車は壊れていて走れない。修理しよう","#ff8a7a");
+else if(!car.bike&&car.fuel<=0)toast("燃料切れでエンジンがかからない。止まったまま「出張給油」ボタンを押そう","#ff8a7a");
+else if(!car.bike&&car.fuel/car.fuelMax<=0.25)toast("燃料が少なめ（"+fuelText(car)+"）。ガソリンスタンドで給油しよう","#ffb03a");
   camYaw=car.heading;
-  camDist=Math.max(camDist,11);
+  camDist=car.bike?clamp(camDist,7.5,10.5):Math.max(camDist,11);
 }
 function exitCar(force){
   var car=S.driving;if(!car)return;
   if(Math.abs(car.speed)>3&&!force){toast("止まってから降りよう（ブレーキ長押し）","#ffb03a");return}
   var side=new THREE.Vector3(Math.cos(car.heading),0,-Math.sin(car.heading));
-  player.group.position.set(car.group.position.x-side.x*2.0,0,car.group.position.z-side.z*2.0);
+  var sideDist=car.bike?1.15:2.0;
+  player.group.position.set(car.group.position.x-side.x*sideDist,0,car.group.position.z-side.z*sideDist);
   resolveCollisions(player.group.position,0.5);
   resolveVsCars(player.group.position,0.5,null);
   player.heading=car.heading;refreshPlayerVisibility();if(S.firstPerson){camYaw=player.heading;fpPitch=0}
   car.speed=0;car.steer=0;
   car.wheels.forEach(function(w){if(w.userData.pivot)w.userData.pivot.rotation.y=0});
   if(car.inner){car.inner.rotation.x=0;car.inner.rotation.z=0}
-  S.driving=null;clearDriveInput();sfx("door");
+  if(car.stand)car.stand.visible=true;
+  if(car.bike&&player&&player.person){
+    /* こぐ姿勢を戻す */
+    var pp2=player.person;
+    if(pp2.legL)pp2.legL.rotation.x=0;
+    if(pp2.legR)pp2.legR.rotation.x=0;
+    if(pp2.armL)pp2.armL.rotation.x=0;
+    if(pp2.armR)pp2.armR.rotation.x=0;
+    if(pp2.elbowL)pp2.elbowL.rotation.x=-0.16;
+    if(pp2.elbowR)pp2.elbowR.rotation.x=-0.16;
+    player.group.rotation.x=0;
+  }
+  S.driving=null;clearDriveInput();sfx(car.bike?"talk":"door");
   document.body.classList.remove("driving");
   $("speedo").style.display="none";
   $("btnTalk").textContent="話す";$("btnAttack").textContent="攻撃";
@@ -34564,20 +44156,24 @@ function resolveCollisions(pos,radius){
   /* 閉店中の店はドアから入れない。ただし塞ぐのはドアの外側だけ。
      以前は中から出ようとしてもドア中心から押し戻されて店内に閉じ込められた */
   for(var di2=0;di2<interiors.length;di2++){
-    var dr2=interiors[di2],sh2=shopHoursFor(dr2.name);
+    var dr2=interiors[di2];
+    /* 駅・ホテル・自宅は閉店判定の対象外。お店と公共施設だけ */
+    if(dr2.placeType!=="shop"&&dr2.placeType!=="public")continue;
+    var sh2=shopHoursFor(dr2.name);
     if(!sh2||sh2.always||isShopOpen(dr2.name))continue;
-    var side2=dr2.doorSide||
-      (Math.abs(dr2.doorZ-dr2.z)>=Math.abs(dr2.doorX-dr2.x)
-        ?(dr2.doorZ>dr2.z?"south":"north"):(dr2.doorX>dr2.x?"east":"west"));
-    var outside2=side2==="south"?pos.z>dr2.doorZ
-      :side2==="north"?pos.z<dr2.doorZ
-      :side2==="east"?pos.x>dr2.doorX:pos.x<dr2.doorX;
-    if(!outside2)continue;
-    var ddx=pos.x-dr2.doorX,ddz=pos.z-dr2.doorZ;
-    var drr=(dr2.doorW||2)/2+0.55,dd2=ddx*ddx+ddz*ddz,need=drr+radius;
-    if(dd2<need*need&&dd2>0.0001){
-      hit=true;var dd=Math.sqrt(dd2);
-      pos.x=dr2.doorX+ddx/dd*need;pos.z=dr2.doorZ+ddz/dd*need;
+    var doors2=doorListOf(dr2);
+    for(var dj2=0;dj2<doors2.length;dj2++){
+      var door2=doors2[dj2];
+      var outside2=door2.side==="south"?pos.z>door2.z
+        :door2.side==="north"?pos.z<door2.z
+        :door2.side==="east"?pos.x>door2.x:pos.x<door2.x;
+      if(!outside2)continue;
+      var ddx=pos.x-door2.x,ddz=pos.z-door2.z;
+      var drr=(door2.w||2)/2+0.55,dd2=ddx*ddx+ddz*ddz,need=drr+radius;
+      if(dd2<need*need&&dd2>0.0001){
+        hit=true;var dd=Math.sqrt(dd2);
+        pos.x=door2.x+ddx/dd*need;pos.z=door2.z+ddz/dd*need;
+      }
     }
   }
   // 川（橋以外は渡れない。3つの橋すべて渡れる）
@@ -34610,8 +44206,9 @@ function carSamplePos(car,off){
 }
 function minCarSampleDist(car,x,z){
   var best=1e9,bx=0,bz=0;
-  for(var i=0;i<CAR_SAMPLES.length;i++){
-    var s=carSamplePos(car,CAR_SAMPLES[i]);
+  var samples=car.samples||CAR_SAMPLES;
+  for(var i=0;i<samples.length;i++){
+    var s=carSamplePos(car,samples[i]);
     var d=Math.hypot(x-s.x,z-s.z);
     if(d<best){best=d;bx=s.x;bz=s.z}
   }
@@ -34620,64 +44217,65 @@ function minCarSampleDist(car,x,z){
 /* 車を建物・木・他車などから押し戻す。戻り値 {hit,nx,nz,depth}（n=押し戻し方向） */
 function resolveCarCollisions(car){
   var p=car.group.position,hit=false,nx=0,nz=1,depth=0,hitOther=null;
+  var R=car.radius||R,samples=car.samples||CAR_SAMPLES;
   function push(dx,dz){
     p.x+=dx;p.z+=dz;
     var d=Math.hypot(dx,dz);
     if(d>0.0001){hit=true;if(d>depth){depth=d;nx=dx/d;nz=dz/d}}
   }
   for(var pass=0;pass<2;pass++){
-    for(var si=0;si<CAR_SAMPLES.length;si++){
-      var s=carSamplePos(car,CAR_SAMPLES[si]),sx=s.x,sz=s.z;
-      if(sx<-176+CAR_R)push(-176+CAR_R-sx,0);
-      if(sx>185-CAR_R)push(185-CAR_R-sx,0);   /* 東岸通りの東半分・南行き車線まで通れるよう東だけ185（resolveCollisions参照） */
-      if(sz<-176+CAR_R)push(0,-176+CAR_R-sz);
-      if(sz>176-CAR_R)push(0,176-CAR_R-sz);
-      s=carSamplePos(car,CAR_SAMPLES[si]);sx=s.x;sz=s.z;
+    for(var si=0;si<samples.length;si++){
+      var s=carSamplePos(car,samples[si]),sx=s.x,sz=s.z;
+      if(sx<-176+R)push(-176+R-sx,0);
+      if(sx>185-R)push(185-R-sx,0);   /* 東岸通りの東半分・南行き車線まで通れるよう東だけ185（resolveCollisions参照） */
+      if(sz<-176+R)push(0,-176+R-sz);
+      if(sz>176-R)push(0,176-R-sz);
+      s=carSamplePos(car,samples[si]);sx=s.x;sz=s.z;
       for(var i=0;i<colliders.length;i++){
         var c=colliders[i];
         if(c.off)continue;   /* 開いている踏切の遮断棒など */
-        if(sx<c.minX-CAR_R||sx>c.maxX+CAR_R||sz<c.minZ-CAR_R||sz>c.maxZ+CAR_R)continue;
+        if(sx<c.minX-R||sx>c.maxX+R||sz<c.minZ-R||sz>c.maxZ+R)continue;
         var qx=clamp(sx,c.minX,c.maxX),qz=clamp(sz,c.minZ,c.maxZ);
         var dx=sx-qx,dz=sz-qz,d2=dx*dx+dz*dz;
-        if(d2<CAR_R*CAR_R){
-          if(d2>0.0001){var d=Math.sqrt(d2);push(dx/d*(CAR_R-d),dz/d*(CAR_R-d))}
+        if(d2<R*R){
+          if(d2>0.0001){var d=Math.sqrt(d2);push(dx/d*(R-d),dz/d*(R-d))}
           else{
             var left=sx-c.minX,right=c.maxX-sx,top=sz-c.minZ,bottom=c.maxZ-sz;
             var m=Math.min(left,right,top,bottom);
-            if(m===left)push(c.minX-CAR_R-sx,0);else if(m===right)push(c.maxX+CAR_R-sx,0);
-            else if(m===top)push(0,c.minZ-CAR_R-sz);else push(0,c.maxZ+CAR_R-sz);
+            if(m===left)push(c.minX-R-sx,0);else if(m===right)push(c.maxX+R-sx,0);
+            else if(m===top)push(0,c.minZ-R-sz);else push(0,c.maxZ+R-sz);
           }
-          s=carSamplePos(car,CAR_SAMPLES[si]);sx=s.x;sz=s.z;
+          s=carSamplePos(car,samples[si]);sx=s.x;sz=s.z;
         }
       }
       for(var j=0;j<circles.length;j++){
         var cc=circles[j];
         if(cc.prop&&!cc.prop.alive)continue;
         if(cc.h>0&&p.y>=(cc.y0||0)+cc.h-0.3)continue;
-        var cdx=sx-cc.x,cdz=sz-cc.z,rr2=CAR_R+cc.r,cd2=cdx*cdx+cdz*cdz;
+        var cdx=sx-cc.x,cdz=sz-cc.z,rr2=R+cc.r,cd2=cdx*cdx+cdz*cdz;
         if(cd2<rr2*rr2){
           var cd=Math.sqrt(cd2);
           if(cd>0.0001)push(cdx/cd*(rr2-cd),cdz/cd*(rr2-cd));
           else push(Math.cos(car.heading)*rr2,-Math.sin(car.heading)*rr2);
-          s=carSamplePos(car,CAR_SAMPLES[si]);sx=s.x;sz=s.z;
+          s=carSamplePos(car,samples[si]);sx=s.x;sz=s.z;
         }
       }
       /* 建物の出入口は車で入れない */
       for(var b=0;b<carBlockers.length;b++){
         var bl=carBlockers[b];
-        var bdx=sx-bl.x,bdz=sz-bl.z,br=CAR_R+bl.r,bd2=bdx*bdx+bdz*bdz;
+        var bdx=sx-bl.x,bdz=sz-bl.z,br=R+bl.r,bd2=bdx*bdx+bdz*bdz;
         if(bd2<br*br){
           var bd=Math.sqrt(bd2);
           if(bd>0.0001)push(bdx/bd*(br-bd),bdz/bd*(br-bd));
           else push(Math.cos(car.heading)*br,-Math.sin(car.heading)*br);
-          s=carSamplePos(car,CAR_SAMPLES[si]);sx=s.x;sz=s.z;
+          s=carSamplePos(car,samples[si]);sx=s.x;sz=s.z;
         }
       }
       /* 川（橋以外は渡れない。3つの橋すべて渡れる） */
       var rx=riverX(sz);
       if(Math.abs(sx-rx)<9.2&&!onBridgeZ(sz,0.95)){
         push(rx+(sx<rx?-9.2:9.2)-sx,0);
-        s=carSamplePos(car,CAR_SAMPLES[si]);sx=s.x;sz=s.z;
+        s=carSamplePos(car,samples[si]);sx=s.x;sz=s.z;
       }
       /* バス（路線を走るので、こちらが押し戻される） */
       if(typeof BUS!=="undefined"&&BUS.buses)for(var bk=0;bk<BUS.buses.length;bk++){
@@ -34685,11 +44283,11 @@ function resolveCarCollisions(car){
         if(Math.abs(bop.x-sx)>8||Math.abs(bop.z-sz)>8)continue;
         for(var boi=0;boi<BUS_SAMPLES.length;boi++){
           var bos=busSamplePos(busO,BUS_SAMPLES[boi]);
-          var bodx=sx-bos.x,bodz=sz-bos.z,bod=Math.hypot(bodx,bodz),bMinD=CAR_R+BUS_R;
+          var bodx=sx-bos.x,bodz=sz-bos.z,bod=Math.hypot(bodx,bodz),bMinD=R+BUS_R;
           if(bod<bMinD){
             if(bod>0.0001)push(bodx/bod*(bMinD-bod),bodz/bod*(bMinD-bod));
             else push(Math.cos(car.heading)*bMinD,-Math.sin(car.heading)*bMinD);
-            s=carSamplePos(car,CAR_SAMPLES[si]);sx=s.x;sz=s.z;
+            s=carSamplePos(car,samples[si]);sx=s.x;sz=s.z;
           }
         }
       }
@@ -34699,9 +44297,11 @@ function resolveCarCollisions(car){
         if(other===car||!other.group.visible)continue;
         var op=other.group.position;
         if(Math.abs(op.x-sx)>6||Math.abs(op.z-sz)>6)continue;
-        for(var oi=0;oi<CAR_SAMPLES.length;oi++){
-          var os=carSamplePos(other,CAR_SAMPLES[oi]);
-          var odx=sx-os.x,odz=sz-os.z,od=Math.hypot(odx,odz),minD=CAR_R*2;
+        var oSamples=other.samples||CAR_SAMPLES;
+        for(var oi=0;oi<oSamples.length;oi++){
+          var os=carSamplePos(other,oSamples[oi]);
+          var odx=sx-os.x,odz=sz-os.z,od=Math.hypot(odx,odz),
+              minD=R+(other.radius||CAR_R);
           if(od<minD){
             var overlap=minD-od;
             var ux=od>0.0001?odx/od:Math.cos(car.heading);
@@ -34720,8 +44320,22 @@ function resolveCarCollisions(car){
                 other.group.rotation.y=other.heading;
               }
             }else other.speed*=0.6;
-            s=carSamplePos(car,CAR_SAMPLES[si]);sx=s.x;sz=s.z;
+            s=carSamplePos(car,samples[si]);sx=s.x;sz=s.z;
           }
+        }
+      }
+      /* 停まっているレンタル自転車（実寸だけ。見えない壁にしない） */
+      if(typeof rentalBikes!=="undefined")for(var bi2=0;bi2<rentalBikes.length;bi2++){
+        var bk2=rentalBikes[bi2];
+        if(bk2===car||!bk2.group.visible)continue;
+        var bp2=bk2.group.position;
+        if(Math.abs(bp2.x-sx)>4||Math.abs(bp2.z-sz)>4)continue;
+        var bm2=minCarSampleDist(bk2,sx,sz),bMin2=R+(bk2.radius||0.34);
+        if(bm2.d<bMin2){
+          var bux2=bm2.d>0.0001?(sx-bm2.x)/bm2.d:Math.cos(car.heading);
+          var buz2=bm2.d>0.0001?(sz-bm2.z)/bm2.d:-Math.sin(car.heading);
+          push(bux2*(bMin2-bm2.d),buz2*(bMin2-bm2.d));
+          s=carSamplePos(car,samples[si]);sx=s.x;sz=s.z;
         }
       }
     }
@@ -34736,7 +44350,7 @@ function resolveVsCars(pos,radius,excludeCar){
     if(car===excludeCar||!car.group.visible)continue;
     var cp=car.group.position;
     if(Math.abs(cp.x-pos.x)>6||Math.abs(cp.z-pos.z)>6)continue;
-    var m=minCarSampleDist(car,pos.x,pos.z),minD=CAR_R+radius;
+    var m=minCarSampleDist(car,pos.x,pos.z),minD=(car.radius||CAR_R)+radius;
     if(m.d<minD){
       var ux,nz2;
       if(m.d>0.0001){ux=(pos.x-m.x)/m.d;nz2=(pos.z-m.z)/m.d}
@@ -34745,6 +44359,21 @@ function resolveVsCars(pos,radius,excludeCar){
       pos.x+=ux*pushD;pos.z+=nz2*pushD;
       hit=true;
       if(pushD>depth){depth=pushD;nx=ux;nz=nz2;hitCar=car}
+    }
+  }
+  if(typeof rentalBikes!=="undefined")for(var bki=0;bki<rentalBikes.length;bki++){
+    var bk3=rentalBikes[bki];
+    if(bk3===excludeCar||!bk3.group.visible)continue;
+    var bcp=bk3.group.position;
+    if(Math.abs(bcp.x-pos.x)>4||Math.abs(bcp.z-pos.z)>4)continue;
+    var bm3=minCarSampleDist(bk3,pos.x,pos.z),bMin3=(bk3.radius||0.34)+radius;
+    if(bm3.d<bMin3){
+      var bux3=bm3.d>0.0001?(pos.x-bm3.x)/bm3.d:Math.cos(bk3.heading);
+      var bnz3=bm3.d>0.0001?(pos.z-bm3.z)/bm3.d:-Math.sin(bk3.heading);
+      var bPush3=bMin3-bm3.d;
+      pos.x+=bux3*bPush3;pos.z+=bnz3*bPush3;
+      hit=true;
+      if(bPush3>depth){depth=bPush3;nx=bux3;nz=bnz3;hitCar=bk3}
     }
   }
   if(typeof BUS!=="undefined"&&BUS.buses)for(var bk2=0;bk2<BUS.buses.length;bk2++){
@@ -34785,7 +44414,13 @@ function pointBlocked(x,z,r,y){
     if(!car.group.visible)continue;
     var cp=car.group.position;
     if(Math.abs(cp.x-x)>5||Math.abs(cp.z-z)>5)continue;
-    if(minCarSampleDist(car,x,z).d<CAR_R+r)return true}
+    if(minCarSampleDist(car,x,z).d<(car.radius||CAR_R)+r)return true}
+  if(typeof rentalBikes!=="undefined")for(var bk4=0;bk4<rentalBikes.length;bk4++){
+    var bike4=rentalBikes[bk4];
+    if(!bike4.group.visible)continue;
+    var bp4=bike4.group.position;
+    if(Math.abs(bp4.x-x)>4||Math.abs(bp4.z-z)>4)continue;
+    if(minCarSampleDist(bike4,x,z).d<(bike4.radius||0.34)+r)return true}
   if(typeof BUS!=="undefined"&&BUS.buses)for(var b=0;b<BUS.buses.length;b++){
     var bp=BUS.buses[b].group.position;
     if(Math.abs(bp.x-x)>8||Math.abs(bp.z-z)>8)continue;
@@ -34957,10 +44592,64 @@ function southStationWaypoint(npc,tx,tz){
   if((tgt==="P"||tgt==="S")&&p.z>145.2&&p.x>2&&p.x<40)return{x:20,z:144.2};
   return null;
 }
+/* 一関駅まわりをNPCが通れるようにする経由点。ホームはフェンスで
+   囲われているので、ホーム・駅構内・外の間は北口の階段と南口を
+   通らないと壁やフェンスに引っかかる（南町駅と同じ方式）。
+   下りホームから外へ出るときは跨線橋→上りホーム→構内の順に回す */
+function ichinosekiStationWaypoint(npc,tx,tz){
+  var p=npc.group.position;
+  function zone(x,z){
+    if(x>=-49&&x<=-19&&z>=-100&&z<=-88)return "S";       /* 駅構内 */
+    if(x>-83&&x<-8.6&&z>-122.3&&z<-100.7)
+      return z<-116.9?"L":z>-106.9?"P":"T";              /* 下りホーム／上りホーム／線路 */
+    return "O";
+  }
+  var cur=zone(p.x,p.z),tgt=zone(tx,tz);
+  if(cur===tgt)return null;
+  if(cur==="L"){                                          /* 下りホーム→跨線橋 */
+    if(p.y>2.8){
+      if(p.z<-112)return{x:-10.7,z:-104};
+      if(p.x>-16)return{x:-19.8,z:-104};
+      return null;
+    }
+    if(p.x<-19.2){
+      if(Math.hypot(p.x+19.8,p.z+119.2)>1.0)return{x:-19.8,z:-119.2};
+      return{x:-10.7,z:-119.2};
+    }
+    if(p.z<-117.9&&p.z>-120.5&&p.x<-11.5)return{x:-10.7,z:-119.2};
+    if(p.z>-120.7)return{x:-12.8,z:-121.05};
+    return{x:-19.8,z:-121.05};
+  }
+  if(cur==="P"||cur==="T"){                               /* ホーム→北口→構内 */
+    if(p.x>-20&&p.z>-107){
+      if(p.z<-102.2)return{x:Math.max(p.x,-14),z:-101.7};
+      if(p.x>-30)return{x:-34,z:-101.7};
+    }
+    if(Math.abs(p.x+34)>1.4&&p.z<-101.6)return{x:-34,z:-103.0};
+    return{x:-34,z:-98.4};
+  }
+  if(cur==="S"){
+    if(tgt==="P"||tgt==="L"||tgt==="T"){
+      if(p.z>-96.2&&Math.hypot(p.x+34,p.z+95)>1.0)return{x:-34,z:-95};
+      return{x:-34,z:-103.2};
+    }
+    if(Math.abs(p.x+34)>1.4&&p.z<-95.5)return{x:-34,z:-95};
+    return{x:-34,z:-85.8};
+  }
+  /* 外からホーム・構内へ。フェンスの北・西側にいる人は、北側を回って
+     メインストリートから駅前へ入る（フェンスに張り付かないように） */
+  if(p.z<-100.7&&p.x<-8.6){
+    if(p.x<-84)return{x:-86,z:-124.5};
+    if(p.z<-122.3)return{x:-6.5,z:-124.5};
+    return{x:-6.5,z:-98};
+  }
+  if(p.z>-87.5&&Math.hypot(p.x+34,p.z+85.8)>1.2)return{x:-34,z:-85.8};
+  return{x:-34,z:-95};
+}
 function moveToward(npc,tx,tz,speed,dt){
   var p=npc.group.position;
   var finalD=Math.hypot(tx-p.x,tz-p.z);
-  var bw=npcBridgeWaypoint(npc,tx,tz)||passBridgeWaypoint(npc,tx,tz)||southStationWaypoint(npc,tx,tz);
+  var bw=npcBridgeWaypoint(npc,tx,tz)||passBridgeWaypoint(npc,tx,tz)||southStationWaypoint(npc,tx,tz)||ichinosekiStationWaypoint(npc,tx,tz);
   if(bw){tx=bw.x;tz=bw.z}
   var dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz);
   if(d<0.4){npc.speed=0;return finalD}
@@ -35187,12 +44876,13 @@ if(throttle<0&&car.speed<=0)throttle=0;
     car.speed-=car.speed*Math.min(1,0.55*dt);
     if(Math.abs(car.speed)<0.12)car.speed=0;
   }
-  car.speed=clamp(car.speed,-9,car.topSpeed);
+  car.speed=clamp(car.speed,car.bike?-2.2:-9,car.topSpeed);
   /* ハンドル：切れ角を滑らかに、速度に応じて曲がり方を変える */
   var maxSteer=0.58/(1+Math.abs(car.speed)*0.075);
   var targetSteer=steerIn*maxSteer;
   car.steer+=(targetSteer-car.steer)*Math.min(1,(steerIn!==0?7:9)*dt);
-  if(Math.abs(car.speed)>0.05)car.heading-=car.speed/3.1*Math.tan(car.steer)*dt;
+  if(Math.abs(car.speed)>0.05)
+    car.heading-=car.speed/(car.turnDiv||3.1)*Math.tan(car.steer)*dt;
   /* 移動＋当たり判定（すり抜け防止に細かく刻む） */
   var p=car.group.position;
   var steps=Math.max(1,Math.ceil(Math.abs(car.speed)*dt/0.4));
@@ -35215,8 +44905,8 @@ if(throttle<0&&car.speed<=0)throttle=0;
     sfx(worstImpact>9?"break":"hit");
     damageCar(car,(worstImpact-1.5)*1.9);            // 自車の耐久が減る
     if(impactOther)damageCar(impactOther,(worstImpact-1.5)*1.4);
-    if(car.hp<=0)toast("車が壊れて走れなくなった！　修理ボタンで直そう","#ff8a7a");
-    else if(car.hp/car.maxHp<0.38)toast("車がかなり傷んでいる。煙が出ている…（耐久 "+Math.ceil(car.hp)+"/"+car.maxHp+"）","#ffb03a");
+    if(!car.bike&&car.hp<=0)toast("車が壊れて走れなくなった！　修理ボタンで直そう","#ff8a7a");
+    else if(!car.bike&&car.hp/car.maxHp<0.38)toast("車がかなり傷んでいる。煙が出ている…（耐久 "+Math.ceil(car.hp)+"/"+car.maxHp+"）","#ffb03a");
     if(worstImpact>11){
       S.hp=clamp(S.hp-(worstImpact-9)*1.6,0,100);
       toast("強くぶつかった！　HPが減った","#ff8a7a");updateHUD();
@@ -35225,8 +44915,10 @@ if(throttle<0&&car.speed<=0)throttle=0;
   }
   /* 見た目：車体の傾き・前輪の切れ角・タイヤ回転 */
   car.group.rotation.y=car.heading;
+  if(car.bike)p.y=surfaceYAt(p.x,p.z);
   if(car.inner){
-    car.inner.rotation.z=lerp(car.inner.rotation.z,clamp(car.steer*car.speed*0.006,-0.06,0.06),Math.min(1,dt*6));
+    var leanK=car.bike?0.045:0.006,leanMax=car.bike?0.34:0.06;
+    car.inner.rotation.z=lerp(car.inner.rotation.z,clamp(car.steer*car.speed*leanK,-leanMax,leanMax),Math.min(1,dt*6));
     car.inner.rotation.x=lerp(car.inner.rotation.x,clamp(-accel*0.0022,-0.035,0.035),Math.min(1,dt*5));
   }
   car.wheels.forEach(function(w,wi){
@@ -35239,10 +44931,27 @@ if(car.hp>0&&car.fuel>0)
 consumeFuel(car,Math.abs(car.speed)*dt*car.fuelUse*(0.75+Math.abs(throttle)*0.5)
 +dt*0.0012);
   player.group.position.copy(p);
+  if(car.bike&&player.person){
+    /* サドルに座ってこぐ姿勢（近くの見た目を保つ） */
+    car.pedalPhase=(car.pedalPhase||0)+car.speed*dt*2.4;
+    if(car.crank)car.crank.rotation.x=car.pedalPhase;
+    var pp3=player.person,ped=Math.sin(car.pedalPhase)*0.42;
+    player.group.position.y=p.y+0.14;
+    player.group.rotation.y=car.heading;
+    player.group.rotation.x=0.10;
+    player.group.rotation.z=car.inner?car.inner.rotation.z*0.85:0;
+    if(pp3.legL)pp3.legL.rotation.x=-0.95+ped;
+    if(pp3.legR)pp3.legR.rotation.x=-0.95-ped;
+    if(pp3.armL)pp3.armL.rotation.x=-0.78;
+    if(pp3.armR)pp3.armR.rotation.x=-0.78;
+    if(pp3.elbowL)pp3.elbowL.rotation.x=-0.35;
+    if(pp3.elbowR)pp3.elbowR.rotation.x=-0.35;
+    player.heading=car.heading;
+  }
   $("speedNum").textContent=Math.round(Math.abs(car.speed)*3.6);
   $("gear").textContent=car.speed>0.3?"D":(car.speed<-0.3?"R":"N");
  if(engineGain){
-engineGain.gain.value=(S.started&&car.fuel>0&&car.hp>0)
+engineGain.gain.value=(S.started&&!car.bike&&car.fuel>0&&car.hp>0)
 ?0.022+Math.abs(car.speed)*0.0012+Math.abs(throttle)*0.009:0;
     engineOsc.frequency.value=52+Math.abs(car.speed)*4.6+Math.abs(throttle)*14;
   }
@@ -35251,7 +44960,7 @@ engineGain.gain.value=(S.started&&car.fuel>0&&car.hp>0)
     var np=n.group.position;
     if(Math.abs(np.x-p.x)>5||Math.abs(np.z-p.z)>5)return;
     var m=minCarSampleDist(car,np.x,np.z);
-    if(m.d>=CAR_R+0.45)return;
+    if(m.d>=(car.radius||CAR_R)+0.45)return;
     var ux=m.d>0.0001?(np.x-m.x)/m.d:Math.cos(car.heading);
     var uz=m.d>0.0001?(np.z-m.z)/m.d:-Math.sin(car.heading);
     if(n.role==="cat"){
@@ -35277,7 +44986,7 @@ engineGain.gain.value=(S.started&&car.fuel>0&&car.hp>0)
   /* 壊せる物 */
   props.forEach(function(pr){
     if(!pr.alive||Math.abs(pr.x-p.x)>5||Math.abs(pr.z-p.z)>5)return;
-    if(minCarSampleDist(car,pr.x,pr.z).d<1.85){
+    if(minCarSampleDist(car,pr.x,pr.z).d<(car.radius||CAR_R)+0.83){
       pr.alive=false;pr.group.visible=false;pr.respawn=180;
       addCrime(1,"器物損壊");sfx("break");addShake(0.18);car.speed*=0.62;
     }
@@ -36128,6 +45837,12 @@ function updateTrafficAndTrain(dt){
         var sp=carSamplePos(o,off);checkAhead(sp.x,sp.z);
       });
     });
+    if(typeof rentalBikes!=="undefined")rentalBikes.forEach(function(o){
+      if(!o.group.visible)return;
+      (o.samples||[-0.55,0,0.55]).forEach(function(off){
+        var sp=carSamplePos(o,off);checkAhead(sp.x,sp.z);
+      });
+    });
     if(typeof BUS!=="undefined"&&BUS.buses)BUS.buses.forEach(function(o){
       BUS_SAMPLES.forEach(function(off){
         var sp=busSamplePos(o,off);checkAhead(sp.x,sp.z);
@@ -36708,13 +46423,15 @@ function updateMarkersAndPrompt(){
   if(S.started&&!S.driving&&!S.riding&&!S.dialogue&&!S.panelOpen&&!S.interrogating){
     var it=nearestInteract();
     shownInteract=it;shownInteractAt=performance.now();
-    $("btnTalk").classList.toggle("ready",!!it);
+    $("btnTalk").classList.toggle("ready",!!it&&!it.disabled);
+    $("btnTalk").classList.toggle("greyed",!!(it&&it.disabled));
+    $("btnTalk").disabled=!!(it&&it.disabled);
     /* 対象が無いときは「話す」を出さない（常時表示で無反応に見えるため）。
        場所は確保して他のボタンの位置は動かさない */
     $("btnTalk").style.visibility=it?"visible":"hidden";
     if(it){
       prompt.style.display="block";
-      prompt.textContent=it.type==="parkRide"?it.label:
+      prompt.textContent=(it.type==="parkRide"||it.disabled)?it.label:
         (S.driving?"":it.label+"　")+"[ 話す / E ]";
       if(!S.driving)$("btnTalk").textContent=it.btn?it.btn:
         it.type==="car"?(it.car.buyable?"買う":"乗る")
@@ -36722,15 +46439,26 @@ function updateMarkersAndPrompt(){
     }else{
       /* ドアの近くでは入れることを知らせる */
       var doorMsg=null,pp2=player.group.position;
-      for(var di=0;di<interiors.length;di++){
+      for(var di=0;di<interiors.length&&!doorMsg;di++){
         var dr=interiors[di];
-        if(dist2(pp2.x,pp2.z,dr.doorX,dr.doorZ)<10.5){
-          var shopName=dr.name.replace(/の中$/,""),hoursLabel=shopHoursLabel(shopName);
-          if(S.inside)doorMsg="ドアから外に出られる";
-          else if(hoursLabel&&!isShopOpen(shopName))
-            doorMsg=shopName+"は"+(shopHoursFor(shopName)&&shopHoursFor(shopName).school
-              ?"休校日":isShopClosedDay(shopName)?"定休日":"閉店中")+"（"+hoursLabel+"）";
-          else doorMsg="ドアから"+shopName+"に入れる"+(hoursLabel?"（"+hoursLabel+"）":"");
+        if(S.inside&&S.inside!==dr)continue;
+        var doors3=doorListOf(dr);
+        for(var dj=0;dj<doors3.length;dj++){
+          if(dist2(pp2.x,pp2.z,doors3[dj].x,doors3[dj].z)>=10.5)continue;
+          var placeName2=dr.name.replace(/の中$/,"");
+          if(dr.placeType==="station"){
+            doorMsg=S.inside?
+              "ドアから"+(doors3[dj].label||"外")+"へ出られる":
+              (doors3[dj].label||"外")+"から駅舎に入れる";
+          }else{
+            var hoursLabel=(dr.placeType==="shop"||dr.placeType==="public")?
+              shopHoursLabel(placeName2):"";
+            if(S.inside)doorMsg="ドアから外に出られる";
+            else if(hoursLabel&&!isShopOpen(placeName2))
+              doorMsg=placeName2+"は"+(shopHoursFor(placeName2)&&shopHoursFor(placeName2).school
+                ?"休校日":isShopClosedDay(placeName2)?"定休日":"閉店中")+"（"+hoursLabel+"）";
+            else doorMsg="ドアから"+placeName2+"に入れる"+(hoursLabel?"（"+hoursLabel+"）":"");
+          }
           break;
         }
       }
@@ -36740,6 +46468,7 @@ function updateMarkersAndPrompt(){
     }
   }else{prompt.style.display="none";shownInteract=null;
     $("btnTalk").classList.remove("ready");
+    $("btnTalk").classList.remove("greyed");$("btnTalk").disabled=false;
     /* 会話中・乗車中は進める／降りる操作に使うので出し、それ以外は隠す */
     $("btnTalk").style.visibility=(S.dialogue||S.riding)?"visible":"hidden";
     if(!S.driving)$("btnTalk").textContent=S.riding?"降りる":"話す"}
@@ -36831,13 +46560,14 @@ function updateEnvironment(dt){
   var overcast=updateSkyColors(hourNow(),seasonName,
     weatherFor(0).cond.label,dark,warm);
   sun.intensity=((1-dark)*(0.5+clamp(elev,0,1)*2.15)+dark*0.36)*
-    (1-overcast*0.45);
+    (1-overcast*0.45)*(GFX_TRIAL.on?1.10-dark*0.04:1);
   sun.color.setHSL(0.11-warm*0.05,0.55*warm+0.10,0.72);
   sun.color.lerp(_moonColor,dark*0.85);
   hemi.intensity=(1-dark)*(0.52+clamp(elev,0,1)*0.45)+dark*0.32;
+  if(GFX_TRIAL.on)hemi.intensity*=1.22-dark*0.10; /* 明るさは保ち、影側だけ少し落とす */
   hemi.color.copy(_skyTop).lerp(_skyHor,0.45).lerp(_sunNoon,0.18);
   if(S.inside)hemi.intensity=Math.max(hemi.intensity,S.inside.home?1.05:1.0);   // 室内照明
-  renderer.toneMappingExposure=lerp(1.10,0.88,dark)+warm*0.03;
+  renderer.toneMappingExposure=GFX_TRIAL.on?lerp(1.15,0.92,dark)+warm*0.03:lerp(1.10,0.88,dark)+warm*0.03;
   /* ゲーセン2階は暗い大人のフロア。階段を上がるにつれて照明を落とす */
   if(S.inside&&S.inside.arcade&&player){
     var dimT=clamp(((player.group.position.y||0)-0.8)/2.4,0,1);
@@ -36853,7 +46583,7 @@ function updateEnvironment(dt){
     anim.skyMat.uniforms.horizonColor.value.copy(_skyHor);
     if(anim.skyDome)anim.skyDome.position.copy(camera.position);
   }
-  scene.fog.color.copy(_skyHor).lerp(_skyTop,0.25);
+  scene.fog.color.copy(_skyHor).lerp(_skyTop,GFX_TRIAL.on?0.38:0.25);
   if(anim.sunSprite){
     anim.sunSprite.position.copy(focus).addScaledVector(sunDir,640);
     anim.sunSprite.material.opacity=(1-dark)*0.95*(1-overcast*0.7);
@@ -37197,12 +46927,12 @@ function updateCamera(dt){
     return;
   }
   var dist=S.driving?Math.max(camDist,11)
-    :(S.riding?(S.riding.kind==="train"?Math.max(camDist,16):Math.max(camDist,11))
+    :(S.riding?((S.riding.kind==="train"||S.riding.kind==="kimagure")?Math.max(camDist,16):Math.max(camDist,11))
     :(gunAiming&&equippedGun()?3.2:camDist+(S.running?1.3:0)));
   if(S.inside&&!S.driving)dist=Math.min(dist,Math.max(2.7,Math.min(5.4,Math.min(S.inside.w,S.inside.d)*0.44)));   // 室内では部屋の広さに合わせて寄せる
   var _aimGun=(typeof equippedGun==="function")?equippedGun():null;
   var targetFov=(gunAiming&&_aimGun)?(_aimGun.scope?20:38)
-    :(S.running?67:(S.driving&&Math.abs(S.driving.speed)>15?64:58));
+    :(S.running?gfxCamFov()+9:(S.driving&&Math.abs(S.driving.speed)>15?gfxCamFov()+6:gfxCamFov()));
   if(Math.abs(camera.fov-targetFov)>0.05){
     camera.fov=lerp(camera.fov,targetFov,clamp(dt*5,0,1));camera.updateProjectionMatrix();
   }
@@ -37589,6 +47319,20 @@ function drawRouteLine(ctx,X,Y,pts,color,width,dash){
   ctx.restore();
 }
 function drawTrackLine(ctx,X,Y,width){
+  if(KIMA&&KIMA.pts){
+    ctx.lineCap="round";ctx.lineJoin="round";
+    ctx.strokeStyle="#e07a1e";ctx.lineWidth=width;
+    ctx.beginPath();
+    for(var ki=0;ki<KIMA.pts.length;ki+=12){
+      var kp=KIMA.pts[ki];
+      if(ki===0)ctx.moveTo(X(kp.x),Y(kp.z));else ctx.lineTo(X(kp.x),Y(kp.z));
+    }
+    ctx.closePath();ctx.stroke();
+    ctx.fillStyle="#ffffff";
+    KIMA.stations.forEach(function(st){
+      ctx.beginPath();ctx.arc(X(st.cx),Y(st.cz),Math.max(2.6,width*0.72),0,7);ctx.fill();
+    });
+  }
   if(!anim.trackPts)return;
   ctx.lineCap="round";ctx.lineJoin="round";
   ctx.strokeStyle="#3a3f45";ctx.lineWidth=width;
@@ -38049,13 +47793,25 @@ function drawMinimap(){
   mm.fillText("N",cx,17);
 }
 
-/* ============================== 画質（手動選択・Wi-Fiでないときだけ自動で低） ============================== */
-var QUALITY=[
-  {label:"高画質",pr:1.6,shadow:2048,grass:1,fog:430,fps:60,shadowEvery:2,cullSmall:115,cullMed:175,fx:1},
-  {label:"中画質",pr:1.35,shadow:1024,grass:0.6,fog:340,fps:60,shadowEvery:3,cullSmall:95,cullMed:150,fx:0.7},
-  {label:"低画質",pr:1.15,shadow:1024,grass:0.35,fog:275,fps:45,shadowEvery:3,cullSmall:85,cullMed:140,fx:0.5},
-  {label:"省電力",pr:0.85,shadow:512,grass:0.2,fog:235,fps:30,shadowEvery:6,cullSmall:70,cullMed:125,fx:0.3}
+/* ============================== 画質（端末で自動判定） ==============================
+   開いた時にスマホ版／パソコン版を自動で分け、版ごとの上限で描く。
+   スマホ版は近くの解像度を保ち（低画質でもpr1.5・MSAA・異方性12）、
+   遠方のカリング・草・葉・影の範囲で負荷を落として落ちにくくする。
+   パソコン版は解像度・影2048・遠方描画・反射を上げる。
+   電池残量・モバイル回線・前回落ちた起動（SAFE_MODE）では自動でさらに落とす。 */
+var QUALITY_PC=[
+  {label:"高画質",pr:2.0,shadow:2048,grass:1,fog:520,fps:60,shadowEvery:1,cullSmall:195,cullMed:290,fx:1},
+  {label:"中画質",pr:1.65,shadow:2048,grass:0.75,fog:430,fps:60,shadowEvery:2,cullSmall:160,cullMed:240,fx:0.85},
+  {label:"低画質",pr:1.4,shadow:1024,grass:0.5,fog:340,fps:45,shadowEvery:3,cullSmall:125,cullMed:190,fx:0.6},
+  {label:"省電力",pr:1.0,shadow:512,grass:0.25,fog:270,fps:30,shadowEvery:5,cullSmall:95,cullMed:150,fx:0.35}
 ];
+var QUALITY_PHONE=[
+  {label:"高画質",pr:1.85,shadow:1024,grass:0.55,fog:340,fps:60,shadowEvery:2,cullSmall:120,cullMed:185,fx:0.7},
+  {label:"中画質",pr:1.65,shadow:1024,grass:0.45,fog:318,fps:60,shadowEvery:2,cullSmall:108,cullMed:168,fx:0.6},
+  {label:"低画質",pr:1.5,shadow:1024,grass:0.35,fog:298,fps:45,shadowEvery:3,cullSmall:95,cullMed:150,fx:0.5},
+  {label:"省電力",pr:0.95,shadow:512,grass:0.2,fog:250,fps:30,shadowEvery:6,cullSmall:80,cullMed:130,fx:0.3}
+];
+var QUALITY=DEVICE_PROFILE==="pc"?QUALITY_PC:QUALITY_PHONE;
 /* 電池残量が少ないときは自動で省電力（設定で選び直すとその選択を優先） */
 var _batteryLow=false,_batteryOverride=false;
 try{
@@ -38079,35 +47835,53 @@ function connectionKind(){
     return "unknown";
   }catch(e){return "unknown"}
 }
+function isCoarsePointer(){
+  try{return !!(window.matchMedia&&matchMedia("(pointer:coarse)").matches)}catch(e){return false}
+}
 function effectiveQualityIndex(){
   if(typeof IS_SOFTWARE_GL!=="undefined"&&IS_SOFTWARE_GL)return 3;
-  var manual=S.qualityMode==="saver"?3:S.qualityMode==="low"?2:0;
-  if(_batteryLow&&!_batteryOverride)return 3;
-  if(connectionKind()==="cellular")return Math.max(manual,2);
-  return manual;
+  /* 自動判定が基本：パソコン版は高画質、スマホ版は低画質上限で始める
+     （近くの解像度は保ち、遠方・草・葉・影で負荷を落とす）。
+     前回安定前に落ちた起動（SAFE_MODE）では省電力まで落とす。 */
+  var auto=DEVICE_PROFILE==="pc"?0:2;
+  if(DEVICE_PROFILE==="phone"&&SAFE_MODE>=1)return 3;
+  if(_batteryLow)return 3;
+  if(connectionKind()==="cellular")return Math.max(auto,2);
+  return auto;
 }
 function qualityStatusText(){
   var kind=connectionKind();
-  var manual=S.qualityMode==="saver"?"省電力":S.qualityMode==="low"?"低画質":"高画質";
-  if(_batteryLow&&!_batteryOverride&&S.qualityMode!=="saver")
-    return "電池残量が少ないため、省電力モードで表示しています（設定は"+manual+"）。充電するか、ここで画質を選び直すと設定どおりになります。";
-  if(kind==="cellular"&&S.qualityMode==="high")
-    return "Wi-Fiではないため、低画質に自動で切り替え中です（設定は"+manual+"。Wi-Fiに戻ると設定どおりになります）。";
-  if(kind==="wifi")return "Wi-Fi接続中です。設定どおり"+manual+"で表示しています。";
-  return "設定どおり"+manual+"で表示しています。";
+  var q=QUALITY[effectiveQualityIndex()]||QUALITY[0];
+  var base="自動判定："+deviceProfileLabel()+"・"+q.label+"で表示しています。";
+  if(_batteryLow)return base+"電池残量が少ないため、省電力に自動で落としています。";
+  if(kind==="cellular"&&DEVICE_PROFILE==="pc")
+    return base+"Wi-Fiではないため、低画質に自動で切り替え中です（Wi-Fiに戻ると戻ります）。";
+  if(DEVICE_PROFILE==="phone")
+    return base+"近くは高解像度で鮮明に、遠くと画面外だけ軽くして落ちにくくしています。";
+  return base+"解像度・影・反射・遠方描画を上げています。";
+}
+/* 描画解像度。スマホでも画質ごとに上限を分ける（以前は全画質1.1上限で
+   高画質と低画質が同じ粗さだった）。近くは高解像度を保つ。
+   重いときはまず遠方だけを簡略化し（dynFar）、解像度は最後に少しだけ下げる */
+function qualityPixelRatio(q){
+  var prCap=DEVICE_PROFILE==="phone"?
+    (SAFE_MODE>=2?0.8:SAFE_MODE===1?1.0:!S.started?1.15:
+     S.quality>=3?0.95:S.quality===2?1.5:S.quality===1?1.65:1.85):2.0;
+  return Math.min(window.devicePixelRatio||1,q.pr,prCap)*
+    (typeof dynPr!=="undefined"&&dynPr?dynPr:1);
 }
 function applyQuality(){
   S.quality=effectiveQualityIndex();
   var q=QUALITY[S.quality];
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,q.pr)*
-    (typeof dynPr!=="undefined"?dynPr:1));
+  renderer.setPixelRatio(qualityPixelRatio(q));
   var ls=logicalSize();
   renderer.setSize(ls.w,ls.h);
   camera.aspect=ls.w/ls.h;
-  camera.far=q.fog+260;camera.updateProjectionMatrix();
-  scene.fog.far=q.fog;scene.fog.near=q.fog*0.28;
-  if(sun.shadow.mapSize.x!==q.shadow){
-    sun.shadow.mapSize.set(q.shadow,q.shadow);
+  camera.far=Math.max(q.fog+260,700);camera.updateProjectionMatrix(); /* 山並み・空ドームを切らない */
+  gfxFogApply(q);
+  var shadowSize=DEVICE_PROFILE==="phone"?Math.min(q.shadow,SAFE_MODE>=1?512:1024):q.shadow;
+  if(sun.shadow.mapSize.x!==shadowSize){
+    sun.shadow.mapSize.set(shadowSize,shadowSize);
     if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
   }
   if(anim.grass)anim.grass.count=Math.floor(anim.grassFull*q.grass);
@@ -38115,7 +47889,7 @@ function applyQuality(){
   if(typeof cullList!=="undefined"&&cullList){
     for(var ci2=0;ci2<cullList.length;ci2++){
       var ce2=cullList[ci2],lim2=(ce2.r||3)<4?q.cullSmall:q.cullMed;
-      ce2.d2=lim2*lim2;
+      ce2.d2=lim2*lim2;ce2.lim=lim2;
     }
   }
   [anim.precip,anim.petals].forEach(function(pts){
@@ -38124,9 +47898,9 @@ function applyQuality(){
     pts.geometry.setDrawRange(0,Math.max(0,Math.floor(full*q.fx)));
   });
   var el=$("quality");
-  if(el)el.textContent="画質："+q.label+
-    ((_batteryLow&&!_batteryOverride&&S.qualityMode!=="saver")?"（電池残量のため自動）":
-     (connectionKind()==="cellular"&&S.qualityMode==="high")?"（Wi-Fiでないため自動）":"");
+  if(el)el.textContent="画質："+deviceProfileLabel()+"・"+q.label+"（自動）"+
+    (_batteryLow?"（電池残量のため省電力）":
+     (connectionKind()==="cellular"&&DEVICE_PROFILE==="pc")?"（Wi-Fiでないため低画質）":"");
 }
 try{
   var _conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
@@ -38306,6 +48080,9 @@ function startGame(){
   simAcc=0;preStartAcc=0;ambientAcc=0;lastFrameTime=performance.now();
   S.started=true;beginPlaySession();initAudio();document.body.classList.add("started");
   $("start").style.display="none";
+  try{applyQuality()}catch(e){} /* 開始前の解像度抑制を通常上限へ戻す */
+  scheduleDeferredRebuild();    /* スマホは作り替え分をここから段階的に重ねる */
+  setTimeout(function(){if(S.started)markBootStable()},12000);
   tryLandscape();
   camYaw=player?player.heading:1.05;
  toast("ミッション開始："+questInfo().text,"#ffd23f");
@@ -38341,7 +48118,8 @@ function guardFreshStart(btn,fn){
   if(pendingSave){deleteSaveData(slot);refreshStartSaveUI()}
   pendingSave=null;
   S.playStats=normalizePlayStats(null);S.feedbackDraft=normalizeFeedbackDraft(null);
-  S.feedbackHistory=[];S.records=normalizeRecords(null);
+  S.feedbackHistory=[];S.records=normalizeRecords(null);S.railCo=null;
+  if(typeof railSyncWorld==="function")railSyncWorld();
   S.lastSavedAt=0;S.saveOff=false;
   fn();
 }
@@ -38393,6 +48171,10 @@ $("startIchinoseki").addEventListener("click",function(){
 var mmTimer=0,hudTimer=0,saveTimer=0,devMoneyTimer=0,lastFrameTime=performance.now(),frameCount=0;
 var simAcc=0,promptTimer=0,ambientAcc=0,preStartAcc=0,cullList=null,cullTimer=0;
 var dynPr=1,dynEmaMs=16,dynTimer=0;
+/* 重いときの逃がし方：まず遠方だけを簡略化する（dynFar）。
+   近くの解像度（dynPr）は最後の手段で、下限も高く保つ。
+   近くが粗くなる逃がし方はしない。 */
+var dynFar=1;
 function stepSimulation(dt){
 if(!S.started){
   preStartAcc+=dt;
@@ -38408,6 +48190,7 @@ elapsed+=dt;
     updatePark(dt);
     updateTrafficAndTrain(dt);
     updateTrain(dt);
+    updateKimagure(dt);
     updateTaxi(dt);
     updateBus(dt);
     updateGun(dt);
@@ -38507,7 +48290,8 @@ function frame(){
      スマホ画面を開いている間と開始前はさらに落とす。 */
   var _q=QUALITY[S.quality]||QUALITY[0];
   var _fpsCap=_q.fps||60;
-  if(!S.started)_fpsCap=Math.min(_fpsCap,30);
+  if(!S.started)_fpsCap=Math.min(_fpsCap,
+    isCoarsePointer()?(SAFE_MODE>=2?15:20):30);
   else if(S.panelOpen&&S.quality>=2)_fpsCap=Math.min(_fpsCap,20);
   if(now-lastFrameTime<1000/_fpsCap-1)return;
   updatePlayTime();
@@ -38534,23 +48318,34 @@ function frame(){
   if(dynEmaMs>70&&frameCount%2!==0)return;
   cullTimer-=frameDt;
   if(cullList&&cullTimer<=0){
-    cullTimer=S.quality>=3?1.0:0.6;
+    cullTimer=S.quality>=3?0.7:0.35;
     var cx=camera.position.x,cz=camera.position.z;
     for(var ci=0;ci<cullList.length;ci++){
       var ce=cullList[ci],mw=ce.o.matrixWorld.elements;
       var dx=mw[12]-cx,dz=mw[14]-cz;
-      ce.o.visible=(dx*dx+dz*dz)<ce.d2;
+      /* 遠方上限は dynFar で縮むが、70m以内は必ず描く。
+         表示中のものは少し余分に残して点滅を防ぐ */
+      var lim=Math.max(70,(ce.lim||120)*dynFar)+(ce.o.visible?7:0);
+      ce.o.visible=(dx*dx+dz*dz)<lim*lim;
     }
   }   /* 120Hz等で状態が進んでいない描画は省く */
-  if(frameCount%((QUALITY[S.quality]||QUALITY[0]).shadowEvery||2)===0)
+  var _shadowEvery=(QUALITY[S.quality]||QUALITY[0]).shadowEvery||2;
+  if(dynFar<0.72)_shadowEvery+=2;else if(dynFar<0.9)_shadowEvery+=1;
+  if(!S.started&&isCoarsePointer())_shadowEvery=Math.max(_shadowEvery,6);
+  if(frameCount%_shadowEvery===0)
     renderer.shadowMap.needsUpdate=true;
   try{
+    if(typeof updateGfx2Dynamic==="function")updateGfx2Dynamic();
+    if(typeof updateTownRebuild==="function")updateTownRebuild(frameDt);
     renderer.render(scene,camera);
     if(S.photoPending){S.photoPending=false;capturePhoto()}
   }catch(err){
     handleCrash(err,"render");
   }
-  /* 動的解像度：重い端末では描画解像度だけを下げて速度を保つ（設定は変えない） */
+  /* 重いときの自動調整：近くは綺麗、遠くは簡略。
+     まず遠方の描画範囲・草葉・影の更新間隔だけを落とし（dynFar）、
+     それでも重いときだけ解像度を少し下げる（dynPr、下限は高め）。
+     軽くなったら解像度→遠方の順に戻す。設定自体は変えない。 */
   if(frameDt>0){
     dynEmaMs=dynEmaMs*0.92+frameDt*1000*0.08;
     dynTimer+=frameDt;
@@ -38558,15 +48353,68 @@ function frame(){
       dynTimer=0;
       var q=QUALITY[S.quality]||QUALITY[0];
       var _targetMs=1000/(q.fps||60);
-      if(dynEmaMs>_targetMs*1.3&&dynPr>0.5){
-        dynPr=Math.max(0.5,dynPr-0.14);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,q.pr)*dynPr);
-      }else if(dynEmaMs<_targetMs*0.78&&dynPr<1){
-        dynPr=Math.min(1,dynPr+0.1);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,q.pr)*dynPr);
+      var prFloor=SAFE_MODE>=2?0.65:(SAFE_MODE===1?0.8:
+        (DEVICE_PROFILE==="phone"?0.9:0.85));
+      if(dynEmaMs>_targetMs*1.3){
+        if(dynFar>0.5)dynFar=Math.max(0.5,dynFar-0.12);
+        else if(dynPr>prFloor){
+          dynPr=Math.max(prFloor,dynPr-0.05);
+          renderer.setPixelRatio(qualityPixelRatio(q));
+        }
+      }else if(dynEmaMs<_targetMs*0.78){
+        if(dynPr<1){
+          dynPr=Math.min(1,dynPr+0.08);
+          renderer.setPixelRatio(qualityPixelRatio(q));
+        }else if(dynFar<1)dynFar=Math.min(1,dynFar+0.1);
       }
     }
   }
+}
+/* 距離カリング対象の一覧を作る。表示/非表示を別系統が管理するものは
+   対象外にする。特に対象へ入れると、作り替えで隠した旧形状が距離
+   カリングで再表示され、旧+新の二重描画になってスマホで落ちる。 */
+function refreshCullList(){
+  try{
+    cullList=[];
+    var labelSet=new Set(anim.labels||[]);
+    var managed=new Set();
+    function addManaged(arr){(arr||[]).forEach(function(m){if(m)managed.add(m)})}
+    if(typeof TOWN_REBUILD!=="undefined"){
+      addManaged(TOWN_REBUILD.detailMeshes);
+      (TOWN_REBUILD.oldHidden||[]).forEach(function(e){
+        if(e&&e.mesh)managed.add(e.mesh)});
+      var dyn=TOWN_REBUILD.dyn||{};
+      (dyn.personShells||[]).forEach(function(ps){addManaged(ps.meshes)});
+      (dyn.passengerShells||[]).forEach(function(ps){
+        if(ps.mesh)managed.add(ps.mesh)});
+      (dyn.farChunks||[]).forEach(function(fc){
+        if(fc.mesh)managed.add(fc.mesh)});
+    }
+    if(typeof GFX2!=="undefined")addManaged(GFX2.detailMeshes);
+    if(typeof STATION_REBUILD!=="undefined")
+      addManaged(STATION_REBUILD.detailMeshes);
+    scene.traverse(function(o){
+      if(!o.isMesh&&!o.isSprite)return;
+      /* InstancedMeshは町中に散らばり原点距離で判定できないため対象外 */
+      if(o.isInstancedMesh)return;
+      if(o===anim.marker||o===anim.markerRing||o===anim.jobRing||
+         labelSet.has(o)||managed.has(o))return;
+      var ud=o.userData||{};
+      if(ud.visManaged||ud.trHidden||ud.trNew)return;
+      var r=3;
+      if(o.isSprite)r=Math.max(o.scale.x,o.scale.y);
+      else if(o.geometry){
+        if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();
+        r=o.geometry.boundingSphere?o.geometry.boundingSphere.radius:3;
+        var ms=Math.max(o.scale.x,o.scale.y,o.scale.z);
+        if(ms>0)r*=ms;
+      }
+      if(r>16)return;
+      var q=(typeof QUALITY!=="undefined"&&QUALITY[S.quality])||null;
+      var lim=r<4?(q?q.cullSmall:150):(q?q.cullMed:220);
+      cullList.push({o:o,d2:lim*lim,lim:lim,r:r});
+    });
+  }catch(e){cullList=null}
 }
 /* 初回読み込み：町の構築を分割してブラウザに描画の機会を与え、
    進捗を表示する（固まったように見せない・ボタンは準備完了まで無効） */
@@ -38586,40 +48434,26 @@ setTimeout(function(){
     var ls=$("locStatus");
     if(ls)ls.textContent="岩手県一関市の町で遊べます（マップ固定・位置情報は使いません）";
     applyQuality();
-    try{
-      cullList=[];
-      /* 目的地マークとラベルは表示管理が別にあるため距離カリング対象外
-         （対象にすると表示/非表示が競合して点滅する） */
-      var labelSet=new Set(anim.labels||[]);
-      scene.traverse(function(o){
-        if(!o.isMesh&&!o.isSprite)return;
-        /* InstancedMesh（木・草・枕木・リンゴの実など）は町中に散らばっていて
-           原点(0,0)からの距離では判定できない。対象にすると中心から115m以上
-           離れた場所で全部消える（リンゴ畑で木だけ消えて実が落ちて見えた）。
-           1回の描画で済むので距離カリングせず、視錐台カリングに任せる */
-        if(o.isInstancedMesh)return;
-        if(o===anim.marker||o===anim.markerRing||o===anim.jobRing||labelSet.has(o)||(o.userData&&o.userData.visManaged))return;
-        var r=3;
-        if(o.isSprite)r=Math.max(o.scale.x,o.scale.y);
-        else if(o.geometry){
-          if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();
-          r=o.geometry.boundingSphere?o.geometry.boundingSphere.radius:3;
-          var ms=Math.max(o.scale.x,o.scale.y,o.scale.z);
-          if(ms>0)r*=ms;
-        }
-        if(r>16)return;
-        var lim=r<4?115:175;
-        cullList.push({o:o,d2:lim*lim,r:r});
-      });
-    }catch(e){cullList=null}
+    refreshCullList();
+    if(SAFE_MODE>=1){
+      var eb=$("errBox");
+      if(eb){eb.style.display="block";eb.style.pointerEvents="none";
+        eb.textContent="前回途中で止まったため、軽い表示で起動しています。"+
+          "セーブデータはそのままです。「つづきから」で再開してね。";
+        setTimeout(function(){if(!S.started)eb.style.display="none"},7000);}
+    }
+    /* タイトルで安定して止まれたら起動ループ記録を消す */
+    setTimeout(function(){if(!S.started)markBootStable()},45000);
     lastFrameTime=performance.now();
     frame();
     /* クラッシュ後の自動再起動なら、セーブデータから続きを自動で再開する */
     try{
-      if(sessionStorage.getItem(CRASH_AUTO_KEY)==="1"){
-        sessionStorage.removeItem(CRASH_AUTO_KEY);
+      var _autoAt=Number(localStorage.getItem(CRASH_AUTO_KEY)||0);
+      if(_autoAt&&Date.now()-_autoAt<180000){
+        localStorage.removeItem(CRASH_AUTO_KEY);
         if(pendingSave){
           setTimeout(function(){
+            try{localStorage.setItem("openworld-rpg-auto-continue-at",String(Date.now()))}catch(e){}
             if(!S.started)$("continueBtn").click();
             toast("自動で再起動して、セーブデータから続きを再開した","#7ee787");
           },350);
